@@ -6468,3 +6468,36 @@ overlays/group11/09431_total_annihilation/omd_node_visit.c	ovl_09431_01b209e8	Eg
 overlays/group11/09558_passado/task_release_stub.c	func_01B0FFD0	EgoTaskTag_free	Empty function; ROM 0x01B0FFD0 is slot 0 of the class record "EgoTaskTag" (0x01B038F8, docs/ego-methods.tsv). Named like EgoTask_free and EgoTgts_free, the other empty slot 0 functions.
 overlays/shared/ego/math/vector_stack.c	func_01B0AE18	EgoVecStk_free	Empty function (ad98.c:12); its only reference in the ROM is slot 0 of the class record "EgoVecStk" (0x01B05AD8, the next slot is EgoVecStk_visit; docs/ego-methods.tsv). Named like EgoTask_free, EgoMovMat_free and EgoFlash_free.
 overlays/group11/09199_thors_hammer/thors_hammer_particle_tracker.c	ovl_09653_01b0d430	EgoGrpPos_free	Empty function in slot 0 of the class record 'EgoGrpPos' (ROM word 0x01B09EF8 = 0x01B0D430, the visit 0x01B0D438 follows; docs/ego-methods.tsv:96). Named like EgoNode_free, EgoCam_free.
+overlays/families/fury/fury_tier_one_scene.c	ovl_09539_p6_2c70	fury_tier_one_scene_task	Multi-hit director shared by 09539 and 09544. Hit interval 17 and final motion 106.
+overlays/families/fury/fury_tier_two_scene.c	ovl_09456_p6_2d80	fury_tier_two_scene_task	Multi-hit director for 09456 and 09458. Hit interval 20 and reduced lighting.
+overlays/group11/09469_firaga_fury/scene_task.c	ovl_09469_p6_2cf8	firaga_fury_scene_task	Runs firaga_fury_hit_start at interval 28 and waits for the final motion.
+overlays/group11/09485_waterga_fury/scene_task.c	ovl_09485_p6_2d78	waterga_fury_scene_task	Waterga director dispatches water_fury_ego_scene_init at interval 27.
+overlays/group11/09722_fire_gem/fire_gem_scene.c	ovl_09722_p6_2cf8	fire_gem_scene_task	Director for 09722 and 09723 starts MultiHitStrike at interval 28.
+overlays/group11/09726_lightning_gem/lightning_gem_scene.c	ovl_09726_p6_41f8	lightning_gem_scene_task	Director for 09726 and 09727 dispatches rolling_thunder_burst_start with MultiHitBurst.
+overlays/group11/09728_water_gem/water_gem_scene.c	ovl_09728_p6_2d78	water_gem_scene_task	Director for 09728 and 09729 starts MultiHitStrike at interval 27.
+overlays/group11/09539_thunder_fury/hit_start.c	ovl_09539_p6_29f0	thunder_fury_hit_start	Initializes and queues a strike with scale 0.2 and particle 0, then requests damage.
+overlays/shared/battle/damage/thunderbolt_strike_start.c	ovl_09664_p6_2ad0	thunderbolt_strike_start	Initializes and queues a strike with scale 0.9 and particle 0 for 09456, 09664 and 09720.
+overlays/families/elemental_magic/fire_gem_strike_start.c	ovl_09722_p6_2a88	fire_gem_strike_start	Strike using particle 1 with the direct damage call disabled in 09469, 09722 and 09723.
+overlays/group11/09215_burst_breath/target_sequence.c	ovl_09215_sequence	burst_breath_sequence_task	Switches targets, starts projectiles and times damage. Same entry as the callback at 0x01B00B58.
+overlays/group11/09227_worm_swallow/final_callback_stub.c	ovl_09227_ret0_1298	swallow_final_callback_stub	Final swallow callback returns zero at 0x01B01298.
+overlays/group11/09473_instant_death/success_stub.c	ovl_09473_0c50_b	instant_death_success_stub	Returns one in the instant death overlay. No more specific side effect is known.
+overlays/shared/script/opus/empty_callback.c	ovl_09198_noop	opus_empty_callback	Empty OPUS runtime entry, for example 0x01B01608 in 09198.
+overlays/shared/task/callback/default_optional_callbacks.c	ovl_09227_noop	effect_optional_callback_stub	Empty hook called on script completion in both Spiral Cut variants and the Zanarkand debris scene.
+overlays/shared/task/callback/default_release_stub.c	ovl_09227_ret0	effect_default_release_stub	Returns zero in the cleanup slot of 09099, 09111 and 09215.
+overlays/group11/09228_worm_regurgitate/debris_draw.c	func_01B004E0	regurgitate_debris_draw	Instantiates the particle frame renderer for 64 debris particles.
+overlays/group11/09229_worm_earthquake/debris_draw.c	func_01B00BA8	earthquake_debris_draw	Instantiates the particle frame renderer for 128 debris particles.
+overlays/group11/09351_hellfire/mesh_centroids.c	func_01B01E68	hellfire_slab_centroids_init	Builds centroids for the 18 slab meshes starting at model 26.
+overlays/group11/09351_hellfire/beam_path.c	func_01B02AE0	hellfire_bezier_beam_init	Initializes the beam path with two inner control points.
+overlays/group11/09351_hellfire/joint_particles.c	func_01B04738	hellfire_slab_pieces_emit_task	Timed slot emitter increases the emission rate.
+overlays/group11/09351_hellfire/joint_particles.c	func_01B049F8	hellfire_slab_emitter_hold_step	Joint slot update follows the model bones in joint_slots_emit.inc.c.
+overlays/group11/09374_fire/burst_start.c	call_32858	get_target_optpos17	Obtains the starting position from the target via EgoChr_get_optpos17_thunk.
+overlays/group11/09115_aerospark/orbit_streams.c	call_9270	get_target_optpos17	Passes a character and an output vector to the same character method at chr.c +0x1a48.
+overlays/group11/09115_aerospark/orbit_streams.c	p6_94d8	get_caster_yaw16	Asks the character method at chr.c +0xfa0 for the caster rotation.
+overlays/group11/09115_aerospark/orbit_streams.c	p6_7fb0	init_orbit_follower	Sends the follower, parent and orbit to EgoCirPos_init.
+overlays/group11/09194_energy_ray/effect_init.c	call_func_01B0BAC0	init_scene_root	Initializes the four scene and effect roots via EgoCtrl_init.
+overlays/group11/09194_energy_ray/effect_init.c	call_func_01B10348	init_scene_vector	Builds a parented EgoVec for the caster, target or aim point.
+overlays/group11/09194_energy_ray/effect_init.c	call_func_01B10EB0	init_scene_rotation	Passes the caster rotation to EgoIVec_init.
+overlays/group11/09194_energy_ray/effect_init.c	call_func_01B13FF8	init_bone_matrix	Initializes g_caster_bone_mat with position, rotation and scale before the beam origin is attached.
+overlays/group11/09194_energy_ray/effect_init.c	call_func_01B11A28	init_character_matrix	Packs the parent, base transform and local vectors for EgoChrMat_init.
+overlays/group11/09194_energy_ray/effect_init.c	call_func_01B11AB0	visit_character_matrix	Sends the visit mark and matrix to EgoChrMat_visit_thunk.
+overlays/families/elemental_spells/elemental_spell_scene.inc.c	call_5ff8	init_background_light	Sends g_bg_light and its parent to EgoBgVal_init.
