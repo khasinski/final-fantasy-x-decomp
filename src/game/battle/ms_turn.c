@@ -593,13 +593,13 @@ s8 MsBattleSpecialCameraKind(void) {
     return 0;
 }
 
-void MsBattleSpecialCameraPause(int v)
+void MsBattleSpecialCameraPause(int paused)
 {
     if (btl.specialCameraPauseSaved == 0) {
         btl.specialCameraPauseSaved = 1;
         btl.savedSpecialCameraPaused = btl.specialCameraPaused;
     }
-    btl.specialCameraPaused = v;
+    btl.specialCameraPaused = paused;
 }
 
 void MsBattleSpecialCameraFree(void)
@@ -874,9 +874,9 @@ void MsBattleSpecial(void)
 }
 #undef SP
 
-void MsSpecialSeaMatrix(Chr *a, int b, BattleSpecialWork *work)
+void MsSpecialSeaMatrix(Chr *model, int attachment, BattleSpecialWork *work)
 {
-    Ch_OptposGetMatrix(a, b, 0, work->seaMatrix);
+    Ch_OptposGetMatrix(model, attachment, 0, work->seaMatrix);
     MsVectorNormal(work->seaMatrix, work->seaMatrix);
     MsVectorNormal(work->seaMatrix + 4, work->seaMatrix + 4);
     MsVectorNormal(work->seaMatrix + 8, work->seaMatrix + 8);
@@ -922,14 +922,14 @@ void MsSpecialChrMatrix(float *rot, float unused)
     }
 }
 
-void MsTransSpPos(int a, float *pos) {
+void MsTransSpPos(int inverse, float *pos) {
     float mat[16];
 
     switch (g_BtlSpecialKind) {
     case 1:
         sceVu0UnitMatrix(mat);
         pos[1] -= g_BtlSpecialMem->height;
-        if (a != 0) {
+        if (inverse != 0) {
             MsRotMatrixX(mat, mat, -g_BtlSpecialMem->seaAngle[0]);
             MsRotMatrixZ(mat, mat, -g_BtlSpecialMem->seaAngle[2]);
         } else {
@@ -1002,11 +1002,11 @@ int MsCheckSetMotion(BtlChr *c, int mode) {
     return r;
 }
 
-void MsStatusEndMotion(int a, BtlChr *c)
+void MsStatusEndMotion(int id, BtlChr *c)
 {
     if (MsCheckSetMotion(c, 1)) {
         c->hitTerminateFlag = 1;
-        MsSetMotion(a, 0x36, 1, 0, 1, 0, 0);
+        MsSetMotion(id, 0x36, 1, 0, 1, 0, 0);
     }
 }
 
@@ -1084,33 +1084,33 @@ int MsCheckStatusBeforeAction(int id, BtlChr *c)
 }
 
 int MsCheckRegenBeforeAction(BtlChr *c) {
-    int a = 0;
-    int b = 0;
+    int healing = 0;
+    int damaging = 0;
     int i;
     if (c->participation.bytes.active != 0 && c->params.commandInputActive == 0) {
         for (i = 0; i < 31; i++) {
             BtlChr *d = MsGetChr(i);
             if (d->participation.bytes.active != 0 && d->params.statusTurns[BTL_REGEN] != 0 && (int)((u32)(d->params.maxHp * d->params.regenCounter) >> 8) + 100 > 0) {
                 if ((d->params.statusFlags >> BTL_ST_ZOMBIE) & 1) {
-                    b++;
+                    damaging++;
                 } else {
-                    a++;
+                    healing++;
                 }
             }
         }
     }
-    if (b != 0) {
+    if (damaging != 0) {
         return 2;
     }
-    return a != 0;
+    return healing != 0;
 }
 
 int MsCheckStatusAfterAction(int id, BtlChr *c)
 {
     if (c->participation.bytes.active != 0) {
-        u8 b0 = c->params.statusTurns[BTL_SLEEP];
-        u8 b1 = c->params.statusTurns[BTL_SILENCE];
-        u8 b2 = c->params.statusTurns[BTL_DARKNESS];
+        u8 sleep = c->params.statusTurns[BTL_SLEEP];
+        u8 silence = c->params.statusTurns[BTL_SILENCE];
+        u8 darkness = c->params.statusTurns[BTL_DARKNESS];
         u8 *p = c->params.statusTurns;
         BattleStatusEffect *e = g_BtlEffectTables.timed;
         int i;
@@ -1126,12 +1126,13 @@ int MsCheckStatusAfterAction(int id, BtlChr *c)
                 }
             }
         }
-        if (b0 != 0 && c->params.statusTurns[BTL_SLEEP] == 0) {
+        if (sleep != 0 && c->params.statusTurns[BTL_SLEEP] == 0) {
             c->sleepRecoverNext = 0;
             c->sleepRecoverFlag = 1;
             c->hitTerminateFlag = 1;
             MsSetMotion(id, 0x1B, 1, 0, 1, 0, 0);
-        } else if ((b1 != 0 && c->params.statusTurns[BTL_SILENCE] == 0) || (b2 != 0 && c->params.statusTurns[BTL_DARKNESS] == 0)) {
+        } else if ((silence != 0 && c->params.statusTurns[BTL_SILENCE] == 0) ||
+                   (darkness != 0 && c->params.statusTurns[BTL_DARKNESS] == 0)) {
             if (MsCheckSetMotion(c, 0) != 0) {
                 MsDamageSetMotion(id, 2, 1);
             }
@@ -1153,7 +1154,7 @@ int MsCheckStatusAfterInput(void) {
     return n;
 }
 
-int MsCheckAutoStatus(int a, BtlChr *c)
+int MsCheckAutoStatus(int id, BtlChr *c)
 {
     int r = 0;
 
@@ -1161,7 +1162,7 @@ int MsCheckAutoStatus(int a, BtlChr *c)
         MsResetAutoStatus(c);
         r = 1;
         MsSetAutoStatus(c);
-        MsStatusEffectCheck(a);
+        MsStatusEffectCheck(id);
     }
     return r;
 }
@@ -1191,31 +1192,31 @@ void MsVectorNormal2(float *dst, float *a, float *b, float t);
 
 void MsDefenseStartProcess(void)
 {
-    float pos0[4];
-    float pos2[4];
-    float posMid[4];
+    float guardedPos[4];
+    float attackerPos[4];
+    float guardOffset[4];
     int i;
 
     for (i = 0; i < 0x1F; i++) {
         BtlChr *c = MsGetChr(i);
         if (c->participation.bytes.active != 0) {
-            int s0 = c->params.guardedId;
-            int s2 = c->params.guardAttackerId;
-            if (s0 != 0xFF) {
+            int guarded = c->params.guardedId;
+            int attacker = c->params.guardAttackerId;
+            if (guarded != 0xFF) {
                 c->defensePosOn = 1;
-                MsGetChr(s0);
-                MsGetChrBtlPos(s2, pos2);
-                MsGetChrBtlPos(s0, pos0);
-                MsVectorNormal2(posMid, pos2, pos0, (MsGetChrWidth(i) + MsGetChrWidth(s0)) + 5.0);
-                MsAddPoint(c->positionOverride, pos0, posMid);
-                MsVectorRect2Polar(pos2, c->positionOverride, &c->battleDirections[3], 0, 0);
+                MsGetChr(guarded);
+                MsGetChrBtlPos(attacker, attackerPos);
+                MsGetChrBtlPos(guarded, guardedPos);
+                MsVectorNormal2(guardOffset, attackerPos, guardedPos, (MsGetChrWidth(i) + MsGetChrWidth(guarded)) + 5.0);
+                MsAddPoint(c->positionOverride, guardedPos, guardOffset);
+                MsVectorRect2Polar(attackerPos, c->positionOverride, &c->battleDirections[3], 0, 0);
                 MsSetDirThetaMode(c);
                 MsSetMotion(i, ((c->params.statusFlags2 >> BTL_ST2_SENTINEL) & 1) ? 0x3D : 0x3C, 0, 0, 1, 0, 0);
-                if (MsCheckSetMotion(MsGetChr(s2), 0)) {
-                    MsSetMotion(s2, 0x34, 0, 0, 1, 0, 0);
+                if (MsCheckSetMotion(MsGetChr(attacker), 0)) {
+                    MsSetMotion(attacker, 0x34, 0, 0, 1, 0, 0);
                 }
 #ifdef FFX_TARGET_SEP28
-                printf(g_MsProtectActorFmt, i, s0, s2);
+                printf(g_MsProtectActorFmt, i, guarded, attacker);
 #endif
             }
         }
