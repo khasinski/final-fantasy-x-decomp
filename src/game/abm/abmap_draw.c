@@ -63,39 +63,39 @@ void abmap_menu_setup_window(int slot, int x, int y, int cols, int rows, int ite
     w->update = 0;
 }
 
-void abmap_menu_show_window(int i) {
-    AbmMenuWindow *w = g_AbmapMenuState->windows + i;
+void abmap_menu_show_window(int slot) {
+    AbmMenuWindow *w = g_AbmapMenuState->windows + slot;
 
     w->visible = 1;
 }
 
 void abmap_menu_hide_window(int slot)
 {
-    AbmMenuWindow *chr = &g_AbmapMenuState->windows[slot];
+    AbmMenuWindow *window = &g_AbmapMenuState->windows[slot];
 
-    chr->visible = 0;
+    window->visible = 0;
 }
 
 AbmMenuEntry *abmap_menu_get_selected_entry(int slot)
 {
-    AbmMenuWindow *chr = &g_AbmapMenuState->windows[slot];
+    AbmMenuWindow *window = &g_AbmapMenuState->windows[slot];
 
-    return &chr->entries[chr->selection];
+    return &window->entries[window->selection];
 }
 
-AbmMenuWindow *abmap_menu_activate_window(int slot, AbmMenuReqFn fn)
+AbmMenuWindow *abmap_menu_activate_window(int slot, AbmMenuReqFn onChoice)
 {
-    AbmMenuWindow *chr = &g_AbmapMenuState->windows[slot];
+    AbmMenuWindow *window = &g_AbmapMenuState->windows[slot];
 
-    chr->visible = 1;
-    chr->showCursor = 1;
-    chr->inputFlags = 3;
+    window->visible = 1;
+    window->showCursor = 1;
+    window->inputFlags = 3;
     g_AbmapMenuState->activeSlot = slot;
-    g_AbmapMenuState->onChoice = fn;
-    return chr;
+    g_AbmapMenuState->onChoice = onChoice;
+    return window;
 }
 
-AbmMenuEntry *addMenuPrim(int slot, AbmRowLabel label, int arg)
+AbmMenuEntry *addMenuPrim(int slot, AbmRowLabel label, int rowData)
 {
     AbmMenuWindow *w = &g_AbmapMenuState->windows[slot];
     AbmMenuEntry *e;
@@ -111,7 +111,7 @@ AbmMenuEntry *addMenuPrim(int slot, AbmRowLabel label, int arg)
             w->showScrollbar = 0;
         }
         e->label = label;
-        e->arg.word = arg;
+        e->arg.word = rowData;
         e->disabled = 0;
         return e;
     }
@@ -119,14 +119,14 @@ AbmMenuEntry *addMenuPrim(int slot, AbmRowLabel label, int arg)
 
 void abmap_menu_update_windows(void)
 {
-    AbmMenuWindow *chr = g_AbmapMenuState->windows;
+    AbmMenuWindow *window = g_AbmapMenuState->windows;
     int n = ABM_MENU_COUNT;
 
     do {
-        if (chr->update != 0) {
-            chr->update(chr);
+        if (window->update != 0) {
+            window->update(window);
         }
-        chr++;
+        window++;
     } while (--n != 0);
 }
 
@@ -450,30 +450,31 @@ void AbmapDrawPanels(void)
     int i;
     int v;
 #ifdef FFX_ABM_LANGUAGE_WINDOWS
-    int t0, t1, t2, t3;
-    int x, y, z;
-    int wrap0, wrap1;
+    int commandWidth, cursorWidth, moveX, quitX;
+    int commandSlide, cursorSlide, itemSlide;
+    int commandWrap, cursorWrap;
 
     if (g_AbmapCjkText != 0) {
-        t0 = 0x52;
-        t1 = 0x76;
-        t2 = 0xFD;
-        t3 = 0x119;
+        commandWidth = 0x52;
+        cursorWidth = 0x76;
+        moveX = 0xFD;
+        quitX = 0x119;
     } else {
-        t0 = 0x3F;
-        t1 = 0x5F;
-        t2 = 0x14E;
-        t3 = 0x15A;
+        commandWidth = 0x3F;
+        cursorWidth = 0x5F;
+        moveX = 0x14E;
+        quitX = 0x15A;
     }
-    x = t0;
-    y = t1;
-    z = 0x8F;
-    wrap0 = (0x200 - x) - x;
-    wrap1 = (0x200 - y) - y;
+    commandSlide = commandWidth;
+    cursorSlide = cursorWidth;
+    itemSlide = 0x8F;
+    commandWrap = (0x200 - commandSlide) - commandSlide;
+    cursorWrap = (0x200 - cursorSlide) - cursorSlide;
 #else
     /* Fixed window widths let the compiler fold all three slide offsets. */
-    enum { x = 0x3F, y = 0x5F, z = 0x8F, t0 = x, t1 = y, t2 = 0x14E, t3 = 0x15A,
-           wrap0 = 0x200 - 2 * x, wrap1 = 0x200 - 2 * y };
+    enum { commandSlide = 0x3F, cursorSlide = 0x5F, itemSlide = 0x8F,
+           commandWidth = commandSlide, cursorWidth = cursorSlide, moveX = 0x14E, quitX = 0x15A,
+           commandWrap = 0x200 - 2 * commandSlide, cursorWrap = 0x200 - 2 * cursorSlide };
 #endif
     for (i = 0; i < ABM_MENU_COUNT; i++, w++) {
         if (w->visible == 0) {
@@ -482,26 +483,26 @@ void AbmapDrawPanels(void)
         if (i == 7) {
             if (lpamng->windowSliding != 0) {
                 if (lpamng->windowSide == 0) {
-                    v = (lpamng->windowSlideStep * x) / 4 + x / 5;
+                    v = (lpamng->windowSlideStep * commandSlide) / 4 + commandSlide / 5;
                 } else {
-                    v = ((3 - lpamng->windowSlideStep) * x) / 4 + x / 5;
+                    v = ((3 - lpamng->windowSlideStep) * commandSlide) / 4 + commandSlide / 5;
                 }
             } else {
-                v = t0;
+                v = commandWidth;
                 if (lpamng->windowSide != 0) v = 0;
             }
             if (v > 0) {
-                AbmapPadDrawList(w, v - t0);
+                AbmapPadDrawList(w, v - commandWidth);
             }
-            if (v < t0) {
-                AbmapPadDrawList(w, wrap0 + v);
+            if (v < commandWidth) {
+                AbmapPadDrawList(w, commandWrap + v);
             }
         } else if (i == 8) {
             if (lpamng->windowSliding != 0) {
                 if (lpamng->windowSide == 0) {
-                    v = (lpamng->windowSlideStep * z) / 4 + z / 5;
+                    v = (lpamng->windowSlideStep * itemSlide) / 4 + itemSlide / 5;
                 } else {
-                    v = ((3 - lpamng->windowSlideStep) * z) / 4 + z / 5;
+                    v = ((3 - lpamng->windowSlideStep) * itemSlide) / 4 + itemSlide / 5;
                 }
             } else {
                 v = (lpamng->windowSide != 0) ? 0 : 0x8F;
@@ -515,21 +516,21 @@ void AbmapDrawPanels(void)
         } else if (i == 6) {
             if (lpamng->windowSliding != 0) {
                 if (lpamng->windowSide == 0) {
-                    v = (lpamng->windowSlideStep * y) / 4 + y / 5;
+                    v = (lpamng->windowSlideStep * cursorSlide) / 4 + cursorSlide / 5;
                 } else {
-                    v = ((3 - lpamng->windowSlideStep) * y) / 4 + y / 5;
+                    v = ((3 - lpamng->windowSlideStep) * cursorSlide) / 4 + cursorSlide / 5;
                 }
             } else {
-                v = (lpamng->windowSide != 0) ? 0 : t1;
+                v = (lpamng->windowSide != 0) ? 0 : cursorWidth;
             }
             if (v > 0) {
-                AbmapPadDrawList(w, v - t1);
+                AbmapPadDrawList(w, v - cursorWidth);
             }
-            if (v < t1) {
-                AbmapPadDrawList(w, wrap1 + v);
+            if (v < cursorWidth) {
+                AbmapPadDrawList(w, cursorWrap + v);
             }
         } else if (i == 9) {
-            v = t2;
+            v = moveX;
             AbmapPadDrawList(w, (lpamng->windowSide != 0) ? v : 0);
         } else if (i == 10) {
 #ifdef FFX_ABM_FIXED_TAGS
@@ -541,7 +542,7 @@ void AbmapDrawPanels(void)
                 if (FFXGetLang() == 0 && MsGetSaveConfigEnglish() == 0) {
                     v = 0x129;
                 } else {
-                    v = t3;
+                    v = quitX;
                 }
             }
             AbmapPadDrawList(w, v);
@@ -595,7 +596,7 @@ void abmap_call_active_draw(void)
 }
 
 extern u8 *g_AbmapMapTexTable[];
-void abmap_send_gs_reg(s64 a, s64 b);
+void abmap_send_gs_reg(s64 value, s64 reg);
 /* STQ, RGBAQ and XYZF2 of one GS vertex, as PACKED data */
 typedef struct { float s, t, q, w; u_long128 rgba; int x, y, z, f; } AbmGsVtx;
 typedef struct { s64 tag[2]; s64 tex0; s64 tex0Reg; AbmGsVtx v[4]; } AbmGsTexQuadPkt;
@@ -915,7 +916,7 @@ void AbmapDrawNodeHalos(void)
     AbmNode *rec;
     int n;
     float r2, rinv;
-    int k60 = 0x60;
+    int peakBrightness = 0x60;
     s32 *dp = &g_AbmapNodeMarkerPulseBright;
     tbl = w->visibleCells;
     rec = w->nodes;
@@ -987,7 +988,7 @@ void AbmapDrawNodeHalos(void)
                         u8 *mat;
 
                         d = 0x10000 - d;
-                        e = (k60 * d) >> 16;
+                        e = (peakBrightness * d) >> 16;
                         param.drawId = 0x48;
                         param.color.packed = 0x80808080;
                         d = e & 0xFF;
@@ -1021,7 +1022,7 @@ void AbmapDrawNodeHalos(void)
                     mask = rec->activatedBy & lpamng->joinedMask;
                     offs = obj->offsets;
                     if (mask != 0) {
-                        int k = k60;
+                        int k = peakBrightness;
                         int v;
 
                         v = (int)((float)*dp * (eff_sin_t[((u32)(ang + rec->reversedIndex) >> 4) & 0xFFF] * 0.15f));
@@ -1068,13 +1069,13 @@ void AbmapDrawNodeHalos(void)
 }
 
 
-T6_AbmDrawWork *abmap_alloc_draw_work(int abe, int z)
+T6_AbmDrawWork *abmap_alloc_draw_work(int primitive, int depth)
 {
     T6_AbmDrawWork *w = (T6_AbmDrawWork *)op_spr_alloc(sizeof(T6_AbmDrawWork));
 
     abmap_alloc_gif_buffers();
-    w->lit.abe = abe;
-    w->lit.z = z;
+    w->lit.abe = primitive;
+    w->lit.z = depth;
     w->lit.input[0][2] = w->lit.input[1][2] = w->lit.input[2][2] = 0.0f;
     w->lit.input[0][3] = w->lit.input[1][3] = w->lit.input[2][3] = 1.0f;
     return w;
@@ -1489,11 +1490,11 @@ void AbmapDrawLinkStrip(AbmLitStrip *w, AbmLinkSample *src, int n)
 }
 #undef STEP_25DFD0
 
-void abmap_send_gs_reg(s64 a, s64 b);
+void abmap_send_gs_reg(s64 value, s64 reg);
 
 
 /* x = x + (((y - x) * fac) >> 7) on each colour byte (fac = four copies of the 0..128 blend weight) */
-#define ABM950_LERP(x, y) MMI_ABM_LERP_COLOR(x, y, fac)
+#define BLEND_LINK_COLOR(x, y) MMI_ABM_LERP_COLOR(x, y, fac)
 
 void AbmapDrawLinks(void) __attribute__((register_precision(s3, 128)));
 void AbmapDrawLinks(void)
@@ -1550,28 +1551,28 @@ void AbmapDrawLinks(void)
                         int x = w->lit.unvisited[0].w[0];
                         int y = w->lit.traversed[0].w[0];
 
-                        ABM950_LERP(x, y);
+                        BLEND_LINK_COLOR(x, y);
                         w->lit.colors[1] = w->lit.colors[0] = x;
                     }
                     {
                         int x = w->lit.unvisited[0].w[2];
                         int y = w->lit.traversed[0].w[2];
 
-                        ABM950_LERP(x, y);
+                        BLEND_LINK_COLOR(x, y);
                         w->lit.colors[3] = w->lit.colors[2] = x;
                     }
                     {
                         int x = w->lit.traversed[1].w[3];
                         int y = w->lit.traversed[1].w[0];
 
-                        ABM950_LERP(x, y);
+                        BLEND_LINK_COLOR(x, y);
                         w->lit.colors[5] = w->lit.colors[4] = x;
                     }
                     {
                         int x = w->lit.unvisited[1].w[0];
                         int y = w->lit.traversed[1].w[2];
 
-                        ABM950_LERP(x, y);
+                        BLEND_LINK_COLOR(x, y);
                         w->lit.colors[6] = x;
                     }
                     AbmapDrawLinkStrip(&w->lit, ent->samples, ent->sampleCount);
@@ -1590,7 +1591,7 @@ void AbmapDrawLinks(void)
     }
     abmap_free_draw_work();
 }
-#undef ABM950_LERP
+#undef BLEND_LINK_COLOR
 
 void AbmapProjectGrid(void)
 {
@@ -1651,7 +1652,7 @@ void AbmapProjectGrid(void)
 /* Draws the 20x17 background grid: one textured GS quad (4 STQ/RGBAQ/XYZF2 vertices) per visible cell, sent over GIF DMA. */
 typedef struct { s64 tag[2]; AbmGsVtx v[4]; } AbmGsQuadPkt;
 extern u8 *g_AbmapGridTexTable[];
-void abmap_send_gs_reg(s64 a, s64 b);
+void abmap_send_gs_reg(s64 value, s64 reg);
 
 void AbmapDrawGridCells(void) __attribute__((register_precision(s3, 128)));
 void AbmapDrawGridCells(void)
@@ -1893,8 +1894,8 @@ void AbmapDrawBoard(void)
 #endif
 }
 
-typedef struct { int x, y, pad, valid; } Pos25F898;
-typedef struct { s64 tag[2]; int v[8][4]; } Pkt25F898;
+typedef struct { int x, y, pad, valid; } AbmLabelPos;
+typedef struct { s64 tag[2]; int v[8][4]; } AbmLabelLinePkt;
 extern u32 g_AbmapChrRingColorTable[];
 extern u8 g_AbmapChrRingModel[];
 int MsGetSaveConfigEnglish(void);
@@ -1910,7 +1911,7 @@ int MsGetSaveConfigEnglish(void);
 void abmap_draw_chr_rings_and_labels(void) __attribute__((register_precision(s3, 128)));
 void abmap_draw_chr_rings_and_labels(void)
 {
-    Pos25F898 pos[8];
+    AbmLabelPos pos[8];
     float modelMatrix[16] __attribute__((aligned(16)));
     float viewMatrix[16] __attribute__((aligned(16)));
     float placementMatrix[16] __attribute__((aligned(16)));
@@ -1924,8 +1925,8 @@ void abmap_draw_chr_rings_and_labels(void)
 #endif
     AbmPlainStrip *w;
     AbmGridPoint *e;
-    Pos25F898 *pp;
-    int key;
+    AbmLabelPos *pp;
+    int currentNode;
 #ifdef FFX_TARGET_JP
     float *tagView, *tagPosition, *vp;
 #elif defined(FFX_ABM_FIXED_TAGS)
@@ -1944,7 +1945,7 @@ void abmap_draw_chr_rings_and_labels(void)
     w = &abmap_alloc_draw_work(0xC1, 0x7000)->plain;
     ang0 = (u16)(lpamng->frameCounter << 11);
     e = lpamng->points;
-    key = lpamng->points[lpamng->currentPlayer].nodeIndex;
+    currentNode = lpamng->points[lpamng->currentPlayer].nodeIndex;
     param.specular = 0;
     param.drawId = 0x48;
     param.x0A = 0;
@@ -1988,7 +1989,7 @@ void abmap_draw_chr_rings_and_labels(void)
             int a;
             float f;
 
-            if (key == e->nodeIndex) {
+            if (currentNode == e->nodeIndex) {
                 if (n != lpamng->currentPlayer && n != cursor) {
                     continue;
                 }
@@ -2078,7 +2079,7 @@ void abmap_draw_chr_rings_and_labels(void)
     abmap_send_gs_reg(0x8000000044, GS_REG_ALPHA_1);
     for (; n != 0; pp++, e++, i++, n--) {
         if (e->radius > 0.0f && pp->valid != 0) {
-            Pkt25F898 *p;
+            AbmLabelLinePkt *p;
             int x, y, x0, y0, dx, dw, dh;
             u8 *q;
             int qwc;
@@ -2178,9 +2179,9 @@ void abmap_draw_chr_rings_and_labels(void)
 extern u64 g_GsEnvScissorEntry;
 extern u8 g_AbmapChrPanelShapePrimary[];
 extern u8 g_AbmapChrPanelShapeSecondary[];
-void *TOAdpFacePlySmnSprite(void *list, int a, int b, int c, int d, int e, int f, int g);
+void *TOAdpFacePlySmnSprite(void *list, int id, int x, int y, int r, int g, int b, int a);
 void abmap_draw_window_bg(int x0, int y0, int x1, int y1);
-void abmap_draw_shape(void *p, float x, float y, float z);
+void abmap_draw_shape(void *data, float x, float y, float z);
 void abmap_draw_value_right(int val, int x, int y, int z);
 
 void AbmapDrawChrFace(int x, int y) __attribute__((register_precision(s3, 128)));
@@ -2353,7 +2354,7 @@ void abmap_push_zbuf_packet(void)
     op_packet_add_ot_after_ppp(p, 4, 1, 0);
 }
 
-void AbmapDrawGridTexture(int a, int b)
+void AbmapDrawGridTexture(int alpha, int depth)
 {
     s64 *p;
     int *w;
@@ -2371,13 +2372,13 @@ void AbmapDrawGridTexture(int a, int b)
     p[5] = GS_REG_TEST_1;
     p[6] = 0x44;
     p[7] = GS_REG_ALPHA_1;
-    p[8] = (s64)a << 24;
+    p[8] = (s64)alpha << 24;
     p[9] = 1;
     w[20] = 0x7000;
     w[21] = 0x7300;
     w[24] = 0x9000;
     w[25] = 0x8D00;
-    w[26] = w[22] = b;
+    w[26] = w[22] = depth;
     w[23] = 0;
     w[27] = 0;
     qwc = 7;

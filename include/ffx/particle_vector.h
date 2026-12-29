@@ -93,7 +93,7 @@ extern char g_AbmapDumpPanelFmt[];
 typedef struct R6Ptr0 { void *p0; } R6Ptr0;
 
 
-void AbmapDrawGridTexture(int a, int b);
+void AbmapDrawGridTexture(int alpha, int depth);
 
 typedef struct Oef2SoundRef { int id; int flags; } Oef2SoundRef;
 extern Oef2SoundRef g_OpOef2SepRefTable[OEF2_CUE_CAPACITY];
