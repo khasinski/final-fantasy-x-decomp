@@ -11,15 +11,21 @@
 #include "ffx/yi_image.h"
 #include "ffx/yi_snd_req.h"
 #include "ffx/yi_vu0.h"
+#include "ffx/model_draw_types.h"
+#include "ffx/vif.h"
 
 void *yiMalloc(int size);
+
+enum { YI_VU_QWORDS = 1024, YI_VU_ADDR_MASK = YI_VU_QWORDS - 1 };
+enum { YI_VL_32, YI_VL_16, YI_VL_8, YI_VL_5_5_5_1 };
+enum { YI_VN_SCALAR, YI_VN_VEC2, YI_VN_VEC3, YI_VN_VEC4 };
 
 typedef struct {
     u32 w[4];
 } YiVuQ;
 
 typedef struct {
-    YiVuQ vu[0x400];
+    YiVuQ vu[YI_VU_QWORDS];
     union {
         struct {
             u32 b0 : 7;
@@ -46,7 +52,7 @@ typedef struct {
 void yiVifCtx_Clear(YiVifCtx *o) {
     int i;
     int *p = (int *)o->vu;
-    for (i = 0; i < 0x400; i++) {
+    for (i = 0; i < YI_VU_QWORDS; i++) {
         p[0] = p[1] = p[2] = p[3] = 0;
         p += 4;
     }
@@ -68,7 +74,7 @@ void yiVifCtx_Dump(void *unused) {
     int i;
     int j;
 
-    for (i = 0; i < 0x400; i++) {
+    for (i = 0; i < YI_VU_QWORDS; i++) {
         for (j = 0; j < 4; j++) {
         }
         if ((i & 0xF) == 0) {
@@ -113,21 +119,21 @@ s32 yiExecVIFpacketUNPACK(YiVifCtx *ctx, u32 *packet, YiVifCode *code)
 {
     u64 vl = yi_vif_field(code->s.cmd, 0);
     u64 vn = yi_vif_field(code->s.cmd, 2);
-    u64 flag = code->s.imm >> 15;
-    u32 addr = code->s.imm & 0x3FF;
+    u64 relative = code->s.imm >> 15;
+    u32 addr = code->s.imm & YI_VU_ADDR_MASK;
     u32 *p = packet;
     u32 data;
     int bits;
     int i;
     int j;
 
-    if (flag == 1) {
+    if (relative == 1) {
         addr += ctx->tops;
     }
     switch (vl) {
-    case 0:
+    case YI_VL_32:
         switch (vn) {
-        case 0:
+        case YI_VN_SCALAR:
             for (i = 0; i < code->s.num; i++) {
                 u32 *dst = ctx->vu[addr].w;
                 data = *p++;
@@ -136,31 +142,31 @@ s32 yiExecVIFpacketUNPACK(YiVifCtx *ctx, u32 *packet, YiVifCode *code)
                 dst[2] = data;
                 dst[3] = data;
                 addr++;
-                if (addr >= 0x400) {
+                if (addr >= YI_VU_QWORDS) {
                     YI_BREAK();
                 }
             }
             break;
-        case 1:
-        case 2:
-        case 3:
+        case YI_VN_VEC2:
+        case YI_VN_VEC3:
+        case YI_VN_VEC4:
             for (i = 0; i < code->s.num; i++) {
                 for (j = 0; j <= vn; j++) {
                     data = *p++;
                     ctx->vu[addr].w[j] = data;
                 }
                 addr++;
-                if (addr >= 0x400) {
+                if (addr >= YI_VU_QWORDS) {
                     YI_BREAK();
                 }
             }
             break;
         }
         break;
-    case 1:
+    case YI_VL_16:
         bits = 0;
         switch (vn) {
-        case 0:
+        case YI_VN_SCALAR:
             for (i = 0; i < code->s.num; i++) {
                 u32 *dst = ctx->vu[addr].w;
                 if (bits == 0) {
@@ -175,14 +181,14 @@ s32 yiExecVIFpacketUNPACK(YiVifCtx *ctx, u32 *packet, YiVifCode *code)
                 dst[2] = data & 0xFFFF;
                 dst[3] = data & 0xFFFF;
                 addr++;
-                if (addr >= 0x400) {
+                if (addr >= YI_VU_QWORDS) {
                     YI_BREAK();
                 }
             }
             break;
-        case 1:
-        case 2:
-        case 3:
+        case YI_VN_VEC2:
+        case YI_VN_VEC3:
+        case YI_VN_VEC4:
             for (i = 0; i < code->s.num; i++) {
                 for (j = 0; j <= vn; j++) {
                     if (bits == 0) {
@@ -195,17 +201,17 @@ s32 yiExecVIFpacketUNPACK(YiVifCtx *ctx, u32 *packet, YiVifCode *code)
                     ctx->vu[addr].w[j] = data & 0xFFFF;
                 }
                 addr++;
-                if (addr >= 0x400) {
+                if (addr >= YI_VU_QWORDS) {
                     YI_BREAK();
                 }
             }
             break;
         }
         break;
-    case 2:
+    case YI_VL_8:
         bits = 0;
         switch (vn) {
-        case 0:
+        case YI_VN_SCALAR:
             for (i = 0; i < code->s.num; i++) {
                 u32 *dst = ctx->vu[addr].w;
                 if (bits == 0) {
@@ -220,14 +226,14 @@ s32 yiExecVIFpacketUNPACK(YiVifCtx *ctx, u32 *packet, YiVifCode *code)
                 dst[2] = data & 0xFF;
                 dst[3] = data & 0xFF;
                 addr++;
-                if (addr >= 0x400) {
+                if (addr >= YI_VU_QWORDS) {
                     YI_BREAK();
                 }
             }
             break;
-        case 1:
-        case 2:
-        case 3:
+        case YI_VN_VEC2:
+        case YI_VN_VEC3:
+        case YI_VN_VEC4:
             for (i = 0; i < code->s.num; i++) {
                 for (j = 0; j <= vn; j++) {
                     if (bits == 0) {
@@ -240,14 +246,14 @@ s32 yiExecVIFpacketUNPACK(YiVifCtx *ctx, u32 *packet, YiVifCode *code)
                     ctx->vu[addr].w[j] = data & 0xFF;
                 }
                 addr++;
-                if (addr >= 0x400) {
+                if (addr >= YI_VU_QWORDS) {
                     YI_BREAK();
                 }
             }
             break;
         }
         break;
-    case 3:
+    case YI_VL_5_5_5_1:
         bits = 0;
         for (i = 0; i < code->s.num; i++) {
             u32 *dst = ctx->vu[addr].w;
@@ -263,7 +269,7 @@ s32 yiExecVIFpacketUNPACK(YiVifCtx *ctx, u32 *packet, YiVifCode *code)
             dst[2] = ((data >> 10) & 0x1F) << 3;
             dst[3] = ((data >> 15) & 1) << 7;
             addr++;
-            if (addr >= 0x400) {
+            if (addr >= YI_VU_QWORDS) {
                 YI_BREAK();
             }
         }
@@ -283,46 +289,46 @@ s32 yiExecVIFpacket(YiVifCtx *ctx, u32 *packet, u32 len)
         code.w = *p++;
         cmd = code.s.cmd;
         cmd &= 0x7F;
-        if ((cmd & 0x60) == 0x60) {
-            cmd = 0x60;
+        if ((cmd & VIF_OPCODE(VIF_UNPACK)) == VIF_OPCODE(VIF_UNPACK)) {
+            cmd = VIF_OPCODE(VIF_UNPACK);
         }
         /* Only MSCAL, MSCALF and MSCNT end the packet scan. */
         switch (cmd) {
-        case 0x00:
-        case 0x06:
-        case 0x10:
-        case 0x11:
-        case 0x13:
+        case VIF_OPCODE(VIF_NOP):
+        case VIF_OPCODE(VIF_MSKPATH3):
+        case VIF_OPCODE(VIF_FLUSHE):
+        case VIF_OPCODE(VIF_FLUSH):
+        case VIF_OPCODE(VIF_FLUSHA):
             continue;
-        case 0x01:
+        case VIF_OPCODE(VIF_STCYCL):
             ctx->wl = code.s.imm >> 8;
             ctx->cl = code.c.cl;
             continue;
-        case 0x02:
-            ctx->offset = code.s.imm & 0x3FF;
+        case VIF_OPCODE(VIF_OFFSET):
+            ctx->offset = code.s.imm & YI_VU_ADDR_MASK;
             ctx->stat.f.dbf = 0;
             ctx->tops = ctx->base;
             continue;
-        case 0x03:
+        case VIF_OPCODE(VIF_BASE):
             {
-                u32 v = code.s.imm & 0x3FF;
+                u32 v = code.s.imm & YI_VU_ADDR_MASK;
                 ctx->base = v;
                 ctx->stat.f.dbf = 0;
                 ctx->tops = v;
             }
             continue;
-        case 0x04:
-            ctx->tops = code.s.imm & 0x3FF;
+        case VIF_OPCODE(VIF_ITOP):
+            ctx->tops = code.s.imm & YI_VU_ADDR_MASK;
             continue;
-        case 0x05:
+        case VIF_OPCODE(VIF_STMOD):
             ctx->mode = code.s.imm & 3;
             continue;
-        case 0x07:
+        case VIF_OPCODE(VIF_MARK):
             ctx->mark = code.s.imm;
             continue;
-        case 0x14:
-        case 0x15:
-        case 0x17:
+        case VIF_OPCODE(VIF_MSCAL):
+        case VIF_OPCODE(VIF_MSCALF):
+        case VIF_OPCODE(VIF_MSCNT):
             ctx->top = ctx->tops;
             if (ctx->stat.f.dbf != 0) {
                 ctx->tops = ctx->base;
@@ -332,34 +338,34 @@ s32 yiExecVIFpacket(YiVifCtx *ctx, u32 *packet, u32 len)
                 ctx->stat.f.dbf = 1;
             }
             break;
-        case 0x20:
+        case VIF_OPCODE(VIF_STMASK):
             ctx->mask = *p++;
             continue;
-        case 0x30:
+        case VIF_OPCODE(VIF_STROW):
             for (i = 0; i < 4; i++) {
                 ctx->row[i] = *p++;
             }
             continue;
-        case 0x31:
+        case VIF_OPCODE(VIF_STCOL):
             for (i = 0; i < 4; i++) {
                 ctx->col[i] = *p++;
             }
             continue;
-        case 0x4A:
+        case VIF_OPCODE(VIF_MPG):
             for (i = 0; i < code.s.num; i++) {
                 p += 2;
             }
             continue;
-        case 0x50:
+        case VIF_OPCODE(VIF_DIRECT):
 #ifdef FFX_TARGET_JP
             /* DIRECT and DIRECTHL have separate handlers in the first release. */
             p += code.s.imm * 4;
             continue;
 #endif
-        case 0x51:
+        case VIF_OPCODE(VIF_DIRECTHL):
             p += code.s.imm * 4;
             continue;
-        case 0x60:
+        case VIF_OPCODE(VIF_UNPACK):
             p += yiExecVIFpacketUNPACK(ctx, p, &code);
             continue;
         default:
@@ -375,23 +381,17 @@ void func_001812C0(void)
 {
 }
 
-typedef struct {
-    u64 nloop : 15;
-    u64 pad : 45;
-    u64 nreg : 4;
-} YiGifTag;
-
-int yiScanGifTags(void *unused, int *arg1, u32 arg2) {
-    int *p = arg1;
+int yiScanGifTags(void *unused, int *packet, u32 wordCount) {
+    int *p = packet;
     int i;
     int j;
-    YiGifTag *tag;
+    SgGifTag *tag;
 
-    while ((u32)(p - arg1) < arg2) {
-        tag = (YiGifTag *)p;
+    while ((u32)(p - packet) < wordCount) {
+        tag = (SgGifTag *)p;
         p++;
-        for (i = 0; i < (int)tag->nloop; i++) {
-            for (j = 0; j < (int)tag->nreg; j++) {
+        for (i = 0; i < (int)tag->NLOOP; i++) {
+            for (j = 0; j < (int)tag->NREG; j++) {
             }
         }
     }
@@ -1572,6 +1572,6 @@ int yiOmd_BuildInBounds(u8 *a0, YiEmptyOmd *a1, u32 a2, YiEmptyOmd *a3, u32 t0, 
 /* yiExecVIFpacket starts the map transform stream with MARK, BASE,
  * OFFSET and a final NOP. The same addresses are used by yiRender_draw. */
 u32 g_YiVifInitPacket[4] PAL_DATA("yi_vif_init") = {
-    0x07 << 24, (0x03 << 24) | 0x60, (0x02 << 24) | 0x1d0, 0
+    VIF_MARK, VIF_BASE | 0x60, VIF_OFFSET | 0x1d0, VIF_NOP
 };
 #endif
