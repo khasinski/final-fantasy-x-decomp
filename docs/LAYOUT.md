@@ -5,7 +5,8 @@ The repository is organized into resident ELF translation units (`src/game/` and
 - **`src/game/`**: Game subsystems shared with the HD ports (character, event VM, battle, menu, rendering, particle, audio, and platform glue).
 - **`src/sdk/`**: Sony PS2 SDK libraries (`libgraph`, `libdma`, `libpad`, `libmc`, `libcdvd`, `libipu`, `libkernl`), `newlib` (`libc`, `libm`), and `libgcc`.
 - **`overlays/group11/`** holds the matching effect sources and their `units.json` manifests. The [name map](OVERLAY_NAMES.md) lists each effect by container number and explains which folders also carry an effect name.
-- **`overlays/shared/`** holds reusable implementations. Each compiled unit keeps its placements in the original reference manifest.
+- **`overlays/families/`** groups related effects without a single primary owner. A normal effect and its variants share code in the main effect directory.
+- **`overlays/shared/`** groups reusable implementations by subject, including the Ego classes and Opus commands. Each unit keeps its placements in the original reference manifest.
 - **`overlays/wip/<reference>/`**: Local unverified drafts, git-ignored and excluded from progress. See the [overlay guide](../overlays/README.md).
 
 ## Which paths survive in the game?

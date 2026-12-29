@@ -9,13 +9,14 @@ See [overlay architecture](../docs/OVERLAY_ARCHITECTURE.md) for the frame callba
 
 ## Files
 
-- `group11/<reference>/` and `group11/<reference>_<effect>/` hold C sources and a `units.json` manifest.
-- `shared/` holds reusable compilation units, headers and included fragments.
+- `group11/<reference>_<effect>/` holds the effect and code shared by its variants. A bare number indicates an unresolved subject. Registrations stay in the original `units.json` even when the file lives elsewhere.
+- `families/` holds related effects without a single primary owner, such as Wakka's shots and elemental spells.
+- `shared/` groups cross-effect code by class or subsystem. Follow the [directory guide](../docs/OVERLAY_NAMES.md#where-code-lives).
 - `wip/<reference>/`: local unfinished drafts, git-ignored and excluded from progress.
 - `resident_symbols.json`: extra names for symbols in the main ELF.
 - `types/` holds individual type declarations.
 
-The directory number identifies the reference container. For example,
+The directory number identifies the container. For example,
 [09237](group11/09237_malboro_bad_breath/units.json) registers
 [a callback unit](shared/task/callback/finish_callbacks.c) shared by five effects.
 The [name map](../docs/OVERLAY_NAMES.md) links the former paths to their current names.
@@ -32,6 +33,7 @@ under `tools/cc/`. Each manifest records any compiler override.
 python3 overlays/verify_overlays.py --container 9227
 python3 overlays/verify_overlays.py --unit 09228_worm_regurgitate__debris_alloc
 python3 overlays/verify_overlays.py --unit 09120_fire__effect_init
+python3 overlays/verify_overlays.py --unit shared__ego__task__task
 python3 overlays/verify_overlays.py                 # all registered units
 ```
 
@@ -45,12 +47,12 @@ Find candidates in [overlay-tus.tsv](../docs/overlay-tus.tsv), or run:
 
 ```sh
 python3 overlays/verify_overlays.py --list-open 20
-python3 -P tools/overlay_map.py --layout 1
+python3 -P tools/overlay_map.py --layout 1 --source scene.c
 ```
 
 `--layout` prints a JSON skeleton. Add the entry to the reference directory's
 `units.json`. Its `src` is a path relative to the manifest, for example
-`scene.c` or `../../group11/09120_fire/fire_burst.c`. Addresses may be hexadecimal
+`scene.c` or `../../shared/ego/task/task.c`. Addresses may be hexadecimal
 strings. `container_layouts` records
 addresses that differ between containers. Set `text_end` to the actual end of
 the compiled `.text` section, including any compiler padding.
