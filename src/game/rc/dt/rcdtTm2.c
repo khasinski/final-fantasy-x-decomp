@@ -10,6 +10,18 @@
 #include "ffx/yi_image.h"
 #include "ffx/yi_snd_req.h"
 
+enum {
+    TIM2_INDEX4 = 4,
+    TIM2_INDEX8 = 5,
+    LOAD_IMAGE_BYTES = 0x60,
+    CLUT_WIDTH = 16,
+    CLUT_COLORS = CLUT_WIDTH * CLUT_WIDTH,
+    RGB_MASK = 0x00FFFFFF,
+    ALPHA_SHIFT = 24,
+    TIM2_OPAQUE = 255,
+    GS_OPAQUE = 128
+};
+
 Tim2Img *rcdtTm2New(void) {
     Tim2Img *p = _rcAlloc(sizeof(Tim2Img), g_RcdtTm2SrcName, 27);
 
@@ -64,10 +76,10 @@ int rcdtTm2LoadEx(Tim2Img *t, char *file, int swizzle) {
     w = pic->width;
     h = pic->height;
     switch (pic->imageType) {
-    case 4:
+    case TIM2_INDEX4:
         size = w * h / 2;
         break;
-    case 5:
+    case TIM2_INDEX8:
         size = w * h;
         break;
     default:
@@ -105,7 +117,7 @@ int rcdtTm2LoadEff(Tim2Img *o, char *file) {
 /* sends the whole image to GS memory at bp */
 void rcdtTm2SendImage(Tim2Img *t, int bp, int bw) {
     Tim2Pic *pic = &t->pic;
-    u8 li[0x60];
+    u8 li[LOAD_IMAGE_BYTES];
 
     sceGsSetDefLoadImage(li, bp, bw, t->texType, 0, 0, pic->width, pic->height);
     FlushCache(0);
@@ -115,7 +127,7 @@ void rcdtTm2SendImage(Tim2Img *t, int bp, int bw) {
 
 /* sends the w x h block at (x, y) of the image to GS memory at bp, position (dx, dy) */
 void rcdtTm2SendRect(Tim2Img *t, int bp, int bw, int x, int y, int w, int h, int dx, int dy) {
-    u8 li[0x60];
+    u8 li[LOAD_IMAGE_BYTES];
     int bw8 = (w + 7) & ~7;
     int bh2 = (h + 1) & ~1;
     u8 *buf;
@@ -146,30 +158,34 @@ typedef struct {
     u32 c[8];
 } Tim2Clut8;
 
+/* The GS takes a 16 by 16 palette. For a four-bit image, put the two
+ * groups of eight colors at the start of consecutive rows. */
 void rcdtTm2SendClut(Tim2Img *t, int bp) {
-    u8 li[0x60];
-    u8 buf[0x400];
+    u8 li[LOAD_IMAGE_BYTES];
+    Tim2Clut8 rows[CLUT_WIDTH][2];
     Tim2Pic *pic = &t->pic;
 
-    if (pic->clutColors == 0x100) {
-        sceGsSetDefLoadImage(li, (short)bp, 1, SCE_GS_PSMCT32, 0, 0, 0x10, pic->clutColors / 16);
+    if (pic->clutColors == CLUT_COLORS) {
+        sceGsSetDefLoadImage(li, bp, 1, SCE_GS_PSMCT32, 0, 0, CLUT_WIDTH, pic->clutColors / CLUT_WIDTH);
         FlushCache(0);
         sceGsExecLoadImage(li, t->clut);
         sceGsSyncPath(0, 0);
-    } else if (pic->clutColors == 0x10) {
-        memset(buf, 0, 0x400);
-        *(Tim2Clut8 *)&buf[0] = ((Tim2Clut8 *)t->clut)[0];
-        *(Tim2Clut8 *)&buf[0x40] = ((Tim2Clut8 *)t->clut)[1];
-        sceGsSetDefLoadImage(li, (short)bp, 1, SCE_GS_PSMCT32, 0, 0, 0x10, 0x10);
+    } else if (pic->clutColors == 16) {
+        Tim2Clut8 *palette;
+        memset(rows, 0, sizeof(rows));
+        palette = t->clut;
+        rows[0][0] = palette[0];
+        rows[1][0] = palette[1];
+        sceGsSetDefLoadImage(li, bp, 1, SCE_GS_PSMCT32, 0, 0, CLUT_WIDTH, CLUT_WIDTH);
         FlushCache(0);
-        sceGsExecLoadImage(li, buf);
+        sceGsExecLoadImage(li, rows);
         sceGsSyncPath(0, 0);
     }
 }
 
 void rcdtTm2KeyBounds(Tim2Img *t, int *px, int *py, int *pw, int *ph)
 {
-    int tbl[256];
+    int tbl[CLUT_COLORS];
     u32 *clut = t->clut;
     Tim2Pic *pic;
     u8 *image;
@@ -182,8 +198,8 @@ void rcdtTm2KeyBounds(Tim2Img *t, int *px, int *py, int *pw, int *ph)
     int maxy;
 
     memset(tbl, 0, sizeof(tbl));
-    for (y = 0; y < 256; y++) {
-        if ((clut[y] & 0x00FFFFFF) == 0) {
+    for (y = 0; y < CLUT_COLORS; y++) {
+        if ((clut[y] & RGB_MASK) == 0) {
             tbl[y] = 1;
         }
     }
@@ -225,7 +241,7 @@ void rcdtTm2KeyBounds(Tim2Img *t, int *px, int *py, int *pw, int *ph)
 
 void rcdtTm2OpaqueBounds(Tim2Img *t, int *px, int *py, int *pw, int *ph)
 {
-    int tbl[256];
+    int tbl[CLUT_COLORS];
     u32 *clut = t->clut;
     Tim2Pic *pic;
     u8 *image;
@@ -241,8 +257,8 @@ void rcdtTm2OpaqueBounds(Tim2Img *t, int *px, int *py, int *pw, int *ph)
     int sh;
 
     memset(tbl, 0, sizeof(tbl));
-    for (y = 0; y < 256; y++) {
-        if (clut[y] & 0xFF000000) {
+    for (y = 0; y < CLUT_COLORS; y++) {
+        if (clut[y] & ~RGB_MASK) {
             tbl[y] = 1;
         }
     }
@@ -295,26 +311,27 @@ int rcdtTm2GetPsm(Tim2Pic *o) {
     return v;
 }
 
+/* Fully transparent source colors lose their RGB too. Alpha 1 rounds to
+ * zero during conversion but retains its RGB. */
 void rcdtTm2ClutAlphaToPs2(void *clut) {
-    s32 temp_2;
+    u32 *palette = clut;
     s32 i;
-    u32 temp_2_2;
-    void *var_4;
 
-    var_4 = clut;
-    for (i = 0; i < 256; i++) {
-        temp_2 = *(s32 *)(var_4);
-        temp_2_2 = (u32) (temp_2 & 0xFF000000) >> 0x18;
-        if (temp_2_2 != 0) {
-            temp_2_2 = (temp_2_2 << 7) / 0xFF;
-            *(s32 *)(var_4) = (s32) ((temp_2 & 0xFFFFFF) | (temp_2_2 << 0x18));
+    for (i = 0; i < CLUT_COLORS; i++) {
+        u32 color = palette[i];
+        /* Shifting alone drops the original mask load and AND. */
+        u32 alpha = (color & ~RGB_MASK) >> ALPHA_SHIFT;
+
+        if (alpha != 0) {
+            alpha = alpha * GS_OPAQUE / TIM2_OPAQUE;
+            palette[i] = (color & RGB_MASK) | (alpha << ALPHA_SHIFT);
         } else {
-            *(s32 *)(var_4) = 0;
+            palette[i] = 0;
         }
-        var_4 += 4;
     }
 }
 
+/* No caller establishes what this trailing stub reports. */
 s32 func_0019FBF8(void) {
     return -1;
 }
