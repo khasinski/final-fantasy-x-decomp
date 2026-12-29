@@ -8070,11 +8070,11 @@
 0x0023BC48	func_0023BC48	MenuIShop_OpenSellWindow	func	game/menu/tk/tk_ishop
 0x0023BD00	func_0023BD00	MenuIShop_CloseSellWindow	func	game/menu/tk/tk_ishop
 0x0023BD40	func_0023BD40	MenuIShop_RestartSellWindow	func	game/menu/tk/tk_ishop
-0x0023BD60	func_0023BD60	MenuIShop_Window3CtrlNop	func	game/menu/tk/tk_ishop
+0x0023BD60	func_0023BD60	MenuIShop_GilWindowCtrlNop	func	game/menu/tk/tk_ishop
 0x0023BD68	func_0023BD68	MenuIShop_DrawGil	func	game/menu/tk/tk_ishop
-0x0023BDC8	func_0023BDC8	MenuIShop_Window3CanClose	func	game/menu/tk/tk_ishop
-0x0023BDD0	func_0023BDD0	MenuIShop_OpenWindow3	func	game/menu/tk/tk_ishop
-0x0023BE40	func_0023BE40	TkMenuIShopCloseWindow3	func	game/menu/tk/tk_ishop
+0x0023BDC8	func_0023BDC8	MenuIShop_GilWindowCanClose	func	game/menu/tk/tk_ishop
+0x0023BDD0	func_0023BDD0	MenuIShop_OpenGilWindow	func	game/menu/tk/tk_ishop
+0x0023BE40	func_0023BE40	TkMenuIShopCloseGilWindow	func	game/menu/tk/tk_ishop
 0x0023BE68	func_0023BE68	TkMenuCtrlIShop	func	game/menu/tk/tk_ishop
 0x0023C3E8	func_0023C3E8	TkMenuIShopDrawDebug	func	game/menu/tk/tk_ishop
 0x0023C428	func_0023C428	TkMenuIShopLoadLayout	func	game/menu/tk/tk_ishop

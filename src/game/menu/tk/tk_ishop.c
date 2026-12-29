@@ -87,7 +87,7 @@ void MenuIShop_Start(void)
     u8 *labels[4];
     u8 *help[4];
 
-    MenuIShop_OpenWindow3();
+    MenuIShop_OpenGilWindow();
     labels[0] = TkMenuMainMes(0x16);
     labels[1] = TkMenuMainMes(0x17);
     labels[2] = TkMenuMainMes(0x18);
@@ -726,7 +726,7 @@ void MenuIShop_RestartSellWindow(void) {
     }
 }
 
-void MenuIShop_Window3CtrlNop(Task *window) {
+void MenuIShop_GilWindowCtrlNop(Task *window) {
 }
 
 void MenuIShop_DrawGil(Task *window)
@@ -741,15 +741,15 @@ void MenuIShop_DrawGil(Task *window)
     TkMn2DrawKickSyncPacket();
 }
 
-int MenuIShop_Window3CanClose(Task *window) { return 1; }
+int MenuIShop_GilWindowCanClose(Task *window) { return 1; }
 
-Task * MenuIShop_OpenWindow3(void)
+Task *MenuIShop_OpenGilWindow(void)
 {
     Task *t = TkMenuMainAllocWindow();
 
-    t->update = MenuIShop_Window3CtrlNop;
+    t->update = MenuIShop_GilWindowCtrlNop;
     t->draw = MenuIShop_DrawGil;
-    t->canClose = MenuIShop_Window3CanClose;
+    t->canClose = MenuIShop_GilWindowCanClose;
     t->layer = 0x2;
     t->group = 0x3;
     g_TkMenuIShopGilWindow = t;
@@ -757,7 +757,7 @@ Task * MenuIShop_OpenWindow3(void)
     return t;
 }
 
-void TkMenuIShopCloseWindow3(void) {
+void TkMenuIShopCloseGilWindow(void) {
     Task *t;
 
     if (g_TkMenuIShopGilWindow) {
@@ -1039,7 +1039,7 @@ void TkMenuIShopActivate(int unused, int shopId) {
 }
 
 void TkMenuIShopCloseAll(void) {
-    TkMenuIShopCloseWindow3();
+    TkMenuIShopCloseGilWindow();
     TkMenuCloseSubCmdWindow();
     TkMn2SeqStopScene(g_TkMn2IShopSeqScene0);
     TkMn2SeqStopScene(g_TkMn2IShopSeqScene9);

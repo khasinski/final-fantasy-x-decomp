@@ -113,7 +113,7 @@ extern s16 g_TkMn2IShopChoPlateWidth;
 extern ExcelTable *g_MenuWShopAbilityPriceTable;
 extern ExcelTable *g_MenuWShopStockTable;
 Task *MenuWShop_OpenSubWindow4(void);
-Task *MenuIShop_OpenWindow3(void);
+Task *MenuIShop_OpenGilWindow(void);
 void MenuMain_StoreFrameBlock(void *buffer, int y, int size);
 
 /* PAL group 47. Item and equipment shops use parallel stock tables. */

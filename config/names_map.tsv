@@ -6592,8 +6592,8 @@ func_0023BC48	MenuIShop_OpenSellWindow	ps2	agent-review	high	item shop (TkMn2Get
 func_0023BD00	MenuIShop_CloseSellWindow	ps2	agent-review	high	item shop (TkMn2GetIShopPos layout, item help and prices); was named after the weapon shop
 func_0023BD40	MenuIShop_RestartSellWindow	ps2	agent-review	high	item shop (TkMn2GetIShopPos layout, item help and prices); was named after the weapon shop
 func_0023BD68	MenuIShop_DrawGil	ps2	agent-review	high	item shop (TkMn2GetIShopPos layout, item help and prices); was named after the weapon shop
-func_0023BDD0	MenuIShop_OpenWindow3	ps2	agent-review	high	item shop (TkMn2GetIShopPos layout, item help and prices); was named after the weapon shop
-func_0023BE40	TkMenuIShopCloseWindow3	ps2	agent-review	high	item shop (TkMn2GetIShopPos layout, item help and prices); was named after the weapon shop
+func_0023BDD0	MenuIShop_OpenGilWindow	ps2	agent-review	high	stores g_TkMenuIShopGilWindow with MenuIShop_DrawGil as draw callback
+func_0023BE40	TkMenuIShopCloseGilWindow	ps2	agent-review	high	requests closure and clears g_TkMenuIShopGilWindow
 func_0023BE68	TkMenuCtrlIShop	ps2	agent-review	high	step function of the item shop: TkMn2GetIShopPos layout, item lists; sibling of TkMenuIShopCloseAll
 func_0023C3E8	TkMenuIShopDrawDebug	ps2	agent-review	high	name checked against the C body; kick packets then debug overlay func_0023C4B8
 func_0023C468	TkMenuIShopCloseAll	ps2	agent-review	high	name checked against the C body; closes gil window and sub-cmd window, stops three scenes
@@ -11149,8 +11149,8 @@ func_0023AD38	MenuShop_BuyWindowCanClose	ps2	agent-review	high	canClose callback
 func_0023B0B0	MenuShop_SellWindowCanClose	ps2	agent-review	high	canClose callback of MenuShop_OpenSellWindow, always 1
 func_0023B700	MenuIShop_SelWindowCanClose	ps2	agent-review	high	canClose callback of MenuIShop_OpenSelWindow, always 1
 func_0023BC28	MenuIShop_SellWindowCanClose	ps2	agent-review	high	canClose callback of MenuIShop_OpenSellWindow, always 1
-func_0023BD60	MenuIShop_Window3CtrlNop	ps2	agent-review	high	empty update callback of MenuIShop_OpenWindow3
-func_0023BDC8	MenuIShop_Window3CanClose	ps2	agent-review	high	canClose callback of MenuIShop_OpenWindow3, always 1
+func_0023BD60	MenuIShop_GilWindowCtrlNop	ps2	agent-review	high	empty update callback of MenuIShop_OpenGilWindow
+func_0023BDC8	MenuIShop_GilWindowCanClose	ps2	agent-review	high	canClose callback of MenuIShop_OpenGilWindow, always 1
 func_0023C428	TkMenuIShopLoadLayout	ps2	agent-review	high	slot 8 of g_TkMenuIShopProcs: loads the IShop, WShop and Status layout positions
 func_0023C450	TkMenuIShopActivate	ps2	agent-review	high	activate slot of g_TkMenuIShopProcs: sets shop id, starts scene0; MenuIShop_Start opens the windows
 func_0023C4B0	TkMenuIShopRemoveNop	ps2	agent-review	high	empty; slot 0x14 (remove) of g_TkMenuIShopProcs
