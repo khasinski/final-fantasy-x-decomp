@@ -12,9 +12,17 @@
 #include "ffx/rc_bg_ext.h"
 #include "ffx/battle_fx_ext.h"
 
+/* Keep these indices in the order of g_rcbgChunkTags. */
+enum RcbgChunkId {
+    RCBG_YNDT, RCBG_YNPR, RCBG_YNSC, RCBG_YNTX, RCBG_YNTM,
+    RCBG_YNSM, RCBG_YNST, RCBG_YNSP, RCBG_YNTT, RCBG_YNSE,
+    RCBG_YNFT, RCBG_YNGM, RCBG_YNED
+};
+
+/* A texture transfer consists of the image and a separate palette. */
 void rcbgTrxTexLoad(RcbgTrxTex *o, RcdtParse *r) {
-    rcdtParseGetBin(r, &o->width, 2);
-    rcdtParseGetBin(r, &o->height, 2);
+    rcdtParseGetBin(r, &o->width, sizeof(o->width));
+    rcdtParseGetBin(r, &o->height, sizeof(o->height));
     rcdtParseAdvance(r, 12);
     rcbgTrxLoad(&o->image, r);
     rcbgTrxLoad(&o->palette, r);
@@ -24,7 +32,7 @@ void rcbgInit(void) {
     if (g_pMainWork != 0) {
         rcbgFini();
     }
-    g_pMainWork = _rcCalloc(1, 0x1C, g_RcbgMainSrcFileName, 46);
+    g_pMainWork = _rcCalloc(1, sizeof(*g_pMainWork), g_RcbgMainSrcFileName, 46);
     g_pMainWork->guide = rcbgGuideNew();
     sceVu0UnitMatrix(g_RcbgWorldMatrix);
     sceVu0UnitMatrix(g_RcbgScreenWorldMatrix);
@@ -116,19 +124,21 @@ void rcbgPreAddFpObjects(void) {
     g_pMainWork->fpAdded = 1;
 }
 
+/* Only these three battle numbers reuse a map's sea particle controller.
+ * The comparison includes the low halfword of the battle number. */
 int rcbgPreGetMapNo(void) {
     int mapNo = MsBattleGetNum();
 
     if (mapNo != 0) {
         switch (mapNo) {
-        case 0x610000:
-            mapNo = 0x61;
+        case 97 << 16:
+            mapNo = 97;
             break;
-        case 0x2350000:
-            mapNo = 0x235;
+        case 565 << 16:
+            mapNo = 565;
             break;
-        case 0x2360000:
-            mapNo = 0x236;
+        case 566 << 16:
+            mapNo = 566;
             break;
         default:
             mapNo = 0;
@@ -142,14 +152,14 @@ int rcbgPreGetMapNo(void) {
 
 void rcbgPreAddFp(int mapNo) {
     switch (mapNo) {
-    case 0x235:
-    case 0x236:
+    case 565:
+    case 566:
         rcbgPreAddObject(rcbgFPm565New());
         break;
-    case 0x61:
+    case 97:
         rcbgPreAddObject(rcbgFPm097New());
         break;
-    case 0xAD:
+    case 173:
         rcbgPreAddObject(rcbgFPm173New());
         break;
     }
@@ -198,6 +208,7 @@ void *Yn_SceneGetObject(int id, int index) {
     return object;
 }
 
+/* Each scene counts matches of id from zero, including the fallback pools. */
 RcbgObject *Yn_SceneFindObject(int id, int index) {
     RcbgPre *core;
     RcbgObject *object;
@@ -240,6 +251,8 @@ void rcbgDelObjects(int id) {
     }
 }
 
+/* Scene chunks advance the pool in file order. A YNGM model instead
+ * selects a scene explicitly using the index in its own header. */
 void rcbgLoadBin(YnChunk *chunk) {
     RcdtChunk blk;
     RcdtParse rd;
@@ -253,7 +266,7 @@ void rcbgLoadBin(YnChunk *chunk) {
     int payloadBytes;
 
     pool = 0;
-    if (rcbgChkId(chunk->tag) != 0) {
+    if (rcbgChkId(chunk->tag) != RCBG_YNDT) {
         return;
     }
     chunk++;
@@ -261,37 +274,37 @@ void rcbgLoadBin(YnChunk *chunk) {
     for (;;) {
         header = chunk;
         id = rcbgChkId(chunk->tag);
-        payloadBytes = chunk->size * 16;
+        payloadBytes = chunk->size * sizeof(Qword);
         chunk++;
         rcdtChunkSetBin(&blk, chunk);
         rcdtParseInit(&rd);
         rcdtParseSet(&rd, &blk);
         switch (id) {
-        case 1:
+        case RCBG_YNPR:
             rcbgPreInit();
             rcbgPreLoad(&rd);
             break;
-        case 2:
+        case RCBG_YNSC:
             pool = &RCBG_PRE()->pools[nextPool++];
             rcbgSceneLoad(pool, &rd);
             break;
-        case 5:
+        case RCBG_YNSM:
             rcbgSceneModelLoad(pool, &rd);
             break;
-        case 6:
+        case RCBG_YNST:
             rcbgSceneTrxLoad(pool, &rd);
             break;
-        case 8:
+        case RCBG_YNTT:
             object = rcbgTrxTexNew();
             rcbgTrxTexLoad(object, &rd);
             rcbgPreAddObject(object);
             break;
-        case 10:
+        case RCBG_YNFT:
             object = rcbgFpTrxTexNew();
             rcbgTrxTexLoad(object, &rd);
             rcbgPreAddObject(object);
             break;
-        case 11:
+        case RCBG_YNGM:
             core = RCBG_PRE();
             if (core == 0) {
                 rcbgPreDummyInit();
@@ -306,12 +319,12 @@ void rcbgLoadBin(YnChunk *chunk) {
             scene->items[scene->numItems] = object;
             scene->numItems++;
             break;
-        case 7:
+        case RCBG_YNSP:
             break;
-        case 12:
+        case RCBG_YNED:
             return;
         default:
-            rcPrint(g_RcbgMainErrorFmt, g_RcbgMainSrcFileName, 0x1F1);
+            rcPrint(g_RcbgMainErrorFmt, g_RcbgMainSrcFileName, 497);
             rcPrint(g_RcbgBinHeaderErrorMsg);
             break;
         }
