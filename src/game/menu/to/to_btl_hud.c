@@ -1393,23 +1393,23 @@ void TODrawCommandValue(int owner, int commandId, int kind, int x, int y, int co
 typedef struct {
     u8 pad00[0xC];
     s32 hp;
-    s32 hp_disp;
-    s32 hp_step;
-    u8 hp_flag;
-    u8 hp_color;
+    s32 displayedHp;
+    s32 hpStep;
+    u8 hpFramesLeft;
+    u8 hpColor;
     u8 pad1A[0xA];
     s32 mp;
-    s32 mp_disp;
-    s32 mp_step;
-    u8 mp_flag;
-    u8 mp_color;
+    s32 displayedMp;
+    s32 mpStep;
+    u8 mpFramesLeft;
+    u8 mpColor;
     u8 pad32[2];
-    s32 lim;
-    s32 lim_disp;
-    s16 timer;
-    s16 st_index;
-    s16 st_cnt;
-    u16 st_buf[0x27];
+    s32 gaugeTargetWidth;
+    s32 gaugeWidth;
+    s16 statusTimer;
+    s16 statusIndex;
+    s16 statusCount;
+    u16 statusText[0x27];
 } BtlStatusWinEnt;
 
 extern u16 g_TOBtlStatusWinChrIds[3];
@@ -1432,19 +1432,19 @@ void TOBtlInitStatusWin(void)
             int gauge;
             int gaugeMax;
 
-            g_TOBtlStatusWinEnt[i].hp_disp = g_TOBtlStatusWinEnt[i].hp = MsGetRamChrHP(g_TOBtlStatusWinChrIds[i]);
-            g_TOBtlStatusWinEnt[i].hp_step = 0;
-            g_TOBtlStatusWinEnt[i].hp_flag = 0;
+            g_TOBtlStatusWinEnt[i].displayedHp = g_TOBtlStatusWinEnt[i].hp = MsGetRamChrHP(g_TOBtlStatusWinChrIds[i]);
+            g_TOBtlStatusWinEnt[i].hpStep = 0;
+            g_TOBtlStatusWinEnt[i].hpFramesLeft = 0;
 
-            g_TOBtlStatusWinEnt[i].mp_disp = g_TOBtlStatusWinEnt[i].mp = MsGetRamChrMP(g_TOBtlStatusWinChrIds[i]);
-            g_TOBtlStatusWinEnt[i].mp_step = 0;
-            g_TOBtlStatusWinEnt[i].mp_flag = 0;
+            g_TOBtlStatusWinEnt[i].displayedMp = g_TOBtlStatusWinEnt[i].mp = MsGetRamChrMP(g_TOBtlStatusWinChrIds[i]);
+            g_TOBtlStatusWinEnt[i].mpStep = 0;
+            g_TOBtlStatusWinEnt[i].mpFramesLeft = 0;
 
             gauge = MsGetChrLimitGauge(g_TOBtlStatusWinChrIds[i]);
             gaugeMax = MsGetChrLimitGaugeMax(g_TOBtlStatusWinChrIds[i]);
-            g_TOBtlStatusWinEnt[i].lim_disp = g_TOBtlStatusWinEnt[i].lim = (gauge * g_TOBtlGaugeFillW) / gaugeMax;
-            g_TOBtlStatusWinEnt[i].st_cnt = TOBtlMakeStatusBuff(g_TOBtlStatusWinChrIds[i], g_TOBtlStatusWinEnt[i].st_buf);
-            g_TOBtlStatusWinEnt[i].timer = 0x14;
+            g_TOBtlStatusWinEnt[i].gaugeWidth = g_TOBtlStatusWinEnt[i].gaugeTargetWidth = (gauge * g_TOBtlGaugeFillW) / gaugeMax;
+            g_TOBtlStatusWinEnt[i].statusCount = TOBtlMakeStatusBuff(g_TOBtlStatusWinChrIds[i], g_TOBtlStatusWinEnt[i].statusText);
+            g_TOBtlStatusWinEnt[i].statusTimer = 0x14;
         }
     }
 }
@@ -1489,48 +1489,48 @@ void TOBtlCtrlStatusWin(void)
 
             if (hp != g_TOBtlStatusWinEnt[i].hp) {
                 int diff = hp - g_TOBtlStatusWinEnt[i].hp;
-                g_TOBtlStatusWinEnt[i].hp_flag = 10;
-                g_TOBtlStatusWinEnt[i].hp_step = diff / 10;
+                g_TOBtlStatusWinEnt[i].hpFramesLeft = 10;
+                g_TOBtlStatusWinEnt[i].hpStep = diff / 10;
                 g_TOBtlStatusWinEnt[i].hp = hp;
             }
-            if ((s8)g_TOBtlStatusWinEnt[i].hp_flag > 0) {
-                g_TOBtlStatusWinEnt[i].hp_disp += g_TOBtlStatusWinEnt[i].hp_step;
-                g_TOBtlStatusWinEnt[i].hp_flag--;
+            if ((s8)g_TOBtlStatusWinEnt[i].hpFramesLeft > 0) {
+                g_TOBtlStatusWinEnt[i].displayedHp += g_TOBtlStatusWinEnt[i].hpStep;
+                g_TOBtlStatusWinEnt[i].hpFramesLeft--;
             } else {
-                g_TOBtlStatusWinEnt[i].hp_disp = hp;
-                g_TOBtlStatusWinEnt[i].hp_step = 0;
-                g_TOBtlStatusWinEnt[i].hp_flag = 0;
+                g_TOBtlStatusWinEnt[i].displayedHp = hp;
+                g_TOBtlStatusWinEnt[i].hpStep = 0;
+                g_TOBtlStatusWinEnt[i].hpFramesLeft = 0;
             }
-            g_TOBtlStatusWinEnt[i].hp_color = TOBtlGetChrParamFontColor(g_TOBtlStatusWinEnt[i].hp_disp, maxHp);
+            g_TOBtlStatusWinEnt[i].hpColor = TOBtlGetChrParamFontColor(g_TOBtlStatusWinEnt[i].displayedHp, maxHp);
 
             if (mp != g_TOBtlStatusWinEnt[i].mp) {
                 int diff = mp - g_TOBtlStatusWinEnt[i].mp;
-                g_TOBtlStatusWinEnt[i].mp_flag = 10;
-                g_TOBtlStatusWinEnt[i].mp_step = diff / 10;
+                g_TOBtlStatusWinEnt[i].mpFramesLeft = 10;
+                g_TOBtlStatusWinEnt[i].mpStep = diff / 10;
                 g_TOBtlStatusWinEnt[i].mp = mp;
             }
-            if ((s8)g_TOBtlStatusWinEnt[i].mp_flag > 0) {
-                g_TOBtlStatusWinEnt[i].mp_disp += g_TOBtlStatusWinEnt[i].mp_step;
-                g_TOBtlStatusWinEnt[i].mp_flag--;
+            if ((s8)g_TOBtlStatusWinEnt[i].mpFramesLeft > 0) {
+                g_TOBtlStatusWinEnt[i].displayedMp += g_TOBtlStatusWinEnt[i].mpStep;
+                g_TOBtlStatusWinEnt[i].mpFramesLeft--;
             } else {
-                g_TOBtlStatusWinEnt[i].mp_disp = mp;
-                g_TOBtlStatusWinEnt[i].mp_step = 0;
-                g_TOBtlStatusWinEnt[i].mp_flag = 0;
+                g_TOBtlStatusWinEnt[i].displayedMp = mp;
+                g_TOBtlStatusWinEnt[i].mpStep = 0;
+                g_TOBtlStatusWinEnt[i].mpFramesLeft = 0;
             }
-            g_TOBtlStatusWinEnt[i].mp_color = 0;
+            g_TOBtlStatusWinEnt[i].mpColor = 0;
 
             if (MsGetChrLimitGaugeMax(g_TOBtlStatusWinChrIds[i]) > 0) {
                 int gauge = MsGetChrLimitGauge(g_TOBtlStatusWinChrIds[i]);
                 int gaugeMax = MsGetChrLimitGaugeMax(g_TOBtlStatusWinChrIds[i]);
-                g_TOBtlStatusWinEnt[i].lim = (gauge * g_TOBtlGaugeFillW) / gaugeMax;
+                g_TOBtlStatusWinEnt[i].gaugeTargetWidth = (gauge * g_TOBtlGaugeFillW) / gaugeMax;
             } else {
-                g_TOBtlStatusWinEnt[i].lim = 0;
+                g_TOBtlStatusWinEnt[i].gaugeTargetWidth = 0;
             }
-            if (g_TOBtlStatusWinEnt[i].lim_disp < g_TOBtlStatusWinEnt[i].lim) {
-                g_TOBtlStatusWinEnt[i].lim_disp += 6;
+            if (g_TOBtlStatusWinEnt[i].gaugeWidth < g_TOBtlStatusWinEnt[i].gaugeTargetWidth) {
+                g_TOBtlStatusWinEnt[i].gaugeWidth += 6;
             }
-            if (g_TOBtlStatusWinEnt[i].lim_disp > g_TOBtlStatusWinEnt[i].lim) {
-                g_TOBtlStatusWinEnt[i].lim_disp = g_TOBtlStatusWinEnt[i].lim;
+            if (g_TOBtlStatusWinEnt[i].gaugeWidth > g_TOBtlStatusWinEnt[i].gaugeTargetWidth) {
+                g_TOBtlStatusWinEnt[i].gaugeWidth = g_TOBtlStatusWinEnt[i].gaugeTargetWidth;
             }
         }
     }
@@ -1558,13 +1558,13 @@ void TOBtlDrawStatusLimitGauge(int fillW, int x, int y);
 #define DRAW_ROW_NAME_JP(i, x, y) \
     { \
         w = TOTextWidth12Raw(MsGetRamChrName(g_TOBtlStatusWinChrIds[i])); \
-        TOMkpStrFontMCodeColour(MsGetRamChrName(g_TOBtlStatusWinChrIds[i]), x - w, y, g_TOBtlStatusWinEnt[i].hp_color); \
+        TOMkpStrFontMCodeColour(MsGetRamChrName(g_TOBtlStatusWinChrIds[i]), x - w, y, g_TOBtlStatusWinEnt[i].hpColor); \
     }
 #else
 #define DRAW_ROW_NAME_JP(i, x, y) \
     { \
         w = TOGetTextWidth(MsGetSaveChrName(g_TOBtlStatusWinChrIds[i]), 1); \
-        TOMkpMesFont1612Grey(MsGetSaveChrName(g_TOBtlStatusWinChrIds[i]), x - w, y, g_TOBtlStatusWinEnt[i].hp_color, 1); \
+        TOMkpMesFont1612Grey(MsGetSaveChrName(g_TOBtlStatusWinChrIds[i]), x - w, y, g_TOBtlStatusWinEnt[i].hpColor, 1); \
     }
 #endif
 
@@ -1578,7 +1578,7 @@ void TOBtlDrawStatusLimitGauge(int fillW, int x, int y);
             DRAW_ROW_NAME_JP(i, x, y); \
         } else { \
             _TOGetMessageWH(0, MsGetRamChrName(g_TOBtlStatusWinChrIds[i]), &w, &h, 0, 0); \
-            TOMkpBaseMesFont(MsGetRamChrName(g_TOBtlStatusWinChrIds[i]), x - w, y, g_TOBtlStatusWinEnt[i].hp_color); \
+            TOMkpBaseMesFont(MsGetRamChrName(g_TOBtlStatusWinChrIds[i]), x - w, y, g_TOBtlStatusWinEnt[i].hpColor); \
         } \
     }
 #endif
@@ -1646,10 +1646,10 @@ void TOBtlDrawStatusWin(void)
                 }
                 DRAW_ROW_NAME(i, namePos[0], namePos[1]);
                 TOMkpShapeXY(MENU_SHAPE_A2(MENU_SHAPE_HP), hpIconPos[0], hpIconPos[1]);
-                TOMkpValueFontMClutRight(g_TOBtlStatusWinEnt[i].hp_disp, hpValuePos[0], hpValuePos[1], g_TOBtlStatusWinEnt[i].hp_color);
+                TOMkpValueFontMClutRight(g_TOBtlStatusWinEnt[i].displayedHp, hpValuePos[0], hpValuePos[1], g_TOBtlStatusWinEnt[i].hpColor);
                 TOMkpShapeXY(MENU_SHAPE_A2(MENU_SHAPE_MP), mpIconPos[0], mpIconPos[1]);
-                TOMkpValueFontMClutRight(g_TOBtlStatusWinEnt[i].mp_disp, mpValuePos[0], mpValuePos[1], g_TOBtlStatusWinEnt[i].mp_color);
-                TOBtlDrawStatusLimitGauge(g_TOBtlStatusWinEnt[i].lim_disp, gaugeFrameRect[0], gaugeFrameRect[1]);
+                TOMkpValueFontMClutRight(g_TOBtlStatusWinEnt[i].displayedMp, mpValuePos[0], mpValuePos[1], g_TOBtlStatusWinEnt[i].mpColor);
+                TOBtlDrawStatusLimitGauge(g_TOBtlStatusWinEnt[i].gaugeWidth, gaugeFrameRect[0], gaugeFrameRect[1]);
                 break;
             case 0:
                 if ((toTarget.selectedMask >> g_TOBtlStatusWinChrIds[i]) & 1) {
@@ -1657,9 +1657,9 @@ void TOBtlDrawStatusWin(void)
                 }
                 DRAW_ROW_NAME(i, namePos[0], namePos[1]);
                 TOMkpShapeXY(MENU_SHAPE_A2(MENU_SHAPE_HP), hpIconPos[0], hpIconPos[1]);
-                TOMkpValueFontMClutRight(g_TOBtlStatusWinEnt[i].hp_disp, hpValuePos[0], hpValuePos[1], g_TOBtlStatusWinEnt[i].hp_color);
+                TOMkpValueFontMClutRight(g_TOBtlStatusWinEnt[i].displayedHp, hpValuePos[0], hpValuePos[1], g_TOBtlStatusWinEnt[i].hpColor);
                 TOMkpEasyStrFontM(g_TOBtlValueSlashStr, hpValuePos[0] + 8, hpValuePos[1]);
-                EE_PROTO(void (*)(int, int, int), TOMkpValueFontMClutRight)(MsGetRamChrHPmax(g_TOBtlStatusWinChrIds[i]), mpValuePos[0], mpValuePos[1] HOST_ONLY(, g_TOBtlStatusWinEnt[i].hp_color)); /* bug of the original: no colour */
+                EE_PROTO(void (*)(int, int, int), TOMkpValueFontMClutRight)(MsGetRamChrHPmax(g_TOBtlStatusWinChrIds[i]), mpValuePos[0], mpValuePos[1] HOST_ONLY(, g_TOBtlStatusWinEnt[i].hpColor)); /* bug of the original: no colour */
                 break;
             case 1:
                 if ((toTarget.selectedMask >> g_TOBtlStatusWinChrIds[i]) & 1) {
@@ -1667,26 +1667,26 @@ void TOBtlDrawStatusWin(void)
                 }
                 DRAW_ROW_NAME(i, namePos[0], namePos[1]);
                 TOMkpShapeXY(MENU_SHAPE_A2(MENU_SHAPE_MP), hpIconPos[0], hpIconPos[1]);
-                TOMkpValueFontMClutRight(g_TOBtlStatusWinEnt[i].mp_disp, hpValuePos[0], hpValuePos[1], g_TOBtlStatusWinEnt[i].hp_color);
+                TOMkpValueFontMClutRight(g_TOBtlStatusWinEnt[i].displayedMp, hpValuePos[0], hpValuePos[1], g_TOBtlStatusWinEnt[i].hpColor);
                 TOMkpEasyStrFontM(g_TOBtlValueSlashStr, hpValuePos[0] + 8, hpValuePos[1]);
-                EE_PROTO(void (*)(int, int, int), TOMkpValueFontMClutRight)(MsGetRamChrMPmax(g_TOBtlStatusWinChrIds[i]), mpValuePos[0], mpValuePos[1] HOST_ONLY(, g_TOBtlStatusWinEnt[i].hp_color)); /* bug of the original: no colour */
+                EE_PROTO(void (*)(int, int, int), TOMkpValueFontMClutRight)(MsGetRamChrMPmax(g_TOBtlStatusWinChrIds[i]), mpValuePos[0], mpValuePos[1] HOST_ONLY(, g_TOBtlStatusWinEnt[i].hpColor)); /* bug of the original: no colour */
                 break;
             case 2:
                 if ((toTarget.selectedMask >> g_TOBtlStatusWinChrIds[i]) & 1) {
                     DRAW_ROW_MARK(pos[0], pos[1], width, targetColor);
                 }
                 DRAW_ROW_NAME(i, namePos[0], namePos[1]);
-                if (g_TOBtlStatusWinEnt[i].st_cnt != 0) {
-                    if (g_TOBtlStatusWinEnt[i].timer-- <= 0) {
-                        g_TOBtlStatusWinEnt[i].timer = 0x14;
-                        if (++g_TOBtlStatusWinEnt[i].st_index >= g_TOBtlStatusWinEnt[i].st_cnt) {
-                            g_TOBtlStatusWinEnt[i].st_index = 0;
+                if (g_TOBtlStatusWinEnt[i].statusCount != 0) {
+                    if (g_TOBtlStatusWinEnt[i].statusTimer-- <= 0) {
+                        g_TOBtlStatusWinEnt[i].statusTimer = 0x14;
+                        if (++g_TOBtlStatusWinEnt[i].statusIndex >= g_TOBtlStatusWinEnt[i].statusCount) {
+                            g_TOBtlStatusWinEnt[i].statusIndex = 0;
                         }
                     }
                     if (TO_USE_JAPANESE_FONT()) {
-                        TOMkpStrFontMCode(MsMenuGetText(1, g_TOBtlStatusWinEnt[i].st_buf[g_TOBtlStatusWinEnt[i].st_index], 1), hpIconPos[0], hpValuePos[1]);
+                        TOMkpStrFontMCode(MsMenuGetText(1, g_TOBtlStatusWinEnt[i].statusText[g_TOBtlStatusWinEnt[i].statusIndex], 1), hpIconPos[0], hpValuePos[1]);
                     } else {
-                        TOMkpBaseMesFontPlain(MsMenuGetText(1, g_TOBtlStatusWinEnt[i].st_buf[g_TOBtlStatusWinEnt[i].st_index], 1), hpIconPos[0], hpValuePos[1]);
+                        TOMkpBaseMesFontPlain(MsMenuGetText(1, g_TOBtlStatusWinEnt[i].statusText[g_TOBtlStatusWinEnt[i].statusIndex], 1), hpIconPos[0], hpValuePos[1]);
                     }
                 }
                 break;
