@@ -33,7 +33,9 @@ enum {
     TO_CLICK_CURSOR = 1,
     TO_CLICK_OPEN = 2,
     TO_CLICK_ERROR = 3,
-    TO_CLICK_CANCEL = 4
+    TO_CLICK_CANCEL = 4,
+    TO_CLICK_OVERDRIVE_SUCCESS = 0x68,
+    TO_CLICK_OVERDRIVE_MISS = 0x69
 };
 
 /* Each macro argument keeps the original type while the formatter edits its working copy. */

@@ -216,6 +216,7 @@ enum BattleCommandId {
     BTL_CMD_ATTACK_REELS = 0x3075,
     BTL_CMD_STATUS_REELS = 0x3076,
     BTL_CMD_AUROCHS_REELS = 0x3077,
+    BTL_CMD_FURY_FIRST = 0x3078, /* Lulu's spell list and the turn thresholds use this base. */
     BTL_CMD_DAIGORO = 0x30de,
     BTL_CMD_KOZUKA = 0x30df,
     BTL_CMD_WAKIZASHI = 0x30e0,

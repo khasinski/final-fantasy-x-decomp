@@ -1053,9 +1053,7 @@ SphereGridBonuses *MsGetChrAbilityMap(int id, PartyStatBlock *out);
 enum {
     STAT_VALUES = (int)(sizeof(PartyStatBlock) / sizeof(s32)),
     AEON_TIER_BATTLES = 30,
-    AEON_TIER_MAX = 20,
-    /* TOBtlOpenLuluLimitWindow indexes the Fury table from this command. */
-    FIRST_FURY_COMMAND = 0x3078
+    AEON_TIER_MAX = 20
 };
 
 void MsSetSaveParam(int id)
@@ -1165,7 +1163,7 @@ void MsSetSaveParam(int id)
         /* Each known spell unlocks its counterpart in the Fury menu. */
         for (i = BTL_CMD_BLIZZARD; i < BTL_CMD_SHIELD; i++) {
             if (MsGetSaveCommand(id, i) != 0) {
-                MsSetSaveCommand(id, i + (FIRST_FURY_COMMAND - BTL_CMD_BLIZZARD), 1);
+                MsSetSaveCommand(id, i + (BTL_CMD_FURY_FIRST - BTL_CMD_BLIZZARD), 1);
             }
         }
     }

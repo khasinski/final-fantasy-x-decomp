@@ -178,6 +178,7 @@ enum {
     MENU_SHAPE_FACE_SUMMON = 0x1C0, MENU_SHAPE_FACE_ENEMY = 0x1C1, /* one picture for all aeons, one for the other enemies */
     MENU_SHAPE_FACE_6_EARLY = 0x1D4,                              /* character 6 before scenario 0x434 */
     MENU_SHAPE_CTB_FIRST = 0x1D8,                                 /* behind the first row of the turn list */
+    MENU_SHAPE_TIDUS_CURSOR = 0x1DD,                              /* moving marker on the Overdrive bar */
     MENU_SHAPE_LIBRA_STRENGTH = 0x1F8, MENU_SHAPE_LIBRA_MAGIC = 0x1F9,
 
     /* digits, ten in a row: TOMkpBtlRatioNumber and TOMkpBtlLimitLuluMidareCounter */

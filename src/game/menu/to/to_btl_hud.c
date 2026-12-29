@@ -5,6 +5,7 @@
  * The Wakka window is driven by overlay 09609. The end draws HP, MP and Overdrive of the party. */
 #include "common.h"
 #include "ffx/menu_work_addr.h"
+#include "ffx/menu_vram.h"
 #include "ffx/battle_menu_ext.h"
 #include "ffx/menu_queue.h"
 #include "ffx/menu_to_ext.h"
@@ -30,6 +31,23 @@ void TOBtlDrawGradientBarThreePart(int x, int y, int w, int h, int bar);
 void TOBtlDrawInfoWinElementLamp(int chr, int kind, int x, int y);
 void TOBtlDrawInfoWinStatus(int unusedChr, int x, int y);
 
+/* The four elemental rows index both the lamp shapes and the gradients. */
+enum {
+    INFO_WEAK = 0, INFO_ABSORB, INFO_IMMUNE, INFO_HALF, INFO_ELEMENT_ROWS,
+    INFO_STATUS_BAR = 5, INFO_DIVIDER = 6
+};
+enum {
+    INFO_WIDTH = 169, INFO_HP_HEIGHT = 22,
+    INFO_ROW_HEIGHT = 16, INFO_ROW_WIDTH = INFO_WIDTH - 6,
+    INFO_BAR_END_WIDTH = 40,
+    INFO_STATUS_DELAY = 20,
+    INFO_SHORT_TEXT = 1, INFO_DETAIL_TEXT = 2,
+    INFO_POPUPS = 4, INFO_SCROLL_GAP = 20, INFO_SCROLL_STEP = 2
+};
+
+/* A scrolling copy starts the next one before leaving the left edge. */
+enum { POPUP_UNUSED = 0, POPUP_SCROLLING = 2, POPUP_TRAILING = 3, POPUP_STATIC = 8 };
+
 void TOBtlDrawInfoWin(int chr, int x, int y)
 {
     s16 h;
@@ -42,34 +60,34 @@ void TOBtlDrawInfoWin(int chr, int x, int y)
     int halved;
 
     if (g_TOBtlInfoWinOpen != 0) {
-        weak = TOBtlElementLampFlags(chr, 0);
-        absorbed = TOBtlElementLampFlags(chr, 1);
-        immune = TOBtlElementLampFlags(chr, 2);
-        halved = TOBtlElementLampFlags(chr, 3);
-        h = 0x16;
+        weak = TOBtlElementLampFlags(chr, INFO_WEAK);
+        absorbed = TOBtlElementLampFlags(chr, INFO_ABSORB);
+        immune = TOBtlElementLampFlags(chr, INFO_IMMUNE);
+        halved = TOBtlElementLampFlags(chr, INFO_HALF);
+        h = INFO_HP_HEIGHT;
         if (weak != 0) {
-            h = 0x26;
+            h = INFO_HP_HEIGHT + INFO_ROW_HEIGHT;
         }
         if (absorbed != 0) {
-            h += 0x10;
+            h += INFO_ROW_HEIGHT;
         }
         if (immune != 0) {
-            h += 0x10;
+            h += INFO_ROW_HEIGHT;
         }
         if (halved != 0) {
-            h += 0x10;
+            h += INFO_ROW_HEIGHT;
         }
         if (TO_USE_JAPANESE_FONT()) {
             if (g_TOBtlInfoWinParam.statusCount > 0) {
-                h += 0x12;
+                h += INFO_ROW_HEIGHT + 2;
             }
         } else {
             if (g_TOBtlInfoWinParam.statusCount > 0) {
-                h += 0x18;
+                h += 24;
             }
         }
         TODrawScissorXYWH(0, 0, MENU_SCREEN_W - 1, MENU_SCREEN_H - 1);
-        TOMkpBtlWindowFrame(x, y, 0xA9, h);
+        TOMkpBtlWindowFrame(x, y, INFO_WIDTH, h);
         TOMkpShapeXY(0x1AA, x + 0x24, y);
         rowY = y + 3;
         rowX = x + 3;
@@ -78,40 +96,40 @@ void TOBtlDrawInfoWin(int chr, int x, int y)
         TOMkpValueFont3d80(MsGetRamChrHP(chr), rowX + 0x54, hpY, 0);
         TOMkpFont3d80String(g_TOBtlValueSlashStr, rowX + 0x5A, hpY);
         TOMkpValueFont3d80(MsGetRamChrHPmax(chr), rowX + 0xA0, hpY, 0);
-        rowY += 0x10;
+        rowY += INFO_ROW_HEIGHT;
         if (weak != 0) {
-            TOBtlDrawGradientBarThreePart(rowX, rowY, 0xA3, 0x10, 0);
-            TOBtlDrawGradientBarThreePart(rowX, rowY, 0xA3, 1, 6);
-            TOBtlDrawInfoWinElementLamp(chr, 0, rowX, rowY);
-            rowY += 0x10;
+            TOBtlDrawGradientBarThreePart(rowX, rowY, INFO_ROW_WIDTH, INFO_ROW_HEIGHT, INFO_WEAK);
+            TOBtlDrawGradientBarThreePart(rowX, rowY, INFO_ROW_WIDTH, 1, INFO_DIVIDER);
+            TOBtlDrawInfoWinElementLamp(chr, INFO_WEAK, rowX, rowY);
+            rowY += INFO_ROW_HEIGHT;
         }
         if (absorbed != 0) {
-            TOBtlDrawGradientBarThreePart(rowX, rowY, 0xA3, 0x10, 1);
-            TOBtlDrawGradientBarThreePart(rowX, rowY, 0xA3, 1, 6);
-            TOBtlDrawInfoWinElementLamp(chr, 1, rowX, rowY);
-            rowY += 0x10;
+            TOBtlDrawGradientBarThreePart(rowX, rowY, INFO_ROW_WIDTH, INFO_ROW_HEIGHT, INFO_ABSORB);
+            TOBtlDrawGradientBarThreePart(rowX, rowY, INFO_ROW_WIDTH, 1, INFO_DIVIDER);
+            TOBtlDrawInfoWinElementLamp(chr, INFO_ABSORB, rowX, rowY);
+            rowY += INFO_ROW_HEIGHT;
         }
         if (immune != 0) {
-            TOBtlDrawGradientBarThreePart(rowX, rowY, 0xA3, 0x10, 2);
-            TOBtlDrawGradientBarThreePart(rowX, rowY, 0xA3, 1, 6);
-            TOBtlDrawInfoWinElementLamp(chr, 2, rowX, rowY);
-            rowY += 0x10;
+            TOBtlDrawGradientBarThreePart(rowX, rowY, INFO_ROW_WIDTH, INFO_ROW_HEIGHT, INFO_IMMUNE);
+            TOBtlDrawGradientBarThreePart(rowX, rowY, INFO_ROW_WIDTH, 1, INFO_DIVIDER);
+            TOBtlDrawInfoWinElementLamp(chr, INFO_IMMUNE, rowX, rowY);
+            rowY += INFO_ROW_HEIGHT;
         }
         if (halved != 0) {
-            TOBtlDrawGradientBarThreePart(rowX, rowY, 0xA3, 0x10, 3);
-            TOBtlDrawGradientBarThreePart(rowX, rowY, 0xA3, 1, 6);
-            TOBtlDrawInfoWinElementLamp(chr, 3, rowX, rowY);
-            rowY += 0x10;
+            TOBtlDrawGradientBarThreePart(rowX, rowY, INFO_ROW_WIDTH, INFO_ROW_HEIGHT, INFO_HALF);
+            TOBtlDrawGradientBarThreePart(rowX, rowY, INFO_ROW_WIDTH, 1, INFO_DIVIDER);
+            TOBtlDrawInfoWinElementLamp(chr, INFO_HALF, rowX, rowY);
+            rowY += INFO_ROW_HEIGHT;
         }
         if (g_TOBtlInfoWinParam.statusCount > 0) {
             rowY += 2;
             if (TO_USE_JAPANESE_FONT()) {
-                TOBtlDrawGradientBarThreePart(rowX, rowY, 0xA3, 0x10, 5);
+                TOBtlDrawGradientBarThreePart(rowX, rowY, INFO_ROW_WIDTH, INFO_ROW_HEIGHT, INFO_STATUS_BAR);
             } else {
-                TOBtlDrawGradientBarThreePart(rowX, rowY, 0xA3, 0x16, 5);
+                TOBtlDrawGradientBarThreePart(rowX, rowY, INFO_ROW_WIDTH, 22, INFO_STATUS_BAR);
             }
             TOBtlDrawInfoWinStatus(chr, rowX, rowY + 2);
-            rowY += 0x10; /* as after each part; without it the call becomes a jump */
+            rowY += INFO_ROW_HEIGHT; /* Without the last advance EE turns the call into a jump. */
         }
     }
 }
@@ -121,16 +139,16 @@ void TOBtlInitInfoWinMes(void)
     int i;
 
     g_TOBtlInfoWinMesOpen = 0;
-    g_TOBtlInfoWinMesLastTarget = 0xFF;
-    g_TOBtlInfoWinMesOriginX = (u16)g_TOBtlHelpMesWH[0] + 0x50;
-    g_TOBtlInfoWinMesOriginY = 0xC;
-    g_TOBtlInfoWinMesScissorX1 = (u16)g_TOBtlHelpMesWH[0] + 0x50;
-    g_TOBtlInfoWinMesScissorY1 = 0xC;
-    g_TOBtlInfoWinMesScissorX2 = 0x1AE;
-    g_TOBtlInfoWinMesScissorY2 = 0x24;
+    g_TOBtlInfoWinMesLastTarget = BTL_NO_ACTOR;
+    g_TOBtlInfoWinMesOriginX = g_TOBtlHelpMesWH[0] + 80;
+    g_TOBtlInfoWinMesOriginY = 12;
+    g_TOBtlInfoWinMesScissorX1 = g_TOBtlHelpMesWH[0] + 80;
+    g_TOBtlInfoWinMesScissorY1 = 12;
+    g_TOBtlInfoWinMesScissorX2 = 430;
+    g_TOBtlInfoWinMesScissorY2 = 36;
     g_TOBtlInfoWinMesCount = 0;
-    for (i = 0; i < 4; i++) {
-        g_TOBtlInfoWinMesPopups[i].state = 0;
+    for (i = 0; i < INFO_POPUPS; i++) {
+        g_TOBtlInfoWinMesPopups[i].state = POPUP_UNUSED;
         g_TOBtlInfoWinMesPopups[i].originX = g_TOBtlInfoWinMesOriginX;
         g_TOBtlInfoWinMesPopups[i].originY = g_TOBtlInfoWinMesOriginY;
         g_TOBtlInfoWinMesPopups[i].windowWidth = g_TOBtlInfoWinMesScissorX2 - g_TOBtlInfoWinMesScissorX1;
@@ -143,7 +161,7 @@ void TOBtlInitInfoWinMes(void)
 
 void TOBtlCtrlInfoWinMes(void)
 {
-    BattleMessagePopup popups[4];
+    BattleMessagePopup popups[INFO_POPUPS];
     int i;
     int count;
 
@@ -151,49 +169,51 @@ void TOBtlCtrlInfoWinMes(void)
         g_TOBtlInfoWinMesOpen = 0;
         return;
     }
-    if (MsMenuCheckLook() == -1 && (u16)(toTarget.selectedId - 0x14) < 8) {
-        if (g_TOBtlInfoWinMesLastTarget != (u16)toTarget.selectedId) {
-            TOBtlSetInfoWinMes((u16)toTarget.selectedId);
-            g_TOBtlInfoWinMesLastTarget = (u16)toTarget.selectedId;
+    if (MsMenuCheckLook() == -1 && (u16)(toTarget.selectedId - BTL_MON_TOP) < BTL_MON_COUNT) {
+        if (g_TOBtlInfoWinMesLastTarget != toTarget.selectedId) {
+            TOBtlSetInfoWinMes(toTarget.selectedId);
+            g_TOBtlInfoWinMesLastTarget = toTarget.selectedId;
         }
         g_TOBtlInfoWinMesOpen = 1;
     } else {
         g_TOBtlInfoWinMesOpen = 0;
     }
-    if (MsMenuCheckChrLive((u16)toTarget.selectedId) == 1 && (u16)(toTarget.selectedId - 0x14) < 8) {
-        if (g_TOBtlInfoWinMesLastTarget != (u16)toTarget.selectedId) {
-            TOBtlSetInfoWinMes((u16)toTarget.selectedId);
-            g_TOBtlInfoWinMesLastTarget = (u16)toTarget.selectedId;
+    if (MsMenuCheckChrLive(toTarget.selectedId) == 1 && (u16)(toTarget.selectedId - BTL_MON_TOP) < BTL_MON_COUNT) {
+        if (g_TOBtlInfoWinMesLastTarget != toTarget.selectedId) {
+            TOBtlSetInfoWinMes(toTarget.selectedId);
+            g_TOBtlInfoWinMesLastTarget = toTarget.selectedId;
         }
         g_TOBtlInfoWinMesOpen = 1;
     }
-    if (g_TOBtlInfoWinMesPopups[0].state == 8) {
+    if (g_TOBtlInfoWinMesPopups[0].state == POPUP_STATIC) {
         return;
     }
     memset(popups, 0, sizeof(popups));
-    for (i = 0; i < 4; i++) {
-        if (g_TOBtlInfoWinMesPopups[i].state != 0) {
-            g_TOBtlInfoWinMesPopups[i].x -= 2;
+    for (i = 0; i < INFO_POPUPS; i++) {
+        if (g_TOBtlInfoWinMesPopups[i].state != POPUP_UNUSED) {
+            g_TOBtlInfoWinMesPopups[i].x -= INFO_SCROLL_STEP;
         }
     }
-    for (i = 0; i < 3; i++) {
-        if (g_TOBtlInfoWinMesPopups[i].state == 2 && g_TOBtlInfoWinMesPopups[i].x + g_TOBtlInfoWinMesPopups[i].textWidth < g_TOBtlInfoWinMesScissorX2 - 0x14) {
-            g_TOBtlInfoWinMesPopups[i + 1].state = 2;
+    for (i = 0; i < INFO_POPUPS - 1; i++) {
+        if (g_TOBtlInfoWinMesPopups[i].state == POPUP_SCROLLING
+            && g_TOBtlInfoWinMesPopups[i].x + g_TOBtlInfoWinMesPopups[i].textWidth < g_TOBtlInfoWinMesScissorX2 - INFO_SCROLL_GAP) {
+            g_TOBtlInfoWinMesPopups[i + 1].state = POPUP_SCROLLING;
             g_TOBtlInfoWinMesPopups[i + 1].x = g_TOBtlInfoWinMesScissorX2;
             g_TOBtlInfoWinMesPopups[i + 1].text = g_TOBtlInfoWinMesPopups[i].text;
             g_TOBtlInfoWinMesPopups[i + 1].y = g_TOBtlInfoWinMesPopups[i].y;
             g_TOBtlInfoWinMesPopups[i + 1].textWidth = g_TOBtlInfoWinMesPopups[i].textWidth;
-            g_TOBtlInfoWinMesPopups[i].state = 3;
+            g_TOBtlInfoWinMesPopups[i].state = POPUP_TRAILING;
         }
     }
-    for (i = 0; i < 4; i++) {
-        if (g_TOBtlInfoWinMesPopups[i].state == 3 && g_TOBtlInfoWinMesPopups[i].x + g_TOBtlInfoWinMesPopups[i].textWidth < g_TOBtlInfoWinMesScissorX1) {
-            g_TOBtlInfoWinMesPopups[i].state = 0;
+    for (i = 0; i < INFO_POPUPS; i++) {
+        if (g_TOBtlInfoWinMesPopups[i].state == POPUP_TRAILING
+            && g_TOBtlInfoWinMesPopups[i].x + g_TOBtlInfoWinMesPopups[i].textWidth < g_TOBtlInfoWinMesScissorX1) {
+            g_TOBtlInfoWinMesPopups[i].state = POPUP_UNUSED;
         }
     }
     count = 0;
-    for (i = 0; i < 4; i++) {
-        if (g_TOBtlInfoWinMesPopups[i].state != 0) {
+    for (i = 0; i < INFO_POPUPS; i++) {
+        if (g_TOBtlInfoWinMesPopups[i].state != POPUP_UNUSED) {
             popups[count] = g_TOBtlInfoWinMesPopups[i];
             count++;
         }
@@ -209,8 +229,8 @@ void TOBtlDrawInfoWinMes(int unusedChr)
 
     if (g_TOBtlInfoWinMesOpen != 0 && (MsGetSaveMenu()->options.flags >> 10) & 1) {
         TODrawScissorXY2(g_TOBtlInfoWinMesScissorX1, g_TOBtlInfoWinMesScissorY1, g_TOBtlInfoWinMesScissorX2, g_TOBtlInfoWinMesScissorY2);
-        for (i = 0; i < 4; i++) {
-            if (g_TOBtlInfoWinMesPopups[i].state != 0) {
+        for (i = 0; i < INFO_POPUPS; i++) {
+            if (g_TOBtlInfoWinMesPopups[i].state != POPUP_UNUSED) {
                 TOMkpBaseMesFontPlain(g_TOBtlInfoWinMesPopups[i].text, g_TOBtlInfoWinMesPopups[i].x, g_TOBtlInfoWinMesPopups[i].y);
             }
         }
@@ -803,7 +823,7 @@ void TOBtlCtrlAuronLimitWindow(void)
         g_TOBtlAuronLimitWin.state++;
         break;
     case 10:
-        MsMenuLimitSetRequest(2, g_TOBtlAuronLimitSuccess, TOBtlGetLimitTimerNowTime(), TOBtlGetLimitTimerStartTime());
+        MsMenuLimitSetRequest(BTL_AURON, g_TOBtlAuronLimitSuccess, TOBtlGetLimitTimerNowTime(), TOBtlGetLimitTimerStartTime());
         TOBtlInitLimitTimer();
         g_TOBtlAuronLimitWin.state = 0;
         break;
@@ -973,7 +993,7 @@ void TOBtlCtrlTidusLimitWindow(void)
         g_TOBtlTidusLimitWin.state++;
         break;
     case 10:
-        MsMenuLimitSetRequest(0, g_TOBtlTidusLimitSuccess, TOBtlGetLimitTimerNowTime(), TOBtlGetLimitTimerStartTime());
+        MsMenuLimitSetRequest(BTL_TIDUS, g_TOBtlTidusLimitSuccess, TOBtlGetLimitTimerNowTime(), TOBtlGetLimitTimerStartTime());
         TOBtlInitLimitTimer();
         g_TOBtlTidusLimitWin.state = 0;
         break;
@@ -1000,7 +1020,7 @@ void TOBtlDrawTidusLimitWindow(void)
     case 4:
         TOMkpShapeThreePartBar(g_TOBtlTidusLimitWin.x, g_TOBtlTidusLimitWin.y, g_TOBtlTidusLimitWin.width);
         TODrawBoxXYWHC2(g_TOBtlTidusLimitWin.targetLeft, g_TOBtlTidusLimitWin.y, g_TOBtlTidusLimitWin.targetWidth, 9, g_TOBtlTidusLimitWin.targetColor, g_TOBtlTidusLimitWin.targetColor);
-        TOMkpShapeXY(0x1DD, g_TOBtlTidusLimitWin.cursorX, g_TOBtlTidusLimitWin.y);
+        TOMkpShapeXY(MENU_SHAPE_TIDUS_CURSOR, g_TOBtlTidusLimitWin.cursorX, g_TOBtlTidusLimitWin.y);
         text = MsGetRomBtlText(0x3010, 0);
         _TOGetMessageWH(0, text, &size[0], &size[1], 0, 0);
         TOMkpBaseMesFont(text, (MENU_SCREEN_W - size[0]) / 2, g_TOBtlLimitWinTextY, 0);
@@ -1146,7 +1166,7 @@ void TOBtlCtrlLuluLimitWindow(void)
     case 6:
         TOBtlStopLimitTimer();
         TOBtlInitLimitTimer();
-        MsMenuLimitSetRequest(5, g_TOBtlLuluLimitWin.casts, TOBtlGetLimitTimerNowTime(), TOBtlGetLimitTimerStartTime());
+        MsMenuLimitSetRequest(BTL_LULU, g_TOBtlLuluLimitWin.casts, TOBtlGetLimitTimerNowTime(), TOBtlGetLimitTimerStartTime());
         g_TOBtlLuluLimitWin.state = 7;
         break;
     case 7:
@@ -1192,7 +1212,7 @@ void TOBtlDrawLuluLimitWindow(void)
 
 void TOBtlOpenLuluLimitWindow(s32 commandId)
 {
-    s32 kind = commandId - 0x3078;
+    s32 kind = commandId - BTL_CMD_FURY_FIRST;
 
     TOBtlSetLimitTimerDuration(NkzGetLuluLimitTime(kind));
     NkzSetLuluLimitTbl(kind);
