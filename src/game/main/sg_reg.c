@@ -116,7 +116,7 @@ void Sg_RegUpdate(void)
 
 void Sg_RegStoreResource9(int a)
 {
-    Sg_RegSetValue(9, 1 - a);
+    Sg_RegSetValue(SG_REG_RESOURCE9_OFF, 1 - a);
 }
 
 #ifndef FFX_PARTIAL_EE

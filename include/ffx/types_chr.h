@@ -578,7 +578,13 @@ struct Chr {
     u8 pad834[0xC];
 };
 
-typedef struct { s8 b0; s8 size; s16 off; } RegEntry; /* value in g_SgRegBytes: 1 byte, 2 bytes or a string of up to `size` bytes */
+/* Entries of g_SgRegTable with a known use */
+enum {
+    SG_REG_MAP_DIR0 = 5, SG_REG_MAP_NAME0, SG_REG_MAP_DIR1, SG_REG_MAP_NAME1,
+    SG_REG_RESOURCE9_OFF, /* the inverse of Sg_SetResource9 */
+    SG_REG_MAP_DIR2 = 12, SG_REG_MAP_NAME2, SG_REG_MAP_SELECT
+};
+typedef struct { s8 id; s8 size; s16 off; } RegEntry; /* value in g_SgRegBytes: 1 byte, 2 bytes or a string of up to `size` bytes */
 
 typedef struct EffectVtx {
     u16 v, n; /* position and normal indices */
