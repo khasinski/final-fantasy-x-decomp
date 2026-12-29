@@ -1,6 +1,6 @@
 #include "shared/particle/looping_particle.h"
 /* Battle-effect overlay 09705: 0x01B02690..0x01B02774 */
-#include "scene_state.h"
+#include "weapon_display.h"
 
 extern float g_flash_positions[][4];
 extern char g_msg_s1_flash2_init[];

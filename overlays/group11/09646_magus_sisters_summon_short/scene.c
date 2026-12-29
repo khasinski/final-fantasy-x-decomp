@@ -10,7 +10,7 @@
 #include "vu0.h"
 
 #include "shared/battle/resident_api.h"
-#include "scene_state.h"
+#include "scene_resources.h"
 #include "shared/script/scene_scripts.h"
 static inline void copy_vec(void *dst, void *src)
 {

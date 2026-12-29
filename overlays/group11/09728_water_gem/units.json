@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/water_gem_scene.c",
+    "src": "water_gem_scene.c",
     "containers": [
       9728,
       9729

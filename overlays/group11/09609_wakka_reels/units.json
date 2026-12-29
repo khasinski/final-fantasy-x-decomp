@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/reel_spin.c",
+    "src": "reel_spin.c",
     "containers": [
       9609,
       9688,
@@ -203,7 +203,7 @@
     "discovered_code_bytes": 2280
   },
   {
-    "src": "../../shared/result_strip.c",
+    "src": "result_strip.c",
     "containers": [
       9609,
       9688,
@@ -384,7 +384,7 @@
     "discovered_code_bytes": 620
   },
   {
-    "src": "../../shared/limit_window.c",
+    "src": "limit_window.c",
     "containers": [
       9609,
       9688,
@@ -609,7 +609,7 @@
     "rodata_start": "0x01B0DE50"
   },
   {
-    "src": "../../shared/symbol.c",
+    "src": "symbol.c",
     "containers": [
       9609,
       9688,
@@ -724,7 +724,7 @@
     ]
   },
   {
-    "src": "../../shared/reel_draw.c",
+    "src": "reel_draw.c",
     "containers": [
       9609,
       9688,
@@ -839,7 +839,7 @@
     ]
   },
   {
-    "src": "../../shared/volley_init.c",
+    "src": "volley_init.c",
     "containers": [
       9609,
       9735,
@@ -1300,7 +1300,7 @@
     ]
   },
   {
-    "src": "../../shared/reels_fire_particles.c",
+    "src": "fire_particles.c",
     "containers": [
       9609,
       9688,
@@ -1448,7 +1448,7 @@
     ]
   },
   {
-    "src": "../../shared/reels_status_hit.c",
+    "src": "status_hit.c",
     "containers": [
       9609,
       9688,
@@ -1662,7 +1662,7 @@
     ]
   },
   {
-    "src": "../../shared/reels_elemental_hit.c",
+    "src": "elemental_hit.c",
     "containers": [
       9609,
       9688,
@@ -1865,7 +1865,7 @@
     ]
   },
   {
-    "src": "../../shared/reels_land_ice_water_particles.c",
+    "src": "land_ice_water_particles.c",
     "containers": [
       9609,
       9735,
@@ -1948,7 +1948,7 @@
     ]
   },
   {
-    "src": "../../shared/reels_land_script.c",
+    "src": "land_script.c",
     "containers": [
       9609,
       9735,
@@ -2133,7 +2133,7 @@
     ]
   },
   {
-    "src": "../../shared/reels_init.c",
+    "src": "overdrive_init.c",
     "containers": [
       9609,
       9688,
@@ -2347,7 +2347,7 @@
     ]
   },
   {
-    "src": "../../shared/slot_start.c",
+    "src": "slot_start.c",
     "containers": [
       9609,
       9688,
@@ -2506,7 +2506,7 @@
     ]
   },
   {
-    "src": "../../shared/reels_land_elemental_charge.c",
+    "src": "land_elemental_charge.c",
     "containers": [
       9609,
       9735,
@@ -2595,7 +2595,7 @@
     ]
   },
   {
-    "src": "../../shared/weapon_fade.c",
+    "src": "weapon_fade.c",
     "containers": [
       9609,
       9688,
@@ -2710,7 +2710,7 @@
     ]
   },
   {
-    "src": "../../shared/aurochs_audio_fade.c",
+    "src": "aurochs_audio_fade.c",
     "containers": [
       9609,
       9688,
@@ -2814,7 +2814,7 @@
     ]
   },
   {
-    "src": "../../shared/scene_reset.c",
+    "src": "scene_reset.c",
     "containers": [
       9609,
       9735,
@@ -2897,7 +2897,7 @@
     ]
   },
   {
-    "src": "../../shared/reels_cleanup.c",
+    "src": "cleanup.c",
     "containers": [
       9609,
       9688,
@@ -3012,7 +3012,7 @@
     ]
   },
   {
-    "src": "../../shared/reels_land_attack_ball.c",
+    "src": "land_attack_ball.c",
     "containers": [
       9609,
       9735,
@@ -3197,7 +3197,7 @@
     ]
   },
   {
-    "src": "../../shared/aurochs_ball.c",
+    "src": "aurochs_ball.c",
     "containers": [
       9609,
       9735,
@@ -3388,7 +3388,7 @@
     ]
   },
   {
-    "src": "../../shared/reels_land_seeded_trails.c",
+    "src": "land_seeded_trails.c",
     "containers": [
       9609,
       9735,
@@ -3453,7 +3453,7 @@
     ]
   },
   {
-    "src": "../../shared/reels_land_attack_throw.c",
+    "src": "land_attack_throw.c",
     "containers": [
       9609,
       9735,
@@ -3566,7 +3566,7 @@
     ]
   },
   {
-    "src": "../../shared/reels_land_aurochs_charge.c",
+    "src": "land_aurochs_charge.c",
     "containers": [
       9609,
       9735,
@@ -3649,7 +3649,7 @@
     ]
   },
   {
-    "src": "../../shared/reels_scene.c",
+    "src": "scene.c",
     "containers": [
       9609,
       9688,
@@ -3984,7 +3984,7 @@
     ]
   },
   {
-    "src": "../../shared/reels_land_elemental_ball.c",
+    "src": "land_elemental_ball.c",
     "containers": [
       9609,
       9735,
@@ -4085,7 +4085,7 @@
     ]
   },
   {
-    "src": "../../shared/reels_land_elemental_targets.c",
+    "src": "land_elemental_targets.c",
     "containers": [
       9609,
       9735,
@@ -4216,7 +4216,7 @@
     ]
   },
   {
-    "src": "../../shared/status_targets.c",
+    "src": "status_targets.c",
     "containers": [
       9609,
       9735,
@@ -4353,7 +4353,7 @@
     ]
   },
   {
-    "src": "../../shared/reels_land_fire_trail.c",
+    "src": "land_fire_trail.c",
     "containers": [
       9609,
       9735,
@@ -4454,7 +4454,7 @@
     ]
   },
   {
-    "src": "../../shared/reels_land_status_ball.c",
+    "src": "land_status_ball.c",
     "containers": [
       9609,
       9735,
@@ -4543,7 +4543,7 @@
     ]
   },
   {
-    "src": "../../shared/slot_group_init.c",
+    "src": "slot_group_init.c",
     "containers": [
       9609,
       9688,
@@ -4658,7 +4658,7 @@
     ]
   },
   {
-    "src": "../../shared/throw_flash.c",
+    "src": "throw_flash.c",
     "containers": [
       9609,
       9735,
@@ -4747,7 +4747,7 @@
     ]
   },
   {
-    "src": "../../shared/reels_land_status_aura.c",
+    "src": "land_status_aura.c",
     "containers": [
       9609,
       9735,
@@ -4818,7 +4818,7 @@
     ]
   },
   {
-    "src": "../../shared/limit_window_draw.c",
+    "src": "limit_window_draw.c",
     "containers": [
       9609,
       9688,
@@ -5032,7 +5032,7 @@
     ]
   },
   {
-    "src": "../../shared/border.c",
+    "src": "border.c",
     "containers": [
       9609,
       9688,
@@ -5158,7 +5158,7 @@
     ]
   },
   {
-    "src": "../../shared/reel_shade.c",
+    "src": "reel_shade.c",
     "containers": [
       9609,
       9688,
@@ -5295,7 +5295,7 @@
     ]
   },
   {
-    "src": "../../shared/reels_status_ball_aura.c",
+    "src": "status_ball_aura.c",
     "containers": [
       9609,
       9688,
@@ -5521,7 +5521,7 @@
     ]
   },
   {
-    "src": "../../shared/input_history.c",
+    "src": "input_history.c",
     "containers": [
       9609,
       9688,
@@ -5647,7 +5647,7 @@
     ]
   },
   {
-    "src": "../../shared/reels_underwater_status_charge.c",
+    "src": "underwater_status_charge.c",
     "containers": [
       9688,
       9736,
@@ -5730,7 +5730,7 @@
     ]
   },
   {
-    "src": "../../shared/underwater_reset.c",
+    "src": "underwater_reset.c",
     "containers": [
       9688,
       9736,
@@ -5813,7 +5813,7 @@
     ]
   },
   {
-    "src": "../../shared/reels_underwater_single_mode.c",
+    "src": "underwater_single_mode.c",
     "containers": [
       9688,
       9736,

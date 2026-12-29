@@ -1,6 +1,6 @@
 #include "shared/particle/looping_particle.h"
 /* Battle-effect overlay 09705: 0x01B02E18..0x01B02EFC */
-#include "scene_state.h"
+#include "weapon_display.h"
 
 extern float g_light_positions[][4];
 extern char g_msg_s1_hikari_init[];

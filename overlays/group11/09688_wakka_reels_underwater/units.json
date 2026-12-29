@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/reels_underwater_attack_ball.c",
+    "src": "../09609_wakka_reels/underwater_attack_ball.c",
     "containers": [
       9688,
       9736,
@@ -48,7 +48,7 @@
     }
   },
   {
-    "src": "../../shared/reels_underwater_aurochs_charge.c",
+    "src": "../09609_wakka_reels/underwater_aurochs_charge.c",
     "containers": [
       9688,
       9736,
@@ -86,7 +86,7 @@
     }
   },
   {
-    "src": "../../shared/reels_underwater_weapon_draw.c",
+    "src": "../09609_wakka_reels/underwater_weapon_draw.c",
     "containers": [
       9688,
       9736,
@@ -108,7 +108,7 @@
     }
   },
   {
-    "src": "../../shared/reels_underwater_ice_water_particles.c",
+    "src": "../09609_wakka_reels/underwater_ice_water_particles.c",
     "containers": [
       9688,
       9736,
@@ -197,7 +197,7 @@
     ]
   },
   {
-    "src": "../../shared/reels_underwater_particles.c",
+    "src": "../09609_wakka_reels/underwater_particles.c",
     "containers": [
       9688,
       9736,
@@ -382,7 +382,7 @@
     ]
   },
   {
-    "src": "../../shared/reels_underwater_elemental_targets.c",
+    "src": "../09609_wakka_reels/underwater_elemental_targets.c",
     "containers": [
       9688,
       9736,
@@ -537,7 +537,7 @@
     ]
   },
   {
-    "src": "../../shared/reels_underwater_attack_throw.c",
+    "src": "../09609_wakka_reels/underwater_attack_throw.c",
     "containers": [
       9688,
       9736,
@@ -650,7 +650,7 @@
     ]
   },
   {
-    "src": "../../shared/reels_underwater_fire_trail.c",
+    "src": "../09609_wakka_reels/underwater_fire_trail.c",
     "containers": [
       9688,
       9736,
@@ -781,7 +781,7 @@
     ]
   },
   {
-    "src": "../../shared/reels_underwater_elemental_ball.c",
+    "src": "../09609_wakka_reels/underwater_elemental_ball.c",
     "containers": [
       9688,
       9736,
@@ -882,7 +882,7 @@
     ]
   },
   {
-    "src": "../../shared/reels_underwater_status_ball.c",
+    "src": "../09609_wakka_reels/underwater_status_ball.c",
     "containers": [
       9688,
       9736,
@@ -971,7 +971,7 @@
     ]
   },
   {
-    "src": "../../shared/reels_underwater_elemental_charge.c",
+    "src": "../09609_wakka_reels/underwater_elemental_charge.c",
     "containers": [
       9688,
       9736,
@@ -1060,7 +1060,7 @@
     ]
   },
   {
-    "src": "../../shared/reels_underwater_script.c",
+    "src": "../09609_wakka_reels/underwater_script.c",
     "containers": [
       9688,
       9736,
@@ -1215,7 +1215,7 @@
     ]
   },
   {
-    "src": "../../shared/reels_underwater_seeded_trails.c",
+    "src": "../09609_wakka_reels/underwater_seeded_trails.c",
     "containers": [
       9688,
       9736,

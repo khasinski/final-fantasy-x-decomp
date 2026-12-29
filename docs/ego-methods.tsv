@@ -15,7 +15,7 @@ EgoAncBld	EgoRing	0	class-specific	func_01B033D0	overlays/shared/target/target_f
 EgoAncBld	EgoRing	1	visit	func_01B04380	overlays/group11/09433_ring_appearance/attachment_visit.c	09433	0x01B04380	09433
 EgoAncBld	EgoRing	1	visit	func_01B072D0	overlays/group11/09115_aerospark/sprite_emitter_update.c	09115	0x01B072D0	09115
 EgoAncBld	EgoRing	1	visit	func_01B0AAE0	overlays/group11/09197_pain/anchor_emitter_update.c	09197	0x01B0AAE0	09197
-EgoAncBld	EgoRing	1	visit	func_01B0F9C0	overlays/group11/09614_ixion_summon/particle_spawn.c	09614	0x01B0F9C0	09614
+EgoAncBld	EgoRing	1	visit	func_01B0F9C0	overlays/group11/09614_enemy_ixion_summon/particle_spawn.c	09614	0x01B0F9C0	09614
 EgoAncBld	EgoRing	1	visit	func_01B10198	overlays/group11/09114_ixion_summon/particles_emit.c	09114	0x01B10198	09114
 EgoBgAmb	EgoCtrl	0	class-specific	func_01B0C3D8	overlays/group11/09197_pain/cleanup_ambient.c	09197	0x01B0C3D8	09197
 EgoBgAmb	EgoCtrl	1	visit	func_01B0C458	overlays/group11/09197_pain/ambient_update.c	09197	0x01B0C458	09197

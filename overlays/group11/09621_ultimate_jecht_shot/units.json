@@ -198,7 +198,7 @@
     }
   },
   {
-    "src": "cleanup.c",
+    "src": "scene_cleanup.c",
     "containers": [
       9621
     ],
@@ -423,7 +423,7 @@
     }
   },
   {
-    "src": "update.c",
+    "src": "scene_update.c",
     "containers": [
       9621
     ],
@@ -503,7 +503,7 @@
     }
   },
   {
-    "src": "init.c",
+    "src": "effect_init.c",
     "containers": [
       9621
     ],
@@ -770,7 +770,7 @@
     }
   },
   {
-    "src": "scene.c",
+    "src": "scene_task.c",
     "containers": [
       9621
     ],

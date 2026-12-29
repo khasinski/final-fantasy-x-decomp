@@ -32,7 +32,7 @@ into the script’s work area. The [binding helper](../overlays/shared/particle/
 pointer in place when its offset is zero.
 
 The [particle runtime](../overlays/shared/particle/particle_resource_bindings.h) shows how five effects decide when a fade ends.
-For example, [effect 09708](../overlays/group11/09708/second_ripple.c) subtracts 409 from the
+For example, [effect 09708](../overlays/group11/09708_tidus_yuna_dive/second_ripple.c) subtracts 409 from the
 alpha channel each step. It reads the result as a signed 16-bit value so a step that crosses zero
 ends the fade even when the stored value wraps around.
 

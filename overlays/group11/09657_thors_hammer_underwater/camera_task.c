@@ -3,7 +3,7 @@
 #include "shared/ego/objects.h"
 #include "group11/09199_thors_hammer/bystander_hide.h"
 #include "shared/battle/resident_api.h"
-#include "scene_state.h"
+#include "target_group_nodes.h"
 
 extern int g_caster_id;                  /* battle id of the caster */
 extern EgoStdMat g_root_mat;            /* world */

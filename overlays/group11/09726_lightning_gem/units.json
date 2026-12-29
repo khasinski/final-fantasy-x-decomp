@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/lightning_gem_scene.c",
+    "src": "lightning_gem_scene.c",
     "containers": [
       9726,
       9727

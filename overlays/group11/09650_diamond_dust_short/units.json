@@ -1,6 +1,6 @@
 [
   {
-    "src": "init.c",
+    "src": "effect_init.c",
     "containers": [
       9650
     ],
@@ -101,7 +101,7 @@
     }
   },
   {
-    "src": "state_init.c",
+    "src": "focus_init.c",
     "containers": [
       9650
     ],
@@ -124,7 +124,7 @@
     }
   },
   {
-    "src": "scene_start.c",
+    "src": "scene_init.c",
     "containers": [
       9650
     ],

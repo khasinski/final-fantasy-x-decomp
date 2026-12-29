@@ -1,4 +1,4 @@
-#include "scene_state.h"
+#include "reaper_particles.h"
 extern unsigned char g_particle_heap_mgr[];
 
 int particle_free_pobject_done(void *object)

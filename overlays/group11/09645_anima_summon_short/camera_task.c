@@ -1,4 +1,4 @@
-#include "scene_work.h"
+#include "scene_tasks.h"
 
 #include "shared/battle/resident_api.h"
 #include "ffx/oef2.h"

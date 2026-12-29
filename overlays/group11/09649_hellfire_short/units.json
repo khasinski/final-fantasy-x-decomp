@@ -1,6 +1,6 @@
 [
   {
-    "src": "init.c",
+    "src": "effect_init.c",
     "containers": [
       9649
     ],
@@ -175,7 +175,7 @@
     }
   },
   {
-    "src": "script.c",
+    "src": "script_task.c",
     "containers": [
       9649
     ],
@@ -229,7 +229,7 @@
     }
   },
   {
-    "src": "scene_start.c",
+    "src": "scene_init.c",
     "containers": [
       9649
     ],
@@ -306,7 +306,7 @@
     }
   },
   {
-    "src": "draw_state.c",
+    "src": "particle_draw_init.c",
     "containers": [
       9649
     ],
@@ -540,7 +540,7 @@
     ]
   },
   {
-    "src": "model_particles.c",
+    "src": "slab_particle_emission.c",
     "containers": [
       9649
     ],

@@ -316,7 +316,7 @@
     }
   },
   {
-    "src": "light_cleanup.c",
+    "src": "point_light_cleanup.c",
     "containers": [
       9734
     ],
@@ -631,7 +631,7 @@
     }
   },
   {
-    "src": "scene_init.c",
+    "src": "effect_init.c",
     "containers": [
       9734
     ],

@@ -8,4 +8,4 @@ extern struct Oef2Hdr *g_effect_oef2;
 
 extern void power_wave_chr_glow_task(EgoTaskCall *);
 
-#include "shared/power_wave_character_glow_start.inc.c"
+#include "group11/09622_power_wave/power_wave_character_glow_start.inc.c"

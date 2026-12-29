@@ -1,6 +1,6 @@
 [
   {
-    "src": "init.c",
+    "src": "effect_init.c",
     "containers": [
       9642
     ],
@@ -42,7 +42,7 @@
     }
   },
   {
-    "src": "scene_start.c",
+    "src": "scene_init.c",
     "containers": [
       9642
     ],
@@ -76,7 +76,7 @@
     }
   },
   {
-    "src": "particles.c",
+    "src": "particle_task.c",
     "containers": [
       9642
     ],
@@ -108,7 +108,7 @@
     }
   },
   {
-    "src": "cleanup.c",
+    "src": "scene_cleanup.c",
     "containers": [
       9642
     ],
@@ -196,7 +196,7 @@
     }
   },
   {
-    "src": "hide_weapon.c",
+    "src": "weapon_hide.c",
     "containers": [
       9642
     ],
@@ -209,7 +209,7 @@
     }
   },
   {
-    "src": "state_init.c",
+    "src": "actor_pose_init.c",
     "containers": [
       9642
     ],
@@ -248,7 +248,7 @@
     }
   },
   {
-    "src": "script.c",
+    "src": "script_task.c",
     "containers": [
       9642
     ],

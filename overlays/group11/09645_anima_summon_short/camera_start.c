@@ -1,4 +1,4 @@
-#include "scene_work.h"
+#include "scene_tasks.h"
 
 extern EgoTaskTag g_precam_task_tag;
 extern s32 g_camera_state;

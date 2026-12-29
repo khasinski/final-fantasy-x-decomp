@@ -209,7 +209,7 @@
     }
   },
   {
-    "src": "clear_trails.c",
+    "src": "trails_clear.c",
     "containers": [
       9655
     ],
@@ -244,7 +244,7 @@
     }
   },
   {
-    "src": "clear_sprites.c",
+    "src": "sprites_clear.c",
     "containers": [
       9655
     ],
@@ -279,7 +279,7 @@
     }
   },
   {
-    "src": "allocate_sprite.c",
+    "src": "sprite_allocate.c",
     "containers": [
       9655
     ],
@@ -453,7 +453,7 @@
     }
   },
   {
-    "src": "draw_pools.c",
+    "src": "pools_draw.c",
     "containers": [
       9655
     ],

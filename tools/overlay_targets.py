@@ -36,13 +36,13 @@ JP_SOURCES = {
 
 # Korean effect 662 uses the earlier compiler for these shared units.
 TITLE = {
-    "09706__init", "09706__logo_start", "09706__logo_update", "09706__scene", "09706__transforms",
-    "09706__vram_swap", "shared__math__vector_normalize_length", "shared__task__timed__timed_effect_ring", "shared__task__timed__timed_ready",
+    "09706_title_logo_international__effect_init", "09706_title_logo_international__logo_start", "09706_title_logo_international__logo_update", "09706_title_logo_international__timed_scene_update", "09706_title_logo_international__vector_math",
+    "09706_title_logo_international__vram_swap", "shared__math__vector_normalize_length", "shared__task__timed__timed_effect_ring", "shared__task__timed__timed_ready",
 }
 
 # Wakka's earlier slot code sends only the reel symbols to the battle system.
 EARLY_REELS = {
-    "shared__reel_spin", "shared__result_strip", "shared__slot_group_init", "shared__slot_start",
+    "09609_wakka_reels__reel_spin", "09609_wakka_reels__result_strip", "09609_wakka_reels__slot_group_init", "09609_wakka_reels__slot_start",
 }
 
 FORMATION_SCENES = {
@@ -57,16 +57,16 @@ EARLY_FORMATION = FORMATION_SCENES | {
 JP_RUNTIMES = {
     "09192_valefor_summon__opus_runtime", "09198_oblivion__opus_runtime",
     "09214_mega_flare__opus_runtime", "09327_nova__opus_runtime", "09466_ronso_rage_nova__opus_runtime",
-    "09613_valefor_summon__effect_runtime", "09651_mega_flare_short__effect_runtime",
-    "09652_oblivion_short__effect_runtime", "09750_judgment_day__effect_runtime",
-    "09754__effect_runtime",
+    "09613_enemy_valefor_summon__opus_runtime", "09651_mega_flare_short__opus_runtime",
+    "09652_oblivion_short__opus_runtime", "09750_judgment_day__opus_runtime",
+    "09754__opus_runtime",
 }
 
 EARLY_UNITS = {
     "09114_ixion_summon__camera_task", "09148_flare__scene_init", "09208_thors_hammer__scene_task",
     "09209_diamond_dust__ice_block_setup", "09223_seed_burst__effect_init", "09223_seed_burst__seed_task",
     "09441_tornado__burst_impact", "09476_wakizashi__waves", "09641_ixion_summon_short__camera_task",
-    "09650_diamond_dust_short__state_init", "09657_thors_hammer_underwater__scene",
+    "09650_diamond_dust_short__focus_init", "09657_thors_hammer_underwater__scene_task",
 }
 
 JP_EFFECT_UNITS = {
@@ -101,10 +101,10 @@ JP_GCC29_UNITS = {
     "09473_instant_death__effect_init", "09487_death_fury__debug_line", "09487_death_fury__end_motion",
     "09487_death_fury__fade_update", "09487_death_fury__orbit_init", "09487_death_fury__portal_init",
     "09487_death_fury__effect_init", "09487_death_fury__targets_update", "09574_blaster__beam_start",
-    "09574_blaster__effect_init", "09575_hyper_blaster__hit_start", "09575_hyper_blaster__effect_init", "09706__init",
-    "09706__logo_start", "09706__scene", "09730_farplane_wind__fade",
+    "09574_blaster__effect_init", "09575_hyper_blaster__hit_start", "09575_hyper_blaster__effect_init", "09706_title_logo_international__effect_init",
+    "09706_title_logo_international__logo_start", "09706_title_logo_international__timed_scene_update", "09730_farplane_wind__fade",
     "09730_farplane_wind__orbit_init", "09730_farplane_wind__portal_init",
-    "09730_farplane_wind__scene_init", "09730_farplane_wind__targets", "09574_blaster__blaster_scene",
+    "09730_farplane_wind__effect_init", "09730_farplane_wind__targets_update", "09574_blaster__blaster_scene",
     "families__death_magic__darken", "families__death_magic__death_glow_model",
 }
 
@@ -139,9 +139,9 @@ def variant(key, effect, unit):
                 return "jpdelta"
             return "delta"
         if effect == 662 and key != "jp":
-            if stem in ("09706__vram_swap", "09706__scene"):
+            if stem in ("09706_title_logo_international__vram_swap", "09706_title_logo_international__timed_scene_update"):
                 return "earlytitle"
-            if stem in ("09706__logo_start", "09706__logo_update", "09706__init", "shared__task__timed__timed_ready"):
+            if stem in ("09706_title_logo_international__logo_start", "09706_title_logo_international__logo_update", "09706_title_logo_international__effect_init", "shared__task__timed__timed_ready"):
                 return "title"
         if key in ("jp", "sep28", "oct26", "usa") and stem in EARLY_UNITS:
             return "early"

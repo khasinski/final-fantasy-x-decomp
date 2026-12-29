@@ -1,10 +1,10 @@
 [
   {"source": "shared__target__battle_targets", "starts": ["0x1880"], "mode": "sceneopt"},
-  {"source": "targets", "starts": ["0x1ae8"], "mode": "sceneopt"},
+  {"source": "target_particles", "starts": ["0x1ae8"], "mode": "sceneopt"},
   {"source": "shared__ego__group_scene_start", "starts": ["0x1d98"]},
-  {"source": "init", "starts": ["0x1e00"], "mode": "sceneopt"},
+  {"source": "effect_init", "starts": ["0x1e00"], "mode": "sceneopt"},
   {"source": "shared__task__callback__zero_stub", "starts": ["0x1f70", "0x1f78", "0x1f80", "0x2078", "0x2080", "0x2088"]},
-  {"source": "update", "starts": ["0x1f88"], "mode": "sceneopt"},
+  {"source": "scene_update", "starts": ["0x1f88"], "mode": "sceneopt"},
   {"source": "shared__target__targets_init", "starts": ["0x2090"], "mode": "sceneopt"},
   {"source": "shared__target__target_free_stub", "starts": ["0x2190"]},
   {"source": "shared__task__children_visit", "starts": ["0x2198"]},

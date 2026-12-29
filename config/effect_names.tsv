@@ -449,26 +449,26 @@ effect	container	old_folder	new_folder	basis	evidence	confidence	source	previous
 557	09601	09601	09601_time_shot	descriptive	PAL Time Shot.	high	command		virtual
 558	09602	09602	09602_break_shot	descriptive	PAL Break Shot.	high	command		virtual
 559	09603	09603	09603_aurochs_shot	descriptive	PAL Aurochs Shot.	high	command		virtual
-561	09605	09605	09605	descriptive	Unverified visual note. No confirmed use.	low	unverified		directory
-562	09606	09606	09606_dissolve_death	descriptive	PAL Death. dissolve_death_alt_scene_init also uses the influence mesh.	high	command		directory
+561	09605	09605	09605_looping_flash	descriptive	Two runs start the fixed s1_flash part at +0x748 and update at +0x8b0 with flag 0. No specific location verified.	medium	runtime		directory
+562	09606	09606	09606_sinspawn_genais_death	descriptive	PAL Death. dissolve_death_alt_scene_init also uses the influence mesh. PAL monster 8822 (Sinspawn Genais) calls btlSetAbsCommand at 0x428 with 602A (Death), effect 562.	high	command	09606_dissolve_death	directory
 563	09607	09607	09607_hellfire	descriptive	PAL Hellfire.	high	command		directory
 564	09608	09608	09608_magus_sisters_dismiss	descriptive	MsGetSummonMagicEffect, actor 15–17, dismiss returned 564.	high	selector		directory
 565	09609	09609	09609_wakka_reels	descriptive	PAL Element Reels, Attack Reels, Status Reels, Aurochs Reels.	high	command		directory
-568	09612	09612	09612_ifrit_summon	descriptive	PAL Summon. 408C raises and drops the caster on split platforms. The scene shares Hellfire data.	high	command		directory
-569	09613	09613	09613_valefor_summon	descriptive	PAL Summon. PAL bytes identical to 09192.	high	command+alias		directory
-570	09614	09614	09614_ixion_summon	descriptive	PAL Summon. 408E shares the camera and effect data of the Ixion summon family.	high	command		directory
+568	09612	09612	09612_enemy_ifrit_summon	descriptive	PAL Summon. 408C raises and drops the caster on split platforms. The scene shares Hellfire data. PAL enemy command 408C (monster file 8847) selects effect 568. MsGetSummonMagicEffect uses a separate player summon.	high	command	09612_ifrit_summon	directory
+569	09613	09613	09613_enemy_valefor_summon	descriptive	PAL Summon. PAL bytes identical to 09192. PAL enemy command 408B (monster file 8846) selects effect 569. MsGetSummonMagicEffect uses a separate player summon.	high	command+alias	09613_valefor_summon	directory
+570	09614	09614	09614_enemy_ixion_summon	descriptive	PAL Summon. 408E shares the camera and effect data of the Ixion summon family. PAL enemy command 408E (monster file 8848) selects effect 570. MsGetSummonMagicEffect uses a separate player summon.	high	command	09614_ixion_summon	directory
 571	09615	09615	09615_mighty_guard	descriptive	PAL Mighty Guard.	high	command		directory
-572	09616	09616	09616_mighty_guard	descriptive	PAL Mighty Guard, Mighty Wall, Mighty G, Super Mighty G, Hyper Mighty G.	high	command		directory
+572	09616	09616	09616_mighty_guard_and_mighty_g	descriptive	PAL Mighty Guard, Mighty Wall, Mighty G, Super Mighty G, Hyper Mighty G. PAL 3072 Mighty Guard, Mighty Wall (30B9) and Mighty G commands (30BA–30BC) share this effect.	high	command	09616_mighty_guard	directory
 573	09617	09617	09617_triumphant_grasp	descriptive	PAL Triumphant Grasp.	high	command		directory
 577	09621	09621	09621_ultimate_jecht_shot	descriptive	PAL Ultimate Jecht Shot.	high	command		directory
 578	09622	09622	09622_power_wave	descriptive	PAL Power Wave.	high	command		directory
-581	09625	09625	09625	descriptive	Unverified visual note. No confirmed use.	low	unverified		virtual
-582	09626	09626	09626	descriptive	Generic command 254. No identified subject.	low	command		virtual
+581	09625	09625	09625_red_black_flame	descriptive	Two runs show a red and black plume with a bright white core around the actor at +90 to +91. No verified story or character identity.	medium	runtime		virtual
+582	09626	09626	09626	descriptive	Both probes darken the map. The generic command and screen fade do not establish the scene.	low	command		virtual
 585	09629	09629	09629_draw_sword	descriptive	PAL Draws sword.	high	command		directory
-586	09630	09630	09630_shiva_summon	descriptive	PAL Summon. 408D draws the 20-part crystal also used in 09206.	high	command		directory
-587	09631	09631	09631_bahamut_summon	descriptive	PAL Summon. 408F uses four wing trails and the Bahamut descent.	high	command		directory
-588	09632	09632	09632_yojimbo_summon	descriptive	PAL Summon. 4090 reveals the caster alongside prop 0x3016 at the gate.	high	command		directory
-589	09633	09633	09633_magus_sisters_summon	descriptive	PAL Summon. 4092 replaces three props with the sisters in sequence.	high	command		directory
+586	09630	09630	09630_enemy_shiva_summon	descriptive	PAL Summon. 408D draws the 20-part crystal also used in 09206. PAL enemy command 408D (monster file 8849) selects effect 586. MsGetSummonMagicEffect uses a separate player summon.	high	command	09630_shiva_summon	directory
+587	09631	09631	09631_enemy_bahamut_summon	descriptive	PAL Summon. 408F uses four wing trails and the Bahamut descent. PAL enemy command 408F (monster file 8850) selects effect 587. MsGetSummonMagicEffect uses a separate player summon.	high	command	09631_bahamut_summon	directory
+588	09632	09632	09632_enemy_yojimbo_summon	descriptive	PAL Summon. 4090 reveals the caster alongside prop 0x3016 at the gate. PAL enemy command 4090 (monster file 8852) selects effect 588. MsGetSummonMagicEffect uses a separate player summon.	high	command	09632_yojimbo_summon	directory
+589	09633	09633	09633_enemy_magus_sisters_summon	descriptive	PAL Summon. 4092 replaces three props with the sisters in sequence. PAL enemy command 4092 (monster file 8861) selects effect 589. MsGetSummonMagicEffect uses a separate player summon.	high	command	09633_magus_sisters_summon	directory
 590	09634	09634	09634_negation	descriptive	PAL Negation.	high	command		directory
 591	09635	09635	09635_hellbiter	descriptive	PAL Hellbiter.	high	command		directory
 592	09636	09636	09636_magic_absorption	descriptive	PAL Magic absorbed.	high	command		virtual
@@ -493,33 +493,33 @@ effect	container	old_folder	new_folder	basis	evidence	confidence	source	previous
 612	09656	09656	09656_hellfire_underwater	descriptive	PAL Hellfire (underwater).	high	command		directory
 613	09657	09657	09657_thors_hammer_underwater	descriptive	PAL Thor's Hammer (underwater).	high	command		directory
 615	09659	09659	09659_energy_blast_variant_short	family	PAL payload identical to 09648. Forced runs damage the target and finish with 09648 timing. Story use unknown.	medium	alias		virtual
-616	09660	09660	09660	descriptive	Unverified visual note. No confirmed use.	low	unverified		directory
-617	09661	09661	09661	descriptive	Unverified visual note. No confirmed use.	low	unverified		directory
-618	09662	09662	09662	descriptive	No named command or confirmed use.	low	unknown		directory
+616	09660	09660	09660_dark_column	descriptive	Both runs with flag 1 show a vertical dark red-black column by +78. s1_trans runs at a fixed point. No particular dome verified.	high	runtime		directory
+617	09661	09661	09661_death_particles	descriptive	Both runs request slot 5, then start s1_dead at +0x8f4 and update at +0x9d8. The lookup checks for Lulu but does not identify a victim.	medium	runtime		directory
+618	09662	09662	09662	descriptive	Particle starts twice, but no recognizable flame or command observed in the event harness.	low	unknown		directory
 619	09663	09663	09663_snow_flurry_underwater	descriptive	PAL Snow Flurry (underwater), Black Ice (underwater).	high	command		directory
-620	09664	09664	09664	descriptive	No named command or confirmed use.	low	unknown		directory
-621	09665	09665	09665	descriptive	Unverified visual note. No confirmed use.	low	unverified		directory
-622	09666	09666	09666_death	descriptive	PAL Death.	high	command		virtual
-623	09667	09667	09667_death	descriptive	PAL Death.	high	command		virtual
-624	09668	09668	09668_death	descriptive	PAL Death.	high	command		virtual
-625	09669	09669	09669_death	descriptive	PAL Death.	high	command		virtual
-626	09670	09670	09670_death	descriptive	PAL Death.	high	command		virtual
-627	09671	09671	09671_death	descriptive	PAL Death.	high	command		virtual
-628	09672	09672	09672_death	descriptive	PAL Death.	high	command		virtual
-629	09673	09673	09673_death	descriptive	PAL Death.	high	command		virtual
-630	09674	09674	09674_yu_yevon_possession	descriptive	PAL Possessed by Yu Yevon!	high	command		virtual
-631	09675	09675	09675_yu_yevon_possession	descriptive	PAL Possessed by Yu Yevon!	high	command		virtual
-632	09676	09676	09676_yu_yevon_possession	descriptive	PAL Possessed by Yu Yevon!	high	command		virtual
-633	09677	09677	09677_yu_yevon_possession	descriptive	PAL Possessed by Yu Yevon!	high	command		virtual
-634	09678	09678	09678_yu_yevon_possession	descriptive	PAL Possessed by Yu Yevon!	high	command		virtual
-635	09679	09679	09679_yu_yevon_possession	descriptive	PAL Possessed by Yu Yevon!	high	command		virtual
-636	09680	09680	09680_yu_yevon_possession	descriptive	PAL Possessed by Yu Yevon!	high	command		virtual
-637	09681	09681	09681_yu_yevon_possession	descriptive	PAL Possessed by Yu Yevon!	high	command		virtual
+620	09664	09664	09664	descriptive	The multi-hit scene starts a part twice. No positive identification of the spell.	low	unknown		directory
+621	09665	09665	09665	descriptive	The scene shares a strike helper with Watera Fury, but the forced actor setup does not verify a spell or tier.	low	unverified		directory
+622	09666	09666	09666_possessed_valefor_death	descriptive	PAL Death. PAL monster 8846 (Valefor, Sonic Wings) lists 60CA (Death) in commands[0].	high	command	09666_death	virtual
+623	09667	09667	09667_possessed_ifrit_death	descriptive	PAL Death. PAL monster 8847 (Ifrit, Hellfire) lists 60CB (Death) in commands[0].	high	command	09667_death	virtual
+624	09668	09668	09668_possessed_shiva_death	descriptive	PAL Death. PAL monster 8849 (Shiva, Diamond Dust) lists 60CC (Death) in commands[0].	high	command	09668_death	virtual
+625	09669	09669	09669_possessed_ixion_death	descriptive	PAL Death. PAL monster 8848 (Ixion, Thor's Hammer) lists 60CD (Death) in commands[0].	high	command	09669_death	virtual
+626	09670	09670	09670_possessed_bahamut_death	descriptive	PAL Death. PAL monster 8850 (Bahamut, Mega Flare) lists 60CE (Death) in commands[0].	high	command	09670_death	virtual
+627	09671	09671	09671_possessed_yojimbo_death	descriptive	PAL Death. PAL monster 8852 (Yojimbo, Kozuka) lists 60CF (Death) in commands[0].	high	command	09671_death	virtual
+628	09672	09672	09672_possessed_anima_death	descriptive	PAL Death. PAL monster 8851 (Anima, Oblivion) lists 60D0 (Death) in commands[0].	high	command	09672_death	virtual
+629	09673	09673	09673_possessed_magus_sisters_death	descriptive	PAL Death. PAL monster 8861–8863 (Cindy, Sandy and Mindy) lists 60EF (Death) in commands[0].	high	command	09673_death	virtual
+630	09674	09674	09674_valefor_yu_yevon_possession	descriptive	PAL Possessed by Yu Yevon! PAL monster 8846 (Valefor, Sonic Wings) lists 60E7 (Possessed by Yu Yevon!) in commands[1]. Script 8846 calls btlSetDirectCommand at 0x42D.	high	command	09674_yu_yevon_possession	virtual
+631	09675	09675	09675_ifrit_yu_yevon_possession	descriptive	PAL Possessed by Yu Yevon! PAL monster 8847 (Ifrit, Hellfire) lists 60E8 (Possessed by Yu Yevon!) in commands[1]. Script 8847 calls btlSetDirectCommand at 0x418.	high	command	09675_yu_yevon_possession	virtual
+632	09676	09676	09676_shiva_yu_yevon_possession	descriptive	PAL Possessed by Yu Yevon! PAL monster 8849 (Shiva, Diamond Dust) lists 60EA (Possessed by Yu Yevon!) in commands[1]. Script 8849 calls btlSetDirectCommand at 0x402.	high	command	09676_yu_yevon_possession	virtual
+633	09677	09677	09677_ixion_yu_yevon_possession	descriptive	PAL Possessed by Yu Yevon! PAL monster 8848 (Ixion, Thor's Hammer) lists 60E9 (Possessed by Yu Yevon!) in commands[1]. Script 8848 calls btlSetDirectCommand at 0x450.	high	command	09677_yu_yevon_possession	virtual
+634	09678	09678	09678_bahamut_yu_yevon_possession	descriptive	PAL Possessed by Yu Yevon! PAL monster 8850 (Bahamut, Mega Flare) lists 60EB (Possessed by Yu Yevon!) in commands[1]. Script 8850 calls btlSetDirectCommand at 0x41E.	high	command	09678_yu_yevon_possession	virtual
+635	09679	09679	09679_yojimbo_yu_yevon_possession	descriptive	PAL Possessed by Yu Yevon! PAL monster 8852 (Yojimbo, Kozuka) lists 60EC (Possessed by Yu Yevon!) in commands[1]. Script 8852 calls btlSetDirectCommand at 0x413.	high	command	09679_yu_yevon_possession	virtual
+636	09680	09680	09680_anima_yu_yevon_possession	descriptive	PAL Possessed by Yu Yevon! PAL monster 8851 (Anima, Oblivion) lists 60ED (Possessed by Yu Yevon!) in commands[1]. Script 8851 calls btlSetDirectCommand at 0x4BF.	high	command	09680_yu_yevon_possession	virtual
+637	09681	09681	09681_magus_sisters_yu_yevon_possession	descriptive	PAL Possessed by Yu Yevon! PAL monster 8861–8863 (Cindy, Sandy and Mindy) lists 60EE (Possessed by Yu Yevon!) in commands[1]. Script 8861 calls btlSetDirectCommand at 0x4C9.	high	command	09681_yu_yevon_possession	virtual
 638	09682	09682	09682_zanarkand_shatter	descriptive	Observed event 389, map 18, actor 1. Zanarkand shatter.	high	event		directory
-640	09684	09684	09684	descriptive	No named command or confirmed use.	low	unknown		virtual
-641	09685	09685	09685	descriptive	Unverified visual note. No confirmed use.	low	unverified		directory
+640	09684	09684	09684	descriptive	Repeated Opus particle updates at +0x1554 give no confirmed subject.	low	unknown		virtual
+641	09685	09685	09685_ball_trail_windows	descriptive	Both runs with flags 0 through 9 set show multiple hazy blue windows at +18. The code controls nine windows and a ball trail. No specific game verified.	medium	runtime		directory
 644	09688	09688	09688_wakka_reels_underwater	descriptive	PAL Element Reels (underwater), Attack Reels (underwater), Status Reels (underwater), Aurochs Reels (underwater).	high	command		directory
-645	09689	09689	09689_cluster_death	descriptive	PAL Death. The death scene spawns clusters and sprite bursts.	high	command		directory
+645	09689	09689	09689_seymour_omnis_death	descriptive	PAL Death. The death scene spawns clusters and sprite bursts. PAL monster 8814 (Seymour Omnis) calls btlSetAbsCommand at 0x1979 with 60F2 (Death), effect 645.	high	command	09689_cluster_death	directory
 649	09693	09693	09693_power_wave	descriptive	PAL Power Wave.	high	command		directory
 650	09694	09694	09694_sleeping_powder	descriptive	PAL Sleeping Powder, Dream Powder.	high	command		virtual
 651	09695	09695	09695_sleeping_powder_underwater	descriptive	PAL Sleeping Powder (underwater), Dream Powder (underwater).	high	command		virtual
@@ -529,19 +529,19 @@ effect	container	old_folder	new_folder	basis	evidence	confidence	source	previous
 655	09699	09699	09699_smoke_bomb_underwater	descriptive	PAL Smoke Bomb (underwater).	high	command		virtual
 656	09700	09700	09700_petrify_grenade	descriptive	PAL Petrify Grenade.	high	command		virtual
 657	09701	09701	09701_petrify_grenade_underwater	descriptive	PAL Petrify Grenade (underwater).	high	command		virtual
-658	09702	09702	09702	descriptive	Unverified visual note. No confirmed use.	low	unverified		directory
+658	09702	09702	09702_rising_lights	descriptive	Both runs show white points of light near +68 with flag 0. The s1_genko part starts at +0x864. No named death established.	medium	runtime		directory
 659	09703	09703	09703_thrashing	descriptive	PAL Thrashing.	high	command		virtual
 660	09704	09704	09704_shell_exit	descriptive	PAL Exits shell.	high	command		virtual
-661	09705	09705	09705	descriptive	Unverified visual note. No confirmed use.	low	unverified		directory
-662	09706	09706	09706	descriptive	Flags 0 and 1 install and remove a draw hook in a forced run. Screen identity unverified.	low	unverified		directory
-664	09708	09708	09708	descriptive	Unverified visual note. No confirmed use.	low	unverified		directory
-665	09709	09709	09709	descriptive	Unverified visual note. No confirmed use.	low	unverified		directory
-666	09710	09710	09710	descriptive	Unverified visual note. No confirmed use.	low	unverified		directory
+661	09705	09705	09705	descriptive	Flag 28 polled, but no confirmed weapon or location and no distinctive visible result.	low	unverified		directory
+662	09706	09706	09706_title_logo_international	descriptive	Both PAL probes with flag 0 show FINAL FANTASY X INTERNATIONAL at +525. The title VRAM hook replaces textures after frame 302.	high	runtime		directory
+664	09708	09708	09708_tidus_yuna_dive	descriptive	Two runs request slots 0 and 1 and start the first ripple. PC_Tidus, PC_Yuna, s1_leg and s1_dive identify the dive timeline.	medium	runtime		directory
+665	09709	09709	09709_tidus_yuna_swim	descriptive	Both probes request slots 0 and 1. PC_Tidus, PC_Yuna, s1_swim and s1_splash_head identify this swimming sequence.	medium	runtime		directory
+666	09710	09710	09710_tidus_yuna_float	descriptive	Both probes request slots 0 and 1 and start two parts. PC_Tidus, PC_Yuna and s2_floatmove distinguish the floating sequence.	medium	runtime		directory
 667	09711	09711	09711_delta_attack_variant	family	Same formation update and observed state sequence as 09559, including the opening climb.	high	runtime		directory
 668	09712	09712	09712_delta_attack_variant_short	family	Same formation update and observed state sequence as 09655, jumping to the burst.	high	runtime		directory
-669	09713	09713	09713	descriptive	Unverified visual note. No confirmed use.	low	unverified		directory
+669	09713	09713	09713_spirit_flash	descriptive	Both runs with flag 0 held show a red-rimmed orb and bright radial flash near +245. The log names s1_spirit, s1_path and s1_flash. No creature confirmed.	medium	runtime		directory
 670	09714	09714	09714_game_over	descriptive	Two deliberate opening losses, actor 0, waits for input before return to title.	high	event		virtual
-671	09715	09715	09715	descriptive	End hook and a 604-tick forced run. No verified screen identity.	low	unverified		directory
+671	09715	09715	09715_game_over_white	descriptive	Both forced PAL runs show GAME OVER on white at +352 to +526, while control effect 670 darkens the scene.	high	runtime		directory
 672	09716	09716	09716_ammes_death	descriptive	Observed event 389, map 18, actor 20. After the opening boss reaches zero HP.	medium	event		directory
 673	09717	09717	09717_zanarkand_tanker	descriptive	Observed event 367, map 19, actor 20. Zanarkand tanker.	high	event		directory
 674	09718	09718	09718_heat_blaster	descriptive	PAL Heat Blaster, Brimstone.	high	command		directory
@@ -560,14 +560,14 @@ effect	container	old_folder	new_folder	basis	evidence	confidence	source	previous
 688	09732	09732	09732_zanarkand_overpass_debris	descriptive	Observed event 389, map 18, actor 1. Zanarkand overpass debris.	high	event		directory
 689	09733	09733	09733_zanarkand_overpass_flash	descriptive	Observed event 389, map 18, actor 70. Zanarkand overpass flash.	high	event		directory
 690	09734	09734	09734_candle_of_life	descriptive	PAL Candle of Life.	high	command		directory
-691	09735	09735	09735_wakka_reels_lang_2	descriptive	PAL Element Reels (language 2), Attack Reels (language 2), Status Reels (language 2), Aurochs Reels (language 2), Fire Shot (language 2), Ice Shot (language 2), and 7 more.	high	command		virtual
-692	09736	09736	09736_wakka_reels_underwater_lang_2	descriptive	PAL Element Reels (underwater, language 2), Attack Reels (underwater, language 2), Status Reels (underwater, language 2), Aurochs Reels (underwater, language 2), Fire Shot (underwater, language 2), Ice Shot (underwater, language 2), and 7 more.	high	command		virtual
-693	09737	09737	09737_wakka_reels_lang_5	descriptive	PAL Element Reels (language 5), Attack Reels (language 5), Status Reels (language 5), Aurochs Reels (language 5), Fire Shot (language 5), Ice Shot (language 5), and 7 more.	high	command		virtual
-694	09738	09738	09738_wakka_reels_underwater_lang_5	descriptive	PAL Element Reels (underwater, language 5), Attack Reels (underwater, language 5), Status Reels (underwater, language 5), Aurochs Reels (underwater, language 5), Fire Shot (underwater, language 5), Ice Shot (underwater, language 5), and 7 more.	high	command		virtual
-695	09739	09739	09739_wakka_reels_lang_4	descriptive	PAL Element Reels (language 4), Attack Reels (language 4), Status Reels (language 4), Aurochs Reels (language 4), Fire Shot (language 4), Ice Shot (language 4), and 7 more.	high	command		virtual
-696	09740	09740	09740_wakka_reels_underwater_lang_4	descriptive	PAL Element Reels (underwater, language 4), Attack Reels (underwater, language 4), Status Reels (underwater, language 4), Aurochs Reels (underwater, language 4), Fire Shot (underwater, language 4), Ice Shot (underwater, language 4), and 7 more.	high	command		virtual
-697	09741	09741	09741_wakka_reels_lang_0_3	descriptive	PAL Element Reels (languages 0 and 3), Attack Reels (languages 0 and 3), Status Reels (languages 0 and 3), Aurochs Reels (languages 0 and 3), Fire Shot (languages 0 and 3), Ice Shot (languages 0 and 3), and 7 more.	high	command		virtual
-698	09742	09742	09742_wakka_reels_underwater_lang_0_3	descriptive	PAL Element Reels (underwater, languages 0 and 3), Attack Reels (underwater, languages 0 and 3), Status Reels (underwater, languages 0 and 3), Aurochs Reels (underwater, languages 0 and 3), Fire Shot (underwater, languages 0 and 3), Ice Shot (underwater, languages 0 and 3), and 7 more.	high	command		virtual
+691	09735	09735	09735_wakka_reels_de	descriptive	PAL Element Reels (language 2), Attack Reels (language 2), Status Reels (language 2), Aurochs Reels (language 2), Fire Shot (language 2), Ice Shot (language 2), and 7 more. PAL MsSetCountryName maps 2 to de. MsGetMagicEffNum selects 0x2B3 on land.	high	command	09735_wakka_reels_lang_2	virtual
+692	09736	09736	09736_wakka_reels_underwater_de	descriptive	PAL Element Reels (underwater, language 2), Attack Reels (underwater, language 2), Status Reels (underwater, language 2), Aurochs Reels (underwater, language 2), Fire Shot (underwater, language 2), Ice Shot (underwater, language 2), and 7 more. PAL MsSetCountryName maps 2 to de. MsGetMagicEffNum selects 0x2B4 underwater.	high	command	09736_wakka_reels_underwater_lang_2	virtual
+693	09737	09737	09737_wakka_reels_es	descriptive	PAL Element Reels (language 5), Attack Reels (language 5), Status Reels (language 5), Aurochs Reels (language 5), Fire Shot (language 5), Ice Shot (language 5), and 7 more. PAL MsSetCountryName maps 5 to es. MsGetMagicEffNum selects 0x2B5 on land.	high	command	09737_wakka_reels_lang_5	virtual
+694	09738	09738	09738_wakka_reels_underwater_es	descriptive	PAL Element Reels (underwater, language 5), Attack Reels (underwater, language 5), Status Reels (underwater, language 5), Aurochs Reels (underwater, language 5), Fire Shot (underwater, language 5), Ice Shot (underwater, language 5), and 7 more. PAL MsSetCountryName maps 5 to es. MsGetMagicEffNum selects 0x2B6 underwater.	high	command	09738_wakka_reels_underwater_lang_5	virtual
+695	09739	09739	09739_wakka_reels_it	descriptive	PAL Element Reels (language 4), Attack Reels (language 4), Status Reels (language 4), Aurochs Reels (language 4), Fire Shot (language 4), Ice Shot (language 4), and 7 more. PAL MsSetCountryName maps 4 to it. MsGetMagicEffNum selects 0x2B7 on land.	high	command	09739_wakka_reels_lang_4	virtual
+696	09740	09740	09740_wakka_reels_underwater_it	descriptive	PAL Element Reels (underwater, language 4), Attack Reels (underwater, language 4), Status Reels (underwater, language 4), Aurochs Reels (underwater, language 4), Fire Shot (underwater, language 4), Ice Shot (underwater, language 4), and 7 more. PAL MsSetCountryName maps 4 to it. MsGetMagicEffNum selects 0x2B8 underwater.	high	command	09740_wakka_reels_underwater_lang_4	virtual
+697	09741	09741	09741_wakka_reels_jp_fr	descriptive	PAL Element Reels (languages 0 and 3), Attack Reels (languages 0 and 3), Status Reels (languages 0 and 3), Aurochs Reels (languages 0 and 3), Fire Shot (languages 0 and 3), Ice Shot (languages 0 and 3), and 7 more. PAL MsSetCountryName maps 0 and 3 to jp and fr. MsGetMagicEffNum selects 0x2B9 on land.	high	command	09741_wakka_reels_lang_0_3	virtual
+698	09742	09742	09742_wakka_reels_underwater_jp_fr	descriptive	PAL Element Reels (underwater, languages 0 and 3), Attack Reels (underwater, languages 0 and 3), Status Reels (underwater, languages 0 and 3), Aurochs Reels (underwater, languages 0 and 3), Fire Shot (underwater, languages 0 and 3), Ice Shot (underwater, languages 0 and 3), and 7 more. PAL MsSetCountryName maps 0 and 3 to jp and fr. MsGetMagicEffNum selects 0x2BA underwater.	high	command	09742_wakka_reels_underwater_lang_0_3	virtual
 699	09743	09743	09743_full_break	descriptive	PAL Full Break.	high	command		virtual
 700	09744	09744	09744_extract_power	descriptive	PAL Extract Power.	high	command		directory
 701	09745	09745	09745_extract_mana	descriptive	PAL Extract Mana.	high	command		directory
@@ -579,9 +579,9 @@ effect	container	old_folder	new_folder	basis	evidence	confidence	source	previous
 707	09751	09751	09751_separation	descriptive	PAL Separation.	high	command		directory
 708	09752	09752	09752_penance_death	descriptive	PAL Death. Command 4124 runs penance_death_update for the caster and its two neighbors.	high	command		directory
 709	09753	09753	09753_appearance	descriptive	PAL Appearance.	high	command		virtual
-710	09754	09754	09754	descriptive	No named command or confirmed use.	low	unknown		directory
-711	09755	09755	09755	descriptive	No named command or confirmed use.	low	unknown		directory
-712	09756	09756	09756_game_over_lang_5	descriptive	Battle setup chooses 0x2C8 for language 5. Two forced selections reached actor 0 and waited for input.	high	event		virtual
-713	09757	09757	09757	descriptive	End hook and a 604-tick forced run. No verified screen identity.	low	unknown		virtual
+710	09754	09754	09754	descriptive	Opus setup observed, but no distinctive subject verified.	low	unknown		directory
+711	09755	09755	09755_title_logo	descriptive	Two unmodified PAL boots show FINAL FANTASY X over Tidus at sunset. All eight header words and the call at +0xc60 match effect 711, active frames 3885 through 4430.	high	runtime		directory
+712	09756	09756	09756_game_over_es	descriptive	Battle setup chooses 0x2C8 for language 5. Two forced selections reached actor 0 and waited for input. PAL MsSetCountryName maps 5 to es. MsBattleExe selects 0x2C8 for that value.	high	event	09756_game_over_lang_5	virtual
+713	09757	09757	09757_game_over_white_es	descriptive	Both PAL runs show FIN on white near +352. Control 712 shows the same lettering on a darkened scene. MsSetCountryName maps language 5 to Spain.	high	runtime		virtual
 60	08860	jp_060	jp_060	descriptive	JP only. Separate sources.json, no confirmed subject.	low	regional		directory
 777	09577	jp_777	jp_777_debug_copy	family	JP only. Extra copy of effect zero in release_layouts.	high	regional		virtual

@@ -1,6 +1,6 @@
 [
   {
-    "src": "effect_runtime.c",
+    "src": "opus_runtime.c",
     "containers": [
       9750
     ],
@@ -65,7 +65,7 @@
     }
   },
   {
-    "src": "bank_init.c",
+    "src": "opus_bank_boot.c",
     "containers": [
       9750
     ],

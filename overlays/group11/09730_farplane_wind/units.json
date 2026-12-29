@@ -1,6 +1,6 @@
 [
   {
-    "src": "transforms.c",
+    "src": "vector_math.c",
     "containers": [
       9730
     ],
@@ -147,7 +147,7 @@
     ]
   },
   {
-    "src": "character.c",
+    "src": "character_update.c",
     "containers": [
       9730
     ],
@@ -177,7 +177,7 @@
     ]
   },
   {
-    "src": "light.c",
+    "src": "point_light.c",
     "containers": [
       9730
     ],
@@ -200,7 +200,7 @@
     ]
   },
   {
-    "src": "update.c",
+    "src": "scene_update.c",
     "containers": [
       9730
     ],
@@ -363,7 +363,7 @@
     ]
   },
   {
-    "src": "targets.c",
+    "src": "targets_update.c",
     "containers": [
       9730
     ],
@@ -387,7 +387,7 @@
     ]
   },
   {
-    "src": "scene_init.c",
+    "src": "effect_init.c",
     "containers": [
       9730
     ],

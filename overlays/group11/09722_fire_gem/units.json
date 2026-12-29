@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/fire_gem_scene.c",
+    "src": "fire_gem_scene.c",
     "containers": [
       9722,
       9723

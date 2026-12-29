@@ -1,7 +1,7 @@
 #ifndef OVL_9664_TYPES_H
 #define OVL_9664_TYPES_H
 
-#include "shared/effect_messages.h"
+#include "group11/09615_mighty_guard/effect_messages.h"
 
 typedef struct {
     u8 pad0[32];

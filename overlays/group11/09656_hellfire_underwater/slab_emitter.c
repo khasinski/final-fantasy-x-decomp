@@ -9,5 +9,5 @@ void hellfire_draw_slab_particles(void);
 
 void hellfire_slab_emitter_task(P8Task *task)
 {
-#include "shared/hellfire_slab_emitter_task.inc.c"
+#include "group11/09607_hellfire/hellfire_slab_emitter_task.inc.c"
 }

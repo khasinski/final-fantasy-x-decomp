@@ -671,7 +671,7 @@
     }
   },
   {
-    "src": "scene_start.c",
+    "src": "scene_init.c",
     "containers": [
       9654
     ],
@@ -792,7 +792,7 @@
     ]
   },
   {
-    "src": "model_lighting.c",
+    "src": "mesh_lighting.c",
     "containers": [
       9654
     ],

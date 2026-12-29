@@ -32,7 +32,7 @@
     ]
   },
   {
-    "src": "init.c",
+    "src": "effect_init.c",
     "containers": [
       9644
     ],
@@ -56,7 +56,7 @@
     }
   },
   {
-    "src": "teardown.c",
+    "src": "screen_restore.c",
     "containers": [
       9644
     ],
@@ -87,7 +87,7 @@
     }
   },
   {
-    "src": "update_tasks.c",
+    "src": "tasks_update.c",
     "containers": [
       9644
     ],
@@ -124,7 +124,7 @@
     }
   },
   {
-    "src": "script.c",
+    "src": "script_task.c",
     "containers": [
       9644
     ],
@@ -181,7 +181,7 @@
     }
   },
   {
-    "src": "cleanup.c",
+    "src": "scene_cleanup.c",
     "containers": [
       9644
     ],
@@ -306,7 +306,7 @@
     }
   },
   {
-    "src": "scene_start.c",
+    "src": "scene_init.c",
     "containers": [
       9644
     ],
@@ -342,7 +342,7 @@
     }
   },
   {
-    "src": "state_init.c",
+    "src": "actor_pose_init.c",
     "containers": [
       9644
     ],

@@ -113,7 +113,7 @@
     ]
   },
   {
-    "src": "init.c",
+    "src": "effect_init.c",
     "containers": [
       9607
     ],
@@ -164,7 +164,7 @@
     }
   },
   {
-    "src": "draw_setup.c",
+    "src": "particle_draw_init.c",
     "containers": [
       9607
     ],
@@ -180,7 +180,7 @@
     }
   },
   {
-    "src": "scene_start.c",
+    "src": "scene_init.c",
     "containers": [
       9607
     ],
@@ -339,7 +339,7 @@
     }
   },
   {
-    "src": "model_visibility.c",
+    "src": "source_model_visibility.c",
     "containers": [
       9607
     ],
@@ -394,7 +394,7 @@
     }
   },
   {
-    "src": "script.c",
+    "src": "script_task.c",
     "containers": [
       9607
     ],
@@ -521,7 +521,7 @@
     }
   },
   {
-    "src": "../../shared/mesh_centroids.c",
+    "src": "mesh_centroids.c",
     "containers": [
       9607,
       9656
@@ -569,7 +569,7 @@
     }
   },
   {
-    "src": "../../shared/slab_particles.c",
+    "src": "slab_particles.c",
     "containers": [
       9607,
       9656
@@ -672,7 +672,7 @@
     }
   },
   {
-    "src": "../../shared/hellfire_debris_motion.c",
+    "src": "hellfire_debris_motion.c",
     "containers": [
       9607,
       9656
@@ -707,7 +707,7 @@
     ]
   },
   {
-    "src": "model_particles.c",
+    "src": "slab_particle_emission.c",
     "containers": [
       9607
     ],

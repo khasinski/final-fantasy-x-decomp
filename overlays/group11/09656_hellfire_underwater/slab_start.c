@@ -14,7 +14,7 @@ extern void hellfire_slab_pieces_emit_task(P8Task *);
 #define SHARED_S4 hellfire_slab_emitter_task
 #define SHARED_S5 effect_task_enqueue
 #define SHARED_S6 hellfire_slab_pieces_emit_task
-#include "shared/hellfire_slab_emitter_start.inc.c"
+#include "group11/09607_hellfire/hellfire_slab_emitter_start.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
 #undef SHARED_S2

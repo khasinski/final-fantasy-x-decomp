@@ -224,7 +224,7 @@
     }
   },
   {
-    "src": "update.c",
+    "src": "scene_update.c",
     "containers": [
       9647
     ],
@@ -308,7 +308,7 @@
     }
   },
   {
-    "src": "scene_start.c",
+    "src": "scene_init.c",
     "containers": [
       9647
     ],
@@ -472,7 +472,7 @@
     ]
   },
   {
-    "src": "scene.c",
+    "src": "scene_task.c",
     "containers": [
       9647
     ],
@@ -569,7 +569,7 @@
     ]
   },
   {
-    "src": "init.c",
+    "src": "effect_init.c",
     "containers": [
       9647
     ],

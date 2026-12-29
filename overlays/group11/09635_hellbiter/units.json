@@ -33,7 +33,7 @@
     }
   },
   {
-    "src": "restore.c",
+    "src": "fade_restore.c",
     "containers": [
       9635
     ],

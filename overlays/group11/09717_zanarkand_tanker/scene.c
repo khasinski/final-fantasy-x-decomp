@@ -13,7 +13,7 @@
 #include "vu0.h"
 
 #include "shared/battle/resident_api.h"
-#include "scene_state.h"
+#include "scene_resources.h"
 
 typedef struct {
     P8PObj objects[46];         /* started from g_particle_params, same index */

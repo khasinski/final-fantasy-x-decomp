@@ -122,13 +122,13 @@ class OverlayLink(unittest.TestCase):
 
     def test_early_battle_and_title_libraries(self):
         for key in ("usa", "oct26", "sep28", "opm", "eudemo", "eubeta"):
-            self.assertEqual(version(key, 565, "shared__reel_spin"), "reels")
+            self.assertEqual(version(key, 565, "09609_wakka_reels__reel_spin"), "reels")
             self.assertEqual(version(key, 390, "09434_spiral_cut__afterimage"), "early")
-            self.assertEqual(version(key, 662, "09706__vram_swap"), "earlytitle")
-            self.assertEqual(version(key, 662, "09706__logo_start"), "title")
+            self.assertEqual(version(key, 662, "09706_title_logo_international__vram_swap"), "earlytitle")
+            self.assertEqual(version(key, 662, "09706_title_logo_international__logo_start"), "title")
             self.assertEqual(version(key, 429, "shared__task__timed__timed_ready"), "")
         for key in ("pal", "intl", "jp-intl"):
-            self.assertEqual(version(key, 565, "shared__reel_spin"), "")
+            self.assertEqual(version(key, 565, "09609_wakka_reels__reel_spin"), "")
         self.assertEqual(version("jp", 9, "shared__character__cloth_reset"), "cloth")
         self.assertEqual(version("jp", 162, "shared__character__cloth_reset"), "")
         self.assertEqual(version("jp", 3, "shared__ego__math__matrix_multiply_o0"), "jpeffect")

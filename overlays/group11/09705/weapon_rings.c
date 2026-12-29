@@ -3,7 +3,7 @@
 #include "shared/task/timed/timed_effect.h"
 
 #include "shared/battle/resident_api.h"
-#include "scene_state.h"
+#include "weapon_display.h"
 typedef struct SlotPair {
     int a;
     int b;

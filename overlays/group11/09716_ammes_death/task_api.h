@@ -1,7 +1,7 @@
 #ifndef OVL_09716_EXTERNS_H
 #define OVL_09716_EXTERNS_H
 
-#include "scene_work.h"
+#include "shell_fade.h"
 
 /* Shared extern declarations for overlay container 09716. */
 extern int g_effect_id;
