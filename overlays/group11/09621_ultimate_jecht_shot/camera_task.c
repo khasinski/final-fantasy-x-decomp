@@ -28,11 +28,11 @@ again:
         w->bodyRotation.v.x = 0;
         w->bodyRotation.v.y = 0x10000;
         w->bodyRotation.v.z = 0;
-        ego_std_mat_init(&w->bodyFrame, &g_precam_scene_root, &g_root_mat, &w->body, &w->bodyRotation, &D_01B00910);
+        ego_std_mat_init(&w->bodyFrame, &g_precam_scene_root, &g_root_mat, &w->body, &w->bodyRotation, &g_ego_unit_scale);
         ego_vec_init(&w->focus, &g_precam_scene_root);
         w->focus.v.w = 1.0f;
         ego_ivec_init(&w->rotation, &g_precam_scene_root);
-        ego_std_mat_init(&w->frame, &g_precam_scene_root, &w->bodyFrame, &w->focus, &w->rotation, &D_01B00910);
+        ego_std_mat_init(&w->frame, &g_precam_scene_root, &w->bodyFrame, &w->focus, &w->rotation, &g_ego_unit_scale);
         w->frame.order = 4;
         ego_rt_pos2_init(&w->eye, &g_precam_scene_root, &w->bodyFrame);
         ego_rt_pos2_init(&w->target, &g_precam_scene_root, &w->frame);
@@ -173,7 +173,7 @@ again:
         w->flareScale.v.y = 1.0f;
         w->flareScale.v.z = 1.0f;
         w->flareScale.v.w = 0.28f;
-        ego_std_mat_init(&w->flareFrame, &g_precam_scene_root, &g_root_mat, &w->flarePosition, &D_01B00940, &w->flareScale);
+        ego_std_mat_init(&w->flareFrame, &g_precam_scene_root, &g_root_mat, &w->flarePosition, &g_root_rot, &w->flareScale);
         ego_part_init(&w->flare, &g_effect_root, &w->flareFrame, g_particle_cfg, &g_particle_heap_mgr, 3);
         w->timer = 50;
         w->state++;
@@ -314,9 +314,9 @@ again:
                 c.sum.z = 0.0f;
                 p->sum.w = 1.0f;
                 count = 0;
-                for (; index < D_01B007C0; index++) {
-                    if (MsEffectGetTargetFlag(D_01B007C8[index])) {
-                        chr_get_btl_pos(D_01B007C8[index], &c.position);
+                for (; index < g_target_count; index++) {
+                    if (MsEffectGetTargetFlag(g_target_ids[index])) {
+                        chr_get_btl_pos(g_target_ids[index], &c.position);
                         OVL_VEC3_SUB(&c.position, &c.position, &c.base);
                         sum = &c.sum;
                         OVL_VEC3_ADD(sum, sum, &c.position);

@@ -14,7 +14,7 @@ extern EgoNode g_precam_scene_root;
 extern EgoNode g_node_0d30;
 extern EgoNode g_precam_effect_root;
 extern struct HeapMgr g_particle_heap_mgr;
-extern P8PppCfg *g_sym_c15c;
+extern P8PppCfg *g_particle_cfg;
 extern u8 g_buf_start[];
 extern u8 g_packet_buf[];
 
@@ -41,9 +41,9 @@ int ego_effect_init_1m_no_mask4(int id)
     ego_ctrl_init(&g_precam_effect_root, 0);
 
     op_oef2_set2(g_effect_oef2);
-    g_sym_c15c = P8ParticleConfig(g_effect_oef2, 0);
-    _pppInitData(g_sym_c15c, g_particle_prop_ops);
-    pppInitEnv(&g_particle_heap_mgr, g_sym_c15c, g_buf_start, 0x100000);
+    g_particle_cfg = P8ParticleConfig(g_effect_oef2, 0);
+    _pppInitData(g_particle_cfg, g_particle_prop_ops);
+    pppInitEnv(&g_particle_heap_mgr, g_particle_cfg, g_buf_start, 0x100000);
     op_oef2_tex_clut_cue_multi(g_effect_oef2, 0, 1000, 2);
     op_oef2_sound_cue_multi(g_effect_oef2, 0, 1000, 2);
     ego_effect_start_task_reset_frame(&g_scene_task);

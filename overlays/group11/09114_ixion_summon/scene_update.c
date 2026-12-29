@@ -25,10 +25,10 @@ void ixion_summon_update(void *arg0, void *arg1)
     g_PppCurrentHeapMgr = D_01B1EB50;
     ego_sync_camera_and_pause();
 
-    ego_std_mat_visit(&g_root_mat, D_01B00964);
+    ego_std_mat_visit(&g_root_mat, g_tick_0964);
     ego_task_tag_run_tasks(&g_task_tag);
-    ego_ctrl_visit(&g_scene_root, D_01B00964);
-    ego_ctrl_visit(&g_effect_root, D_01B00964);
+    ego_ctrl_visit(&g_scene_root, g_tick_0964);
+    ego_ctrl_visit(&g_effect_root, g_tick_0964);
 
     empty = g_task_tag.flags & 1;
     if (empty & g_precam_task_tag_flags) {

@@ -29,14 +29,14 @@ again:
         w->rotation.v.x = w->sourceRotation.v.x;
         w->rotation.v.y = w->sourceRotation.v.y + 0x4000;
         w->rotation.v.z = w->sourceRotation.v.z;
-        ego_std_mat_init(&w->transforms[0], &g_scene_root, &g_root_mat, &w->center.node, &w->rotation, &D_01B00910);
+        ego_std_mat_init(&w->transforms[0], &g_scene_root, &g_root_mat, &w->center.node, &w->rotation, &g_ego_unit_scale);
         w->transforms[0].order = w->tracking.base.order;
         ego_vec_init(&w->initialScale, &g_scene_root);
         w->initialScale.v.x = 1.0f;
         w->initialScale.v.y = 1.0f;
         w->initialScale.v.z = 1.0f;
         w->initialScale.v.w = 0.1f;
-        ego_std_mat_init(&w->transforms[3], &g_scene_root, &g_root_mat, &w->center.node, &D_01B00940, &w->initialScale);
+        ego_std_mat_init(&w->transforms[3], &g_scene_root, &g_root_mat, &w->center.node, &g_root_rot, &w->initialScale);
         ego_part_init(&w->parts[2], &g_effect_root, &w->transforms[3], g_particle_cfg, &g_particle_heap_mgr, 2);
         ego_se_init(&w->sound, &g_scene_root, &g_root_mat, &w->center.node, g_tex_se_oef2, 1);
         ego_se_start(&w->sound, 0);
@@ -61,7 +61,7 @@ again:
         w->scale.v.y = 1.0f;
         w->scale.v.z = 1.0f;
         w->scale.v.w = 0.5f;
-        ego_std_mat_init(&w->transforms[1], &g_scene_root, &w->transforms[0], &w->offset, &D_01B00940, &w->scale);
+        ego_std_mat_init(&w->transforms[1], &g_scene_root, &w->transforms[0], &w->offset, &g_root_rot, &w->scale);
         w->transforms[1].order = w->transforms[0].order;
         ego_part_init(&w->parts[0], &g_effect_root, &w->transforms[1], g_particle_cfg, &g_particle_heap_mgr, 1);
         ego_chr_set_transparent(&w->model, 1.0f, 10);
@@ -222,9 +222,9 @@ again:
                 c.sum.y = 0.0f;
                 c.sum.z = 0.0f;
                 count = 0;
-                for (; index < D_01B007C0; index++) {
-                    if (MsEffectGetTargetFlag(D_01B007C8[index])) {
-                        chr_get_btl_pos(D_01B007C8[index], &c.position);
+                for (; index < g_target_count; index++) {
+                    if (MsEffectGetTargetFlag(g_target_ids[index])) {
+                        chr_get_btl_pos(g_target_ids[index], &c.position);
                         OVL_VEC3_SUB(&c.position, &c.position, &c.base);
                         sum = &c.sum;
                         OVL_VEC3_ADD(sum, sum, &c.position);

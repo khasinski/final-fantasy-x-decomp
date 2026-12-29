@@ -25,7 +25,7 @@ typedef struct {
 } ScreenBlur;
 
 extern float g_camera_dist_scale_ramp[];
-extern s32 D_01B00680;
+extern s32 g_caster_id;
 extern u8 g_target_ids;
 extern EgoNode g_precam_scene_root;
 extern u8 g_caster_pos[];
@@ -103,7 +103,7 @@ retry:
         EgoCamera_init(&offset.init);
         MsCameraSetScrDpt(g_camera.id, 600.0f);
         Ch_SetOrgMatrix(g_caster_chr, g_caster_local_mtx);
-        MsEffectSetMotion(D_01B00680, 0xB9);
+        MsEffectSetMotion(g_caster_id, 0xB9);
         g_step++;
         /* fallthrough */
     case 1: {
@@ -115,7 +115,7 @@ retry:
         offset.v[2] = invScale * -50000.0f;
         offset.v[3] = 1.0f;
         sceVu0ApplyMatrix(&g_camera.eye.v, g_caster_world_mtx, offset.v);
-        g_camera.eye.v.y = MsGetChrGround(D_01B00680) - 8.0f;
+        g_camera.eye.v.y = MsGetChrGround(g_caster_id) - 8.0f;
         if (MsGetBattleScene() == 0x00D40000) {
             g_camera.eye.v.y -= 20.0f;
         }
@@ -126,10 +126,10 @@ retry:
             vec.v[2] = invScale * -25000.0f;
             vec.v[3] = 1.0f;
             sceVu0ApplyMatrix(vec.v, g_caster_world_mtx, vec.v);
-            if (MsGetSummonerNum(D_01B00680) == 0xFF) {
+            if (MsGetSummonerNum(g_caster_id) == 0xFF) {
                 vec.v[1] = MsGetChrGround(1);
             } else {
-                vec.v[1] = MsGetChrGround(MsGetSummonerNum(D_01B00680));
+                vec.v[1] = MsGetChrGround(MsGetSummonerNum(g_caster_id));
             }
             {
                 ObjectMessage *p = (ObjectMessage *)&message;

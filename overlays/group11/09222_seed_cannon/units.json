@@ -309,20 +309,14 @@
       "g_particle_heap_mgr": "0x01B0F6D0",
       "g_particle_cfg": "0x01B0F6FC",
       "func_001C5E90": "0x001C5E90",
-      "func_01B06D88": "0x01B06D88",
-      "func_01B08DF0": "0x01B08DF0",
-      "func_01B0AAA8": "0x01B0AAA8",
-      "EgoOmd_detach_thunk": "0x01B0C458",
-      "func_01B0CA88": "0x01B0CA88",
-      "func_01B0CAC0": "0x01B0CAC0",
-      "func_01B0D330": "0x01B0D330",
-      "EgoListItm_unlink": "0x01B0E388",
       "EgoVec_init": "0x01B06D88",
       "EgoIVec_init": "0x01B08DF0",
       "EgoStdMat_init": "0x01B0AAA8",
-      "EgoNdPart_init": "0x01B0D330",
+      "EgoOmd_detach_thunk": "0x01B0C458",
+      "EgoSe_start_thunk": "0x01B0CA88",
       "EgoSe_init": "0x01B0CAC0",
-      "EgoSe_start_thunk": "0x01B0CA88"
+      "EgoNdPart_init": "0x01B0D330",
+      "EgoListItm_unlink": "0x01B0E388"
     }
   },
   {

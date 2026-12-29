@@ -7,7 +7,7 @@
 #include "shared/task/scene_translation.h"
 
 extern ComponentTransformNode g_root_mat;
-extern EgoNode D_01B00FB0;
+extern EgoNode g_effect_root;
 extern EgoChr g_target_ego_chr;
 extern SceneTranslation g_offset_positions[4];
 extern ComponentTransformNode g_scene_mats[12];

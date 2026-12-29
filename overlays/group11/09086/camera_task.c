@@ -36,7 +36,7 @@ void anima_summon_event_camera_task(EgoTaskCall *arg0) {
             {
                 float z = 0.0f;
                 g_camera_mat.damp = 1.0f;
-                g_camera_mat.target = &g_sym_08f0;
+                g_camera_mat.target = &g_root_mat;
                 g_bg_light.factors[3] = z;
                 g_bg_light.factors[2] = z;
                 g_bg_light.factors[1] = z;
@@ -44,7 +44,7 @@ void anima_summon_event_camera_task(EgoTaskCall *arg0) {
                 g_bg_light.color[2] = z;
                 g_bg_light.color[1] = z;
                 g_bg_light.color[0] = z;
-                g_camera_mat.eye = &g_sym_08f0;
+                g_camera_mat.eye = &g_root_mat;
                 ego_bg_val_start_fade(&g_bg_light, 0, 0.02f);
             }
             g_sym_0b18++;
@@ -195,8 +195,8 @@ void anima_summon_event_camera_task(EgoTaskCall *arg0) {
 
         case 60:
             ego_se_init(
-                &g_anima_reveal_se, &g_sym_0b20, &g_sym_08f0,
-                &g_sym_0860, g_model_se_oef2, 3
+                &g_anima_reveal_se, &g_scene_root, &g_root_mat,
+                &g_root_pos, g_model_se_oef2, 3
             );
             g_anima_reveal_se.flags |= 6;
             ego_se_start(&g_anima_reveal_se, 0);
@@ -209,8 +209,8 @@ void anima_summon_event_camera_task(EgoTaskCall *arg0) {
             MsCameraSetScrDpt(g_camera_mat.id, 1024.0f);
 
             ego_std_mat_init(
-                &s5->target, &g_sym_0b20, &g_sym_08f0,
-                &g_sym_22f0, &g_anima_rot, &g_sym_0890
+                &s5->target, &g_scene_root, &g_root_mat,
+                &g_sym_22f0, &g_anima_rot, &g_ego_unit_scale
             );
 
             g_camera_mat.target = &s5->target;

@@ -11,7 +11,7 @@
     "syms": {
       "g_effect_id": "0x01B0B128",
       "g_ready_sent": "0x01B0B12C",
-      "D_01B13FE0": "0x01B10960",
+      "g_effect_oef2_data": "0x01B10960",
       "g_se_oef2_data": "0x01B88370",
       "hellfire_face_map_center": "0x01B00E00",
       "effect_targets_init_battle": "0x01B03CD8",

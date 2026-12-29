@@ -14,7 +14,7 @@ void jecht_shot_impact_burst_start(ImpactBurst *w, EgoStdMat *parent, EgoVec *po
     w->scale.v.y = 1.0f;
     w->scale.v.z = 1.0f;
     w->scale.v.w = 10.5f;
-    ego_std_mat_init(&w->frame, &g_scene_root, parent, position, &D_01B00940, &w->scale);
+    ego_std_mat_init(&w->frame, &g_scene_root, parent, position, &g_root_rot, &w->scale);
     ego_part_init(&w->glow, &g_effect_root, &w->frame, g_particle_cfg, &g_particle_heap_mgr, 5);
     g_screen_blur.fade.currentColor[3] = 0.0f;
     g_screen_blur.fade.targetColor[3] = 40.0f;

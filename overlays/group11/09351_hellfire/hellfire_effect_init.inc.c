@@ -5,9 +5,9 @@
     effect_list_pool_init();
     op_vram_clear(0x3400, 0x800);
     hellfire_face_map_center();
-    op_oef2_set2(D_01B13FE0);
-    effect_tex_clut_cue_range(D_01B13FE0, 0, 1000);
-    effect_sound_cue_range(D_01B13FE0, 0, 1000);
+    op_oef2_set2(g_effect_oef2_data);
+    effect_tex_clut_cue_range(g_effect_oef2_data, 0, 1000);
+    effect_sound_cue_range(g_effect_oef2_data, 0, 1000);
     op_oef2_set2(g_se_oef2_data);
     effect_sound_cue_range(g_se_oef2_data, 0, 1000);
     g_ready_sent = 0;

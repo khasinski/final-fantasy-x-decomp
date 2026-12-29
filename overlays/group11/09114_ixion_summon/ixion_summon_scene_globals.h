@@ -3,7 +3,7 @@
 
 /* Shared extern declarations for overlay container 09114. */
 extern void *g_PppCurrentHeapMgr;
-extern unsigned char D_01B00964;
+extern unsigned char g_tick_0964;
 extern unsigned char g_target_ids;
 extern unsigned char D_01B1EB50[];
 extern void EgdBlur2_detach(void *);

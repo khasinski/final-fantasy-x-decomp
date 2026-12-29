@@ -29,7 +29,7 @@
     "functions": 12,
     "src": "debug_callbacks.c",
     "syms": {
-      "D_01B00040": "0x01B00040",
+      "g_particle_prop_ops": "0x01B00040",
       "D_01B00400": "0x01B00400",
       "D_01B00418": "0x01B00418",
       "D_01B0041C": "0x01B0041C",

@@ -3,7 +3,8 @@
 #include "mouth_particle.h"
 
 extern int g_cloud_life_frames, g_cloud_path_frames, g_cloud_decel_start_frame;
-extern float D_01B013A0, g_cloud_big_wave_start_frame, g_cloud_side_accel_range, g_cloud_side_accel_min;
+extern float g_cloud_small_half_wave_frames __asm__("D_01B013A0"); /* the compiler hashes the name: with another one it assigns other registers */
+extern float g_cloud_big_wave_start_frame, g_cloud_side_accel_range, g_cloud_side_accel_min;
 extern float g_breath_start_pos[4], g_breath_end_pos[4], g_cloud_velocity[4], g_cloud_brake_accel[4];
 extern float g_caster_mtx[4], g_caster_mtx_z_axis[4];
 extern void rcefGetChrPosOpt(int, int, float *);
@@ -43,11 +44,11 @@ void bad_breath_seq_setup_cloud_path_bone119(W3Task *t)
     g_cloud_decel_start_frame = halfFrames;
     g_cloud_life_frames = halfFrames * 3;
     frameCount = (float)frames;
-    D_01B013A0 = frameCount / 6.0f;
-    if (D_01B013A0 < 1.0f) {
-        D_01B013A0 = 1.0f;
+    g_cloud_small_half_wave_frames = frameCount / 6.0f;
+    if (g_cloud_small_half_wave_frames < 1.0f) {
+        g_cloud_small_half_wave_frames = 1.0f;
     }
-    g_cloud_big_wave_start_frame = D_01B013A0 + D_01B013A0;
+    g_cloud_big_wave_start_frame = g_cloud_small_half_wave_frames + g_cloud_small_half_wave_frames;
     firstStep = g_cloud_velocity;
     VEC3_SCALE(firstStep, delta, 1.0f / frameCount);
     secondStep = g_cloud_brake_accel;

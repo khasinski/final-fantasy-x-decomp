@@ -81,28 +81,28 @@ typedef char SceneLayout[offsetof(Scene, smokeMat) == 0xC50 && offsetof(Scene, b
 #endif
 
 extern s32 g_camera_state;
-extern struct Oef2Hdr *g_effect_oef2 __asm__("D_01B00730");
-extern struct Oef2Hdr *g_model_se_oef2 __asm__("D_01B00734");
+extern struct Oef2Hdr *g_effect_oef2;
+extern struct Oef2Hdr *g_model_se_oef2;
 extern s32 g_caster_id;
 extern u8 g_target_id __asm__("D_01B00748");
-extern Chr *g_caster_chr __asm__("D_01B02410");
+extern Chr *g_caster_chr;
 extern Chr *g_prop_chr;             /* model 0x300F */
 extern Chr *g_prop_pair_chrs[2];    /* model 0x3010 */
 extern EgoNode g_scene_root;
 extern EgoNode g_effect_root;
 extern struct HeapMgr g_particle_heap_mgr;
 extern EgoPartRes *g_particle_cfg;
-extern EgoVec g_root_pos __asm__("D_01B00860");
-extern EgoVec g_ego_unit_scale __asm__("D_01B00890");
+extern EgoVec g_root_pos;
+extern EgoVec g_ego_unit_scale;
 extern EgoFloat4 g_ego_unit_scale_v __asm__("D_01B008B0"); /* g_ego_unit_scale.v */
-extern EgoIVec g_root_rot __asm__("D_01B008C0");
-extern EgoStdMat g_root_mat __asm__("D_01B008F0");
-extern EgoFloat4 g_caster_btl_pos __asm__("D_01B00BC0");
+extern EgoIVec g_root_rot;
+extern EgoStdMat g_root_mat;
+extern EgoFloat4 g_caster_btl_pos;
 extern EgoFloat4 g_above_caster_pos_v __asm__("D_01B00E00"); /* g_above_caster_pos.v */
-extern EgoVec g_scene_origin_pos __asm__("D_01B00E10");
-extern EgoStdMat g_scene_origin_pos_mat __asm__("D_01B00E40");
-extern EgoStdMat g_prop_pair_origin_mats[2] __asm__("D_01B00F90");
-extern EgoStdMat g_prop_pair_origin_mat_1 __asm__("D_01B010E0"); /* g_prop_pair_origin_mats[1] */
+extern EgoVec g_scene_origin_pos;
+extern EgoStdMat g_scene_origin_pos_mat;
+extern EgoStdMat g_prop_pair_origin_mats[2] __asm__("g_prop_pair_origin_mat_0");
+extern EgoStdMat g_prop_pair_origin_mat_1; /* g_prop_pair_origin_mats[1] */
 extern EgoStdMat g_caster_bone_mat __asm__("D_01B01230"); /* at g_caster_bone_pos */
 extern EgoDttTail g_prop_trails[2] __asm__("D_01B01380");
 extern EgoFloat4 g_prop_trail_history_bufs[2][64] __asm__("D_01B013D0");
@@ -110,19 +110,19 @@ extern EgoVecStk g_prop_trail_histories[2] __asm__("D_01B01BD0");
 extern EgoSumVec g_prop_trail_sum_pos[2] __asm__("D_01B01C50");
 extern EgoVec g_prop_trail_local_pos[2] __asm__("D_01B01D00");
 extern EgoRtPos g_prop_trail_pos[2] __asm__("D_01B01EB0");
-extern EgoSumVec g_prop_pos __asm__("D_01B01F50");
-extern EgoVec g_prop_pos_offset __asm__("D_01B01F90");
-extern EgoIVec g_prop_rot __asm__("D_01B01FF0");
-extern EgoStdMat g_prop_mat __asm__("D_01B02020");
+extern EgoSumVec g_prop_pos;
+extern EgoVec g_prop_pos_offset;
+extern EgoIVec g_prop_rot;
+extern EgoStdMat g_prop_mat;
 extern EgoFloat4 g_prop_world_pos __asm__("D_01B020F0"); /* g_prop_mat.worldMatrix[3] */
 extern EgoStdMat g_prop_pair_mats[2] __asm__("D_01B02170");
-extern EgoVec g_caster_scale __asm__("D_01B02420");
-extern EgoIVec g_caster_rot __asm__("D_01B02480");
+extern EgoVec g_caster_scale;
+extern EgoIVec g_caster_rot;
 extern EgoFloat4 g_caster_local_mtx[4] __asm__("D_01B024D0"); /* g_caster_mat.localMatrix */
-extern EgoBonePos g_caster_bone_pos __asm__("D_01B02600");
-extern EgoVec g_target_pos __asm__("D_01B02690");
-extern EgoStdMat g_target_mat __asm__("D_01B026F0");
-extern EgoChr g_target_ego_chr __asm__("D_01B02840");
+extern EgoBonePos g_caster_bone_pos;
+extern EgoVec g_target_pos;
+extern EgoStdMat g_target_mat;
+extern EgoChr g_target_ego_chr;
 extern EgoSe g_scene_ses[10] __asm__("D_01B02A20");
 
 extern void op_et_bindeff(Chr *);

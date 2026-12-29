@@ -63,7 +63,7 @@ loop:
         ego_bg_val_init(&D_01B00AB0, &g_effect_root);
         light_set_target(&D_01B00AB0, 0.5f);
         ego_bg_val_start_fade(&D_01B00AB0, 0, 0.03f);
-        ego_se_init(&w->casterSe, &g_scene_root, &w->mat, &D_01B00770, g_effect_oef2, 0);
+        ego_se_init(&w->casterSe, &g_scene_root, &w->mat, &g_root_pos, g_effect_oef2, 0);
         ego_se_start(&w->casterSe, 0);
         camisade_cindy_anim_start(&w->motion, &w->caster, &w->position, &w->start);
         w->state = 10;

@@ -41,7 +41,7 @@ void passado_emitter_start(Emitter *s, EgoStdMat *source, EgoStdMat *target, Ego
     int i;
 
     ego_task_init(&s->task, passado_emitter_task, s);
-    ego_task_push_back(&D_01B00B80, &s->task);
+    ego_task_push_back(&g_task_tag, &s->task);
 
     for (i = EMITTER_VOLLEYS - 1; i >= 0; i--) {
         s->batch[i].state = 20000;

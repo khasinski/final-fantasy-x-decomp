@@ -34,7 +34,7 @@ void jecht_shot_scene_task(EgoTaskCall *call)
 again:
     switch (w->state) {
     case 0:
-        ego_tgts_init(&w->targets, &g_scene_root, D_01B007BC, 0, 0);
+        ego_tgts_init(&w->targets, &g_scene_root, g_caster_id, 0, 0);
         ego_vec_init(&w->bodyPosition, &g_scene_root);
         ego_chr_get_pos(w->actor, &w->bodyPosition.v);
         w->bodyPosition.v.w = 1.0f;
@@ -46,7 +46,7 @@ again:
         ego_chr_get_scale(w->actor, &w->bodyScale.v);
         ego_std_mat_init(&w->bodyFrame, &g_scene_root, &g_root_mat, &w->bodyPosition, &w->bodyRotation, &w->bodyScale);
         ego_chr_set_org_mtx(w->actor, &w->bodyFrame);
-        ego_bone_mat_init(&w->footBone, &g_scene_root, &g_root_pos, &D_01B00940, &D_01B00910);
+        ego_bone_mat_init(&w->footBone, &g_scene_root, &g_root_pos, &g_root_rot, &g_ego_unit_scale);
         w->footBone.chr = w->actor->chr;
         w->footBone.bone = 70;
         ego_flash_init(&w->flash, &g_effect_root);
@@ -57,7 +57,7 @@ again:
         ego_se_start(&w->sound, 0);
         break;
     case 10:
-        ego_bone_mat_init(&w->handBone, &g_scene_root, &g_root_pos, &D_01B00940, &D_01B00910);
+        ego_bone_mat_init(&w->handBone, &g_scene_root, &g_root_pos, &g_root_rot, &g_ego_unit_scale);
         w->handBone.chr = w->actor->chr;
         w->handBone.bone = 12;
         ego_rt_pos2_init(&w->left, &g_scene_root, &w->handBone.base);
@@ -73,9 +73,9 @@ again:
         w->handScale.v.y = 1.0f;
         w->handScale.v.z = 1.0f;
         w->handScale.v.w = 0.05f;
-        ego_std_mat_init(&w->leftFrame, &g_scene_root, &g_root_mat, &w->left.node, &D_01B00940, &w->handScale);
+        ego_std_mat_init(&w->leftFrame, &g_scene_root, &g_root_mat, &w->left.node, &g_root_rot, &w->handScale);
         ego_part_init(&w->leftGlow, &g_effect_root, &w->leftFrame, g_particle_cfg, &g_particle_heap_mgr, 6);
-        ego_std_mat_init(&w->rightFrame, &g_scene_root, &g_root_mat, &w->right.node, &D_01B00940, &w->handScale);
+        ego_std_mat_init(&w->rightFrame, &g_scene_root, &g_root_mat, &w->right.node, &g_root_rot, &w->handScale);
         ego_part_init(&w->rightGlow, &g_effect_root, &w->rightFrame, g_particle_cfg, &g_particle_heap_mgr, 6);
         w->state = 20;
         goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
@@ -95,7 +95,7 @@ again:
             w->scale.v.y = 1.0f;
             w->scale.v.z = 1.0f;
             w->scale.v.w = 6.0f;
-            ego_std_mat_init(&w->effectFrame, &g_scene_root, &w->bodyFrame, &w->position, &D_01B00940, &w->scale);
+            ego_std_mat_init(&w->effectFrame, &g_scene_root, &w->bodyFrame, &w->position, &g_root_rot, &w->scale);
             ego_part_init(&w->effect, &g_effect_root, &w->effectFrame, g_particle_cfg, &g_particle_heap_mgr, 7);
             ego_bg_val_l_init(&w->light, &g_effect_root);
             screen_shake_start(w->shake, 1.0f, 2.0f, 4.0f, 8.0f, 1.0f, 0.0f, 15.0f, 0);
@@ -201,9 +201,9 @@ again:
                     c.sum.y = 0.0f;
                     c.sum.z = 0.0f;
                     p->sum.w = 1.0f;
-                    for (; index < D_01B007C0; index++) {
-                        if (MsEffectGetTargetFlag(D_01B007C8[index])) {
-                            chr_get_btl_pos(D_01B007C8[index], &c.position);
+                    for (; index < g_target_count; index++) {
+                        if (MsEffectGetTargetFlag(g_target_ids[index])) {
+                            chr_get_btl_pos(g_target_ids[index], &c.position);
                             OVL_VEC3_SUB(&c.position, &c.position, &c.base);
                             sum = &c.sum;
                             OVL_VEC3_ADD(sum, sum, &c.position);

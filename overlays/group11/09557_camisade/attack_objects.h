@@ -95,8 +95,8 @@ typedef char CamisadeLayout[sizeof(Burst) == 0x300 && offsetof(SceneController, 
 
 extern Oef2Hdr *g_effect_oef2;
 extern int g_caster_id;
-extern u8 D_01B00658;
-extern EgoVec D_01B00770;
+extern u8 g_target_ids;
+extern EgoVec g_root_pos;
 extern EgoStdMat g_root_mat;
 extern EgoTaskTag g_task_tag;
 extern u8 g_ego_visit_mark;

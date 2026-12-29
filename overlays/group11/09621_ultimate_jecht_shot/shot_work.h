@@ -172,13 +172,13 @@ typedef char MeteorLayout[sizeof(DebrisPiece) == 0xF0 && offsetof(Meteor, pieces
 
 extern struct Oef2Hdr *D_01B00708;
 extern struct Oef2Hdr *g_tex_se_oef2;
-extern int D_01B007BC;
-extern int D_01B007C0;
-extern u8 D_01B007C8[];
+extern int g_caster_id;
+extern int g_target_count;
+extern u8 g_target_ids[];
 extern EgoFloat4 D_01B00900;
 extern EgoVec g_root_pos;
-extern EgoVec D_01B00910;
-extern EgoIVec D_01B00940;
+extern EgoVec g_ego_unit_scale;
+extern EgoIVec g_root_rot;
 extern EgoStdMat g_root_mat;
 extern EgoNode g_scene_root;
 extern EgoNode g_precam_scene_root;

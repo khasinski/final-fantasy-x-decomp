@@ -3,7 +3,7 @@
 
 /* Wait until group11/09351_hellfire/hellfire_effect_init.inc.c passes a0 to effect_targets_init_battle
  * before including externs.h / shared/battle/effect_api.h here. */
-extern unsigned char D_01B13FE0[];
+extern unsigned char g_effect_oef2_data[];
 extern unsigned char g_se_oef2_data[];
 extern s32 g_effect_id;
 extern s32 g_ready_sent;

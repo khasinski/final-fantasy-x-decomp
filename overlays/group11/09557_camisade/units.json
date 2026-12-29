@@ -243,7 +243,7 @@
     "syms": {
       "g_effect_oef2": "0x01B00640",
       "g_caster_id": "0x01B00648",
-      "D_01B00658": "0x01B00658",
+      "g_target_ids": "0x01B00658",
       "g_effect_root": "0x01B00A48",
       "g_particle_heap_mgr": "0x01B10530",
       "D_01B1055C": "0x01B1055C",
@@ -297,7 +297,7 @@
     "syms": {
       "g_effect_oef2": "0x01B00640",
       "g_caster_id": "0x01B00648",
-      "D_01B00770": "0x01B00770",
+      "g_root_pos": "0x01B00770",
       "g_root_mat": "0x01B00800",
       "g_scene_root": "0x01B00A28",
       "g_effect_root": "0x01B00A48",

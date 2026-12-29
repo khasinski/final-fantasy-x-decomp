@@ -11,15 +11,15 @@
 #include "ffx/oef2.h"
 
 extern struct Oef2Hdr *g_effect_oef2;
-extern s32 D_01B00680;
+extern s32 g_caster_id;
 extern u8 g_caster_pos_vec[];
-extern u8 D_01B00CB0[];
+extern u8 g_target_center[];
 extern EgoVec g_caster_ground_pos;
 extern EgoVec g_beam_origin;
 extern EgoSe g_takeoff_se;
 extern EgoSe g_beam_charge_se;
 extern EgoSe g_beam_se;
-extern struct HeapMgr D_01B17B58;
+extern struct HeapMgr g_particle_heap_mgr;
 
 extern void MsEffectEndMotion(s32, s32);
 extern void energy_ray_beam_start(EnergyRayBeam *, EgoStdMat *);
@@ -64,7 +64,7 @@ void energy_ray_scene_task(EgoTaskCall *call)
             scene->takeoffScale.v.z = 1.0f;
             scene->takeoffScale.v.w = 0.6f;
             ego_std_mat_init(&scene->takeoffTransform, (EgoNode *)D_01B00A78, (EgoStdMat *)D_01B00830, &g_caster_ground_pos, (EgoIVec *)g_root_rot, &scene->takeoffScale);
-            ego_part_init(&scene->takeoffParticle, (EgoNode *)D_01B00AB8, &scene->takeoffTransform, (EgoPartRes *)g_particle_cfg, &D_01B17B58, 3);
+            ego_part_init(&scene->takeoffParticle, (EgoNode *)D_01B00AB8, &scene->takeoffTransform, (EgoPartRes *)g_particle_cfg, &g_particle_heap_mgr, 3);
             scene->state = 3;
 
             ego_se_init(&g_takeoff_se, (EgoNode *)D_01B00A78, &scene->takeoffTransform, (EgoVec *)g_root_pos, g_effect_oef2, 0);
@@ -93,9 +93,9 @@ void energy_ray_scene_task(EgoTaskCall *call)
 
         ego_std_mat_init(&scene->chargeTransform, (EgoNode *)D_01B00A78, (EgoStdMat *)D_01B00830, &g_beam_origin, &scene->chargeRotation, &scene->chargeScale);
         scene->chargeTransform.order = 1;
-        ego_part_init(&scene->chargeParticle, (EgoNode *)D_01B00AB8, &scene->chargeTransform, (EgoPartRes *)g_particle_cfg, &D_01B17B58, 0);
+        ego_part_init(&scene->chargeParticle, (EgoNode *)D_01B00AB8, &scene->chargeTransform, (EgoPartRes *)g_particle_cfg, &g_particle_heap_mgr, 0);
 
-        init_lookang(&scene->chargeLook, &scene->chargeRotation, D_01B00CB0, &g_beam_origin);
+        init_lookang(&scene->chargeLook, &scene->chargeRotation, g_target_center, &g_beam_origin);
         scene->chargeLook.rate[0] = 1.0f;
         scene->chargeLook.rate[1] = 1.0f;
         scene->chargeLook.rate[2] = 1.0f;
@@ -116,10 +116,10 @@ void energy_ray_scene_task(EgoTaskCall *call)
     case 6: {
         EgoChr *summoner;
         EgoChr *target;
-        if (MsEffectCheckMotion(D_01B00680) == 0) {
+        if (MsEffectCheckMotion(g_caster_id) == 0) {
             break;
         }
-        MsEffectEndMotion(D_01B00680, 0);
+        MsEffectEndMotion(g_caster_id, 0);
         summoner = (EgoChr *)D_01B012E0;
         target = summoner + 1;
         ego_chr_detach(summoner);

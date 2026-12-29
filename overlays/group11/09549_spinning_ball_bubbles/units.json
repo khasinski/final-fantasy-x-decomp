@@ -58,7 +58,7 @@
     "functions": 1,
     "src": "spin_cleanup.c",
     "syms": {
-      "D_01B004B0": "0x01B004B0",
+      "g_anim_particle_packet_ptr": "0x01B004B0",
       "g_particle_heap_mgr": "0x01B004C0",
       "g_spinball_part": "0x01B004F0",
       "D_01B00530": "0x01B00530",
@@ -85,7 +85,7 @@
     "functions": 1,
     "src": "lift_cleanup.c",
     "syms": {
-      "D_01B004B0": "0x01B004B0",
+      "g_anim_particle_packet_ptr": "0x01B004B0",
       "g_particle_heap_mgr": "0x01B004C0",
       "g_spinball_part": "0x01B004F0",
       "D_01B00530": "0x01B00530",

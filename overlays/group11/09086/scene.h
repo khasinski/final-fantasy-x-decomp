@@ -34,7 +34,7 @@ typedef struct AnimaScene {
 extern struct Oef2Hdr *g_effect_oef2, *g_model_se_oef2;
 extern struct HeapMgr g_particle_heap_mgr;
 extern struct HeapCfg *g_particle_cfg;
-extern EgoNode D_01B00B20;
+extern EgoNode g_scene_root;
 extern EgoStdMat D_01B01FC0;
 extern EgoFloat4 g_anima_start_pos;
 extern EgoIVec g_anima_rot;

@@ -20,29 +20,29 @@ void passado_scene_task(EgoTaskCall *call)
 loop:
     switch (w->state) {
     case 0:
-        TkSetVibrateStream(7, 0, op_oef2_a_get(D_01B007A8, 5, 0));
-        ego_chr_init(&w->character, &D_01B00B98, D_01B007BC, 0);
-        ego_tgts_init(&w->targets, &D_01B00B98, D_01B007BC, 0, 0);
-        ego_vec_init(&w->origin, &D_01B00B98);
+        TkSetVibrateStream(7, 0, op_oef2_a_get(g_effect_oef2, 5, 0));
+        ego_chr_init(&w->character, &g_scene_root, g_caster_id, 0);
+        ego_tgts_init(&w->targets, &g_scene_root, g_caster_id, 0, 0);
+        ego_vec_init(&w->origin, &g_scene_root);
         ego_chr_get_pos(&w->character, &w->origin.v);
         w->origin.v.w = 1.0f;
-        ego_vec_init(&w->scale, &D_01B00B98);
+        ego_vec_init(&w->scale, &g_scene_root);
         ego_chr_get_scale(&w->character, &w->scale.v);
-        ego_ivec_init(&w->rotation, &D_01B00B98);
+        ego_ivec_init(&w->rotation, &g_scene_root);
         ego_chr_get_yaw16(&w->character, &w->rotation.v);
-        ego_std_mat_init(&w->source, &D_01B00B98, &D_01B00970, &w->origin, &w->rotation, &w->scale);
+        ego_std_mat_init(&w->source, &g_scene_root, &g_root_mat, &w->origin, &w->rotation, &w->scale);
 
-        ego_vec_init(&w->targetOrigin, &D_01B00B98);
+        ego_vec_init(&w->targetOrigin, &g_scene_root);
         ego_chr_get_optpos17(&w->targets.chrs[0], &w->targetOrigin.v);
         w->targetOrigin.v.w = 1.0f;
-        ego_vec_init(&w->targetScale, &D_01B00B98);
+        ego_vec_init(&w->targetScale, &g_scene_root);
         ego_chr_get_scale(&w->targets.chrs[0], &w->targetScale.v);
-        ego_std_mat_init(&w->target, &D_01B00B98, &D_01B00970, &w->targetOrigin, &w->rotation, &w->targetScale);
+        ego_std_mat_init(&w->target, &g_scene_root, &g_root_mat, &w->targetOrigin, &w->rotation, &w->targetScale);
 
-        ego_bg_val_init(&D_01B00BE0, &D_01B00BB8);
+        ego_bg_val_init(&D_01B00BE0, &g_effect_root);
         light_set_target(&D_01B00BE0, 0.5f);
         ego_bg_val_start_fade(&D_01B00BE0, 0, 0.03f);
-        ego_se_init(&D_01B00CA0, &D_01B00B98, &w->source, &D_01B008E0, D_01B007A8, 0);
+        ego_se_init(&D_01B00CA0, &g_scene_root, &w->source, &g_root_pos, g_effect_oef2, 0);
         ego_se_start(&D_01B00CA0, 0);
         passado_mindy_anim_start(&w->animation, &w->character);
         passado_chr_glow_start(&w->model, &w->character, &w->source, (MdcHdr *)D_01B11100, 0x20000);

@@ -299,7 +299,7 @@
       "g_root_pos": "0x01B006D0",
       "g_ego_unit_scale": "0x01B00700",
       "g_root_rot": "0x01B00730",
-      "D_01B00760": "0x01B00760",
+      "g_root_mat": "0x01B00760",
       "g_scene_root": "0x01B00988",
       "g_effect_root": "0x01B009A8",
       "g_target_id": "0x01B00A44",

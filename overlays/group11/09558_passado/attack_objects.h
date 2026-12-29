@@ -86,19 +86,19 @@ typedef struct {
     CharacterEffect model;
 } EffectScene;
 
-extern struct Oef2Hdr *D_01B007A8;
-extern s32 D_01B007BC;
-extern u8 D_01B007C8;
-extern EgoVec D_01B008E0;
-extern EgoIVec D_01B00940;
-extern EgoStdMat D_01B00970;
-extern EgoTaskTag D_01B00B80;
-extern EgoNode D_01B00B98;
-extern EgoNode D_01B00BB8;
+extern struct Oef2Hdr *g_effect_oef2;
+extern s32 g_caster_id;
+extern u8 g_target_ids;
+extern EgoVec g_root_pos;
+extern EgoIVec g_root_rot;
+extern EgoStdMat g_root_mat;
+extern EgoTaskTag g_task_tag;
+extern EgoNode g_scene_root;
+extern EgoNode g_effect_root;
 extern ModelLight D_01B00BE0;
 extern EgoSe D_01B00CA0;
-extern struct HeapMgr D_01B110D0;
-extern EgoPartRes *D_01B110FC;
+extern struct HeapMgr g_particle_heap_mgr;
+extern EgoPartRes *g_particle_cfg;
 extern u8 D_01B11100[];
 
 void passado_needle_hit_task(EgoTaskCall *);

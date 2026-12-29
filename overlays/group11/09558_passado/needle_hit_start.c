@@ -18,16 +18,16 @@ void passado_needle_hit_start(SecondaryEffect *s, EgoStdMat *target, EgoChr *tar
 #endif
     float width;
 
-    width = MsGetChrWidth(D_01B007C8);
+    width = MsGetChrWidth(g_target_ids);
     if (width > 20.0f) {
         width = 20.0f;
     }
     width *= 0.1f;
 
     ego_task_init(&s->task, passado_needle_hit_task, s);
-    ego_task_push_back(&D_01B00B80, &s->task);
+    ego_task_push_back(&g_task_tag, &s->task);
 
-    ego_vec_init(&s->origin, &D_01B00B98);
+    ego_vec_init(&s->origin, &g_scene_root);
     ego_chr_get_optpos17(targetChr, &s->origin.v);
 #if defined(FFX_EFFECT_EARLY) || defined(FFX_EFFECT_JP)
     s->origin.v.x += width * ((frnd() - 0.99f) * 14.0f + -7.0f);
@@ -42,21 +42,21 @@ void passado_needle_hit_start(SecondaryEffect *s, EgoStdMat *target, EgoChr *tar
     sceVu0AddVector(&s->origin.v, &s->origin.v, &offset);
 #endif
     s->origin.v.w = 1.0f;
-    ego_vec_init(&s->scale, &D_01B00B98);
+    ego_vec_init(&s->scale, &g_scene_root);
     s->scale.v.x = 1.0f;
     s->scale.v.y = 1.0f;
     s->scale.v.z = 1.0f;
     s->scale.v.w = (frnd() - 0.99f) + 0.5f;
-    ego_std_mat_init(&s->transform, &D_01B00B98, &D_01B00970, &s->origin, rotation, &s->scale);
-    ego_part_init(&s->part, &D_01B00BB8, &s->transform, D_01B110FC, &D_01B110D0, 2);
+    ego_std_mat_init(&s->transform, &g_scene_root, &g_root_mat, &s->origin, rotation, &s->scale);
+    ego_part_init(&s->part, &g_effect_root, &s->transform, g_particle_cfg, &g_particle_heap_mgr, 2);
 
 #ifdef FFX_EFFECT_JP
-    MsDamageSetMotion(D_01B007C8, g_passado_hit_motion_kinds[MsRnd() & 1], 1);
-    MsSetDamage(D_01B007BC, D_01B007C8, 6);
+    MsDamageSetMotion(g_target_ids, g_passado_hit_motion_kinds[MsRnd() & 1], 1);
+    MsSetDamage(g_caster_id, g_target_ids, 6);
 #else
-    MsSetDamage(D_01B007BC, D_01B007C8, 0);
+    MsSetDamage(g_caster_id, g_target_ids, 0);
 #endif
-    TkSetVibrateStream(7, 1, op_oef2_a_get(D_01B007A8, 5, 0));
+    TkSetVibrateStream(7, 1, op_oef2_a_get(g_effect_oef2, 5, 0));
     s->target = target;
     s->state = 0;
 }

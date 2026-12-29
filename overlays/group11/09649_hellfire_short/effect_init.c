@@ -3,7 +3,7 @@
 #include "shared/battle/resident_api.h"
 extern s32 g_effect_id;
 extern s32 g_ready_sent;
-extern u8 D_01B13FE0[];
+extern u8 g_effect_oef2_data[];
 extern u8 g_se_oef2_data[];
 
 extern void effect_targets_init_battle(void);

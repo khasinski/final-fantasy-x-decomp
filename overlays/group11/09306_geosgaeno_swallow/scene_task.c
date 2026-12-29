@@ -20,7 +20,7 @@ extern s32 g_caster_id;
 extern EgoVec g_root_pos;
 extern EgoVec g_ego_unit_scale;
 extern EgoIVec g_root_rot;
-extern EgoStdMat D_01B00760;
+extern EgoStdMat g_root_mat;
 extern EgoNode g_scene_root;
 extern EgoNode g_effect_root;
 extern void *g_target_id;
@@ -147,7 +147,7 @@ void ego_swallow_scene_task(EgoTaskCall *task)
             startScale->v.y = 1.0f;
             startScale->v.z = 1.0f;
             startScale->v.w = 0.15f;
-            ego_std_mat_init(startMat, &g_scene_root, &D_01B00760, &bonePos->position, &ofsAng->rotation, startScale);
+            ego_std_mat_init(startMat, &g_scene_root, &g_root_mat, &bonePos->position, &ofsAng->rotation, startScale);
             startMat->order = 1;
             ego_part_init(startPart, &g_effect_root, startMat, g_particle_cfg, &g_particle_heap_mgr, 0);
             ego_se_init(&g_scene_ses[0], &g_scene_root, startMat, &g_root_pos, g_effect_oef2, 0);

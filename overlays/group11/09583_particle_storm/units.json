@@ -7,7 +7,7 @@
     "functions": 12,
     "src": "debug_callbacks.c",
     "syms": {
-      "D_01B00040": "0x01B00040",
+      "g_particle_prop_ops": "0x01B00040",
       "D_01B00400": "0x01B00400",
       "D_01B00418": "0x01B00418",
       "D_01B0041C": "0x01B0041C",
@@ -69,7 +69,6 @@
       "g_effect_oef2_data": "0x01B01BF0",
       "g_work_mem": "0x01BAC320",
       "func_01B00B80": "0x01B00B80",
-      "func_01B00BA8": "0x01B00BA8",
       "func_01B00BE8": "0x01B00BE8",
       "func_01B00CA0": "0x01B00CA0",
       "func_01B00DF8": "0x01B00DF8",

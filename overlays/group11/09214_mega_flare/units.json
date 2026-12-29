@@ -18,7 +18,7 @@
       "D_01B0A888": "0x01B0A888",
       "D_01B0A9A0": "0x01B0A9A0",
       "g_part_pointers": "0x01B00970",
-      "D_01B00918": "0x01B00918",
+      "g_particle_prop_ops_tbl": "0x01B00918",
       "opus_ovl_boot_with_bank": "0x01B01588",
       "opus_ovl_part_init_slot": "0x01B01660"
     }
@@ -41,7 +41,7 @@
       "D_01B0A858": "0x01B0A858",
       "D_01B0A888": "0x01B0A888",
       "D_01B0A9A0": "0x01B0A9A0",
-      "D_01B00970": "0x01B00970",
+      "g_part_pointers": "0x01B00970",
       "g_particle_prop_ops_tbl": "0x01B00918",
       "opus_ovl_init": "0x01B00B48",
       "opus_ovl_shutdown": "0x01B00C70",

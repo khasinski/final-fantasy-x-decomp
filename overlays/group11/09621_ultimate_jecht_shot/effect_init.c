@@ -38,7 +38,7 @@ s32 jecht_shot_init(int id)
     ego_ctrl_init(&g_precam_scene_root, 0);
     g_precam_scene_root.b1B = 1;
     ego_ctrl_init(&g_effect_root, 0);
-    ego_chr_init(&g_caster_ego_chr, &g_scene_root, D_01B007BC, 0);
+    ego_chr_init(&g_caster_ego_chr, &g_scene_root, g_caster_id, 0);
     screen_shake_init(&g_screen_shake, &g_scene_root);
     ego_blur_init(&g_screen_blur, &g_effect_root, &g_root_pos, &g_root_mat);
     g_screen_blur.fade.currentColor[0] = g_screen_blur.fade.currentColor[1] = g_screen_blur.fade.currentColor[2] =

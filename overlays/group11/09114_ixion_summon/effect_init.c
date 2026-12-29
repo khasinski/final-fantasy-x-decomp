@@ -10,7 +10,7 @@
 #include "ixion_summon_scene_globals.h"
 
 extern u8 g_refract_cache_and_packet_mem[];
-extern EgoNode g_sym_0fb0;
+extern EgoNode g_effect_root;
 extern struct Oef2Hdr *g_effect_oef2;
 extern P8PppCfg *g_particle_cfg;
 extern u8 g_particle_prop_ops[];
@@ -53,7 +53,7 @@ int ixion_summon_init(int id)
     ego_ctrl_init(&g_sym_0f90, 0);
     g_sym_0f90.b1B = 1;
 
-    ego_ctrl_init(&g_sym_0fb0, 0);
+    ego_ctrl_init(&g_effect_root, 0);
     ego_ctrl_init(&g_precam_effect_root, 0);
 
     op_oef2_set2(g_effect_oef2);

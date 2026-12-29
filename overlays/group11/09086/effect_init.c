@@ -55,64 +55,64 @@ s32 anima_summon_event_init(int id)
     op_oef2_tex_clut_cue_multi(g_effect_oef2, 0, 0xB, 2);
     op_oef2_sound_cue_multi(g_model_se_oef2, 0, 0x3E8, 2);
 
-    ego_task_tag_init(&D_01B00B00);
+    ego_task_tag_init(&g_task_tag);
 
-    ego_ctrl_init(&D_01B00B20, 0);
-    D_01B00B20.b1B = 1;
-    ego_ctrl_init(&D_01B00B40, 0);
+    ego_ctrl_init(&g_scene_root, 0);
+    g_scene_root.b1B = 1;
+    ego_ctrl_init(&g_effect_root, 0);
 
-    ego_chr_init(&g_ego_chrs[0], &D_01B00B20, 0x14, 1);
+    ego_chr_init(&g_ego_chrs[0], &g_scene_root, 0x14, 1);
     ego_chr_get_pos(&g_ego_chrs[0], &g_anima_start_pos);
     g_anima_start_pos.w = 1.0f;
 
-    ego_vec_init(&g_above_anima_pos, &D_01B00B20);
+    ego_vec_init(&g_above_anima_pos, &g_scene_root);
     sceVu0CopyVector(&g_above_anima_pos.v, &g_anima_start_pos);
     g_above_anima_pos.v.y -= 600.0f;
 
-    ego_vec_init(&g_scene_origin_pos, &D_01B00B20);
+    ego_vec_init(&g_scene_origin_pos, &g_scene_root);
     ego_chr_get_pos(&g_ego_chrs[0], &g_scene_origin_pos.v);
-    init_origin_matrix(&D_01B00DE0, &D_01B00B20, &D_01B008F0, &g_scene_origin_pos, &g_root_rot, &D_01B00890);
+    init_origin_matrix(&D_01B00DE0, &g_scene_root, &g_root_mat, &g_scene_origin_pos, &g_root_rot, &g_ego_unit_scale);
 
     ego_chr_set_clip(&g_ego_chrs[0], 0);
 
-    ego_vec_init(&g_anima_pos, &D_01B00B20);
+    ego_vec_init(&g_anima_pos, &g_scene_root);
     ego_copy_vector(&g_anima_pos.v, &g_anima_start_pos);
 
-    ego_vec_init(&g_anima_scale, &D_01B00B20);
+    ego_vec_init(&g_anima_scale, &g_scene_root);
     ego_chr_get_scale(&g_ego_chrs[0], &g_anima_scale.v);
 
-    ego_ivec_init(&g_anima_rot, &D_01B00B20);
+    ego_ivec_init(&g_anima_rot, &g_scene_root);
     ego_chr_get_yaw16(&g_ego_chrs[0], &g_anima_rot.v);
 
-    ego_std_mat_init(&g_anima_mat, &D_01B00B20, &D_01B008F0, &g_anima_pos, &g_anima_rot, &g_anima_scale);
+    ego_std_mat_init(&g_anima_mat, &g_scene_root, &g_root_mat, &g_anima_pos, &g_anima_rot, &g_anima_scale);
     g_anima_mat.order = 1;
 
-    ego_bone_pos_init(&D_01B022F0, &D_01B00B20, (Chr *)g_ego_chrs[0].chr, 0x6B);
+    ego_bone_pos_init(&D_01B022F0, &g_scene_root, (Chr *)g_ego_chrs[0].chr, 0x6B);
 
-    ego_ivec_init(&g_scene_origin_rot, &D_01B00B20);
+    ego_ivec_init(&g_scene_origin_rot, &g_scene_root);
     g_scene_origin_rot.v.x = g_anima_rot.v.x;
     g_scene_origin_rot.v.y = g_anima_rot.v.y;
     g_scene_origin_rot.v.z = g_anima_rot.v.z;
 
-    ego_std_mat_init(&g_scene_origin_mat, &D_01B00B20, &D_01B008F0, &g_scene_origin_pos, &g_scene_origin_rot, &D_01B00890);
+    ego_std_mat_init(&g_scene_origin_mat, &g_scene_root, &g_root_mat, &g_scene_origin_pos, &g_scene_origin_rot, &g_ego_unit_scale);
 
-    ego_ivec_init(&g_prop_rot, &D_01B00B20);
+    ego_ivec_init(&g_prop_rot, &g_scene_root);
     g_prop_rot.v.x = 0;
     g_prop_rot.v.y = 0;
     g_prop_rot.v.z = 0;
 
-    ego_vec_init(&g_prop_scale, &D_01B00B20);
+    ego_vec_init(&g_prop_scale, &g_scene_root);
     sceVu0CopyVector(&g_prop_scale.v, &g_anima_scale.v);
 
-    ego_vec_init(&g_prop_pos_offset, &D_01B00B20);
+    ego_vec_init(&g_prop_pos_offset, &g_scene_root);
     g_prop_pos_offset.v.x = 0.0f;
     g_prop_pos_offset.v.z = 0.0f;
     g_prop_pos_offset.v.y = g_anima_scale.v.y * -350.0f;
     g_prop_pos_offset.v.w = 0.0f;
 
-    ego_sum_vec_init(&g_prop_pos, &D_01B00B20, &g_prop_pos_offset, &g_above_anima_pos);
+    ego_sum_vec_init(&g_prop_pos, &g_scene_root, &g_prop_pos_offset, &g_above_anima_pos);
 
-    ego_std_mat_init(&D_01B01FC0, &D_01B00B20, &D_01B008F0, &g_prop_pos.base, &g_prop_rot, &g_prop_scale);
+    ego_std_mat_init(&D_01B01FC0, &g_scene_root, &g_root_mat, &g_prop_pos.base, &g_prop_rot, &g_prop_scale);
     D_01B01FC0.order = 1;
 
     anima_summon_event_camera_start(&g_camera_task);

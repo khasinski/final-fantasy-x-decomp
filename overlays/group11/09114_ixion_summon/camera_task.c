@@ -19,7 +19,7 @@ extern EgoVec g_root_pos;
 extern EgoVec g_ego_unit_scale;
 extern EgoStdMat g_root_mat;
 extern EgoNode D_01B00F90;
-extern EgoNode D_01B00FB0;
+extern EgoNode g_effect_root;
 extern EgoVec g_target_org_pos;
 extern EgoVec g_target_org_scale;
 extern EgoIVec g_target_org_rot;
@@ -142,7 +142,7 @@ void ixion_summon_camera_task(EgoTaskCall *call)
         }
         ego_chr_set_pos_t(caster, &position);
         ego_chr_set_rot_t(caster, 0.0f);
-        ego_chr_visit_t(caster, D_01B00964);
+        ego_chr_visit_t(caster, g_tick_0964);
 
         ego_vec_init(casterPosition, &D_01B00F90);
         ego_chr_get_ground_pos(caster, &casterPosition->v);
@@ -153,14 +153,14 @@ void ixion_summon_camera_task(EgoTaskCall *call)
             casterAngles->v.y -= 0x4000;
         }
         ego_std_mat_init(casterMat, &D_01B00F90, &g_root_mat, casterPosition, casterAngles, &g_ego_unit_scale);
-        ego_std_mat_visit(casterMat, D_01B00964);
+        ego_std_mat_visit(casterMat, g_tick_0964);
 
         ego_vec_init_origin(&g_target_org_pos, &D_01B00F90);
         ego_vec_init(&g_target_org_scale, &D_01B00F90);
         ego_chr_get_scale(caster, &g_target_org_scale.v);
         ego_ivec_init_zero(&g_target_org_rot, &D_01B00F90);
         ego_std_mat_init(&g_target_org_mat, &D_01B00F90, casterMat, &g_target_org_pos, &g_target_org_rot, &g_target_org_scale);
-        ego_std_mat_visit(&g_target_org_mat, D_01B00964);
+        ego_std_mat_visit(&g_target_org_mat, g_tick_0964);
         ego_chr_set_org_mtx(caster, &g_target_org_mat);
         ego_chr_cloth_reset_t(caster);
         MsEffectSetMotion(g_target_ids, 0xD8);
@@ -208,11 +208,11 @@ void ixion_summon_camera_task(EgoTaskCall *call)
         sceVu0ApplyMatrix(&position, casterMat->worldMatrix, &position);
         ego_cam_set_target_goal(cam, &position);
         ego_cam_set_target_damp(cam, 0.985f);
-        ego_screen_blur_init(picture, &D_01B00FB0);
+        ego_screen_blur_init(picture, &g_effect_root);
         picture->bufferOffset = 0;
         picture->zoom = 1.0f;
         picture->alpha = 0;
-        ego_cam_visit(&g_ego_cam, D_01B00964);
+        ego_cam_visit(&g_ego_cam, g_tick_0964);
         work->stateFrames = 0;
         work->state++;
         break;
@@ -234,7 +234,7 @@ void ixion_summon_camera_task(EgoTaskCall *call)
 
     case 161:
         if (work->stateFrames >= 25) {
-            ego_flash_init(flash, &D_01B00FB0);
+            ego_flash_init(flash, &g_effect_root);
             flash->current.r = flash->current.g = flash->current.b = 255.0f;
             flash->current.a = 128.0f;
             flash->target.r = flash->target.g = flash->target.b = 255.0f;
@@ -306,7 +306,7 @@ void ixion_summon_camera_task(EgoTaskCall *call)
         break;
 
     case 410:
-        ego_blur_init(blur, &D_01B00FB0, &g_root_pos, &g_root_mat);
+        ego_blur_init(blur, &g_effect_root, &g_root_pos, &g_root_mat);
         blur->fade.currentColor[0] = blur->fade.currentColor[1] = blur->fade.currentColor[2] = 128.0f;
         blur->fade.currentColor[3] = 0.0f;
         blur->fade.targetColor[0] = blur->fade.targetColor[1] = blur->fade.targetColor[2] = 128.0f;
