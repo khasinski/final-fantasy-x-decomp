@@ -42,7 +42,7 @@ void Ch_Check(const char *file, s32 line)
     }
 }
 
-int func_0010AE48(void)
+int Ch_CheckNbBattleChr(void)
 {
 #ifdef FFX_TARGET_OPM
     Chr *p;

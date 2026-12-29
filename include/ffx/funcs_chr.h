@@ -121,7 +121,7 @@ void *Ch_TextureGetImagePtr(Chr *chr, s32 i, s32 *width, s32 *height);
 void *Ch_TextureGetClutPtr(Chr *chr, int i, s32 *out);
 Chr *Ch_TextureAnimGetHandle(s32 v);
 void Ch_CalcMiddle_Batch(void);
-int func_0010AE48(void);
+int Ch_CheckNbBattleChr(void);
 s8 Ch_EnableGetTexture(void);
 s8 Ch_SysSetSwitch7d8(s32 v);
 void Ch_SysToggleSwitch7d8(void);

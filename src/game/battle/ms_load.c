@@ -118,7 +118,7 @@ void MsBtlReadScene(int soundBank);
 int MsMessageCueRegist(int, int, int, int, int);
 int MsSEPtransCheck(void);
 int MsCheckHitTerminateAll(void);
-int func_0010AE48(void);
+int Ch_CheckNbBattleChr(void);
 s32 MsAtelRequestSystemCheckExe(int, int, Actor *, int *);
 
 extern int g_MsMonIconCount14;
@@ -307,7 +307,7 @@ void MsBtlReadManage(void)
         if (MsCheckHitTerminateAll() != 0) {
             break;
         }
-        func_0010AE48();
+        Ch_CheckNbBattleChr();
         btl.battlePhase = BTL_PHASE_MAIN;
         btl.mainPhaseStarted = 1;
         MsAtelRequestSystemCheckExe(5, 1, 0, 0);
