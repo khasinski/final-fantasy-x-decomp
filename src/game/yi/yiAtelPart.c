@@ -18,11 +18,11 @@ int Native_8016_MapPartSetTexPos(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 }
 
 int Native_8017_MapPartGetTexPosX(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    return Yn_MapPartGet24(AtelPopStackInteger(a, ctx));
+    return Yn_MapPartGetU(AtelPopStackInteger(a, ctx));
 }
 
 int Native_8018_MapPartGetTexPosY(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    return Yn_MapPartGet28(AtelPopStackInteger(a, ctx));
+    return Yn_MapPartGetV(AtelPopStackInteger(a, ctx));
 }
 
 int Native_8019_MapPartSetSize(Actor *a, AtelOpState *op, ScriptCtx *ctx) {

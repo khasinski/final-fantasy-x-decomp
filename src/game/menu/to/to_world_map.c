@@ -75,7 +75,7 @@ void TkMenuCtrlWorldMap(Task *window)
         *state = MAP_FADE_IN;
         break;
     case MAP_FADE_IN:
-        if (TkMenuWorldMapWindowWord64() == MAP_OPAQUE) {
+        if (TkMenuWorldMapWindowGetAlpha() == MAP_OPAQUE) {
             *state = MAP_ENABLE_INPUT;
         }
         break;
@@ -90,11 +90,11 @@ void TkMenuCtrlWorldMap(Task *window)
         break;
     case MAP_STOP_MARKER:
         TOSeqStopScene(1, g_TOMenuWorldMapSeqScene30);
-        TkMenuWorldMapWindowSetWord68(-MAP_FADE_STEP);
+        TkMenuWorldMapWindowSetAlphaStep(-MAP_FADE_STEP);
         *state = MAP_FADE_OUT;
         break;
     case MAP_FADE_OUT:
-        if (TkMenuWorldMapWindowWord64() == 0) {
+        if (TkMenuWorldMapWindowGetAlpha() == 0) {
             *state = MAP_CLOSE;
         }
         break;
@@ -215,12 +215,12 @@ void TOMenuDrawWorldMapWindow(Task *window)
     TOMenuDrawKickTmp();
 }
 
-s32 TkMenuWorldMapWindowWord64(void)
+s32 TkMenuWorldMapWindowGetAlpha(void)
 {
     return MENU_MAP(g_TOMenuWorldMapTask)->alpha;
 }
 
-void TkMenuWorldMapWindowSetWord68(s32 step)
+void TkMenuWorldMapWindowSetAlphaStep(s32 step)
 {
     MENU_MAP(g_TOMenuWorldMapTask)->alphaStep = step;
 }

@@ -3418,7 +3418,7 @@
     "g_KernelMonMagic2": "0x30b944",
     "g_KernelPostRequestArg": "0x3028d4",
     "g_KernelPostRequestKind": "0x3028d8",
-    "g_KernelSlotRecords": "0x3028b8",
+    "g_KernelMonsterRecords": "0x3028b8",
     "g_KernelThreadRequestErrMsg": "0x548c50",
     "g_KernelThreadRequestQueue": "0x756eb8",
     "g_KernelThreadRequestSema": "0x756eb0",

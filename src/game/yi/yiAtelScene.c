@@ -7,7 +7,7 @@
 #include "ffx/yi_image.h"
 #include "ffx/yi_snd_req.h"
 
-int Native_8026_SceneWaveC0Start(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_8026_SceneShakeStart(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int n0, n1, n2, n3;
     float f0;
 
@@ -20,8 +20,8 @@ int Native_8026_SceneWaveC0Start(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return 1;
 }
 
-int Native_8027_SceneWaveC0Stop(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    Yn_SceneWaveC0Stop();
+int Native_8027_SceneShakeStop(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+    Yn_SceneShakeStop();
     return 1;
 }
 
@@ -34,7 +34,7 @@ float Native_8029_BgGetScrBank(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return Yn_PreBgGetScrBank();
 }
 
-int Native_802a_SceneWaveDCStart(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_802a_SceneRollStart(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int n0, n1;
     float f0, f1;
 
@@ -46,8 +46,8 @@ int Native_802a_SceneWaveDCStart(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return 1;
 }
 
-int Native_802b_SceneWaveDCStop(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    Yn_SceneWaveDCStop();
+int Native_802b_SceneRollStop(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+    Yn_SceneRollStop();
     return 1;
 }
 

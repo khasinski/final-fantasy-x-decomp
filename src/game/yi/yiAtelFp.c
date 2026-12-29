@@ -180,13 +180,13 @@ int Native_8011_MapPartSetOffset(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 int Native_8012_MapPartGetOffsetX(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int layer = AtelPopStackInteger(a, ctx);
 
-    return Yn_MapPartGet0C(layer);
+    return Yn_MapPartGetOffsetX(layer);
 }
 
 int Native_8013_MapPartGetOffsetY(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int layer = AtelPopStackInteger(a, ctx);
 
-    return Yn_MapPartGet10(layer);
+    return Yn_MapPartGetOffsetY(layer);
 }
 
 int Native_8014_MapPartSetZ(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
@@ -200,7 +200,7 @@ int Native_8014_MapPartSetZ(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 float Native_8015_MapPartGetZ(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int layer = AtelPopStackInteger(a, ctx);
 
-    return Yn_MapPartGet14(layer);
+    return Yn_MapPartGetDepth(layer);
 }
 
 #ifndef FFX_PARTIAL_EE
@@ -213,9 +213,9 @@ extern AtelIntHandler Native_801e_MapPartAnimeFlag0On, Native_801f_MapPartAnimeF
 extern AtelIntHandler Native_8020_MapPartAnimOn, Native_8021_MapPartAnimOff, Native_8022_MapPartAnimMode;
 extern AtelIntHandler Native_8023_BgSetScrOffset;
 extern AtelFloatHandler Native_8024_BgGetScrOffsetX, Native_8025_BgGetScrOffsetY;
-extern AtelIntHandler Native_8026_SceneWaveC0Start, Native_8027_SceneWaveC0Stop, Native_8028_BgSetScrBank;
+extern AtelIntHandler Native_8026_SceneShakeStart, Native_8027_SceneShakeStop, Native_8028_BgSetScrBank;
 extern AtelFloatHandler Native_8029_BgGetScrBank;
-extern AtelIntHandler Native_802a_SceneWaveDCStart, Native_802b_SceneWaveDCStop;
+extern AtelIntHandler Native_802a_SceneRollStart, Native_802b_SceneRollStop;
 extern AtelIntHandler Native_802c_BgLayerDrawOn, Native_802d_BgLayerDrawOff;
 extern AtelIntHandler Native_802e_MapPartAnimRate, Native_802f_MapPartLastFrame;
 extern AtelIntHandler Native_8030_MapPartSetAlpha, Native_8031_MapPartGetAlpha, Native_8032_GuideMapSetLimit;
@@ -278,12 +278,12 @@ AtelOperation g_AtelNativeTableId8[107] PAL_DATA("atel8") = {
     ATEL_INT(Native_8023_BgSetScrOffset),
     ATEL_FLOAT(Native_8024_BgGetScrOffsetX),
     ATEL_FLOAT(Native_8025_BgGetScrOffsetY),
-    ATEL_INT(Native_8026_SceneWaveC0Start),
-    ATEL_INT(Native_8027_SceneWaveC0Stop),
+    ATEL_INT(Native_8026_SceneShakeStart),
+    ATEL_INT(Native_8027_SceneShakeStop),
     ATEL_INT(Native_8028_BgSetScrBank),
     ATEL_FLOAT(Native_8029_BgGetScrBank),
-    ATEL_INT(Native_802a_SceneWaveDCStart),
-    ATEL_INT(Native_802b_SceneWaveDCStop),
+    ATEL_INT(Native_802a_SceneRollStart),
+    ATEL_INT(Native_802b_SceneRollStop),
     ATEL_INT(Native_802c_BgLayerDrawOn),
     ATEL_INT(Native_802d_BgLayerDrawOff),
     ATEL_INT(Native_802e_MapPartAnimRate),

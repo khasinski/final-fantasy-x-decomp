@@ -35,7 +35,7 @@ void movie_reset(void)
     g_SaMenuValuePairs = 0;
     g_MsgExpandBuf = 0;
     g_HelpMemUsed = 0;
-    g_KernelSlotRecords = 0;
+    g_KernelMonsterRecords = 0;
     g_SaMenuPadTrg = 0;
     g_SaMenuPad = 0;
     g_SaMenuPadRep = 0;
@@ -1325,7 +1325,7 @@ void SaMenu_End(void)
     g_SaMenuShapeRects = 0;
     g_SaMenuTexts = 0;
     g_MsgExpandBuf = 0;
-    g_KernelSlotRecords = 0;
+    g_KernelMonsterRecords = 0;
     g_HelpPictureBuf = 0;
     g_SaMenuFtcBuf = 0;
     g_HddProgressPicData = 0;
@@ -1686,7 +1686,7 @@ void sa_menu_start(u32 mode)
     g_MsgExpandBuf = (u8 *)HelpMem_Get(1, 0x4000);
     memset(g_MsgExpandBuf, 0, 0x4000);
 
-    g_KernelSlotRecords = (KernelSlotRecord *)0;
+    g_KernelMonsterRecords = (KernelMonsterRecord *)0;
     g_HddProgressPicData = 0;
     g_HddResourceData = 0;
     g_HddWallPicData = 0;
@@ -1721,8 +1721,8 @@ void sa_menu_start(u32 mode)
         dvd_hdd_copy_system_cnf_buff[g_HddSystemCnfSize] = 0;
         g_CdSys.selectGroup(_to_g_HddMenuEnterFunc.fileGroup);
     } else {
-        g_KernelSlotRecords = (KernelSlotRecord *)HelpMem_Get(1, g_CdSys.fileSize(0));
-        g_CdSys.readFile(0, g_KernelSlotRecords, 0, 0);
+        g_KernelMonsterRecords = (KernelMonsterRecord *)HelpMem_Get(1, g_CdSys.fileSize(0));
+        g_CdSys.readFile(0, g_KernelMonsterRecords, 0, 0);
         g_CdSys.sync(0);
     }
     {
@@ -1978,7 +1978,7 @@ int KernelPlayerKills(int id) {
     return MsGetSavePlayerPtr_thunk(id)->kills;
 }
 
-/* Slot record accessors: MsGetSaveCommand(chr, id) flag tests (ids 0x30xx) and KernelSlotRecord field getters (g_KernelSlotRecords[i]). */
+/* Slot record accessors: MsGetSaveCommand(chr, id) flag tests (ids 0x30xx) and KernelMonsterRecord field getters (g_KernelMonsterRecords[i]). */
 
 int MsGetSaveItemNum_thunk(int id) {
     return MsGetSaveItemNum(id);
@@ -2058,7 +2058,7 @@ int hdd_InstallPercent(void);
 int hdd_InstallResult(void);
 int hdd_InstalledMb2(int unused);
 s32 KernelGilAfter(int i);
-u8 *KernelGetSlotMonsterName(int i);
+u8 *KernelMonsterName(int i);
 
 SaMenuCondition g_SaMenuCondFuncTable[478] PAL_DATA("sa_cond") = {
     [0x00] = (SaMenuCondition)Ms_BattlesSinceEvent,
@@ -2140,7 +2140,7 @@ SaMenuCondition g_SaMenuCondFuncTable[478] PAL_DATA("sa_cond") = {
     [0xF0] = KernelSaveCommand_30e0, KernelSaveCommand_30e1, KernelSaveCommand_30e2, KernelSaveCommand_30e3,
     KernelSaveCommand_30e4, KernelSaveCommand_30e5, KernelSaveCommand_30e6, KernelSaveCommand_30e7,
     KernelSaveCommand_30e8, KernelSaveCommand_30e9, KernelSaveCommand_30ea,
-    [0xFB] = KernelGetSlotGilCost,
+    [0xFB] = KernelMonsterGilCost,
     [0xFC] = KernelGilAfter,
 
     [0x10F] = KernelSaveCommand_30ff,
@@ -2155,94 +2155,94 @@ SaMenuCondition g_SaMenuCondFuncTable[478] PAL_DATA("sa_cond") = {
     KernelSaveCommand_3118, KernelSaveCommand_3119, KernelSaveCommand_311a, KernelSaveCommand_311b,
     KernelSaveCommand_311c, KernelSaveCommand_311d, KernelSaveCommand_311e,
 
-    /* KernelSlotRecord fields, item names and equipment ability names. */
-    [0x136] = (SaMenuCondition)KernelGetSlotMonsterName,
-    KernelGetSlotWord20,
-    (SaMenuCondition)KernelGetSlotByte32, (SaMenuCondition)KernelGetSlotByte34,
-    (SaMenuCondition)KernelGetSlotByte43, (SaMenuCondition)KernelGetSlotByte44,
-    (SaMenuCondition)KernelGetSlotByte45, (SaMenuCondition)KernelGetSlotByte46,
-    (SaMenuCondition)KernelGetSlotByte47, (SaMenuCondition)KernelGetSlotByte48,
-    (SaMenuCondition)KernelGetSlotByte49, (SaMenuCondition)KernelGetSlotByte50,
-    (SaMenuCondition)KernelGetSlotByte51, (SaMenuCondition)KernelGetSlotByte52,
-    (SaMenuCondition)KernelGetSlotByte53, (SaMenuCondition)KernelGetSlotByte54,
-    (SaMenuCondition)KernelGetSlotByte55, (SaMenuCondition)KernelGetSlotByte56,
-    (SaMenuCondition)KernelGetSlotByte57, (SaMenuCondition)KernelGetSlotByte58,
-    (SaMenuCondition)KernelGetSlotByte59, (SaMenuCondition)KernelGetSlotByte60,
-    (SaMenuCondition)KernelGetSlotByte61, (SaMenuCondition)KernelGetSlotByte62,
-    (SaMenuCondition)KernelGetSlotByte63, (SaMenuCondition)KernelGetSlotByte64,
-    (SaMenuCondition)KernelGetSlotByte65, (SaMenuCondition)KernelGetSlotByte66,
-    (SaMenuCondition)KernelGetSlotByte67, (SaMenuCondition)KernelGetSlotByte68,
-    (SaMenuCondition)KernelGetSlotByte69, (SaMenuCondition)KernelGetSlotByte70,
-    (SaMenuCondition)KernelGetSlotByte71,
-    (SaMenuCondition)KernelGetSlotHalf78, (SaMenuCondition)KernelGetSlotHalf128,
-    (SaMenuCondition)KernelGetSlotHalf130, (SaMenuCondition)KernelGetSlotHalf132,
-    (SaMenuCondition)KernelGetSlotByte136, (SaMenuCondition)KernelGetSlotByte137,
-    (SaMenuCondition)KernelGetSlotByte138, (SaMenuCondition)KernelGetSlotByte139,
-    [0x15F] = (SaMenuCondition)KernelSlotItemName_8c, (SaMenuCondition)KernelSlotItemName_8e,
-    (SaMenuCondition)KernelSlotItemName_90, (SaMenuCondition)KernelSlotItemName_92,
-    (SaMenuCondition)KernelSlotItemName_98, (SaMenuCondition)KernelSlotItemName_9a,
-    (SaMenuCondition)KernelSlotItemName_9c, (SaMenuCondition)KernelSlotItemName_9e,
-    (SaMenuCondition)KernelSlotItemName_a4, (SaMenuCondition)KernelSlotItemName_a6,
-    (SaMenuCondition)KernelGetSlotByte168, (SaMenuCondition)KernelGetSlotByte169,
-    (SaMenuCondition)KernelSlotAbilityName_aa,
-    (SaMenuCondition)KernelGetSlotByte173, (SaMenuCondition)KernelGetSlotByte177,
-    [0x16E] = (SaMenuCondition)KernelSlotAbilityName_b2,
-    (SaMenuCondition)KernelSlotAbilityName_b4, (SaMenuCondition)KernelSlotAbilityName_b6,
-    (SaMenuCondition)KernelSlotAbilityName_b8, (SaMenuCondition)KernelSlotAbilityName_ba,
-    (SaMenuCondition)KernelSlotAbilityName_bc, (SaMenuCondition)KernelSlotAbilityName_be,
-    (SaMenuCondition)KernelSlotAbilityName_c0, (SaMenuCondition)KernelSlotAbilityName_c2,
-    (SaMenuCondition)KernelSlotAbilityName_c4, (SaMenuCondition)KernelSlotAbilityName_c6,
-    (SaMenuCondition)KernelSlotAbilityName_c8, (SaMenuCondition)KernelSlotAbilityName_ca,
-    (SaMenuCondition)KernelSlotAbilityName_cc, (SaMenuCondition)KernelSlotAbilityName_ce,
-    (SaMenuCondition)KernelSlotAbilityName_d0, (SaMenuCondition)KernelSlotAbilityName_d2,
-    (SaMenuCondition)KernelSlotAbilityName_d4, (SaMenuCondition)KernelSlotAbilityName_d6,
-    (SaMenuCondition)KernelSlotAbilityName_d8, (SaMenuCondition)KernelSlotAbilityName_da,
-    (SaMenuCondition)KernelSlotAbilityName_dc, (SaMenuCondition)KernelSlotAbilityName_de,
-    (SaMenuCondition)KernelSlotAbilityName_e0, (SaMenuCondition)KernelSlotAbilityName_e2,
-    (SaMenuCondition)KernelSlotAbilityName_e4, (SaMenuCondition)KernelSlotAbilityName_e6,
-    (SaMenuCondition)KernelSlotAbilityName_e8, (SaMenuCondition)KernelSlotAbilityName_ea,
-    (SaMenuCondition)KernelSlotAbilityName_ec, (SaMenuCondition)KernelSlotAbilityName_ee,
-    (SaMenuCondition)KernelSlotAbilityName_f0, (SaMenuCondition)KernelSlotAbilityName_f2,
-    (SaMenuCondition)KernelSlotAbilityName_f4, (SaMenuCondition)KernelSlotAbilityName_f6,
-    (SaMenuCondition)KernelSlotAbilityName_f8, (SaMenuCondition)KernelSlotAbilityName_fa,
-    (SaMenuCondition)KernelSlotAbilityName_fc, (SaMenuCondition)KernelSlotAbilityName_fe,
-    [0x195] = (SaMenuCondition)KernelSlotAbilityName_100, (SaMenuCondition)KernelSlotAbilityName_102,
-    (SaMenuCondition)KernelSlotAbilityName_104, (SaMenuCondition)KernelSlotAbilityName_106,
-    (SaMenuCondition)KernelSlotAbilityName_108, (SaMenuCondition)KernelSlotAbilityName_10a,
-    (SaMenuCondition)KernelSlotAbilityName_10c, (SaMenuCondition)KernelSlotAbilityName_10e,
-    (SaMenuCondition)KernelSlotAbilityName_110, (SaMenuCondition)KernelSlotAbilityName_112,
-    (SaMenuCondition)KernelSlotAbilityName_114, (SaMenuCondition)KernelSlotAbilityName_116,
-    (SaMenuCondition)KernelSlotAbilityName_118, (SaMenuCondition)KernelSlotAbilityName_11a,
-    (SaMenuCondition)KernelSlotAbilityName_11c, (SaMenuCondition)KernelSlotAbilityName_11e,
-    (SaMenuCondition)KernelSlotAbilityName_120, (SaMenuCondition)KernelSlotAbilityName_122,
-    (SaMenuCondition)KernelSlotAbilityName_124, (SaMenuCondition)KernelSlotAbilityName_126,
-    (SaMenuCondition)KernelSlotAbilityName_128, (SaMenuCondition)KernelSlotAbilityName_12a,
-    (SaMenuCondition)KernelSlotAbilityName_12c, (SaMenuCondition)KernelSlotAbilityName_12e,
-    (SaMenuCondition)KernelSlotAbilityName_130, (SaMenuCondition)KernelSlotAbilityName_132,
-    (SaMenuCondition)KernelSlotAbilityName_134, (SaMenuCondition)KernelSlotAbilityName_136,
-    (SaMenuCondition)KernelSlotAbilityName_138, (SaMenuCondition)KernelSlotAbilityName_13a,
-    (SaMenuCondition)KernelSlotAbilityName_13c, (SaMenuCondition)KernelSlotAbilityName_13e,
-    (SaMenuCondition)KernelSlotAbilityName_140, (SaMenuCondition)KernelSlotAbilityName_142,
-    (SaMenuCondition)KernelSlotAbilityName_144, (SaMenuCondition)KernelSlotAbilityName_146,
-    (SaMenuCondition)KernelSlotAbilityName_148, (SaMenuCondition)KernelSlotAbilityName_14a,
-    (SaMenuCondition)KernelSlotAbilityName_14c, (SaMenuCondition)KernelSlotAbilityName_14e,
-    (SaMenuCondition)KernelSlotAbilityName_150, (SaMenuCondition)KernelSlotAbilityName_152,
-    (SaMenuCondition)KernelSlotAbilityName_154, (SaMenuCondition)KernelSlotAbilityName_156,
-    (SaMenuCondition)KernelSlotAbilityName_158, (SaMenuCondition)KernelSlotAbilityName_15a,
-    (SaMenuCondition)KernelSlotAbilityName_15c, (SaMenuCondition)KernelSlotAbilityName_15e,
-    (SaMenuCondition)KernelSlotAbilityName_160, (SaMenuCondition)KernelSlotAbilityName_162,
-    (SaMenuCondition)KernelSlotAbilityName_164, (SaMenuCondition)KernelSlotAbilityName_166,
-    (SaMenuCondition)KernelSlotAbilityName_168, (SaMenuCondition)KernelSlotAbilityName_16a,
-    (SaMenuCondition)KernelSlotAbilityName_16c, (SaMenuCondition)KernelSlotAbilityName_16e,
-    (SaMenuCondition)KernelSlotAbilityName_170, (SaMenuCondition)KernelSlotAbilityName_172,
-    (SaMenuCondition)KernelSlotAbilityName_174, (SaMenuCondition)KernelSlotAbilityName_176,
-    (SaMenuCondition)KernelSlotAbilityName_178, (SaMenuCondition)KernelSlotAbilityName_17a,
-    (SaMenuCondition)KernelSlotAbilityName_17c, (SaMenuCondition)KernelSlotAbilityName_17e,
-    (SaMenuCondition)KernelSlotAbilityName_180, (SaMenuCondition)KernelSlotAbilityName_182,
-    (SaMenuCondition)KernelSlotAbilityName_184, (SaMenuCondition)KernelSlotAbilityName_186,
-    (SaMenuCondition)KernelSlotAbilityName_188, (SaMenuCondition)KernelSlotAbilityName_18a,
-    (SaMenuCondition)KernelSlotAbilityName_18c, (SaMenuCondition)KernelSlotAbilityName_18e,
-    (SaMenuCondition)KernelSlotAbilityName_190,
+    /* KernelMonsterRecord fields, item names and equipment ability names. */
+    [0x136] = (SaMenuCondition)KernelMonsterName,
+    KernelMonsterMaxHp,
+    (SaMenuCondition)KernelMonsterStrength, (SaMenuCondition)KernelMonsterMagic,
+    (SaMenuCondition)KernelMonsterElementAbsorb, (SaMenuCondition)KernelMonsterElementNull,
+    (SaMenuCondition)KernelMonsterElementResist, (SaMenuCondition)KernelMonsterElementWeak,
+    (SaMenuCondition)KernelMonsterDeathResist, (SaMenuCondition)KernelMonsterZombieResist,
+    (SaMenuCondition)KernelMonsterStoneResist, (SaMenuCondition)KernelMonsterPoisonResist,
+    (SaMenuCondition)KernelMonsterPowerBreakResist, (SaMenuCondition)KernelMonsterMagicBreakResist,
+    (SaMenuCondition)KernelMonsterArmorBreakResist, (SaMenuCondition)KernelMonsterMentalBreakResist,
+    (SaMenuCondition)KernelMonsterConfuseResist, (SaMenuCondition)KernelMonsterBerserkResist,
+    (SaMenuCondition)KernelMonsterProvokeResist, (SaMenuCondition)KernelMonsterThreatenResist,
+    (SaMenuCondition)KernelMonsterSleepResist, (SaMenuCondition)KernelMonsterSilenceResist,
+    (SaMenuCondition)KernelMonsterDarknessResist, (SaMenuCondition)KernelMonsterShellResist,
+    (SaMenuCondition)KernelMonsterProtectResist, (SaMenuCondition)KernelMonsterReflectResist,
+    (SaMenuCondition)KernelMonsterNulTideResist, (SaMenuCondition)KernelMonsterNulBlazeResist,
+    (SaMenuCondition)KernelMonsterNulShockResist, (SaMenuCondition)KernelMonsterNulFrostResist,
+    (SaMenuCondition)KernelMonsterRegenResist, (SaMenuCondition)KernelMonsterHasteResist,
+    (SaMenuCondition)KernelMonsterSlowResist,
+    (SaMenuCondition)KernelMonsterExtraStatusResist, (SaMenuCondition)KernelMonsterGil,
+    (SaMenuCondition)KernelMonsterAp, (SaMenuCondition)KernelMonsterOverkillAp,
+    (SaMenuCondition)KernelMonsterDropRate0, (SaMenuCondition)KernelMonsterDropRate1,
+    (SaMenuCondition)KernelMonsterStealRate, (SaMenuCondition)KernelMonsterEquipmentRate,
+    [0x15F] = (SaMenuCondition)KernelMonsterNormalDropName0, (SaMenuCondition)KernelMonsterNormalDropName1,
+    (SaMenuCondition)KernelMonsterNormalDropName2, (SaMenuCondition)KernelMonsterNormalDropName3,
+    (SaMenuCondition)KernelMonsterOverkillDropName0, (SaMenuCondition)KernelMonsterOverkillDropName1,
+    (SaMenuCondition)KernelMonsterOverkillDropName2, (SaMenuCondition)KernelMonsterOverkillDropName3,
+    (SaMenuCondition)KernelMonsterStealCommonName, (SaMenuCondition)KernelMonsterStealRareName,
+    (SaMenuCondition)KernelMonsterStealCommonQuantity, (SaMenuCondition)KernelMonsterStealRareQuantity,
+    (SaMenuCondition)KernelMonsterBribeItemName,
+    (SaMenuCondition)KernelMonsterSlotRollBase, (SaMenuCondition)KernelMonsterAbilityRollBase,
+    [0x16E] = (SaMenuCondition)KernelMonsterTidusWeaponAbility0,
+    (SaMenuCondition)KernelMonsterTidusWeaponAbility1, (SaMenuCondition)KernelMonsterTidusWeaponAbility2,
+    (SaMenuCondition)KernelMonsterTidusWeaponAbility3, (SaMenuCondition)KernelMonsterTidusWeaponAbility4,
+    (SaMenuCondition)KernelMonsterTidusWeaponAbility5, (SaMenuCondition)KernelMonsterTidusWeaponAbility6,
+    (SaMenuCondition)KernelMonsterTidusWeaponAbility7, (SaMenuCondition)KernelMonsterTidusArmorAbility0,
+    (SaMenuCondition)KernelMonsterTidusArmorAbility1, (SaMenuCondition)KernelMonsterTidusArmorAbility2,
+    (SaMenuCondition)KernelMonsterTidusArmorAbility3, (SaMenuCondition)KernelMonsterTidusArmorAbility4,
+    (SaMenuCondition)KernelMonsterTidusArmorAbility5, (SaMenuCondition)KernelMonsterTidusArmorAbility6,
+    (SaMenuCondition)KernelMonsterTidusArmorAbility7, (SaMenuCondition)KernelMonsterYunaWeaponAbility0,
+    (SaMenuCondition)KernelMonsterYunaWeaponAbility1, (SaMenuCondition)KernelMonsterYunaWeaponAbility2,
+    (SaMenuCondition)KernelMonsterYunaWeaponAbility3, (SaMenuCondition)KernelMonsterYunaWeaponAbility4,
+    (SaMenuCondition)KernelMonsterYunaWeaponAbility5, (SaMenuCondition)KernelMonsterYunaWeaponAbility6,
+    (SaMenuCondition)KernelMonsterYunaWeaponAbility7, (SaMenuCondition)KernelMonsterYunaArmorAbility0,
+    (SaMenuCondition)KernelMonsterYunaArmorAbility1, (SaMenuCondition)KernelMonsterYunaArmorAbility2,
+    (SaMenuCondition)KernelMonsterYunaArmorAbility3, (SaMenuCondition)KernelMonsterYunaArmorAbility4,
+    (SaMenuCondition)KernelMonsterYunaArmorAbility5, (SaMenuCondition)KernelMonsterYunaArmorAbility6,
+    (SaMenuCondition)KernelMonsterYunaArmorAbility7, (SaMenuCondition)KernelMonsterAuronWeaponAbility0,
+    (SaMenuCondition)KernelMonsterAuronWeaponAbility1, (SaMenuCondition)KernelMonsterAuronWeaponAbility2,
+    (SaMenuCondition)KernelMonsterAuronWeaponAbility3, (SaMenuCondition)KernelMonsterAuronWeaponAbility4,
+    (SaMenuCondition)KernelMonsterAuronWeaponAbility5, (SaMenuCondition)KernelMonsterAuronWeaponAbility6,
+    [0x195] = (SaMenuCondition)KernelMonsterAuronWeaponAbility7, (SaMenuCondition)KernelMonsterAuronArmorAbility0,
+    (SaMenuCondition)KernelMonsterAuronArmorAbility1, (SaMenuCondition)KernelMonsterAuronArmorAbility2,
+    (SaMenuCondition)KernelMonsterAuronArmorAbility3, (SaMenuCondition)KernelMonsterAuronArmorAbility4,
+    (SaMenuCondition)KernelMonsterAuronArmorAbility5, (SaMenuCondition)KernelMonsterAuronArmorAbility6,
+    (SaMenuCondition)KernelMonsterAuronArmorAbility7, (SaMenuCondition)KernelMonsterKimahriWeaponAbility0,
+    (SaMenuCondition)KernelMonsterKimahriWeaponAbility1, (SaMenuCondition)KernelMonsterKimahriWeaponAbility2,
+    (SaMenuCondition)KernelMonsterKimahriWeaponAbility3, (SaMenuCondition)KernelMonsterKimahriWeaponAbility4,
+    (SaMenuCondition)KernelMonsterKimahriWeaponAbility5, (SaMenuCondition)KernelMonsterKimahriWeaponAbility6,
+    (SaMenuCondition)KernelMonsterKimahriWeaponAbility7, (SaMenuCondition)KernelMonsterKimahriArmorAbility0,
+    (SaMenuCondition)KernelMonsterKimahriArmorAbility1, (SaMenuCondition)KernelMonsterKimahriArmorAbility2,
+    (SaMenuCondition)KernelMonsterKimahriArmorAbility3, (SaMenuCondition)KernelMonsterKimahriArmorAbility4,
+    (SaMenuCondition)KernelMonsterKimahriArmorAbility5, (SaMenuCondition)KernelMonsterKimahriArmorAbility6,
+    (SaMenuCondition)KernelMonsterKimahriArmorAbility7, (SaMenuCondition)KernelMonsterWakkaWeaponAbility0,
+    (SaMenuCondition)KernelMonsterWakkaWeaponAbility1, (SaMenuCondition)KernelMonsterWakkaWeaponAbility2,
+    (SaMenuCondition)KernelMonsterWakkaWeaponAbility3, (SaMenuCondition)KernelMonsterWakkaWeaponAbility4,
+    (SaMenuCondition)KernelMonsterWakkaWeaponAbility5, (SaMenuCondition)KernelMonsterWakkaWeaponAbility6,
+    (SaMenuCondition)KernelMonsterWakkaWeaponAbility7, (SaMenuCondition)KernelMonsterWakkaArmorAbility0,
+    (SaMenuCondition)KernelMonsterWakkaArmorAbility1, (SaMenuCondition)KernelMonsterWakkaArmorAbility2,
+    (SaMenuCondition)KernelMonsterWakkaArmorAbility3, (SaMenuCondition)KernelMonsterWakkaArmorAbility4,
+    (SaMenuCondition)KernelMonsterWakkaArmorAbility5, (SaMenuCondition)KernelMonsterWakkaArmorAbility6,
+    (SaMenuCondition)KernelMonsterWakkaArmorAbility7, (SaMenuCondition)KernelMonsterLuluWeaponAbility0,
+    (SaMenuCondition)KernelMonsterLuluWeaponAbility1, (SaMenuCondition)KernelMonsterLuluWeaponAbility2,
+    (SaMenuCondition)KernelMonsterLuluWeaponAbility3, (SaMenuCondition)KernelMonsterLuluWeaponAbility4,
+    (SaMenuCondition)KernelMonsterLuluWeaponAbility5, (SaMenuCondition)KernelMonsterLuluWeaponAbility6,
+    (SaMenuCondition)KernelMonsterLuluWeaponAbility7, (SaMenuCondition)KernelMonsterLuluArmorAbility0,
+    (SaMenuCondition)KernelMonsterLuluArmorAbility1, (SaMenuCondition)KernelMonsterLuluArmorAbility2,
+    (SaMenuCondition)KernelMonsterLuluArmorAbility3, (SaMenuCondition)KernelMonsterLuluArmorAbility4,
+    (SaMenuCondition)KernelMonsterLuluArmorAbility5, (SaMenuCondition)KernelMonsterLuluArmorAbility6,
+    (SaMenuCondition)KernelMonsterLuluArmorAbility7, (SaMenuCondition)KernelMonsterRikkuWeaponAbility0,
+    (SaMenuCondition)KernelMonsterRikkuWeaponAbility1, (SaMenuCondition)KernelMonsterRikkuWeaponAbility2,
+    (SaMenuCondition)KernelMonsterRikkuWeaponAbility3, (SaMenuCondition)KernelMonsterRikkuWeaponAbility4,
+    (SaMenuCondition)KernelMonsterRikkuWeaponAbility5, (SaMenuCondition)KernelMonsterRikkuWeaponAbility6,
+    (SaMenuCondition)KernelMonsterRikkuWeaponAbility7, (SaMenuCondition)KernelMonsterRikkuArmorAbility0,
+    (SaMenuCondition)KernelMonsterRikkuArmorAbility1, (SaMenuCondition)KernelMonsterRikkuArmorAbility2,
+    (SaMenuCondition)KernelMonsterRikkuArmorAbility3, (SaMenuCondition)KernelMonsterRikkuArmorAbility4,
+    (SaMenuCondition)KernelMonsterRikkuArmorAbility5, (SaMenuCondition)KernelMonsterRikkuArmorAbility6,
+    (SaMenuCondition)KernelMonsterRikkuArmorAbility7,
 };
 
 void KernelSetEventByte(int index, int value);

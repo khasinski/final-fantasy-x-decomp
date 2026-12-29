@@ -218,7 +218,7 @@ D_0030E0B0	g_SaMenuTexts	ps2	agent-descr	high	text offset table from data header
 D_0030E0B4	g_SaMenuValuePairs	ps2	agent-descr	high	value slot preset pairs per record
 D_0030E0B8	g_MsgExpandBuf	ps2	agent-descr	high	dst buffer of MsgExpandCodes, 0x4000 limit, drawn by menu_list_draw
 D_0030E0BC	g_HelpPictureBuf	ffxsym	agent-pc	high	pc@0x112a030 picture buffer memset 0x4000/0x40000 in HelpPicture/WallFrame
-D_0030E0C0	g_KernelSlotRecords	ps2	agent-descr	high	base of 0x1d8-byte slot records (PC *0x0112a034) read by Kernel* accessors
+D_0030E0C0	g_KernelMonsterRecords	ps2	agent-descr	high	base of 0x1d8-byte slot records (PC *0x0112a034) read by Kernel* accessors
 D_0030E0C4	g_SaMenuRequest	ps2	agent-descr	high	pending help request state 0/1/2
 D_0030E0C5	g_SaMenuMoveAllowed	ps2	agent-review	high	polarity inverted: MenuCursorBlocked zeroes it and sets 1 when blocked == 0; PadShoulderHeld needs it non-zero
 D_0030E0C8	g_SaMenuData	ps2	agent-descr	high	loaded menu data base, records are offsets from it

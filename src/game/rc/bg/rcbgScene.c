@@ -173,8 +173,8 @@ void rcbgSceneProc(RcbgScene *p) {
     if (p->count != 0) {
         rcbgSceneSetMatrix(p);
     }
-    rcbgSceneWaveC0Update(p);
-    rcbgSceneWaveDCProc(p);
+    rcbgSceneShakeUpdate(p);
+    rcbgSceneRollUpdate(p);
     rcbgSceneProcLayer(p);
 }
 
@@ -339,7 +339,7 @@ float rcbgSetProjectionMatrixSub(void *out, int unused, float fov, float *out_f,
 void rcbgSetClipMatrix(float a, float b, float c, float d, float e);
 void rcbgSetViewMatrix(float *out, float *eye, float *tgt, float *up, float ang);
 
-void rcbgSceneWaveC0Update(RcbgScene *pool)
+void rcbgSceneShakeUpdate(RcbgScene *pool)
 {
     float s;
     float f;
@@ -370,19 +370,19 @@ void rcbgSceneWaveC0Update(RcbgScene *pool)
         pool->shakePhase += pool->shakeSpeed;
         pool->shakeFrame++;
         if (pool->shakeFrames > 0 && pool->shakeFrame >= pool->shakeFrames) {
-            rcbgSceneWaveC0Stop(pool);
+            rcbgSceneShakeStop(pool);
         }
         rcbgSceneSetMatrix(pool);
     }
 }
 
-void rcbgSceneWaveC0Stop(RcbgScene *pool)
+void rcbgSceneShakeStop(RcbgScene *pool)
 {
     pool->shakeMode = 0;
     pool->offsetX = pool->offsetY = 0;
 }
 
-void rcbgSceneWaveDCProc(RcbgScene *pool)
+void rcbgSceneRollUpdate(RcbgScene *pool)
 {
     float s;
 
@@ -401,13 +401,13 @@ void rcbgSceneWaveDCProc(RcbgScene *pool)
         pool->rollPhase += pool->rollSpeed;
         pool->rollFrame++;
         if (pool->rollFrames > 0 && pool->rollFrame >= pool->rollFrames) {
-            rcbgSceneWaveDCStop(pool);
+            rcbgSceneRollStop(pool);
         }
         rcbgSceneSetMatrix(pool);
     }
 }
 
-void rcbgSceneWaveDCStop(RcbgScene *pool)
+void rcbgSceneRollStop(RcbgScene *pool)
 {
     pool->roll = 0;
     pool->rollMode = 0;

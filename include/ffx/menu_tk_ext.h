@@ -34,8 +34,8 @@ extern s16 g_TkMn2WShopPanelPosY;
 extern s16 g_TkMenuListFirstUsable;
 extern s32 g_TkMenuWShopBoughtSlot;
 Task *TOMenuOpenWorldMapWindow(void);
-int TkMenuWorldMapWindowWord64(void);
-void TkMenuWorldMapWindowSetWord68(int step);
+int TkMenuWorldMapWindowGetAlpha(void);
+void TkMenuWorldMapWindowSetAlphaStep(int step);
 void MenuWorldMap_CloseWindow(void);
 extern char g_TOMenuWorldMapSeqScene30[];
 

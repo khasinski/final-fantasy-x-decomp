@@ -345,9 +345,9 @@ typedef struct ParticleShapeFrameWork {
 float pppSRandUpCV_Draw(u8 range);
 s8 pppSRandUpCV_Scale(s8 a, float s);
 
-void pppPartCall10(T6_ColMgr *grp);
-void pppPartCall14(T6_ColMgr *grp);
-void pppPartCall18(T6_ColMgr *grp);
+void pppPartCallOnStart(T6_ColMgr *grp);
+void pppPartCallBeforeStep(T6_ColMgr *grp);
+void pppPartCallAfterStep(T6_ColMgr *grp);
 extern T6_ColMgr *ppvMng;
 
 #define SCRIPT_CLASS_NONE 0xFFFFFFFFU

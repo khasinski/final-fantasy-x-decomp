@@ -9,120 +9,120 @@
 #include "ffx/atel_movie.h"
 #include "ffx/tex_anim.h"
 
-char *KernelSlotAbilityName_158(int i) {
-    return Kernel_GetAbilityName(g_KernelSlotRecords[i].equipmentAbilities[5][0][3]);
+char *KernelMonsterLuluWeaponAbility3(int i) {
+    return Kernel_GetAbilityName(g_KernelMonsterRecords[i].equipmentAbilities[5][0][3]);
 }
 
-char *KernelSlotAbilityName_15a(int i) {
-    return Kernel_GetAbilityName(g_KernelSlotRecords[i].equipmentAbilities[5][0][4]);
+char *KernelMonsterLuluWeaponAbility4(int i) {
+    return Kernel_GetAbilityName(g_KernelMonsterRecords[i].equipmentAbilities[5][0][4]);
 }
 
-char *KernelSlotAbilityName_15c(int i) {
-    return Kernel_GetAbilityName(g_KernelSlotRecords[i].equipmentAbilities[5][0][5]);
+char *KernelMonsterLuluWeaponAbility5(int i) {
+    return Kernel_GetAbilityName(g_KernelMonsterRecords[i].equipmentAbilities[5][0][5]);
 }
 
-char *KernelSlotAbilityName_15e(int i) {
-    return Kernel_GetAbilityName(g_KernelSlotRecords[i].equipmentAbilities[5][0][6]);
+char *KernelMonsterLuluWeaponAbility6(int i) {
+    return Kernel_GetAbilityName(g_KernelMonsterRecords[i].equipmentAbilities[5][0][6]);
 }
 
-char *KernelSlotAbilityName_160(int i) {
-    return Kernel_GetAbilityName(g_KernelSlotRecords[i].equipmentAbilities[5][0][7]);
+char *KernelMonsterLuluWeaponAbility7(int i) {
+    return Kernel_GetAbilityName(g_KernelMonsterRecords[i].equipmentAbilities[5][0][7]);
 }
 
-char *KernelSlotAbilityName_162(int i) {
-    return Kernel_GetAbilityName(g_KernelSlotRecords[i].equipmentAbilities[5][1][0]);
+char *KernelMonsterLuluArmorAbility0(int i) {
+    return Kernel_GetAbilityName(g_KernelMonsterRecords[i].equipmentAbilities[5][1][0]);
 }
 
-char *KernelSlotAbilityName_164(int i) {
-    return Kernel_GetAbilityName(g_KernelSlotRecords[i].equipmentAbilities[5][1][1]);
+char *KernelMonsterLuluArmorAbility1(int i) {
+    return Kernel_GetAbilityName(g_KernelMonsterRecords[i].equipmentAbilities[5][1][1]);
 }
 
-char *KernelSlotAbilityName_166(int i) {
-    return Kernel_GetAbilityName(g_KernelSlotRecords[i].equipmentAbilities[5][1][2]);
+char *KernelMonsterLuluArmorAbility2(int i) {
+    return Kernel_GetAbilityName(g_KernelMonsterRecords[i].equipmentAbilities[5][1][2]);
 }
 
-char *KernelSlotAbilityName_168(int i) {
-    return Kernel_GetAbilityName(g_KernelSlotRecords[i].equipmentAbilities[5][1][3]);
+char *KernelMonsterLuluArmorAbility3(int i) {
+    return Kernel_GetAbilityName(g_KernelMonsterRecords[i].equipmentAbilities[5][1][3]);
 }
 
-char *KernelSlotAbilityName_16a(int i) {
-    return Kernel_GetAbilityName(g_KernelSlotRecords[i].equipmentAbilities[5][1][4]);
+char *KernelMonsterLuluArmorAbility4(int i) {
+    return Kernel_GetAbilityName(g_KernelMonsterRecords[i].equipmentAbilities[5][1][4]);
 }
 
-char *KernelSlotAbilityName_16c(int i) {
-    return Kernel_GetAbilityName(g_KernelSlotRecords[i].equipmentAbilities[5][1][5]);
+char *KernelMonsterLuluArmorAbility5(int i) {
+    return Kernel_GetAbilityName(g_KernelMonsterRecords[i].equipmentAbilities[5][1][5]);
 }
 
-char *KernelSlotAbilityName_16e(int i) {
-    return Kernel_GetAbilityName(g_KernelSlotRecords[i].equipmentAbilities[5][1][6]);
+char *KernelMonsterLuluArmorAbility6(int i) {
+    return Kernel_GetAbilityName(g_KernelMonsterRecords[i].equipmentAbilities[5][1][6]);
 }
 
-char *KernelSlotAbilityName_170(int i) {
-    return Kernel_GetAbilityName(g_KernelSlotRecords[i].equipmentAbilities[5][1][7]);
+char *KernelMonsterLuluArmorAbility7(int i) {
+    return Kernel_GetAbilityName(g_KernelMonsterRecords[i].equipmentAbilities[5][1][7]);
 }
 
-char *KernelSlotAbilityName_172(int i) {
-    return Kernel_GetAbilityName(g_KernelSlotRecords[i].equipmentAbilities[6][0][0]);
+char *KernelMonsterRikkuWeaponAbility0(int i) {
+    return Kernel_GetAbilityName(g_KernelMonsterRecords[i].equipmentAbilities[6][0][0]);
 }
 
-char *KernelSlotAbilityName_174(int i) {
-    return Kernel_GetAbilityName(g_KernelSlotRecords[i].equipmentAbilities[6][0][1]);
+char *KernelMonsterRikkuWeaponAbility1(int i) {
+    return Kernel_GetAbilityName(g_KernelMonsterRecords[i].equipmentAbilities[6][0][1]);
 }
 
-char *KernelSlotAbilityName_176(int i) {
-    return Kernel_GetAbilityName(g_KernelSlotRecords[i].equipmentAbilities[6][0][2]);
+char *KernelMonsterRikkuWeaponAbility2(int i) {
+    return Kernel_GetAbilityName(g_KernelMonsterRecords[i].equipmentAbilities[6][0][2]);
 }
 
-char *KernelSlotAbilityName_178(int i) {
-    return Kernel_GetAbilityName(g_KernelSlotRecords[i].equipmentAbilities[6][0][3]);
+char *KernelMonsterRikkuWeaponAbility3(int i) {
+    return Kernel_GetAbilityName(g_KernelMonsterRecords[i].equipmentAbilities[6][0][3]);
 }
 
-char *KernelSlotAbilityName_17a(int i) {
-    return Kernel_GetAbilityName(g_KernelSlotRecords[i].equipmentAbilities[6][0][4]);
+char *KernelMonsterRikkuWeaponAbility4(int i) {
+    return Kernel_GetAbilityName(g_KernelMonsterRecords[i].equipmentAbilities[6][0][4]);
 }
 
-char *KernelSlotAbilityName_17c(int i) {
-    return Kernel_GetAbilityName(g_KernelSlotRecords[i].equipmentAbilities[6][0][5]);
+char *KernelMonsterRikkuWeaponAbility5(int i) {
+    return Kernel_GetAbilityName(g_KernelMonsterRecords[i].equipmentAbilities[6][0][5]);
 }
 
-char *KernelSlotAbilityName_17e(int i) {
-    return Kernel_GetAbilityName(g_KernelSlotRecords[i].equipmentAbilities[6][0][6]);
+char *KernelMonsterRikkuWeaponAbility6(int i) {
+    return Kernel_GetAbilityName(g_KernelMonsterRecords[i].equipmentAbilities[6][0][6]);
 }
 
-char *KernelSlotAbilityName_180(int i) {
-    return Kernel_GetAbilityName(g_KernelSlotRecords[i].equipmentAbilities[6][0][7]);
+char *KernelMonsterRikkuWeaponAbility7(int i) {
+    return Kernel_GetAbilityName(g_KernelMonsterRecords[i].equipmentAbilities[6][0][7]);
 }
 
-char *KernelSlotAbilityName_182(int i) {
-    return Kernel_GetAbilityName(g_KernelSlotRecords[i].equipmentAbilities[6][1][0]);
+char *KernelMonsterRikkuArmorAbility0(int i) {
+    return Kernel_GetAbilityName(g_KernelMonsterRecords[i].equipmentAbilities[6][1][0]);
 }
 
-char *KernelSlotAbilityName_184(int i) {
-    return Kernel_GetAbilityName(g_KernelSlotRecords[i].equipmentAbilities[6][1][1]);
+char *KernelMonsterRikkuArmorAbility1(int i) {
+    return Kernel_GetAbilityName(g_KernelMonsterRecords[i].equipmentAbilities[6][1][1]);
 }
 
-char *KernelSlotAbilityName_186(int i) {
-    return Kernel_GetAbilityName(g_KernelSlotRecords[i].equipmentAbilities[6][1][2]);
+char *KernelMonsterRikkuArmorAbility2(int i) {
+    return Kernel_GetAbilityName(g_KernelMonsterRecords[i].equipmentAbilities[6][1][2]);
 }
 
-char *KernelSlotAbilityName_188(int i) {
-    return Kernel_GetAbilityName(g_KernelSlotRecords[i].equipmentAbilities[6][1][3]);
+char *KernelMonsterRikkuArmorAbility3(int i) {
+    return Kernel_GetAbilityName(g_KernelMonsterRecords[i].equipmentAbilities[6][1][3]);
 }
 
-char *KernelSlotAbilityName_18a(int i) {
-    return Kernel_GetAbilityName(g_KernelSlotRecords[i].equipmentAbilities[6][1][4]);
+char *KernelMonsterRikkuArmorAbility4(int i) {
+    return Kernel_GetAbilityName(g_KernelMonsterRecords[i].equipmentAbilities[6][1][4]);
 }
 
-char *KernelSlotAbilityName_18c(int i) {
-    return Kernel_GetAbilityName(g_KernelSlotRecords[i].equipmentAbilities[6][1][5]);
+char *KernelMonsterRikkuArmorAbility5(int i) {
+    return Kernel_GetAbilityName(g_KernelMonsterRecords[i].equipmentAbilities[6][1][5]);
 }
 
-char *KernelSlotAbilityName_18e(int i) {
-    return Kernel_GetAbilityName(g_KernelSlotRecords[i].equipmentAbilities[6][1][6]);
+char *KernelMonsterRikkuArmorAbility6(int i) {
+    return Kernel_GetAbilityName(g_KernelMonsterRecords[i].equipmentAbilities[6][1][6]);
 }
 
-char *KernelSlotAbilityName_190(int i) {
-    return Kernel_GetAbilityName(g_KernelSlotRecords[i].equipmentAbilities[6][1][7]);
+char *KernelMonsterRikkuArmorAbility7(int i) {
+    return Kernel_GetAbilityName(g_KernelMonsterRecords[i].equipmentAbilities[6][1][7]);
 }
 
 s64 Thunk_hdd_head_sectors(s32 i) {

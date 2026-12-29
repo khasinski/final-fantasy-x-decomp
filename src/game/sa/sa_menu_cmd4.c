@@ -131,12 +131,12 @@ int KernelSaveCommand_30ea(int chr) {
     return MsGetSaveCommand(chr, 0x30EA);
 }
 
-s32 KernelGetSlotGilCost(int i) {
-    return g_KernelSlotRecords[i].gilCost;
+s32 KernelMonsterGilCost(int i) {
+    return g_KernelMonsterRecords[i].gilCost;
 }
 
 s32 KernelGilAfter(int i) {
-    s32 remaining = MsGetGIL() - g_KernelSlotRecords[i].gilCost;
+    s32 remaining = MsGetGIL() - g_KernelMonsterRecords[i].gilCost;
 
     if (remaining < 0) {
         remaining = 0;

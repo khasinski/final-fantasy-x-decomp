@@ -57,7 +57,7 @@ void pppMemFree(HHead *heap, HHead *sub, void *p)
     }
 }
 
-void pppPartCall10(T6_ColMgr *grp)
+void pppPartCallOnStart(T6_ColMgr *grp)
 {
     int i;
 
@@ -70,7 +70,7 @@ void pppPartCall10(T6_ColMgr *grp)
     }
 }
 
-void pppPartCall14(T6_ColMgr *grp)
+void pppPartCallBeforeStep(T6_ColMgr *grp)
 {
     int i;
 
@@ -83,7 +83,7 @@ void pppPartCall14(T6_ColMgr *grp)
     }
 }
 
-void pppPartCall18(T6_ColMgr *grp)
+void pppPartCallAfterStep(T6_ColMgr *grp)
 {
     int i;
 
@@ -337,7 +337,7 @@ void _pppStartPart(T6_ColMgr *mng, s32 step, PppPdt *part, s32 runNow)
         slot++;
     } while (node != 0);
     if (runNow != 0) {
-        pppPartCall10(mng);
+        pppPartCallOnStart(mng);
     }
 }
 
@@ -630,12 +630,12 @@ int _pppRunPart(Slot80 *m, int flags)
 {
     ppvMng = m;
     if (flags & PARTICLE_BEFORE_STEP) {
-        pppPartCall14(m);
+        pppPartCallBeforeStep(m);
     }
     pppBornPObjects(m);
     pppRunPartStd(m);
     if (flags & PARTICLE_AFTER_STEP) {
-        pppPartCall18(m);
+        pppPartCallAfterStep(m);
     }
     return advanceManagerTime(m);
 }
@@ -651,25 +651,25 @@ int _pppRunPartFp(void *a, int flags)
 
     ppvMng = m;
     if (flags & PARTICLE_BEFORE_STEP) {
-        pppPartCall14(m);
+        pppPartCallBeforeStep(m);
     }
     g_pppMemAllocFailed = 0;
     pppBornPObjects(m);
     if (g_pppMemAllocFailed != 0) {
         if (flags & PARTICLE_AFTER_STEP) {
-            pppPartCall18(m);
+            pppPartCallAfterStep(m);
         }
         return 1;
     }
     pppRunPartFpObjects(m);
     if (g_pppMemAllocFailed != 0) {
         if (flags & PARTICLE_AFTER_STEP) {
-            pppPartCall18(m);
+            pppPartCallAfterStep(m);
         }
         return 1;
     }
     if (flags & PARTICLE_AFTER_STEP) {
-        pppPartCall18(m);
+        pppPartCallAfterStep(m);
     }
     return advanceManagerTime(m);
 }

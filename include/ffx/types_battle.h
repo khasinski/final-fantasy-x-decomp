@@ -478,9 +478,9 @@ typedef struct MonsterData {
     u8 text[1];
 } MonsterData;
 
-/* Record of a monster in the help menu, 0x1D8 bytes; g_KernelSlotRecords points at the array read from disc.
+/* Record of a monster in the help menu, 0x1D8 bytes; g_KernelMonsterRecords points at the array read from disc.
  * 0x00 is laid out as MonsterData, 0x80 as BtlItemSlot; the member names are taken over from there. */
-typedef struct KernelSlotRecord {
+typedef struct KernelMonsterRecord {
     u8  pad_00[0x14];
     s32 maxHp;            /* MonsterData.hp */
     u8  pad_18[8];
@@ -509,7 +509,7 @@ typedef struct KernelSlotRecord {
     u8  pad_192[2];
     s32 gilCost;          /* 0x194, padding in BtlItemSlot */
     u8  name[0x40];       /* 0x198 */
-} KernelSlotRecord;
+} KernelMonsterRecord;
 
 /* The same character slot owns a monster bundle or a sound bank. */
 typedef struct BattleSoundBank {

@@ -3619,7 +3619,7 @@
     "g_KernelPatchTable": "0x56ac60",
     "g_KernelPostRequestArg": "0x30ff5c",
     "g_KernelPostRequestKind": "0x30ff60",
-    "g_KernelSlotRecords": "0x30ff40",
+    "g_KernelMonsterRecords": "0x30ff40",
     "g_KernelThreadRequestErrMsg": "0x57a978",
     "g_KernelThreadRequestQueue": "0x793a78",
     "g_KernelThreadRequestSema": "0x793a70",

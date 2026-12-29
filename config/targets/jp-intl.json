@@ -3611,7 +3611,7 @@
     "g_KernelPatchTable": "0x5689a0",
     "g_KernelPostRequestArg": "0x30dd5c",
     "g_KernelPostRequestKind": "0x30dd60",
-    "g_KernelSlotRecords": "0x30dd40",
+    "g_KernelMonsterRecords": "0x30dd40",
     "g_KernelThreadRequestErrMsg": "0x5786a8",
     "g_KernelThreadRequestQueue": "0x791538",
     "g_KernelThreadRequestSema": "0x791530",

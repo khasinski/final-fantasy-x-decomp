@@ -48,7 +48,7 @@ extern s32 g_SgMapDirSelect;
 extern u8 g_TkFirstCallFlag;
 extern void (*g_HddMenuEnterFunc)(void);
 extern void (*g_HddMenuFunc)(void);
-extern KernelSlotRecord *g_KernelSlotRecords;
+extern KernelMonsterRecord *g_KernelMonsterRecords;
 extern RcbgMainWork *g_pMainWork; /* the original name, from an assert string */
 extern RcefTaskCtrl g_RcefTaskSched;
 extern int g_RcefMainColorActive;

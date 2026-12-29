@@ -204,7 +204,7 @@ u8 TkGetControlerAnalog(s32 port, s32 slot, s32 idx) {
     return p->analog[idx];
 }
 
-void Pad_ResetAnalogAt0C(TkControlerHist *e) {
+void Pad_ResetHistAnalog(TkControlerHist *e) {
     s32 i;
 
     for (i = 0; i < PAD_PRESSURES; i++) {
@@ -241,7 +241,7 @@ void Pad_ResetWork(TkControlerHist *e) {
 #ifndef FFX_TARGET_JP
     e->rept2 = 0;
 #endif
-    Pad_ResetAnalogAt0C(e);
+    Pad_ResetHistAnalog(e);
 }
 
 void Pad_ResetMode(TkControler *p) {
@@ -249,7 +249,7 @@ void Pad_ResetMode(TkControler *p) {
     p->actShift[1] = TK_ACT_NONE;
 }
 
-void op_slot_bytes_reset(TkControler *p) {
+void Pad_ResetActuators(TkControler *p) {
     s32 i;
 
     p->actuator[0] = 0;
@@ -680,7 +680,7 @@ void Pad_ScanPort(s32 port, s32 slot, u8 *buf)
     switch (r) {
     case PAD_STATE_DISCONNECTED:
         st = TK_PAD_WAIT_INFO;
-        op_slot_bytes_reset(p);
+        Pad_ResetActuators(p);
         Pad_ResetSlots(p);
         p->press = 0;
         break;
@@ -901,7 +901,7 @@ void Pad_InitWork(s32 port, s32 slot)
     p->repDelay = 12;
     p->repRate = 5;
     Pad_ResetMode(p);
-    op_slot_bytes_reset(p);
+    Pad_ResetActuators(p);
     Pad_ResetSlots(p);
     Pad_ClearAnalogWork(port, slot);
     p->head = 0;

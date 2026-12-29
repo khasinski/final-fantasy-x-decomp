@@ -79,7 +79,7 @@ void MenuConfig_SetSoundMode(MenuConfigItem *item) {
     TkRefreshSoundMode();
 }
 
-void MenuConfig_GetBit8(MenuConfigItem *item) {
+void MenuConfig_GetVoice(MenuConfigItem *item) {
     SaveMenu *save = MsGetSaveMenu();
 
     item->enabled = 1;
@@ -90,7 +90,7 @@ void MenuConfig_GetBit8(MenuConfigItem *item) {
     }
 }
 
-void MenuConfig_SetOption1(MenuConfigItem *item) {
+void MenuConfig_SetVoice(MenuConfigItem *item) {
     SaveMenu *save = MsGetSaveMenu();
     MenuConfigItem *dependent = MenuConfig_GetRow(1);
 
@@ -103,7 +103,7 @@ void MenuConfig_SetOption1(MenuConfigItem *item) {
     }
 }
 
-void MenuConfig_GetBit9(MenuConfigItem *item) {
+void MenuConfig_GetSubtitle(MenuConfigItem *item) {
     SaveMenu *save = MsGetSaveMenu();
 
     if ((save->options.flags >> SAVE_OPTION_VOICE) & 1) {
@@ -118,7 +118,7 @@ void MenuConfig_GetBit9(MenuConfigItem *item) {
     }
 }
 
-void MenuConfig_SetBit9(MenuConfigItem *item) {
+void MenuConfig_SetSubtitle(MenuConfigItem *item) {
     SaveMenu *save = MsGetSaveMenu();
 
     if ((save->options.flags >> SAVE_OPTION_VOICE) & 1) {
@@ -133,7 +133,7 @@ void MenuConfig_SetBit9(MenuConfigItem *item) {
     }
 }
 
-void MenuConfig_GetBit5(MenuConfigItem *item) {
+void MenuConfig_GetCreditName(MenuConfigItem *item) {
     SaveMenu *save = MsGetSaveMenu();
 
     if ((save->options.flags >> SAVE_OPTION_CREDIT_NAME) & 1) {
@@ -147,7 +147,7 @@ void MenuConfig_GetBit5(MenuConfigItem *item) {
     }
 }
 
-void MenuConfig_SetBit5(MenuConfigItem *item) {
+void MenuConfig_SetCreditName(MenuConfigItem *item) {
     SaveMenu *save = MsGetSaveMenu();
 
     if (item->selection == 0) {
@@ -157,7 +157,7 @@ void MenuConfig_SetBit5(MenuConfigItem *item) {
     }
 }
 
-void MenuConfig_GetBit1(MenuConfigItem *item) {
+void MenuConfig_GetCursorSave(MenuConfigItem *item) {
     SaveMenu *save = MsGetSaveMenu();
 
     if ((save->options.flags >> SAVE_OPTION_CURSOR_SAVE) & 1) {
@@ -167,7 +167,7 @@ void MenuConfig_GetBit1(MenuConfigItem *item) {
     }
 }
 
-void MenuConfig_SetBit1(MenuConfigItem *item) {
+void MenuConfig_SetCursorSave(MenuConfigItem *item) {
     SaveMenu *save = MsGetSaveMenu();
 
     if (item->selection == 0) {
@@ -177,7 +177,7 @@ void MenuConfig_SetBit1(MenuConfigItem *item) {
     }
 }
 
-void MenuConfig_GetBit10(MenuConfigItem *item) {
+void MenuConfig_GetBattleHelp(MenuConfigItem *item) {
     SaveMenu *save = MsGetSaveMenu();
 
     if ((save->options.flags >> SAVE_OPTION_BATTLE_HELP) & 1) {
@@ -187,7 +187,7 @@ void MenuConfig_GetBit10(MenuConfigItem *item) {
     }
 }
 
-void MenuConfig_SetBit10(MenuConfigItem *item) {
+void MenuConfig_SetBattleHelp(MenuConfigItem *item) {
     SaveMenu *save = MsGetSaveMenu();
 
     if (item->selection == 0) {
@@ -197,7 +197,7 @@ void MenuConfig_SetBit10(MenuConfigItem *item) {
     }
 }
 
-void MenuConfig_GetBit11(MenuConfigItem *item) {
+void MenuConfig_GetFullMagicEffect(MenuConfigItem *item) {
     SaveMenu *save = MsGetSaveMenu();
 
     if ((save->options.flags >> SAVE_OPTION_FULL_MAGIC_EFFECT) & 1) {
@@ -207,7 +207,7 @@ void MenuConfig_GetBit11(MenuConfigItem *item) {
     }
 }
 
-void MenuConfig_SetBit11(MenuConfigItem *item) {
+void MenuConfig_SetFullMagicEffect(MenuConfigItem *item) {
     SaveMenu *save = MsGetSaveMenu();
 
     if (item->selection == 0) {
@@ -217,7 +217,7 @@ void MenuConfig_SetBit11(MenuConfigItem *item) {
     }
 }
 
-void MenuConfig_GetBit6(MenuConfigItem *item) {
+void MenuConfig_GetGuideMap(MenuConfigItem *item) {
     SaveMenu *save = MsGetSaveMenu();
 
     if ((save->options.flags >> SAVE_OPTION_GUIDE_MAP) & 1) {
@@ -227,7 +227,7 @@ void MenuConfig_GetBit6(MenuConfigItem *item) {
     }
 }
 
-void MenuConfig_SetBit6(MenuConfigItem *item) {
+void MenuConfig_SetGuideMap(MenuConfigItem *item) {
     SaveMenu *save = MsGetSaveMenu();
 
     if (item->selection == 0) {
@@ -622,13 +622,13 @@ V5Proc g_TkMenuConfigProcs PAL_DATA("tk_config") = {
  * The vibration row's enabled field is also referenced directly. */
 MenuConfigItem g_TkMenuConfigItems[11] PAL_DATA("config_items") = {
     { 0, 2, 0, 1, MenuConfig_GetSoundMode, MenuConfig_SetSoundMode, 0, 3, {{2}, {1}}, {3, 0, 74} },
-    { 0, 2, 0, 1, MenuConfig_GetBit8, MenuConfig_SetOption1, 7, 3, {{8}, {9}} },
-    { 0, 2, 0, 1, MenuConfig_GetBit9, MenuConfig_SetBit9, 10, 3, {{11}, {12}} },
-    { 0, 2, 0, 1, MenuConfig_GetBit5, MenuConfig_SetBit5, 13, 3, {{14}, {15}} },
-    { 0, 2, 0, 1, MenuConfig_GetBit1, MenuConfig_SetBit1, 4, 3, {{6}, {5}} },
-    { 0, 2, 0, 1, MenuConfig_GetBit10, MenuConfig_SetBit10, 16, 3, {{17}, {18}} },
-    { 0, 2, 0, 1, MenuConfig_GetBit11, MenuConfig_SetBit11, 22, 3, {{23}, {24}} },
-    { 0, 2, 0, 1, MenuConfig_GetBit6, MenuConfig_SetBit6, 19, 3, {{20}, {21}} },
+    { 0, 2, 0, 1, MenuConfig_GetVoice, MenuConfig_SetVoice, 7, 3, {{8}, {9}} },
+    { 0, 2, 0, 1, MenuConfig_GetSubtitle, MenuConfig_SetSubtitle, 10, 3, {{11}, {12}} },
+    { 0, 2, 0, 1, MenuConfig_GetCreditName, MenuConfig_SetCreditName, 13, 3, {{14}, {15}} },
+    { 0, 2, 0, 1, MenuConfig_GetCursorSave, MenuConfig_SetCursorSave, 4, 3, {{6}, {5}} },
+    { 0, 2, 0, 1, MenuConfig_GetBattleHelp, MenuConfig_SetBattleHelp, 16, 3, {{17}, {18}} },
+    { 0, 2, 0, 1, MenuConfig_GetFullMagicEffect, MenuConfig_SetFullMagicEffect, 22, 3, {{23}, {24}} },
+    { 0, 2, 0, 1, MenuConfig_GetGuideMap, MenuConfig_SetGuideMap, 19, 3, {{20}, {21}} },
     { 0, 2, 0, 1, MenuConfig_GetEnglish, MenuConfig_SetEnglish, 35, 3, {{36}, {37}} },
     { 0, 2, 0, 1, MenuConfig_GetVibration, MenuConfig_SetVibration, 25, 3, {{26}, {27}} },
     { 0, 2, 0, 1, MenuConfig_GetHdd, MenuConfig_SetHdd, 31, 3, {{32}, {33}} }

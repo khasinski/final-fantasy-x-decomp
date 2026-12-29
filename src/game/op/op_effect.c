@@ -1889,11 +1889,11 @@ int op_et_bind_default_water(void) {
     NO_RESULT;
 }
 
-void EtBindDefault_setOnlyBit11(void) {
+void EtBindDefault_setFieldModeOnly(void) {
     g_OpSysFlags.bindDefaultFlags = (g_OpSysFlags.bindDefaultFlags & ~OP_BIND2_DEFAULT_MASK) | OP_BIND2_FIELD_MODE;
 }
 
-void EtBindDefault_setBits10to13(void) {
+void EtBindDefault_setAll(void) {
     g_OpSysFlags.bindDefaultFlags |= OP_BIND2_DEFAULT_MASK;
 }
 
@@ -1902,7 +1902,7 @@ void op_et_chr_field_mode_update(void) {
     op_et_chr_field_mode_save();
 }
 
-void EtBindDefault_setBit11(void) {
+void EtBindDefault_setFieldMode(void) {
     g_OpSysFlags.bindDefaultFlags |= OP_BIND2_FIELD_MODE;
 }
 

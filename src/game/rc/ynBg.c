@@ -125,7 +125,7 @@ void Yn_MapPartSetOffset(int idx, int x, int y)
     }
 }
 
-int Yn_MapPartGet0C(int idx)
+int Yn_MapPartGetOffsetX(int idx)
 {
     RcbgLayer *layer;
     int ret;
@@ -140,7 +140,7 @@ int Yn_MapPartGet0C(int idx)
     return ret;
 }
 
-int Yn_MapPartGet10(int idx)
+int Yn_MapPartGetOffsetY(int idx)
 {
     RcbgLayer *layer;
     int ret;
@@ -165,7 +165,7 @@ void Yn_MapPartSetDepth(int idx, float depth)
     }
 }
 
-float Yn_MapPartGet14(int idx)
+float Yn_MapPartGetDepth(int idx)
 {
     RcbgLayer *layer;
     float ret;
@@ -191,7 +191,7 @@ void Yn_MapPartSetUv(int idx, int u, int v)
     }
 }
 
-int Yn_MapPartGet24(int idx)
+int Yn_MapPartGetU(int idx)
 {
     RcbgLayer *layer;
     int ret;
@@ -206,7 +206,7 @@ int Yn_MapPartGet24(int idx)
     return ret;
 }
 
-int Yn_MapPartGet28(int idx)
+int Yn_MapPartGetV(int idx)
 {
     RcbgLayer *layer;
     int ret;
@@ -421,13 +421,13 @@ void Yn_SceneShakeStart(int mode, float speed, int frames, int amount, int rando
     }
 }
 
-void Yn_SceneWaveC0Stop(void)
+void Yn_SceneShakeStop(void)
 {
     RcbgScene *scene;
 
     if (g_pMainWork != 0) {
         scene = RCBG_SCENE();
-        rcbgSceneWaveC0Stop(scene);
+        rcbgSceneShakeStop(scene);
     }
 }
 
@@ -474,13 +474,13 @@ void Yn_SceneRollStart(int mode, float speed, int frames, float amount)
     }
 }
 
-void Yn_SceneWaveDCStop(void)
+void Yn_SceneRollStop(void)
 {
     RcbgScene *scene;
 
     if (g_pMainWork != 0) {
         scene = RCBG_SCENE();
-        rcbgSceneWaveDCStop(scene);
+        rcbgSceneRollStop(scene);
     }
 }
 

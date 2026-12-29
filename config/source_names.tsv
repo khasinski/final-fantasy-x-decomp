@@ -149,7 +149,7 @@ src/game/menu/menu_16DC58.c	src/game/sa/sa_menu_cmd2.c	family	Slots beginning at
 src/game/menu/menu_16E078.c	src/game/sa/sa_menu_cmd3.c	family	All 32 help predicates query MsGetSaveCommand for the consecutive IDs 0x30ac–0x30cb.	high
 src/game/menu/menu_16E478.c	src/game/sa/sa_menu_cmd4.c	family	Command predicates 0x30cc–0x30ea precede two help getters for the slot cost and remaining gil.	high
 src/game/menu/menu_16E8C8.c	src/game/sa/sa_menu_cmd5.c	family	The help predicates cover commands 0x30ff–0x3109 and 0x311f–0x3120 only.	high
-src/game/menu/menu_16EA68.c	src/game/sa/sa_menu_monster.c	family	After checking commands 0x3113–0x311e the help getters read monster names, max HP, stats and elements from g_KernelSlotRecords.	high
+src/game/menu/menu_16EA68.c	src/game/sa/sa_menu_monster.c	family	After checking commands 0x3113–0x311e the help getters read monster names, max HP, stats and elements from g_KernelMonsterRecords.	high
 src/game/menu/menu_16F108.c	src/game/sa/sa_menu_names.c	family	Kernel_GetItemName and Kernel_GetAbilityName resolve item and equipment ability text for the help condition table.	high
 src/game/menu/menu_170398.c	src/game/sa/sa_menu_names_ext.c	family	Continues the equipment ability name getters at slot offset 0x158 and ends with event, HDD and gil callbacks.	medium
 src/game/menu/menu_1709E0.c	src/game/sa/sa_menu_action.c	family	KernelPostRequest and sound callbacks handle help actions alongside the HDD mode switch and install sprites used by hddcopy.c.	high

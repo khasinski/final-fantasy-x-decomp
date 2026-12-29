@@ -103,7 +103,7 @@ int Native_0244_ChrFieldModeUpdate(void) {
 
 int Native_0245_EtBindDefaultSetBit11(void) {
     ATEL_TRACE(g_AtelTraceEdgeOff);
-    EtBindDefault_setBit11();
+    EtBindDefault_setFieldMode();
     return 1;
 }
 

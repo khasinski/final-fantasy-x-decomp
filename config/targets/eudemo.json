@@ -3467,7 +3467,7 @@
     "g_KernelPatchTable": "0x5475a0",
     "g_KernelPostRequestArg": "0x307dac",
     "g_KernelPostRequestKind": "0x307db0",
-    "g_KernelSlotRecords": "0x307d90",
+    "g_KernelMonsterRecords": "0x307d90",
     "g_KernelThreadRequestErrMsg": "0x557728",
     "g_KernelThreadRequestQueue": "0x761478",
     "g_KernelThreadRequestSema": "0x761470",
@@ -8648,12 +8648,12 @@
       "start": "0x292d70",
       "size": "0x18"
     },
-    "EtBindDefault_setOnlyBit11": {
+    "EtBindDefault_setFieldModeOnly": {
       "unit": "game/op/op_effect",
       "start": "0x2941a8",
       "size": "0x1c"
     },
-    "EtBindDefault_setBits10to13": {
+    "EtBindDefault_setAll": {
       "unit": "game/op/op_effect",
       "start": "0x2941c8",
       "size": "0x18"
@@ -8663,7 +8663,7 @@
       "start": "0x2941e0",
       "size": "0x18"
     },
-    "EtBindDefault_setBit11": {
+    "EtBindDefault_setFieldMode": {
       "unit": "game/op/op_effect",
       "start": "0x2941f8",
       "size": "0x18"
