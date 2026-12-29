@@ -3,137 +3,134 @@
 #include "shared/script/opus/mesh_draw.h"
 #include "packet_draw.h"
 
-typedef struct P3EdgeQuad {
-    OpusDrawVertex v[2];
-} P3EdgeQuad;
+typedef struct EdgeLineVertices {
+    OpusDrawVertex center;
+    OpusDrawVertex border;
+} EdgeLineVertices;
 
-typedef struct P3EdgePkt {
-    u64 tag;            /* 0x00 */
-    u64 d08;
-    u64 d10;
-    u64 d18;
-    u64 d20;
-    u64 d28;
-    u64 d30;
-    u64 d38;
-    u64 d40;
-    u64 d48;
-    u64 d50;
-    u64 d58;
-    int w60;
-    int w64;
-    int w68;
+/* DMA tag, a GIF tag with five A+D writes, then a GIF tag with the lines. */
+typedef struct EdgePacket {
+    u64 dmaTag;                 /* 0x00 */
+    u64 pad08;
+    u64 setupTag;               /* 0x10 */
+    u64 setupRegisters;
+    u64 test, testRegister;     /* 0x20 */
+    u64 fixedAlpha, fixedAlphaRegister; /* 0x30 */
+    u64 clamp, clampRegister;   /* 0x40 */
+    u64 tex0, tex0Register;     /* 0x50 */
+    int alphaSelectors, alphaFixed; /* 0x60 */
+    int alphaRegister;
     int pad6C;
-    u64 d70;
-    u64 d78;
-    P3EdgeQuad quad[0x740];     /* 0x80 */
-} P3EdgePkt;
+    u64 linesTag;               /* 0x70 */
+    u64 linesRegisters;
+    EdgeLineVertices lines[OPUS_EDGE_LINES]; /* 0x80 */
+} EdgePacket;
 
 int sceGsSyncPath(int a, int b);
 void FlushCache(int a);
 
-void opus_screen_edge_draw(ScriptThread *th, ScriptSub *sub, P3Edge *ed, float *pos, P3EdgePkt *pkt)
+void opus_screen_edge_draw(ScriptThread *th, ScriptSub *sub, OpusEdgeLines *lines, float *pos, EdgePacket *pkt)
 {
-    P3EdgePart *p;
-    P3EdgeQuad *q;
-    int c80;
-    int zval;
-    int a0;
-    int a1;
+    OpusEdgeLine *line;
+    EdgeLineVertices *out;
+    int gray;
+    int depth;
+    int centerAlpha;
+    int borderAlpha;
     float px;
     float py;
 
-    pkt->d10 = 0x5000000000000001LL;
-    pkt->d18 = 0xEEEEE;
-    pkt->d30 = sub->data.draw.color.channel[3];
-    pkt->d38 = 0x3B;
-    pkt->d40 = 5;
-    pkt->d48 = GS_REG_CLAMP_1;
-    pkt->d20 = 0x7000D;
-    pkt->d28 = GS_REG_TEST_1;
-    p = ed->part;
-    q = pkt->quad;
-    zval = 0xFFFFFF;
+    pkt->setupTag = 0x5000000000000001LL;
+    pkt->setupRegisters = 0xEEEEE;
+    pkt->fixedAlpha = sub->data.draw.color.channel[3];
+    pkt->fixedAlphaRegister = GS_REG_TEXA;
+    pkt->clamp = 5;
+    pkt->clampRegister = GS_REG_CLAMP_1;
+    pkt->test = 0x7000D;
+    pkt->testRegister = GS_REG_TEST_1;
+    line = lines->lines;
+    out = pkt->lines;
+    depth = 0xFFFFFF;
     {
         /* DEBT(REG): Convert the second vertex alpha from f0 before loading the first alpha. */
         register float f4c __asm__("$f0") = sub->params[1].w;
         float f48;
-        a1 = (int)f4c;
-        pkt->w60 = sub->data.draw.mode.alpha.low;
-        c80 = 0x80;
+        borderAlpha = (int)f4c;
+        pkt->alphaSelectors = sub->data.draw.mode.alpha.low;
+        gray = 0x80;
         f48 = sub->params[1].xyz[2];
-        a0 = (int)f48;
+        centerAlpha = (int)f48;
     }
     px = pos[0];
     py = pos[1];
-    pkt->w64 = sub->data.draw.mode.alpha.high;
-    pkt->w68 = GS_REG_ALPHA_1;
-    pkt->d50 = 0x264A21A00LL;
-    pkt->d58 = GS_REG_TEX0_1;
+    pkt->alphaFixed = sub->data.draw.mode.alpha.high;
+    pkt->alphaRegister = GS_REG_ALPHA_1;
+    pkt->tex0 = 0x264A21A00LL;
+    pkt->tex0Register = GS_REG_TEX0_1;
     {
         int i = 0x73F;
         int paused = th->updatesPaused;
         do {
             if (paused == 0) {
-                p->t0 += p->dt0;
-                if (p->t0 >= 1.0f) {
-                    p->t0 = 1.0f;
+                line->progress += line->progressStep;
+                if (line->progress >= 1.0f) {
+                    line->progress = 1.0f;
                 }
-                p->t1 += p->dt1;
-                if (p->t1 >= 1.0f) {
-                    p->t1 = 1.0f;
+                line->borderProgress += line->borderProgressStep;
+                if (line->borderProgress >= 1.0f) {
+                    line->borderProgress = 1.0f;
                 }
             }
-            q->v[0].point.z = zval;
-            q->v[0].point.f = 0;
-            q->v[0].point.r = c80;
-            q->v[0].point.g = c80;
-            q->v[0].point.b = c80;
-            q->v[0].point.a = a0;
-            q->v[1].point.z = zval;
-            q->v[1].point.f = 0;
-            q->v[1].point.r = c80;
-            q->v[1].point.g = c80;
-            q->v[1].point.b = c80;
-            q->v[0].s = (p->u - p->dx) * p->t0 + p->dx;
-            q->v[0].t = (p->v - p->dy) * p->t0 + p->dy;
-            q->v[0].q = 1.0f;
+            out->center.point.z = depth;
+            out->center.point.f = 0;
+            out->center.point.r = gray;
+            out->center.point.g = gray;
+            out->center.point.b = gray;
+            out->center.point.a = centerAlpha;
+            out->border.point.z = depth;
+            out->border.point.f = 0;
+            out->border.point.r = gray;
+            out->border.point.g = gray;
+            out->border.point.b = gray;
+            out->center.s = (line->borderU - line->centerU) * line->progress + line->centerU;
+            out->center.t = (line->borderV - line->centerV) * line->progress + line->centerV;
+            out->center.q = 1.0f;
             {
                 int vx;
                 int vy;
-                vx = (int)(p->x + px);
-                vy = (int)(p->y + py);
-                q->v[1].s = p->u;
-                q->v[1].t = p->v;
-                q->v[1].q = 1.0f;
+                vx = (int)(line->centerX + px);
+                vy = (int)(line->centerY + py);
+                out->border.s = line->borderU;
+                out->border.t = line->borderV;
+                out->border.q = 1.0f;
                 vx = (u32)vx << 4;
-                q->v[0].point.x = vx;
+                out->center.point.x = vx;
                 vy = (u32)vy << 4;
-                q->v[0].point.y = vy;
-                vx = (int)p->x1;
-                vy = (int)p->y1;
+                out->center.point.y = vy;
+                vx = (int)line->borderX;
+                vy = (int)line->borderY;
                 vx = (u32)vx << 4;
-                q->v[1].point.x = vx;
+                out->border.point.x = vx;
                 vy = (u32)vy << 4;
-                q->v[1].point.y = vy;
+                out->border.point.y = vy;
             }
-            q->v[1].point.a = a1;
-            p++;
-            q++;
+            out->border.point.a = borderAlpha;
+            line++;
+            out++;
         } while (--i >= 0);
-        i = (int)((u8 *)q - (u8 *)pkt);
+        i = (int)((u8 *)out - (u8 *)pkt);
         i >>= 4;
         i += 0x6FFFFFFF;
-        pkt->tag = i;
+        pkt->dmaTag = i;
         {
-            int qv;
+            int verticesPerTag;
             u64 tag;
             i &= 0xFFFF;
             i -= 7;
-            qv = 6;
-            tag = (i / qv) | 0x8000;
-            pkt->d78 = 0x412412;
-            pkt->d70 = tag | 0x602CC00000000000LL;
+            verticesPerTag = 6;
+            tag = (i / verticesPerTag) | 0x8000;
+            pkt->linesRegisters = 0x412412;
+            pkt->linesTag = tag | 0x602CC00000000000LL;
         }
     }
     sceGsSyncPath(0, 0);

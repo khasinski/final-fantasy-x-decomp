@@ -64,7 +64,7 @@ static inline void blend_vertex_color(Vec output, float weight)
         out++;                                                                                                         \
     }
 
-void DRAW_HEIGHT_BAND_MESH(P1Chr *character, MdcHdr *mesh, Matrix world, Matrix normal, Matrix light, Vec targetColor, float progress, float fade) {
+void DRAW_HEIGHT_BAND_MESH(struct Chr *character, MdcHdr *mesh, Matrix world, Matrix normal, Matrix light, Vec targetColor, float progress, float fade) {
     Matrix projection, view, transform, object, lighting;
     Vec st, color, neutral;
     union {

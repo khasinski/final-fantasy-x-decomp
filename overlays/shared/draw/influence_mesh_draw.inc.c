@@ -89,7 +89,7 @@ static inline void apply_influence(float *dst, float *src, float *m)
     OVL_XFORM_POINT_VF26(dst, src, m);
 }
 
-void DRAW_INFLUENCE_MESH(P1Chr *chr, MdcHdr *mesh, Matrix model, Matrix normalMatrix, Matrix light,
+void DRAW_INFLUENCE_MESH(struct Chr *chr, MdcHdr *mesh, Matrix model, Matrix normalMatrix, Matrix light,
                          Influence *influences, int count)
 {
     Matrix screen, camera, transform, object, lighting;

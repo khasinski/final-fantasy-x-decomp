@@ -1,8 +1,8 @@
 #include "mesh_draw.h"
 
-void opus_screen_dome_draw(P3Thread *th, ScriptSub *sub);
+void opus_screen_dome_draw(ScriptThread *th, ScriptSub *sub);
 
-s16 *opus_cmd_screen_dome(P3Thread *th, s16 *pc)
+s16 *opus_cmd_screen_dome(ScriptThread *th, s16 *pc)
 {
     ScriptSub *sub = th->sub;
 

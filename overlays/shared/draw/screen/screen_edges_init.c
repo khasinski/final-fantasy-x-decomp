@@ -1,61 +1,61 @@
 #include "shared/script/opus/mesh_draw.h"
 
-void opus_screen_edge_init(P3Edge *ed, float *pos)
+void opus_screen_edge_init(OpusEdgeLines *lines, float *center)
 {
-    P3EdgePart *p = ed->part;
-    float x = pos[0] + 2048.0f;
-    float y = pos[1] + 2048.0f;
+    OpusEdgeLine *line = lines->lines;
+    float x = center[0] + 2048.0f;
+    float y = center[1] + 2048.0f;
     int i;
 
-    ed->w00 = 0;
+    lines->unused00 = 0;
     for (i = 0; i < 0x200; i++) {
-        p->x1 = (x - 256.0f) + i;
-        p->y1 = y - 208.0f;
-        p->w18 = 0;
-        p->u = i * (1.0f / 512);
-        p->v = 0;
-        p++;
+        line->borderX = (x - 256.0f) + i;
+        line->borderY = y - 208.0f;
+        line->borderZ = 0;
+        line->borderU = i * (1.0f / 512);
+        line->borderV = 0;
+        line++;
     }
     for (i = 0; i < 0x1A0; i++) {
-        p->x1 = x + 256.0f;
-        p->y1 = (y - 208.0f) + i;
-        p->w18 = 0;
-        p->u = 1.0f;
-        p->v = i * (1.0f / 512);
-        p++;
+        line->borderX = x + 256.0f;
+        line->borderY = (y - 208.0f) + i;
+        line->borderZ = 0;
+        line->borderU = 1.0f;
+        line->borderV = i * (1.0f / 512);
+        line++;
     }
     for (i = 0x1FF; i >= 0; i--) {
-        p->x1 = (x - 256.0f) + i;
-        p->y1 = y + 208.0f;
-        p->w18 = 0;
-        p->u = i * (1.0f / 512);
-        p->v = 0.8125f;
-        p++;
+        line->borderX = (x - 256.0f) + i;
+        line->borderY = y + 208.0f;
+        line->borderZ = 0;
+        line->borderU = i * (1.0f / 512);
+        line->borderV = 0.8125f;
+        line++;
     }
     for (i = 0x19F; i >= 0; i--) {
-        p->x1 = x - 256.0f;
-        p->w18 = 0;
-        p->y1 = (y - 208.0f) + i;
-        p++;
-        p->v = i * (1.0f / 512);
-        p->u = 0;
+        line->borderX = x - 256.0f;
+        line->borderZ = 0;
+        line->borderY = (y - 208.0f) + i;
+        line++;
+        line->borderV = i * (1.0f / 512);
+        line->borderU = 0;
     }
-    p = ed->part;
-    for (i = 0; i < 0x740; i++) {
-        p->x = x;
-        p->y = y;
-        p->w08 = 0;
-        p->dx = (x - 1792.0f) * (1.0f / 512);
-        p->dy = (y - 1840.0f) * (1.0f / 512);
-        p->col0 = 0x80808080;
-        p->col1 = 0x80808080;
-        p->w40 = 0;
-        p->w44 = 0;
-        p->t0 = 0;
+    line = lines->lines;
+    for (i = 0; i < OPUS_EDGE_LINES; i++) {
+        line->centerX = x;
+        line->centerY = y;
+        line->centerZ = 0;
+        line->centerU = (x - 1792.0f) * (1.0f / 512);
+        line->centerV = (y - 1840.0f) * (1.0f / 512);
+        line->centerColor = 0x80808080;
+        line->borderColor = 0x80808080;
+        line->unused40 = 0;
+        line->unused44 = 0;
+        line->progress = 0;
         op_random_p(0.001f);
-        p->dt0 = 0.01f;
-        p->t1 = 0;
-        p->dt1 = 0;
-        p++;
+        line->progressStep = 0.01f;
+        line->borderProgress = 0;
+        line->borderProgressStep = 0;
+        line++;
     }
 }

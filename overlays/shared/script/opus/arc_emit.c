@@ -1,23 +1,24 @@
-#include "lists_draw.h"
+#include "arcs.h"
 
-void opus_arc_emit(P1Ring *ring, P1Sub *src)
+/* Adds an arc with the parameters of `source`, over the oldest one when the list is full. */
+void opus_arc_emit(OpusArcList *list, ScriptSub *source)
 {
-    P1RingEnt *e;
+    OpusArc *arc;
 
-    e = ring->ent;
-    e += ring->head % ring->count;
-    e->y = src->rot[1];
-    e->x = src->f40 * 0.00390625f;
-    e->z = src->f48 * 0.00390625f;
-    e->scale = src->f3C * 0.0625f;
-    e->h14 = src->pos[2];
-    e->h10 = src->pos[0];
-    e->h12 = (int)src->pos[1] * 0.00390625f;
-    if (e->h14 < 0.0f) {
-        e->h14 = 0;
+    arc = list->arcs;
+    arc += list->head % list->count;
+    arc->y = source->pos[1];
+    arc->x = source->params[1].xyz[0] * (1.0f / 256.0f);
+    arc->z = source->params[1].xyz[2] * (1.0f / 256.0f);
+    arc->scale = source->params[0].w * (1.0f / 16.0f);
+    arc->sweep = source->params[0].xyz[2];
+    arc->phase = source->params[0].xyz[0];
+    arc->phaseStep = (int)source->params[0].xyz[1] * (1.0f / 256.0f);
+    if (arc->sweep < 0.0f) {
+        arc->sweep = 0;
     }
-    e->h16 = (int)src->f4C + 16;
-    e->color = src->color;
-    e->b1C = 8;
-    ring->head++;
+    arc->lifetime = (int)source->params[1].w + 16;
+    arc->color = source->data.draw.color;
+    arc->fadeIn = 8;
+    list->head++;
 }

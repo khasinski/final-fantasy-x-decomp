@@ -1,36 +1,35 @@
-#include "shared/script/opus/lists_draw.h"
+#include "shared/script/opus/arcs.h"
 
-extern void opus_arc_emit(P1Ring *ring, P1Sub *sub);
-extern void opus_arcs_draw_hooked(void *work, P1Sub *sub, P1Th *th, int h212);
+extern void opus_arcs_draw_hooked(void *work, ScriptSub *sub, ScriptThread *th, int paused);
 
-s16 *opus_cmd_arcs(P1Th *th, s16 *pc)
+s16 *opus_cmd_arcs(ScriptThread *th, s16 *pc)
 {
-    P1Sub *sub = th->sub;
-    int n;
-    P1Ring *ring;
+    ScriptSub *sub = th->sub;
+    int count;
+    OpusArcList *arcs;
 
-    switch (th->op & 0xF000) {
+    switch ((s16)th->flags & 0xF000) {
     case 0x0000:
-        n = pc[1];
+        count = pc[1];
         pc += 2;
-        ring = op_malloc(th->heap, n * sizeof(P1RingEnt) + 16);
-        sub->work = ring;
-        ring->count = n;
-        ring->head = 0;
+        arcs = op_malloc(th->pool.heap, count * sizeof(OpusArc) + offsetof(OpusArcList, arcs));
+        sub->work.ptr = arcs;
+        arcs->count = count;
+        arcs->head = 0;
         break;
     case 0x1000:
-        th->m00[0][0] = th->m00[0][1] = pc[1] * 0.00390625f;
+        th->result.values[0][0] = th->result.values[0][1] = pc[1] * 0.00390625f;
         pc += 2;
-        th->m00[0][2] = sub->f3C * 0.00390625f;
-        op_unit_m_scale2(th->m40, th->m00);
-        op_trans_m(th->m40, th->m40, sub->rot);
-        op_mul_m(th->m00, opus_local_get(th, sub), th->m40);
-        op_mul_m(th->m00, th->m2C0, th->m00);
-        opus_arcs_draw_hooked(sub->work, sub, th, th->h212);
+        th->result.values[0][2] = sub->params[0].w * 0.00390625f;
+        op_unit_m_scale2(th->workMatrix.values, th->result.values);
+        op_trans_m(th->workMatrix.values, th->workMatrix.values, sub->pos);
+        op_mul_m(th->result.values, opus_local_get(th, sub), th->workMatrix.values);
+        op_mul_m(th->result.values, th->screenMatrix, th->result.values);
+        opus_arcs_draw_hooked(sub->work.ptr, sub, th, th->updatesPaused);
         break;
     case 0x2000:
-        if (th->h212 == 0) {
-            opus_arc_emit(opus_no_get(&th->obj300, sub, pc[1])->work, sub);
+        if (th->updatesPaused == 0) {
+            opus_arc_emit(opus_no_get(&th->pool, sub, pc[1])->work.ptr, sub);
         }
         pc += 2;
         break;
