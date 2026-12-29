@@ -246,7 +246,7 @@ extern u32 g_AtelPlayTimeFrames;
 /* Optional ATEL header. Offsets are relative to the start of the script. */
 typedef struct AtelExpansion {
     u8 p0[4];
-    int addChr, w8, actorsOffset, w10;
+    int addChr, spFlags, sepOffset, nameOffset;
     float guideRotation;
     int guideActorsOffset;
     int footOffset0, footOffset1, soundTableOffset, listOffset, footWorkOffset, footOffset2, footOffset3, music;

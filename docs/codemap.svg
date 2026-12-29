@@ -1295,8 +1295,8 @@
 <rect x="698.62" y="323" width="0.80" height="13" fill="#22c55e"><title>AtelGetBinHdrExpandMusic | atel | 0x138DF0 (44 B) | C</title></rect>
 <rect x="699.38" y="323" width="0.95" height="13" fill="#22c55e"><title>AtelGetBinHdrFootWork | atel | 0x138E20 (60 B) | C</title></rect>
 <rect x="700.40" y="323" width="0.80" height="13" fill="#22c55e"><title>AtelGetBinHdrExpandSpFlags | atel | 0x138E60 (44 B) | C</title></rect>
-<rect x="701.16" y="323" width="1.08" height="13" fill="#22c55e"><title>Atel_BinTableCount | atel | 0x138E90 (68 B) | C</title></rect>
-<rect x="702.30" y="323" width="5.78" height="13" fill="#22c55e"><title>Atel_BinTableEntryA (+4 more) | atel | 0x138ED8 (364 B) | C</title></rect>
+<rect x="701.16" y="323" width="1.08" height="13" fill="#22c55e"><title>AtelGetBinHdrSepCount | atel | 0x138E90 (68 B) | C</title></rect>
+<rect x="702.30" y="323" width="5.78" height="13" fill="#22c55e"><title>AtelGetBinHdrSepId (+4 more) | atel | 0x138ED8 (364 B) | C</title></rect>
 <rect x="708.14" y="323" width="1.97" height="13" fill="#22c55e"><title>AtelGetBinHdrExpandSoundEvent (+1 more) | atel | 0x139048 (124 B) | C</title></rect>
 <rect x="710.17" y="323" width="6.54" height="13" fill="#22c55e"><title>AtelGetBinHdrGuideActorId (+3 more) | atel | 0x1390C8 (412 B) | C</title></rect>
 <rect x="716.78" y="323" width="0.80" height="13" fill="#22c55e"><title>AtelGetBinHdrSoundCount | atel | 0x139268 (44 B) | C</title></rect>
@@ -1524,7 +1524,7 @@
 <rect x="806.53" y="338" width="2.09" height="13" fill="#22c55e"><title>TkChSetBattleChrNum (+1 more) | atel | 0x14A880 (132 B) | C</title></rect>
 <rect x="808.69" y="338" width="1.46" height="13" fill="#22c55e"><title>TkCh_Allocate2 | atel | 0x14A908 (92 B) | C</title></rect>
 <rect x="810.21" y="338" width="1.71" height="13" fill="#22c55e"><title>TkCh_BindToElem | atel | 0x14A968 (108 B) | C</title></rect>
-<rect x="811.99" y="338" width="0.80" height="13" fill="#22c55e"><title>func_0014A9D8 | atel | 0x14A9D8 (36 B) | C</title></rect>
+<rect x="811.99" y="338" width="0.80" height="13" fill="#22c55e"><title>AtelDebugPrintPC | atel | 0x14A9D8 (36 B) | C</title></rect>
 <rect x="812.62" y="338" width="0.80" height="13" fill="#22c55e"><title>AtelAllClearEffectFlag | atel | 0x14AA00 (12 B) | C</title></rect>
 <rect x="812.88" y="338" width="0.80" height="13" fill="#22c55e"><title>AtelSetEffectFlag | atel | 0x14AA10 (28 B) | C</title></rect>
 <rect x="813.39" y="338" width="0.83" height="13" fill="#22c55e"><title>AtelClearEffectFlag (+1 more) | atel | 0x14AA30 (52 B) | C</title></rect>

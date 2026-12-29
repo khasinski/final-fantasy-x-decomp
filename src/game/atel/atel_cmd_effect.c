@@ -115,10 +115,10 @@ int Native_0193_SndTrackRequest(Actor *a, AtelOpState *op, ScriptCtx *ctx)
         b28 = TkGetSaveEventAddress()->effectMode;
         ATEL_TRACE(g_AtelTraceSepAlreadyPlaying);
         i = 0;
-        n = Atel_BinTableCount(a->blob);
+        n = AtelGetBinHdrSepCount(a->blob);
         for (; i < n; i++) {
-            int x = Atel_BinTableEntryA(a->blob, i);
-            int y = Atel_BinTableEntryB(a->blob, i);
+            int x = AtelGetBinHdrSepId(a->blob, i);
+            int y = AtelGetBinHdrSepFlags(a->blob, i);
             if (x == v) {
                 flag = y;
                 break;
@@ -155,10 +155,10 @@ int Native_01a0_SndSepPlay(Actor *a, AtelOpState *op, ScriptCtx *ctx)
         b28 = TkGetSaveEventAddress()->effectMode;
         ATEL_TRACE(g_AtelTraceSepAlreadyPlaying);
         i = 0;
-        n = Atel_BinTableCount(a->blob);
+        n = AtelGetBinHdrSepCount(a->blob);
         for (; i < n; i++) {
-            int x = Atel_BinTableEntryA(a->blob, i);
-            int y = Atel_BinTableEntryB(a->blob, i);
+            int x = AtelGetBinHdrSepId(a->blob, i);
+            int y = AtelGetBinHdrSepFlags(a->blob, i);
             if (x == v) {
                 flag = y;
                 break;

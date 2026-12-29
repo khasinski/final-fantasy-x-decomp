@@ -1698,12 +1698,12 @@ func_00138DC0	AtelGetBinHdrExpandAddChr	switch	xport	high	sw@7100460340 via stea
 func_00138DF0	AtelGetBinHdrExpandMusic	ps2	agent-review	high	name checked against the C body; returns music id of expansion; callers LoadMusic/PlayMusic
 func_00138E20	AtelGetBinHdrFootWork	ps2	agent-review	high	name checked against the C body; returns foot work sound record of expansion; caller SetUpFoot3d
 func_00138E60	AtelGetBinHdrExpandSpFlags	ffxsym	agent-review	high	name checked against the C body; pc@0x86adc0 returns one flag word of expansion; caller EventSetUp
-func_00138E90	Atel_BinTableCount	ffxsym	agent-pc	high	pc@0x86ac60 count of separates table; callers sep setup/kick/translate
-func_00138ED8	Atel_BinTableEntryA	ffxsym	agent-pc	high	pc@0x86ac30 entry i first word (sep id)
-func_00138F30	Atel_BinTableEntryB	ffxsym	agent-pc	high	pc@0x86ac90 entry i second word (sep flags)
+func_00138E90	AtelGetBinHdrSepCount	ffxsym	agent-pc	high	pc@0x86ac60 count of separates table; callers sep setup/kick/translate
+func_00138ED8	AtelGetBinHdrSepId	ffxsym	agent-pc	high	pc@0x86ac30 entry i first word (sep id)
+func_00138F30	AtelGetBinHdrSepFlags	ffxsym	agent-pc	high	pc@0x86ac90 entry i second word (sep flags)
 func_00138F88	Atel_GetBinHdrExpandName	ffxsym	agent-pc	high	pc@0x86aa70 expansion +0x10 string, else empty string
 func_00138FC8	AtelGetBinHdrExpandGuideAng	ps2	agent-review	high	name checked against the C body; returns default guide rotation float of expansion
-func_00138FF0	Atel_GetBinHdrFloat	ffxsym	agent-pc	high	pc@0x86ab80 extra table float [i], else expansion default float, else 0
+func_00138FF0	AtelGetBinHdrGuideRotation	ffxsym	agent-pc	high	pc@0x86ab80 extra table float [i], else expansion default float, else 0
 func_00139048	AtelGetBinHdrExpandSoundEvent	ffxsym	agent-review	high	name checked against the C body; pc@0x86ad20 extra table sound event pointer; caller EventSetUp
 func_00139080	AtelGetBinHdrGuideActorCount	ps2	agent-review	high	name checked against the C body; guide actor table count; caller GetGuideMapActorInfo
 func_001390C8	AtelGetBinHdrGuideActorId	ps2	agent-review	high	name checked against the C body; pc@0x86aaf0 guide table entry i first word (actor id)
@@ -1726,7 +1726,7 @@ func_00139A00	AtelLoadEventSepsAllGroups	ps2	agent-review	high	name checked agai
 func_00139A08	AtelEventSetUpFoot3d	ffxsym	agent-review	high	name checked against the C body; pc@0x866210 SndEventSetFoot3d with foot work table of header
 func_00139A28	AtelEventSetUpSep	switch	xport	high	sw@7100460ab0 via bridge steam callgraph(high); steam@8663d0 callgraph+bridge agrees
 func_00139AC8	AtelEventRemoveSep	switch	xport	high	sw@7100460e10 via steam callgraph(high); steam@866170 xport agrees
-func_00139B30	AtelScaleSepFadeFrames	ps2	agent-review	high	name checked against the C body; halves frames when save effectMode set
+func_00139B30	AtelScaleSepVolume	ps2	agent-review	high	halves volume underwater for SndSepPlay and the last argument of SndSepVolumeTranslate
 func_00139B70	AtelEventKickBGSep	switch	xport	high	sw@7100461060 via steam callgraph(high); steam@865870 callgraph agrees
 func_00139D48	Atel_TranslateBGSeps	ffxsym	agent-pc	high	pc@0x861020 SndSepVolumeTranslate for bg seps by flags, 0x80 by effectMode
 func_00139E98	AtelBGSepFade	ffxsym	agent-review	high	name checked against the C body; pc@0x861000 tiny wrapper calling TranslateBGSeps with arg 0
@@ -1746,7 +1746,7 @@ func_0013A398	AtelGetSaveConfigHiragana	ps2	agent-review	high	name checked again
 func_0013A3B8	AtelSetSystemEntry	ps2	agent-review	high	name checked against the C body; fills system entry table with defaults then sets event slot
 func_0013A468	AtelGetCameraWorkAdrs	ffxsym	agent-pc	high	pc@0x86ae50 returns &a->cameraHandle (worker+0x3c camera handle)
 func_0013A470	AtelGetCameraWorkAdrsFromID	ffxsym	agent-pc	high	pc@0x86ae60 same from actor id
-func_0013A490	Atel_GetWorkerBits10_12	ffxsym	agent-pc	high	pc@0x86a440 bits 10..12 of flags34, capped at 5
+func_0013A490	AtelGetWorkerExecState	ffxsym	agent-pc	high	pc@0x86a440 bits 10..12 of flags34, capped at 5
 func_0013A4D8	AtelStrLen	ps2	agent-review	high	counts bytes to NUL
 func_0013A510	AtelStrCat	ps2	agent-review	high	appends s to d
 func_0013A568	AtelStrCpy	ps2	agent-review	high	d[0]=0 then AtelStrCat
@@ -2128,7 +2128,7 @@ func_0014A880	TkChSetBattleChrNum	switch	callgraph	high	sw@7100473e60 votes=3 st
 func_0014A8A8	TkCh_Allocate	switch	xport	high	sw@7100473e90 via steam callgraph(medium); steam@872130 xport agrees
 func_0014A908	TkCh_Allocate2	switch	xport	high	sw@7100473f30 via steam callgraph(medium); steam@8721b0 xport agrees
 func_0014A968	TkCh_BindToElem	switch	xport	high	sw@7100473ff0 via bridge steam callgraph(high); steam@872250 callgraph+bridge agrees
-func_0014A9D8	AtelDebugPrintPC	switch	order	medium	sw@7100474050 gap=2 size=0.68 struct=1
+func_0014A9D8	AtelDebugPrintPC	switch	order	high	sw@7100474050 confirmed by Sep28 trace of actor ID, AtelGetBindPCOffset and current slot
 func_0014AA00	AtelAllClearEffectFlag	ffxsym	agent-pc	high	pc@0x860fd0 clears g_AtelEffectFlags
 func_0014AA10	AtelSetEffectFlag	switch	xport	high	sw@7100474080 via steam callgraph(high); steam@86f9d0 callgraph agrees
 func_0014AA30	AtelClearEffectFlag	ffxsym	agent-pc	high	pc@0x863860 clears bit of g_AtelEffectFlags

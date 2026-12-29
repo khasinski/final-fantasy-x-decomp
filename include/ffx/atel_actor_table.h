@@ -56,10 +56,10 @@ void SqsSeBlockWaveLoad(int a, int b);
 int Native_019d_BindOff(Actor *a, AtelOpState *op, ScriptCtx *ctx);
 extern char g_TkMsgSndSaveStb[];
 extern char g_TkMsgSndSaveStbDone[];
-typedef struct AtelActorTable {
+typedef struct AtelSepTable {
     s32 count;
     struct { s32 id, flags; } entries[1];
-} AtelActorTable;
+} AtelSepTable;
 
 typedef struct AtelFootRow { s32 sound[4]; } AtelFootRow;
 typedef struct AtelFootTable {

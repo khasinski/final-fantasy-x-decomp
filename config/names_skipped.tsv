@@ -92,7 +92,6 @@ func_00147E18	AtelGetKeepPlayStatusOtakara	low	func	confidence-low
 func_00147E28	AtelGetPlayStatusOtakara	low	func	confidence-low
 func_00147E38	AtelGetKeepPlayStatusFadeIn	medium	func	confidence-medium
 func_00147E50	AtelGetKeepPlayStatusWhiteInOut	medium	func	confidence-medium
-func_0014A9D8	AtelDebugPrintPC	medium	func	confidence-medium
 func_0014AF20	AtelGetSphereMonitor	high	func	collision-comment-or-part
 func_0014C7F8	AtelSetupShape	medium	func	confidence-medium
 func_0014C828	AtelSetShapeDrawEnable	low	func	confidence-low

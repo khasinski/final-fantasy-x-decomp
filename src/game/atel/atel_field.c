@@ -65,19 +65,19 @@ extern const char g_AtelTraceAlbhedDic[];
 
 void Atel_QueueSepLoads(ScrBlobQ *p);
 void AtelPushSepQueue(int a, int b);
-int Atel_BinTableCount(ScrBlobQ *p);
-int Atel_BinTableEntryA(ScrBlobQ *p, int i);
+int AtelGetBinHdrSepCount(ScrBlobQ *p);
+int AtelGetBinHdrSepId(ScrBlobQ *p, int i);
 int AtelGetBinHdrGuideActorId(ScrBlobQ *p, int i);
 int AtelGetBinHdrGuideActorFlags(ScrBlobQ *p, int i);
 int AtelEventGetNowCtrlTopId(void);
 float AtelGetRotYawFromID(int id);
-int AtelScaleSepFadeFrames(int v);
+int AtelScaleSepVolume(int v);
 
 extern struct { int id; int flags; } g_AtelSepLoads[];
 
 void Atel_QueueSepLoads(ScrBlobQ *p)
 {
-    int n = Atel_BinTableCount(p);
+    int n = AtelGetBinHdrSepCount(p);
     int i;
 
     ATEL_TRACE(g_AtelTraceQueueSepCount, g_AtelSepLoadCount);
@@ -91,7 +91,7 @@ void Atel_QueueSepLoads(ScrBlobQ *p)
             int j;
 
             for (j = 0; j < n; j++) {
-                int next = Atel_BinTableEntryA(p, j);
+                int next = AtelGetBinHdrSepId(p, j);
                 if (next == id) {
                     ATEL_TRACE(g_AtelTraceQueueSepContinue, next);
                     found = 1;
@@ -342,7 +342,7 @@ float AtelGetGuideMapAngEx(int i) {
     float v;
 
     if ((g_AtelCurCtrlWork->flags.u & 1) && g_AtelCurCtrlWork->script != 0) {
-        v = Atel_GetBinHdrFloat(g_AtelCurCtrlWork->script, i);
+        v = AtelGetBinHdrGuideRotation(g_AtelCurCtrlWork->script, i);
     } else {
         v = 0.0f;
     }
@@ -521,11 +521,11 @@ void Atel_ShowWaterFps(int on)
 void Atel_KickBGSepsOnFlag(ScrBlobQ *p, int on)
 {
     int i = 0;
-    int n = Atel_BinTableCount(p);
+    int n = AtelGetBinHdrSepCount(p);
 
     for (; i < n; i++) {
-        int id = Atel_BinTableEntryA(p, i);
-        int flags = Atel_BinTableEntryB(p, i);
+        int id = AtelGetBinHdrSepId(p, i);
+        int flags = AtelGetBinHdrSepFlags(p, i);
 
         if (flags & 2) {
             int play = 0;
@@ -542,7 +542,7 @@ void Atel_KickBGSepsOnFlag(ScrBlobQ *p, int on)
                 if (on != 0) {
                     play = 1;
                     if ((flags & 0x40) == 0) {
-                        AtelScaleSepFadeFrames(0x7F);
+                        AtelScaleSepVolume(0x7F);
                     }
                 } else {
                     if (id < 0) {
@@ -959,7 +959,7 @@ void TkCh_BindToElem(s32 a, Chr *b, Chr *c, s32 d, s32 e)
     Ch_BindToElem(b, c, d);
 }
 
-void func_0014A9D8(int id)
+void AtelDebugPrintPC(int id)
 {
     Actor *a = AtelGetBasicWork(id);
     ActorBind *slot = AtelGetSlotBind(a, a->slotIdx);

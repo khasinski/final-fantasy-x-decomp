@@ -1934,12 +1934,12 @@
 0x00138DF0	func_00138DF0	AtelGetBinHdrExpandMusic	func	game/atel/atel_map
 0x00138E20	func_00138E20	AtelGetBinHdrFootWork	func	game/atel/atel_map
 0x00138E60	func_00138E60	AtelGetBinHdrExpandSpFlags	func	game/atel/atel_map
-0x00138E90	func_00138E90	Atel_BinTableCount	func	game/atel/atel_map
-0x00138ED8	func_00138ED8	Atel_BinTableEntryA	func	game/atel/atel_map
-0x00138F30	func_00138F30	Atel_BinTableEntryB	func	game/atel/atel_map
+0x00138E90	func_00138E90	AtelGetBinHdrSepCount	func	game/atel/atel_map
+0x00138ED8	func_00138ED8	AtelGetBinHdrSepId	func	game/atel/atel_map
+0x00138F30	func_00138F30	AtelGetBinHdrSepFlags	func	game/atel/atel_map
 0x00138F88	func_00138F88	Atel_GetBinHdrExpandName	func	game/atel/atel_map
 0x00138FC8	func_00138FC8	AtelGetBinHdrExpandGuideAng	func	game/atel/atel_map
-0x00138FF0	func_00138FF0	Atel_GetBinHdrFloat	func	game/atel/atel_map
+0x00138FF0	func_00138FF0	AtelGetBinHdrGuideRotation	func	game/atel/atel_map
 0x00139048	func_00139048	AtelGetBinHdrExpandSoundEvent	func	game/atel/atel_map
 0x00139080	func_00139080	AtelGetBinHdrGuideActorCount	func	game/atel/atel_map
 0x001390C8	func_001390C8	AtelGetBinHdrGuideActorId	func	game/atel/atel_map
@@ -1965,7 +1965,7 @@
 0x00139A08	func_00139A08	AtelEventSetUpFoot3d	func	game/atel/atel_map
 0x00139A28	func_00139A28	AtelEventSetUpSep	func	game/atel/atel_map
 0x00139AC8	func_00139AC8	AtelEventRemoveSep	func	game/atel/atel_map
-0x00139B30	func_00139B30	AtelScaleSepFadeFrames	func	game/atel/atel_map
+0x00139B30	func_00139B30	AtelScaleSepVolume	func	game/atel/atel_map
 0x00139B70	func_00139B70	AtelEventKickBGSep	func	game/atel/atel_map
 0x00139D48	func_00139D48	Atel_TranslateBGSeps	func	game/atel/atel_map
 0x00139E98	func_00139E98	AtelBGSepFade	func	game/atel/atel_map
@@ -1995,7 +1995,7 @@
 0x0013A3B8	func_0013A3B8	AtelSetSystemEntry	func	game/atel/atel_map
 0x0013A468	func_0013A468	AtelGetCameraWorkAdrs	func	game/atel/atel_map
 0x0013A470	func_0013A470	AtelGetCameraWorkAdrsFromID	func	game/atel/atel_map
-0x0013A490	func_0013A490	Atel_GetWorkerBits10_12	func	game/atel/atel_map
+0x0013A490	func_0013A490	AtelGetWorkerExecState	func	game/atel/atel_map
 0x0013A4D8	func_0013A4D8	AtelStrLen	func	game/atel/atel_map
 0x0013A510	func_0013A510	AtelStrCat	func	game/atel/atel_map
 0x0013A568	func_0013A568	AtelStrCpy	func	game/atel/atel_map
@@ -2410,6 +2410,7 @@
 0x0014A8A8	func_0014A8A8	TkCh_Allocate	func	game/atel/atel_field
 0x0014A908	func_0014A908	TkCh_Allocate2	func	game/atel/atel_field
 0x0014A968	func_0014A968	TkCh_BindToElem	func	game/atel/atel_field
+0x0014A9D8	func_0014A9D8	AtelDebugPrintPC	func	game/atel/atel_field
 0x0014AA00	func_0014AA00	AtelAllClearEffectFlag	func	game/atel/atel_field
 0x0014AA10	func_0014AA10	AtelSetEffectFlag	func	game/atel/atel_field
 0x0014AA30	func_0014AA30	AtelClearEffectFlag	func	game/atel/atel_field

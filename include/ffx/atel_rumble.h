@@ -242,7 +242,7 @@ Chr *AtelGetEventCharHandleFromID(int id);
 void AtelSetEventElemHandleFromID(int id, int slot, int handle);
 void AtelClearSepLoadCount(void);
 u8 AtelIsPartyBackupValid(void);
-void func_0014A9D8(int id);
+void AtelDebugPrintPC(int id);
 void AtelSetEffectFlag(int bit);
 void AtelClearEffectFlag(int bit);
 u8 AtelGetAlbhedRikku(void);

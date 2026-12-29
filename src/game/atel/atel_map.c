@@ -378,35 +378,35 @@ int AtelGetBinHdrExpandSpFlags(ScrBlobQ *p) {
     int v = 0;
 
     if (q != 0) {
-        v = q->w8;
+        v = q->spFlags;
     }
     return v;
 }
 
-int Atel_BinTableCount(ScrBlobQ *p) {
+int AtelGetBinHdrSepCount(ScrBlobQ *p) {
     AtelExpansion *f = AtelGetBinHdrExpand(p);
 
-    return f ? (f->actorsOffset ? ((AtelActorTable *)((char *)p + f->actorsOffset))->count : 0) : 0;
+    return f ? (f->sepOffset ? ((AtelSepTable *)((char *)p + f->sepOffset))->count : 0) : 0;
 }
 
-int Atel_BinTableEntryA(ScrBlobQ *p, int i) {
+int AtelGetBinHdrSepId(ScrBlobQ *p, int i) {
     AtelExpansion *f = AtelGetBinHdrExpand(p);
 
-    return f ? (f->actorsOffset ? ((AtelActorTable *)((char *)p + f->actorsOffset))->entries[i].id : 0) : 0;
+    return f ? (f->sepOffset ? ((AtelSepTable *)((char *)p + f->sepOffset))->entries[i].id : 0) : 0;
 }
 
-int Atel_BinTableEntryB(ScrBlobQ *p, int i) {
+int AtelGetBinHdrSepFlags(ScrBlobQ *p, int i) {
     AtelExpansion *f = AtelGetBinHdrExpand(p);
 
-    return f ? (f->actorsOffset ? ((AtelActorTable *)((char *)p + f->actorsOffset))->entries[i].flags : 0) : 0;
+    return f ? (f->sepOffset ? ((AtelSepTable *)((char *)p + f->sepOffset))->entries[i].flags : 0) : 0;
 }
 
 char *Atel_GetBinHdrExpandName(ScrBlobQ *p) {
     AtelExpansion *q = AtelGetBinHdrExpand(p);
 
     if (q != 0) {
-        if (q->w10 != 0) {
-            return (char *)p + q->w10;
+        if (q->nameOffset != 0) {
+            return (char *)p + q->nameOffset;
         }
     }
     return g_AtelBinHdrExpandName;
@@ -421,7 +421,7 @@ float AtelGetBinHdrExpandGuideAng(ScrBlobQ *p) {
     return 0.0f;
 }
 
-float Atel_GetBinHdrFloat(ScrBlobQ *p, int i) {
+float AtelGetBinHdrGuideRotation(ScrBlobQ *p, int i) {
     AtelExpansionExtra *r = AtelGetBinHdrExpandExtra(p);
 
     if (r == 0) {
@@ -730,12 +730,12 @@ void Atel_LoadEventSeps(ScrBlobQ *unused, int mode, int bit) {
     n = 0;
     old = AtelChangeCurrentCtrl(0);
     p48 = g_AtelCurCtrlWork->script;
-    count = Atel_BinTableCount(p48);
+    count = AtelGetBinHdrSepCount(p48);
     AtelClearSepLoadCount();
     for (i = 0; i < count; i++) {
-        int id = Atel_BinTableEntryA(p48, i);
+        int id = AtelGetBinHdrSepId(p48, i);
         int skip = 1;
-        int flags = Atel_BinTableEntryB(p48, i);
+        int flags = AtelGetBinHdrSepFlags(p48, i);
         if (mode != 0) {
             if (bit >= 0 && ((AtelGetSepGroupMask() >> bit) & 1)) {
                 if ((flags >> (bit + 16)) & 1) {
@@ -811,7 +811,7 @@ void AtelEventRemoveSep(int a) {
     }
 }
 
-int AtelScaleSepFadeFrames(int n) {
+int AtelScaleSepVolume(int n) {
     if (TkGetSaveEventAddress()->effectMode != 0) {
         n = n / 2;
     }
@@ -827,7 +827,7 @@ extern BgSepEntry g_AtelSepLoads[];
 
 void AtelEventKickBGSep(ScrBlobQ *p, int flag)
 {
-    int n = Atel_BinTableCount(p);
+    int n = AtelGetBinHdrSepCount(p);
     int i;
 
     ATEL_TRACE(g_AtelTraceBGSepTotal, n);
@@ -835,8 +835,8 @@ void AtelEventKickBGSep(ScrBlobQ *p, int flag)
         Atel_FadeOutQueuedSeps();
     }
     for (i = 0; i < n; i++) {
-        int id = Atel_BinTableEntryA(p, i);
-        int bits = Atel_BinTableEntryB(p, i);
+        int id = AtelGetBinHdrSepId(p, i);
+        int bits = AtelGetBinHdrSepFlags(p, i);
         int ok;
 
         if (!(bits & 2)) {
@@ -866,7 +866,7 @@ void AtelEventKickBGSep(ScrBlobQ *p, int flag)
             if (bits & 0x30) {
                 vol = 0;
             } else {
-                vol = AtelScaleSepFadeFrames(0x7F);
+                vol = AtelScaleSepVolume(0x7F);
             }
             playVol = (bits & 0x1C00) ? 0 : vol;
             for (j = 0; j < g_AtelSepLoadCount; j++) {
@@ -926,11 +926,11 @@ void Atel_TranslateBGSeps(int a, int b, int c) {
     if (g_AtelCurCtrlWork->flags.w & 1) {
         int i = 0;
         ScrBlobQ *p = g_AtelCurCtrlWork->script;
-        int n = Atel_BinTableCount(p);
+        int n = AtelGetBinHdrSepCount(p);
 
         for (; i < n; i++) {
-            int id = Atel_BinTableEntryA(p, i);
-            int flags = Atel_BinTableEntryB(p, i);
+            int id = AtelGetBinHdrSepId(p, i);
+            int flags = AtelGetBinHdrSepFlags(p, i);
 
             if ((flags & 0x30) == 0) {
                 int mask = flags & 2;
@@ -943,12 +943,12 @@ void Atel_TranslateBGSeps(int a, int b, int c) {
 
                     if (flags & 0x80) {
                         if (r->effectMode != 0) {
-                            vol = (flags & 0x40) ? b : AtelScaleSepFadeFrames(b);
+                            vol = (flags & 0x40) ? b : AtelScaleSepVolume(b);
                         } else {
                             vol = 0;
                         }
                     } else {
-                        vol = AtelScaleSepFadeFrames(b);
+                        vol = AtelScaleSepVolume(b);
                     }
                     ATEL_TRACE(g_AtelTraceBGSepTrans, id, a, vol);
                     SndSepVolumeTranslate(id, a, vol);
@@ -1172,7 +1172,7 @@ int *AtelGetCameraWorkAdrsFromID(int id) {
     return &AtelGetBasicWork(id)->cameraHandle;
 }
 
-int Atel_GetWorkerBits10_12(int id) {
+int AtelGetWorkerExecState(int id) {
     Actor *a = AtelGetBasicWork(id);
     int v = (a->flags34.u >> 10) & 7;
     int n;
