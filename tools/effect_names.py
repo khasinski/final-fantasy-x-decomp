@@ -76,6 +76,12 @@ def usage(paths):
 
 def check(sources):
     paths = {current(row) for row in sources}
+    aliases = {}
+    for row in sources:
+        for path in source_names(row):
+            previous = aliases.setdefault(path.casefold(), current(row))
+            if previous != current(row):
+                raise ValueError(f"Ambiguous source path {path} for {previous} and {current(row)}")
     actual = {str(p.relative_to(ROOT)) for p in (ROOT / "overlays").rglob("*")
               if p.suffix in (".c", ".h", ".inc") and "wip" not in p.parts and not p.name.startswith(".")}
     if paths != actual or len(paths) != len(sources):
@@ -94,15 +100,20 @@ def check(sources):
           f"across {len(affected)} release instances.")
 
 
+def source_names(row):
+    """Keep both the original spelling and any intermediate review path."""
+    return tuple(filter(None, (row["old_path"], row.get("previous_path"), row["new_path"])))
+
+
 def lookup(term, sources):
     for row in rows("effect_names.tsv"):
-        if term in (row["old_folder"], row["new_folder"]):
+        if term and term in (row["old_folder"], row.get("previous_folder"), row["new_folder"]):
             print(row["old_folder"], "->", row["new_folder"], f'({row["layout"]})')
             print(row["evidence"])
             return True
     found = False
     for row in sources:
-        if any(path == term or path.endswith("/" + term) for path in (row["old_path"], row["new_path"])):
+        if any(path == term or path.endswith("/" + term) for path in source_names(row)):
             print(row["old_path"], "->", row["new_path"], f'({row["status"]})')
             print(row["evidence"])
             found = True

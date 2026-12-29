@@ -38,6 +38,7 @@ class EffectNames(unittest.TestCase):
         self.assertEqual(actual, {r["new_folder"] for r in self.effects if r["layout"] != "virtual"})
 
     def test_source_paths(self):
+        aliases = {}
         for row in self.sources:
             old, new = row["old_path"], row["new_path"]
             self.assertTrue((names.ROOT / names.current(row)).is_file(), old)
@@ -49,6 +50,8 @@ class EffectNames(unittest.TestCase):
                 self.assertTrue(new.startswith("overlays/shared/"), new)
             self.assertEqual(Path(old).suffixes, Path(new).suffixes)
             self.assertNotIn("ovl_", Path(new).name)
+            for path in names.source_names(row):
+                self.assertEqual(aliases.setdefault(path.casefold(), new), new)
 
     def test_qualified_stems(self):
         paths = {unit["src"] for unit in OVERLAY_UNITS}
