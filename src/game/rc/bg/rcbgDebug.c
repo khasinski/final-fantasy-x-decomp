@@ -6,13 +6,16 @@
 #include "common.h"
 #include "ffx/dma_channel.h"
 #include "ffx/gs_env.h"
+#include "ffx/gs_image.h"
+#include "ffx/gs_prim.h"
+#include "ffx/gs_regs.h"
+#include "ffx/gs_values.h"
 #include "ffx/yi_scene_ext.h"
 #include "ffx/yi_map.h"
 #include "ffx/field_particle.h"
 #include "ffx/yi_image.h"
 #include "ffx/yi_snd_req.h"
 #include "ffx/rc_bg_ext.h"
-#include "ffx/menu_to_ext.h"
 #include "ffx/rc_vu0.h"
 
 enum {
@@ -247,8 +250,8 @@ void rcbgDrawGuidePackets(void *unused0, void *unused1)
 
     dbg = g_RcbgDebugWork;
     regs = g_RcbgDrawGuideGsRegsInit;
-    regs.r[0] = 0x3000F;
-    regs.r[2] = 0x44;
+    regs.r[0] = SCE_GS_SET_TEST(1, 7, 0, 0, 0, 0, 1, 1);
+    regs.r[2] = SCE_GS_SET_ALPHA(0, 1, 0, 1, 0);
     rcbgSetReg(regs.r);
     rcPacketDataInit(&pkt);
     rcPacketDataOpenAdr(&pkt, g_SgPacketPtr);
@@ -466,6 +469,20 @@ typedef struct RcbgLayerRect {
     float u, v, texWidth, texHeight;
 } RcbgLayerRect;
 
+enum {
+    RCBG_IMAGE_BASE = 0x3C00,
+    RCBG_CLUT_BASE = 0x2E00,
+    RCBG_ZBUF_BASE = 0x108,
+    RCBG_PREVIEW_PRIM = GS_PRIM_SPRITE | GS_PRIM_TEXTURED | GS_PRIM_UV,
+    RCBG_LAYER_PRIM = GS_PRIM_TRIANGLE_STRIP | GS_PRIM_TEXTURED | GS_PRIM_BLEND | GS_PRIM_UV,
+    /* GS pixel centres, shifted by half a pixel in 12.4 coordinates. */
+    RCBG_CENTER = (2048 << 4) - 8,
+    RCBG_PREVIEW_LEFT = RCBG_CENTER - (256 << 4),
+    RCBG_PREVIEW_TOP = RCBG_CENTER - (200 << 4)
+};
+
+#define RCBG_UV_XYZ_PAIR GIF_REGS4(GIF_REG_UV, GIF_REG_XYZ2, GIF_REG_UV, GIF_REG_XYZ2)
+
 R2Qw *rcbgLayerPackQuad(R2Qw *q, RcbgLayerRect *rect, float *zp, float ang, float sx, float sy);
 R2Qw *rcbgLayerPackGrid(R2Qw *q, RcbgLayerRect *rect, float *zp, float ang, float sx, float sy);
 
@@ -503,51 +520,51 @@ void rcbgDebugDrawLayerTex(int idx)
     rcPacketDataInit(&pkt);
     rcPacketDataOpenAdr(&pkt, g_SgPacketPtr);
     q = pkt.cur;
-    q->d.lo = 7 | ((u64)1 << 60);
-    q->d.hi = 0xE;
+    q->d.lo = SCE_GIF_SET_TAG(7, 0, 0, 0, 0, 1);
+    q->d.hi = GIF_REG_AD;
     q++;
     q->d.hi = GS_REG_TEXFLUSH;
     q++;
-    q->d.lo = SCE_GS_SET_TEX0(0x3C00, tbw, SCE_GS_PSMT8, tw, th, 1, 0, 0x2E00, SCE_GS_PSMCT32, 0, 0, 1);
+    q->d.lo = SCE_GS_SET_TEX0(RCBG_IMAGE_BASE, tbw, SCE_GS_PSMT8, tw, th, 1, 0, RCBG_CLUT_BASE, SCE_GS_PSMCT32, 0, 0, 1);
     q->d.hi = GS_REG_TEX0_1;
     q++;
     q->d.lo = v->d38;
     q->d.hi = GS_REG_ALPHA_1;
     q++;
     q->d.lo = v->rgba[0] | ((u64)v->rgba[1] << 8) | ((u64)v->rgba[2] << 16) | ((u64)v->b43 << 24);
-    q->d.hi = 0x1;
+    q->d.hi = GS_REG_RGBAQ;
     q++;
     q->d.lo = SCE_GS_SET_CLAMP(2, 2, v->i24, v->i24 + v->i04 - 1, v->i28, v->i28 + v->i08 - 1);
     q->d.hi = GS_REG_CLAMP_1;
     q++;
-    q->d.lo = 0x60;
+    q->d.lo = SCE_GS_SET_TEX1(0, 0, 1, 1, 0, 0, 0);
     q->d.hi = GS_REG_TEX1_1;
     q++;
-    q->d.lo = 0x30000;
+    q->d.lo = SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 1);
     q->d.hi = GS_REG_TEST_1;
     q++;
     {
         int w = v->i04;
         int h = v->i08;
 
-        q->d.lo = 0x408B400000000001ULL;
-        q->d.hi = 0x5353;
+        q->d.lo = SCE_GIF_SET_TAG(1, 0, 1, RCBG_PREVIEW_PRIM, 0, 4);
+        q->d.hi = RCBG_UV_XYZ_PAIR;
         q++;
-        q->w[0] = 0;
-        q->w[1] = 0;
+        q->uv.u = 0;
+        q->uv.v = 0;
         q++;
-        q->w[0] = 0x6FF8;
-        q->w[1] = 0x7378;
-        q->w[2] = z;
-        q->w[3] = 0;
+        q->xyz2.x = RCBG_PREVIEW_LEFT;
+        q->xyz2.y = RCBG_PREVIEW_TOP;
+        q->xyz2.z = z;
+        q->xyz2.flags = 0;
         q++;
-        q->w[0] = w << 4;
-        q->w[1] = h << 4;
+        q->uv.u = w << 4;
+        q->uv.v = h << 4;
         q++;
-        q->w[0] = (w << 3) + 0x6FF8;
-        q->w[1] = (h << 3) + 0x7378;
-        q->w[2] = z;
-        q->w[3] = 0;
+        q->xyz2.x = (w << 3) + RCBG_PREVIEW_LEFT;
+        q->xyz2.y = (h << 3) + RCBG_PREVIEW_TOP;
+        q->xyz2.z = z;
+        q->xyz2.flags = 0;
         q++;
     }
     pkt.cur = q;
@@ -561,7 +578,7 @@ void RcuiDrawScreenRect(void *unused0, void *unused1)
     DbgPsm13 psm;
     u32 z;
     R2Pkt pkt;
-    u8 pad[0x10]; /* DEBT(PADDING): 16 unused bytes in the stack frame */
+    u8 pad[0x10]; /* Without this unused quadword EE GCC makes a 144-byte frame instead of 160. */
     R2Qw *q;
     int sw;
     int sh;
@@ -576,8 +593,8 @@ void RcuiDrawScreenRect(void *unused0, void *unused1)
     rcPacketDataInit(&pkt);
     rcPacketDataOpenAdr(&pkt, g_SgPacketPtr);
     q = pkt.cur;
-    q->d.lo = 5 | ((u64)1 << 60);
-    q->d.hi = 0xE;
+    q->d.lo = SCE_GIF_SET_TAG(5, 0, 0, 0, 0, 1);
+    q->d.hi = GIF_REG_AD;
     q++;
     q->d.hi = GS_REG_TEXFLUSH;
     q++;
@@ -592,13 +609,13 @@ void RcuiDrawScreenRect(void *unused0, void *unused1)
         0, 0, 0, 1);
     q->d.hi = GS_REG_TEX0_1;
     q++;
-    q->d.lo = 0x44;
+    q->d.lo = SCE_GS_SET_ALPHA(0, 1, 0, 1, 0);
     q->d.hi = GS_REG_ALPHA_1;
     q++;
     q->d.lo = 0x80808080;
-    q->d.hi = 0x1;
+    q->d.hi = GS_REG_RGBAQ;
     q++;
-    q->d.lo = 0x30003;
+    q->d.lo = SCE_GS_SET_TEST(1, 1, 0, 0, 0, 0, 1, 1);
     q->d.hi = GS_REG_TEST_1;
     q++;
     sh = 0;
@@ -620,40 +637,41 @@ void RcuiDrawScreenRect(void *unused0, void *unused1)
     w = dbg->width;
     h = dbg->height;
     {
-        q->d.lo = 0x408B400000000001ULL;
-        q->d.hi = 0x5353;
+        q->d.lo = SCE_GIF_SET_TAG(1, 0, 1, RCBG_PREVIEW_PRIM, 0, 4);
+        q->d.hi = RCBG_UV_XYZ_PAIR;
         q++;
-        q->w[0] = 0;
-        q->w[1] = 0;
+        q->uv.u = 0;
+        q->uv.v = 0;
         q++;
-        x0 = 0x7FF8 - (sw >> 1);
-        y0 = 0x7FF8 - (sh >> 1);
-        q->w[0] = x0;
-        q->w[1] = y0;
-        q->w[2] = z;
-        q->w[3] = 0;
+        x0 = RCBG_CENTER - (sw >> 1);
+        y0 = RCBG_CENTER - (sh >> 1);
+        q->xyz2.x = x0;
+        q->xyz2.y = y0;
+        q->xyz2.z = z;
+        q->xyz2.flags = 0;
         q++;
         {
             int uw = w << 4;
-            register int uh __asm__("$5") = h << 4; /* DEBT(REG): height in a1, width in a0; natural form 4 */
+            register int uh __asm__("$5") = h << 4; /* EE pairs width in a0 and height in a1. */
             int x1 = x0 + sw;
             int y1 = y0 + sh;
+            register R2Pkt *packet __asm__("$4");
 
-            q->w[0] = uw;
-            q->w[1] = uh;
-            __asm__(""); /* DEBT(ORDER): texture size stored before the packet address is loaded; natural form 4 */
-            {
-                register R2Pkt *pktp __asm__("$4") = &pkt; /* DEBT(REG): packet address in a0 before the last vertex; natural form 4 */
-                __asm__("" :  : "r"(pktp)); /* DEBT(ORDER): packet address before the pointer step; natural form 4 */
-                q++;
-                q->w[0] = x1;
-                q->w[1] = y1;
-                q->w[2] = z;
-                q->w[3] = 0;
-                q++;
-                pkt.cur = q;
-                rcPacketDataCloseAdr(pktp);
-            }
+            q->uv.u = uw;
+            q->uv.v = uh;
+            /* The call argument reuses the register holding U, after the
+             * texture size stores and before stepping to the last vertex. */
+            __asm__("");
+            packet = &pkt;
+            __asm__("" : : "r"(packet));
+            q++;
+            q->xyz2.x = x1;
+            q->xyz2.y = y1;
+            q->xyz2.z = z;
+            q->xyz2.flags = 0;
+            q++;
+            pkt.cur = q;
+            rcPacketDataCloseAdr(packet);
         }
     }
     rcPacketDataDraw(&pkt);

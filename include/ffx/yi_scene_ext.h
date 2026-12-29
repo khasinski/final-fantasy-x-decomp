@@ -56,7 +56,15 @@ extern u8 g_rcbgPrimSizeTable[];
 extern const u64 g_RcbgModelTestRegInit[];
 extern char g_RcBBoxSrcFileName[];
 void rcbgSetReg(u64 *pkt);
-typedef union R2Qw { struct { u64 lo, hi; } d; u_long128 q; u32 w[4]; struct { u16 qwc; u16 id; u32 addr; u64 pad; } tag; } R2Qw; /* one quadword of a DMA packet */
+/* One RC DMA quadword. PACKED GIF vertices have one word per component. */
+typedef union R2Qw {
+    struct { u64 lo, hi; } d;
+    u_long128 q;
+    u32 w[4];
+    struct { u16 qwc; u16 id; u32 addr; u64 pad; } tag;
+    struct { u32 u, v, pad[2]; } uv;
+    struct { u32 x, y, z, flags; } xyz2;
+} R2Qw;
 typedef struct R2Pkt { R2Qw *base; R2Qw *cur; } R2Pkt; /* DMA packet being built: base is the tag quadword */
 typedef struct R2Vt { u32 id; void *fn4; void *fn8; int wC; } R2Vt;
 
