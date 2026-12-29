@@ -214,6 +214,31 @@ enum {
 /* The battle loop waits for audio and messages before releasing the
  * game-over effect. Other endings skip the second wait. */
 enum BattlePhase {
+    BTL_PHASE_IDLE = 0,
+    BTL_PHASE_MAIN = 1,
+
+    /* MsBtlReadManage advances the loader. CD callbacks own the
+     * transitions out of the scene, monster, sound and weapon reads. */
+    BTL_PHASE_WAIT_CALLBACKS = 4,
+    BTL_PHASE_READ_SCENE = 5,
+    BTL_PHASE_WAIT_SCENE = 6,
+    BTL_PHASE_SET_SCENE = 7,
+    BTL_PHASE_READ_MAP = 8,
+    BTL_PHASE_WAIT_MAP = 9,
+    BTL_PHASE_START_SCRIPTS = 10,
+    BTL_PHASE_READ_PLAYERS = 11,
+    BTL_PHASE_WAIT_PLAYERS = 12,
+    BTL_PHASE_WAIT_MONSTER_FILES = 13,
+    BTL_PHASE_READ_MONSTER_MODELS = 14,
+    BTL_PHASE_WAIT_MONSTER_MODELS = 15,
+    BTL_PHASE_READ_SCENE_SOUND = 16,
+    BTL_PHASE_WAIT_SCENE_SOUND = 17,
+    BTL_PHASE_WAIT_WEAPONS = 18,
+    BTL_PHASE_READ_PLAYER_MOTIONS = 19,
+    BTL_PHASE_WAIT_PLAYER_MOTIONS = 20,
+    BTL_PHASE_FIRST_ATTACK = 21,
+    BTL_PHASE_WAIT_START = 22,
+
     BTL_PHASE_WAIT_END = 0x1f,
     BTL_PHASE_WAIT_GAME_OVER_EFFECT = 0x20,
     BTL_PHASE_FINISHED = 0x21
