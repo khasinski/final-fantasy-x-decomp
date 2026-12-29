@@ -853,8 +853,8 @@ void rcbgSetReg(u64 *regs) {
     rcPacketDataInit(&pkt);
     rcPacketDataOpenAdr(&pkt, g_SgPacketPtr);
     q = pkt.cur;
-    q->d.lo = n | (u64)1 << 60;
-    q->d.hi = 0xE;
+    q->d.lo = SCE_GIF_SET_TAG(n, 0, 0, 0, 0, 1);
+    q->d.hi = GIF_REG_AD;
     q++;
     for (i = 0; i < n; i++) {
         q->d.lo = regs[i * 2];
@@ -880,8 +880,8 @@ void rcbgRestoreReg(void) {
 }
 
 R2Qw *rcbgRestoreRegPacket(R2Qw *p) {
-    p->d.lo = 4 | (u64)1 << 60;
-    p->d.hi = 0xE;
+    p->d.lo = SCE_GIF_SET_TAG(4, 0, 0, 0, 0, 1);
+    p->d.hi = GIF_REG_AD;
     p++;
     p->d.lo = g_GsEnvInitPacket.zbuf.ad.data;
     p->d.hi = g_GsEnvInitPacket.zbuf.ad.reg;
@@ -929,7 +929,7 @@ void rcbgLayerInit(RcbgLayer *v)
     rcbgAnimeInit(&v->sub90);
     rcbgPalInit(&v->palette);
     v->i2C = v->i30 = 0x100;
-    v->d38 = 0x44;
+    v->d38 = SCE_GS_SET_ALPHA(0, 1, 0, 1, 0);
     v->rgba[0] = v->rgba[1] = v->rgba[2] = v->b43 = 0x80;
     v->f44 = v->f48 = 1.0f;
 }
@@ -1037,16 +1037,22 @@ void rcbgLayerDraw(RcbgLayer *v, int mode)
 
 void FlushCache(int a);
 
+enum {
+    RCBG_LAYER_SKIP_MASK = 3, /* bit 0 set by Yn_PreBgLayerDispOff */
+    RCBG_LAYER_GRID_SHIFT = 2,
+    RCBG_LAYER_ZMASK_SHIFT = 5
+};
+
 void rcbgLayerDrawUpload(RcbgLayer *v, RcbgScene *pool, RcbgLayerRect *rect)
 {
     int tw;
     int th;
     int tbw;
-    u32 flags = *(u32 *)v;
-    int b5;
-    int b2;
-    RcbgTrx *img1;
-    RcbgTrx *img2;
+    u32 flags = v->flags;
+    int maskZ;
+    int grid;
+    RcbgTrx *image;
+    RcbgTrx *palette;
     R2Qw *base;
     R2Qw *q;
     u64 tex0;
@@ -1055,26 +1061,26 @@ void rcbgLayerDrawUpload(RcbgLayer *v, RcbgScene *pool, RcbgLayerRect *rect)
     int minv;
     DmaChannel *ch;
 
-    if ((flags & 3) != 0) {
+    if ((flags & RCBG_LAYER_SKIP_MASK) != 0) {
         return;
     }
-    b2 = (s32)flags >> 2;
-    b5 = (s32)flags >> 5;
-    img1 = v->sub90.img;
-    img2 = v->palette.img;
+    grid = (s32)flags >> RCBG_LAYER_GRID_SHIFT;
+    maskZ = (s32)flags >> RCBG_LAYER_ZMASK_SHIFT;
+    image = v->sub90.img;
+    palette = v->palette.img;
     rcCalcTex0Prm(v->i04, v->i08, &tw, &th, &tbw);
-    b5 &= 1;
-    img1->bitbltbuf = 0x13003C0000000000ULL | ((u64)tbw << 48);
-    img2->bitbltbuf = 0x00012E0000000000ULL;
-    tex0 = SCE_GS_SET_TEX0(0x3C00, tbw, SCE_GS_PSMT8, tw, th, 1, 0, 0x2E00, SCE_GS_PSMCT32, 0, 0, 1);
-    b2 &= 1;
-    base = rcbgTrxPacketMake(img1, pool->pktCur);
-    base = rcbgTrxPacketMake(img2, base);
+    maskZ &= 1;
+    image->bitbltbuf = GS_SET_BITBLTBUF(0, 0, 0, RCBG_IMAGE_BASE, tbw, SCE_GS_PSMT8);
+    palette->bitbltbuf = GS_SET_BITBLTBUF(0, 0, 0, RCBG_CLUT_BASE, 1, SCE_GS_PSMCT32);
+    tex0 = SCE_GS_SET_TEX0(RCBG_IMAGE_BASE, tbw, SCE_GS_PSMT8, tw, th, 1, 0, RCBG_CLUT_BASE, SCE_GS_PSMCT32, 0, 0, 1);
+    grid &= 1;
+    base = rcbgTrxPacketMake(image, pool->pktCur);
+    base = rcbgTrxPacketMake(palette, base);
     q = base + 1;
     minu = (int)rect->u;
     minv = (int)rect->v;
-    q->d.lo = 6 | ((u64)1 << 60);
-    q->d.hi = 0xE;
+    q->d.lo = SCE_GIF_SET_TAG(6, 0, 0, 0, 0, 1);
+    q->d.hi = GIF_REG_AD;
     q++;
     q->d.hi = GS_REG_TEXFLUSH;
     q++;
@@ -1091,7 +1097,7 @@ void rcbgLayerDrawUpload(RcbgLayer *v, RcbgScene *pool, RcbgLayerRect *rect)
     q->d.hi = GS_REG_ALPHA_1;
     q++;
     q->d.lo = (u64)v->rgba[0] | ((u64)v->rgba[1] << 8) | ((u64)v->rgba[2] << 16) | ((u64)v->b43 << 24);
-    q->d.hi = 1;
+    q->d.hi = GS_REG_RGBAQ;
     q++;
     clamp = (u64)minu << 4;
     {
@@ -1101,33 +1107,33 @@ void rcbgLayerDrawUpload(RcbgLayer *v, RcbgScene *pool, RcbgLayerRect *rect)
     {
         float w = rect->texWidth;
         u64 t = __fixunssfdi(rect->u + w - 1.0f);
-        u64 ten = 0xA;
-        t = (t << 14) | ten;
+        u64 regionClamp = SCE_GS_SET_CLAMP(2, 2, 0, 0, 0, 0);
+        t = (t << 14) | regionClamp;
         clamp |= t;
         clamp |= (u64)minv << 24;
     }
     {
-        u64 r8 = GS_REG_CLAMP_1;
-        u64 b5s;
+        u64 clampReg = GS_REG_CLAMP_1;
+        u64 writeMask;
         q->d.lo = clamp;
-        b5s = (u64)b5 << 32;
-        q->d.hi = r8;
+        writeMask = (u64)maskZ << 32;
+        q->d.hi = clampReg;
         q++;
-        q->d.lo = 0x31000108ULL | b5s;
+        q->d.lo = SCE_GS_SET_ZBUF(RCBG_ZBUF_BASE, SCE_GS_PSMZ24, 0) | writeMask;
         q->d.hi = GS_REG_ZBUF_1;
         q++;
     }
-    if (b2 == 0) {
+    if (!grid) {
         q = rcbgLayerPackQuad(q, rect, v->depth, pool->fB4, pool->fB8, pool->fBC);
     } else {
         q = rcbgLayerPackGrid(q, rect, v->depth, pool->fB4, pool->fB8, pool->fBC);
     }
-    q->d.lo = 0x8000 | ((u64)1 << 60);
+    q->d.lo = SCE_GIF_SET_TAG(0, 1, 0, 0, 0, 1);
     q->d.hi = 0;
     q++;
-    *(u_long128 *)base = 0;
-    base->w[0] = (((u32)((u8 *)q - (u8 *)base) >> 4) - 1) | 0x70000000;
-    ch = sceDmaGetChan(2);
+    base->q = 0;
+    base->w[0] = DMA_TAG_END(((u32)((u8 *)q - (u8 *)base) >> 4) - 1);
+    ch = sceDmaGetChan(DMA_CHAN_GIF);
     FlushCache(0);
     sceDmaSend(ch, pool->pktCur);
     sceDmaSync(ch, 0, 0);
@@ -1139,68 +1145,61 @@ void rcbgLayerDrawResident(RcbgLayer *v, RcbgScene *pool, RcbgLayerRect *rect)
     int tw;
     int th;
     int tbw;
-    u32 flags = *(u32 *)v;
-    int b5;
-    int b2;
+    u32 flags = v->flags;
+    int maskZ;
+    int grid;
     R2Qw *base;
     R2Qw *q;
     u64 tex0;
     u32 qwc;
 
-    if ((flags & 3) != 0) {
+    if ((flags & RCBG_LAYER_SKIP_MASK) != 0) {
         return;
     }
-    b2 = (s32)flags >> 2;
-    b5 = (s32)flags >> 5;
+    grid = (s32)flags >> RCBG_LAYER_GRID_SHIFT;
+    maskZ = (s32)flags >> RCBG_LAYER_ZMASK_SHIFT;
     rcCalcTex0Prm(v->i04, v->i08, &tw, &th, &tbw);
-    b5 &= 1;
-    tex0 = (u64)v->tbp0
-        | ((u64)tbw << 14)
-        | (SCE_GS_PSMT8H << 20)
-        | ((u64)tw << 26)
-        | ((u64)th << 30)
-        | (1ULL << 34)
-        | ((u64)v->cbp << 37)
-        | (1ULL << 61);
+    maskZ &= 1;
+    tex0 = SCE_GS_SET_TEX0(v->tbp0, tbw, SCE_GS_PSMT8H, tw, th, 1, 0, v->cbp, SCE_GS_PSMCT32, 0, 0, 1);
     base = pool->pktCur;
     q = base + 1;
-    q->d.lo = 7 | ((u64)1 << 60);
-    q->d.hi = 0xE;
+    q->d.lo = SCE_GIF_SET_TAG(7, 0, 0, 0, 0, 1);
+    q->d.hi = GIF_REG_AD;
     q++;
     q->d.lo = tex0;
     q->d.hi = GS_REG_TEX0_1;
     q++;
-    b2 &= 1;
+    grid &= 1;
     q->d.lo = v->d38;
     q->d.hi = GS_REG_ALPHA_1;
     q++;
     q->d.lo = (u64)v->rgba[0] | ((u64)v->rgba[1] << 8) | ((u64)v->rgba[2] << 16) | ((u64)v->b43 << 24);
-    q->d.hi = 1;
+    q->d.hi = GS_REG_RGBAQ;
     q++;
     q->d.lo = SCE_GS_SET_CLAMP(2, 2, rect->u, rect->u + rect->width - 1.0f, rect->v, rect->v + rect->height - 1.0f);
     q->d.hi = GS_REG_CLAMP_1;
     q++;
-    q->d.lo = 0x31000108ULL | ((u64)b5 << 32);
+    q->d.lo = SCE_GS_SET_ZBUF(RCBG_ZBUF_BASE, SCE_GS_PSMZ24, maskZ);
     q->d.hi = GS_REG_ZBUF_1;
     q++;
-    q->d.lo = 0x60;
+    q->d.lo = SCE_GS_SET_TEX1(0, 0, 1, 1, 0, 0, 0);
     q->d.hi = GS_REG_TEX1_1;
     q++;
-    q->d.lo = 0x5000F;
+    q->d.lo = SCE_GS_SET_TEST(1, 7, 0, 0, 0, 0, 1, 2);
     q->d.hi = GS_REG_TEST_1;
     q++;
-    if (b2 == 0) {
+    if (!grid) {
         q = rcbgLayerPackQuad(q, rect, v->depth, pool->fB4, pool->fB8, pool->fBC);
     } else {
         q = rcbgLayerPackGrid(q, rect, v->depth, pool->fB4, pool->fB8, pool->fBC);
     }
     q = rcbgRestoreRegPacket(q);
-    q->d.lo = 0x8000 | ((u64)1 << 60);
+    q->d.lo = SCE_GIF_SET_TAG(0, 1, 0, 0, 0, 1);
     q->d.hi = 0;
     q++;
-    *(u_long128 *)base = 0;
+    base->q = 0;
     qwc = (u32)((u8 *)q - (u8 *)base) >> 4;
-    base->w[0] = qwc | 0x70000000;
+    base->w[0] = DMA_TAG_END(qwc);
     op_packet_add_ot_model(base, qwc, rcbgGetZ(v->depth[0]), 0);
     pool->pktCur = q;
 }
@@ -1243,8 +1242,8 @@ R2Qw *rcbgLayerPackQuad(R2Qw *q, RcbgLayerRect *rect, float *zp, float ang, floa
     u1 = u0 + rect->texWidth;
     v1 = v0 + rect->texHeight;
     z = Yn_DepthToScreen(*zp);
-    q->d.lo = 0x80AA400000000001ULL;
-    q->d.hi = 0x53535353ULL;
+    q->d.lo = SCE_GIF_SET_TAG(1, 0, 1, RCBG_LAYER_PRIM, 0, 8);
+    q->d.hi = RCBG_UV_XYZ_PAIR | (RCBG_UV_XYZ_PAIR << 16);
     q++;
 
     fv[0] = u0;
@@ -1400,8 +1399,8 @@ R2Qw *rcbgLayerPackGrid(R2Qw *q, RcbgLayerRect *rect, float *zp, float ang, floa
     dzb = (zp[3] - zp[1]) / fny;
     {
         int n = ny * 2;
-        q->d.lo = (u64)((nx + 1) * n) | ((u64)0x82A9 << 46);
-        q->d.hi = 0x53;
+        q->d.lo = SCE_GIF_SET_TAG((nx + 1) * n, 0, 1, RCBG_LAYER_PRIM, 0, 2);
+        q->d.hi = GIF_REGS2(GIF_REG_UV, GIF_REG_XYZ2);
     }
     q++;
     v = v0;
