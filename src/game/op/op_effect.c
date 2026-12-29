@@ -8,6 +8,8 @@
 #endif
 #include "common.h"
 #include "ffx/op_debug.h"
+#include "ffx/effect_overlay.h"
+#include "ffx/oef2_sound.h"
 #include "ffx/opus_operand.h"
 #include "ffx/mdc_model.h"
 #include "ffx/particle_prog_ext.h"
@@ -19,6 +21,36 @@
 #include "ffx/particle_work_ext.h"
 #include "ffx/sif_rpc.h"
 #include "op_vu0.h"
+#include "op_bind.h"
+
+/* The bound scripts occupy entries 4..7, even with the debug override. */
+enum {
+    OP_BIND_ENTRY_FIRST = 4,
+    OP_BIND_ENTRY_COUNT = 4,
+    OP_AFTERIMAGE_ENTRY = 9,
+    OP_BIND2_ENTRY = 0x18,
+    OP_WALK_ENTRY = 0x20,
+    OP_STATUS_ENTRY = 0x40,
+    OP_BIND2_BASE = OP_KEY_BIND2 | (OP_BIND2_ENTRY << 8),
+    OP_STATUS_BASE = OP_KEY_STATUS | (OP_STATUS_ENTRY << 8),
+    OP_SIGNAL_OFF = 0x4000,
+    OP_SIGNAL_FADE = 0x8000
+};
+
+enum {
+    OP_MAP_CHECK_COUNT = 18,
+    OP_OVERLAY_SLOT_LIMIT = 0x01F00000
+};
+
+/* Opcode names from g_OpusCommandHandlerTable in opus.c. The logger
+ * tests nine bits here, while normal dispatch uses only the low byte. */
+enum {
+    TRACE_SLOOP = 0x1E, TRACE_DAMAGE = 0x22, TRACE_DEATH = 0x35,
+    TRACE_MOTION_ETC = 0x41, TRACE_V_EN_MOVE = 0x48, TRACE_SYS = 0x4F,
+    TRACE_V_EN = 0x5F, TRACE_R_EN = 0x72, TRACE_V_ETC = 0x8C,
+    TRACE_GROUND = 0x8E, TRACE_EN_ON = 0x97, TRACE_JUMP_ETC = 0xA1,
+    TRACE_PART_INIT = 0xDC
+};
 
 u8 *MsGetTargetRandomList(int id, int *count, int mode);
 u8 *MsGetTargetList(int id, int *count);
@@ -96,9 +128,9 @@ int opu_code_name_print(void *thread, u16 *pc)
         u16 code = *pc;
         option = code & 0xE00;
         opcode = code & 0x1FF;
-        mode = (s16)(code & 0xF000);
+        mode = (s16)(code & OPUS_MODE_MASK);
         switch (opcode) {
-        case 0x5F:
+        case TRACE_V_EN:
             switch (mode) {
             case 0x1000:
                 OPU_PRINT_CODE_NAME(g_OpuCodeNameVpEnCenterMsg);
@@ -113,7 +145,7 @@ int opu_code_name_print(void *thread, u16 *pc)
                 OPU_PRINT_CODE_NAME(g_OpuCodeNameVpEnAllExMsg);
                 NO_RESULT;
             }
-        case 0x48:
+        case TRACE_V_EN_MOVE:
             switch (mode) {
             case 0x3000:
                 OPU_PRINT_CODE_NAME(g_OpuCodeNameEnMoveOnMsg);
@@ -131,7 +163,7 @@ int opu_code_name_print(void *thread, u16 *pc)
                 OPU_PRINT_CODE_NAME(g_OpuCodeNameMoveNormalBaseMsg);
                 NO_RESULT;
             }
-        case 0x72:
+        case TRACE_R_EN:
             switch (mode) {
             case 0x3000:
                 OPU_PRINT_CODE_NAME(g_OpuCodeNameREnNormalMsg);
@@ -143,7 +175,7 @@ int opu_code_name_print(void *thread, u16 *pc)
                 OPU_PRINT_CODE_NAME(g_OpuCodeNameREnBaseGwMsg);
                 NO_RESULT;
             }
-        case 0x8C:
+        case TRACE_V_ETC:
             switch (mode) {
             case 0x0000:
                 OPU_PRINT_CODE_NAME(g_OpuCodeNameVpYGroundMsg);
@@ -155,7 +187,7 @@ int opu_code_name_print(void *thread, u16 *pc)
                 OPU_PRINT_CODE_NAME(g_OpuCodeNameVpMapCenterMsg);
                 NO_RESULT;
             }
-        case 0x8E:
+        case TRACE_GROUND:
             switch (mode) {
             case 0x0000:
                 OPU_PRINT_CODE_NAME(g_OpuCodeNamePyBleGroundMsg);
@@ -164,7 +196,7 @@ int opu_code_name_print(void *thread, u16 *pc)
                 OPU_PRINT_CODE_NAME(g_OpuCodeNamePyBgeGroundMsg);
                 NO_RESULT;
             }
-        case 0xA1:
+        case TRACE_JUMP_ETC:
             switch (mode) {
             case 0x1000:
             case 0x2000:
@@ -177,19 +209,19 @@ int opu_code_name_print(void *thread, u16 *pc)
                 OPU_PRINT_CODE_NAME(g_OpuCodeNameEnNoJumpJMsg);
                 NO_RESULT;
             }
-        case 0x1E:
+        case TRACE_SLOOP:
             if (option == 0x200) {
                 OPU_PRINT_CODE_NAME(g_OpuCodeNameSloopDamagecMsg);
                 NO_RESULT;
             }
-        case 0x22:
-        case 0x97:
+        case TRACE_DAMAGE:
+        case TRACE_EN_ON:
             OPU_PRINT_CODE_NAME(g_OpuCodeNameDamageMsg);
             NO_RESULT;
-        case 0x35:
+        case TRACE_DEATH:
             OPU_PRINT_CODE_NAME(g_OpuCodeNameDeathMsg);
             NO_RESULT;
-        case 0x4F:
+        case TRACE_SYS:
             switch (mode) {
             case 0x0000:
                 OPU_PRINT_CODE_NAME(g_OpuCodeNamePrimOvlAreaMsg);
@@ -198,13 +230,13 @@ int opu_code_name_print(void *thread, u16 *pc)
                 OPU_PRINT_CODE_NAME(g_OpuCodeNamePrimOvlAreaOffMsg);
                 NO_RESULT;
             }
-        case 0xDC:
+        case TRACE_PART_INIT:
             switch (mode) {
             case 0x1000:
                 OPU_PRINT_CODE_NAME(g_OpuCodeNamePartCharaScaleMsg);
                 NO_RESULT;
             }
-        case 0x41:
+        case TRACE_MOTION_ETC:
             switch (mode) {
             case 0x1000:
                 OPU_PRINT_CODE_NAME(g_OpuCodeNameMotionIdleMsg);
@@ -225,6 +257,8 @@ extern char g_OpuInitFmt[];
 extern ScriptSub *g_OpuCurrentScriptSub;
 void opus_osu_init_group(u16 kind, u16 count);
 
+/* After the 256-byte header come three execution lists and one draw list,
+ * all filled with -1. Only slot zero is active at startup. */
 OpusPool *opu_init(int poolKind, u16 *entryPc, struct Oef2Hdr *effect, OpusPool *pool, int capacity, int unused, int effectKey)
 {
     u16 kind = poolKind;
@@ -245,7 +279,7 @@ OpusPool *opu_init(int poolKind, u16 *entryPc, struct Oef2Hdr *effect, OpusPool 
     register u8 *list1 __asm__("$8"); /* DEBT(REG): cursor of the second list */
     register u8 *list2 __asm__("$7"); /* DEBT(REG): cursor of the third list */
     u8 *drawList;
-    register uptr listBytes __asm__("$9"); /* DEBT(REG): bytes per list, then the cursor of the first list */
+    register uptr listBytes __asm__("$9"); /* DEBT(REG): list length, then first cursor */
     u32 quadsPerList;
     u32 fillCount;
     int i;
@@ -257,7 +291,7 @@ OpusPool *opu_init(int poolKind, u16 *entryPc, struct Oef2Hdr *effect, OpusPool 
     if (effectId >= 0) {
         g_OpuLastEffectKey = effectId;
     }
-    if (kind == 1) {
+    if (kind == OP_POOL_OVERLAY) {
         g_OpuKind1EffectKey = effectId;
     }
     quad = header->clear;
@@ -267,7 +301,7 @@ OpusPool *opu_init(int poolKind, u16 *entryPc, struct Oef2Hdr *effect, OpusPool 
     for (i = sizeof(OpusPoolHeader) / sizeof(u_long128) - 1; i >= 0; i--) {
         *quad++ = 0;
     }
-    /* DEBT(ORDER): keeps the table pointer arithmetic after the clear loop (gcse would hoist it) */
+    /* DEBT(ORDER): keep the list offsets after clearing the header. */
     __asm__ volatile("" : "+r"(listBytes), "+r"(quadsPerList));
     list1 = list0 + listBytes;
     fillCount = quadsPerList & 0xFFFF;
@@ -278,7 +312,7 @@ OpusPool *opu_init(int poolKind, u16 *entryPc, struct Oef2Hdr *effect, OpusPool 
     quad = (u_long128 *)(drawList + listBytes);
     pool->slots.lists[2] = (s16 *)list2;
     pool->slots.subs = (ScriptSub *)quad;
-    __asm__ volatile("" : : : "memory"); /* DEBT(ORDER): keep quadword fill setup after slots stores */
+    __asm__ volatile("" : : : "memory"); /* DEBT(ORDER): fill setup follows the slot pointers */
     ones = -1;
     pool->slots.draw_list = (s16 *)drawList;
     i = 0;
@@ -295,7 +329,7 @@ OpusPool *opu_init(int poolKind, u16 *entryPc, struct Oef2Hdr *effect, OpusPool 
         u_long128 unitVector;
         pool->slots.count = slotCount;
         unitVector = U128(3F8000003F800000, 3F8000003F800000);
-        __asm__("" :  : "r"(firstSerial), "r"(unitVector)); /* DEBT(ORDER): prepare both initial counters before storing the capacity. */
+        __asm__("" : : "r"(firstSerial), "r"(unitVector)); /* DEBT(ORDER): prepare the counters before storing capacity */
         pool->cur_used = one;
         pool->slots.owner = pool;
         pool->slots.kind = kind;
@@ -337,71 +371,76 @@ OpusPool *opu_init(int poolKind, u16 *entryPc, struct Oef2Hdr *effect, OpusPool 
 
 extern char g_OpuEtUnitFmt[];
 
+/* Start a resident thread. The result combines the resource index and a
+ * serial unique to that resource in the two active execution lists. */
 u32 opu_et_unit(struct Oef2Hdr *effect, int table, int entry, int effectKey)
 {
-    OpusPool *obj = g_OpusPools[0];
-    int idx;
+    OpusPool *pool = g_OpusPools[OP_POOL_RESIDENT];
+    int resourceIndex;
     ScriptSub *sub;
     s32 *offsets;
-    OpEffectStatus *st;
-    u8 b;
-    int id;
+    OpEffectStatus *status;
+    u8 character;
+    int serial;
     int i;
-    s16 v;
+    s16 slot;
 
-    idx = opus_get_resource_index(obj, effect, 1);
-    if (idx == 0xFF) {
+    resourceIndex = opus_get_resource_index(pool, effect, 1);
+    if (resourceIndex == OP_NO_RESOURCE) {
         return 0xFFFFFFFFU;
     }
-    sub = &obj->slots.subs[opus_prog_on(obj, 0)];
+    sub = &pool->slots.subs[opus_prog_on(pool, 0)];
     opus_osu_init(sub);
     g_OpuCurrentScriptSub = sub;
-    sub->resourceIndex = idx;
-    offsets = op_oef2_a_get(obj->resources[idx].effect, 1, table);
+    sub->resourceIndex = resourceIndex;
+    offsets = op_oef2_a_get(pool->resources[resourceIndex].effect, OEF2_TABLE_SCRIPTS, table);
     sub->tasks[0] = oef2ObjectAt(offsets, entry);
-    i = opus_get_eff_status_index(effectKey, idx, 1);
+    i = opus_get_eff_status_index(effectKey, resourceIndex, 1);
     sub->effectIndex = i;
-    st = &owu_eff_status[i];
-    st->sub = sub;
+    status = &owu_eff_status[i];
+    status->sub = sub;
     if ((effectKey & 0x70000000) != 0) {
-        sub->flags.drawOffMask = 0x7F;
+        sub->flags.drawOffMask = OP_HIDE_MASK;
     }
     if ((effectKey & 0xFF00) == 0x300) {
-        sub->flags.drawOffMask = 0x7F;
+        sub->flags.drawOffMask = OP_HIDE_MASK;
     }
-    b = st->targets[0];
-    if (b == OP_SCRIPT_NO_CHARACTER) {
-        b = st->sources[0];
+    character = status->targets[0];
+    if (character == OP_SCRIPT_NO_CHARACTER) {
+        character = status->sources[0];
     }
-    sub->characterId = b;
+    sub->characterId = character;
     if (effectKey < 0) {
-        id = opus_fullauto_no_get(obj);
+        serial = opus_fullauto_no_get(pool);
     } else {
-        id = (s16)((entry << 8) + 0x10);
+        serial = (s16)((entry << 8) + 0x10);
         for (;;) {
-            for (i = 0; (v = *(g_OpusResidentStorage.execution[0] + i)) >= 0; i++) {
-                ScriptSub *e = &obj->slots.subs[v];
-                if (e->serial == id && e->resourceIndex == idx) {
+            /* DEBT(ORDER): direct [list][i] indexing merges the cursor
+             * calculations and shortens the search by three instructions. */
+            for (i = 0; (slot = *(g_OpusResidentStorage.execution[0] + i)) >= 0; i++) {
+                ScriptSub *other = &pool->slots.subs[slot];
+                if (other->serial == serial && other->resourceIndex == resourceIndex) {
                     goto bump; /* DEBT(GOTO): search hit: continue the outer loop from the inner scan */
                 }
             }
-            for (i = 0; (v = *(g_OpusResidentStorage.execution[1] + i)) >= 0; i++) {
-                ScriptSub *e = &obj->slots.subs[v];
-                if (e->serial == id && e->resourceIndex == idx) {
+            for (i = 0; (slot = *(g_OpusResidentStorage.execution[1] + i)) >= 0; i++) {
+                ScriptSub *other = &pool->slots.subs[slot];
+                if (other->serial == serial && other->resourceIndex == resourceIndex) {
                     goto bump; /* DEBT(GOTO): search hit: continue the outer loop from the inner scan */
                 }
             }
             break;
         bump:
-            id = (s16)(id + 0x10);
+            serial = (s16)(serial + 0x10);
         }
     }
-    sub->serial = id;
+    sub->serial = serial;
     OpDebugPrintf(g_OpuEtUnitFmt, effect, entry, effectKey);
-    return (idx << 16) | sub->serial;
+    return (resourceIndex << 16) | sub->serial;
 }
 
-/* DEBT(FAKE): second extern alias prevents CSE from merging the two g_OpuEtDummyEntryPc arguments */
+/* DEBT(FAKE): without a distinct alias, GCC merges the entry PC and
+ * resource arguments into one load and a register copy. */
 extern struct Oef2Hdr _g_OpuEtDummyEntryPc __asm__("g_OpuEtDummyEntryPc");
 
 void opu_et_init(void)
@@ -411,8 +450,8 @@ void opu_et_init(void)
     g_OpuEtInitBusy = 1;
     pool = &g_OpusResidentStorage.header.pool;
     op_et_eff_init_all();
-    pool = opu_init(0, g_OpuEtDummyEntryPc, &_g_OpuEtDummyEntryPc, pool, OPUS_RESIDENT_CAPACITY, 0, -1);
-    pool->heap = op_heap_init(g_OpuEtHeapBuf, 0x60000);
+    pool = opu_init(OP_POOL_RESIDENT, g_OpuEtDummyEntryPc, &_g_OpuEtDummyEntryPc, pool, OPUS_RESIDENT_CAPACITY, 0, -1);
+    pool->heap = op_heap_init(g_OpuEtHeapBuf, OPUS_HEAP_SIZE);
     pool->packetBase = 0;
     pool->slots.buffer2C = pool->slots.workBuffer = g_SgPacketPtr;
     g_OpuEtInitBusy = 0;
@@ -435,7 +474,7 @@ void opu_unit_free_by_oef2(OpusPool *poolArg, struct Oef2Hdr *effect)
     s16 *slot;
     int slotIndex;
 
-    if (resource != 0xFF) {
+    if (resource != OP_NO_RESOURCE) {
         status = owu_eff_status;
         for (i = 0; i < OP_EFFECT_STATUS_COUNT; i++, status++) {
             if (status->resourceIndex == resource) {
@@ -468,7 +507,7 @@ void opu_unit_free_by_oef2(OpusPool *poolArg, struct Oef2Hdr *effect)
 }
 
 void opu_et_oef2_free(struct Oef2Hdr *effect) {
-    opu_unit_free_by_oef2(g_OpusPools[0], effect);
+    opu_unit_free_by_oef2(g_OpusPools[OP_POOL_RESIDENT], effect);
 }
 
 void opu_unit_free_by_id(OpusPool *poolArg, int key)
@@ -505,7 +544,7 @@ void opu_unit_free_by_id(OpusPool *poolArg, int key)
 }
 
 void opu_et_unit_free_by_id(int key) {
-    opu_unit_free_by_id(g_OpusPools[0], key);
+    opu_unit_free_by_id(g_OpusPools[OP_POOL_RESIDENT], key);
 }
 
 void opu_et_oef2_start(struct Oef2Hdr *effect) {
@@ -611,55 +650,57 @@ extern char g_OpEtMonsterFreeEternalMsg[];
 void op_et_bindeff2_off(Chr *chr);
 int op_et_chr_count_same_no(Chr *chr);
 
-void op_et_monster_free(Chr *key)
+/* Release per-character state first. A shared monster resource stays in
+ * the resident pool when three or more entries still have the same key. */
+void op_et_monster_free(Chr *chr)
 {
-    int i = opus_get_chr_status_index(key, 0, 0);
-    OpCharacterStatus *e;
-    int idx;
-    OpusPool *o;
-    int n;
+    int index = opus_get_chr_status_index(chr, 0, 0);
+    OpCharacterStatus *status;
+    int monster;
+    OpusPool *pool;
+    int resource;
     int mask;
     int j;
 
-    if (i < 0) {
+    if (index < 0) {
         if (g_OpDebugMode == 0) {
             OpDebugPrintf(g_OpEtMonsterFreeNoHandleMsg);
             func_002EA328(1);
 #ifdef FFX_TARGET_JP
-            /* DEBT(ORDER): this build calls exit with the current frame still active. */
+            /* DEBT(ORDER): JP calls exit with the frame still active. */
             __asm__("");
 #endif
         }
         OpDebugPrintf(g_OpEtMonsterFreeDebugModeMsg);
         return;
     }
-    e = &owu_chr_status[i];
-    op_et_bindeff_off(e->chr);
-    op_et_bindeff2_off(e->chr);
-    op_et_astatus_effect_off(e->chr);
-    op_mdc_mem_transfer_cue_free(key);
-    OpDebugPrintf(g_OpEtMonsterFreeFmt, e->key, e->chr);
-    if (op_et_chr_count_same_no(e->chr) < 3) {
-        if (e->effect != 0) {
-            idx = opus_get_monster_index(e->effect);
-            if (idx < 0) {
+    status = &owu_chr_status[index];
+    op_et_bindeff_off(status->chr);
+    op_et_bindeff2_off(status->chr);
+    op_et_astatus_effect_off(status->chr);
+    op_mdc_mem_transfer_cue_free(chr);
+    OpDebugPrintf(g_OpEtMonsterFreeFmt, status->key, status->chr);
+    if (op_et_chr_count_same_no(status->chr) < 3) {
+        if (status->effect != 0) {
+            monster = opus_get_monster_index(status->effect);
+            if (monster < 0) {
                 OpDebugPrintf(g_OpEtMonsterFreeEternalMsg);
             } else {
-                o = &g_OpusResidentStorage.header.pool;
-                n = opus_get_resource_index(o, e->effect, 0);
-                mask = 0x10000;
-                for (j = 0; j < n; j++) {
+                pool = &g_OpusResidentStorage.header.pool;
+                resource = opus_get_resource_index(pool, status->effect, 0);
+                mask = OEF2_RESOURCE_MASK_FIRST;
+                for (j = 0; j < resource; j++) {
                     mask <<= 1;
                 }
                 op_oef2_sep_free_all(mask);
-                opu_et_oef2_free(g_OpusHandlePool.resources[idx]);
-                g_OpusHandlePool.resources[idx] = 0;
-                g_OpusHandlePool.textureMask.bits[idx] = 0;
-                opus_mdc_free(e->effect, key, o->heap);
+                opu_et_oef2_free(g_OpusHandlePool.resources[monster]);
+                g_OpusHandlePool.resources[monster] = 0;
+                g_OpusHandlePool.textureMask.bits[monster] = 0;
+                opus_mdc_free(status->effect, chr, pool->heap);
             }
         }
     }
-    op_et_chr_reset(i);
+    op_et_chr_reset(index);
 }
 
 void op_et_monster_free_all(void) {
@@ -681,12 +722,12 @@ int op_et_monster_add(struct Oef2Hdr *effect)
     if (effect == 0) {
         return -1;
     }
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < OP_MONSTER_COUNT; i++) {
         if (g_OpusHandlePool.resources[i] == effect) {
             return 0;
         }
     }
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < OP_MONSTER_COUNT; i++) {
         if (g_OpusHandlePool.resources[i] == 0) {
             g_OpusHandlePool.resources[i] = effect;
             opu_et_oef2_start(effect);
@@ -700,12 +741,12 @@ void op_et_weapon_init(struct Oef2Hdr *effect, int flag)
 {
     int i;
 
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < OP_WEAPON_COUNT; i++) {
         if (g_OpusHandlePool.weapon[i] == effect) {
             return;
         }
     }
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < OP_WEAPON_COUNT; i++) {
         if (g_OpusHandlePool.weapon[i] == 0) {
             g_OpusHandlePool.weapon[i] = effect;
             g_OpusHandlePool.weaponSequence[i] = 0;
@@ -734,7 +775,7 @@ void op_et_weapon_free(struct Oef2Hdr *effect)
 void op_et_weapon_free_all(void) {
     int i;
 
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < OP_WEAPON_COUNT; i++) {
         if (g_OpusHandlePool.weapon[i] != 0) {
             op_et_weapon_free(g_OpusHandlePool.weapon[i]);
         }
@@ -764,23 +805,23 @@ int op_et_weapon_afterimage(Chr *chr, int unused1, int unused2, int unused3, int
         effect = status->effect;
         weaponIndex = 0;
     }
-    baseKey = index + 0x30000000;
+    baseKey = index + OP_KEY_WEAPON;
     key = (g_OpusHandlePool.weaponSequence[weaponIndex] << 8) + baseKey;
     g_OpusHandlePool.weaponSequence[weaponIndex]++;
-    opu_et_unit(effect, 0, 9, key);
+    opu_et_unit(effect, 0, OP_AFTERIMAGE_ENTRY, key);
     return key;
 }
 
 void op_et_weapon_afterimage_fade(int key) {
-    op_et_eff_send_signal(key, 0x8000);
+    op_et_eff_send_signal(key, OP_SIGNAL_FADE);
 }
 
 void op_et_battle_effect_init(void) {
     OpDebugPrintf(g_OpEtBattleEffectInitMsg);
     g_OpBattleEffect = 1;
     op_ovl_effect_free();
-    if (g_OpusPools[0] != 0) {
-        g_OpusPools[0]->genkoCounter = 0;
+    if (g_OpusPools[OP_POOL_RESIDENT] != 0) {
+        g_OpusPools[OP_POOL_RESIDENT]->genkoCounter = 0;
     }
 }
 
@@ -794,7 +835,7 @@ void op_et_battle_effect_free(void)
         op_et_battle_free();
         op_et_battle_init(effect);
     }
-    op_oef2_sep_free_all(0xFFFF);
+    op_oef2_sep_free_all(OEF2_OVERLAY_MASK);
     op_et_astatus_effect_off_all();
     opus_all_clut_dispose();
 #ifdef FFX_TARGET_JP
@@ -814,8 +855,8 @@ void func_00297DA8(void) {
 void op_ovl_effect_init(void)
 {
     OpDebugPrintf(g_OpOvlEffectInitMsg);
-    op_oef2_tex_clut_ovl_clear(0xFFFF);
-    op_oef2_sep_free_all(0xFFFF);
+    op_oef2_tex_clut_ovl_clear(OEF2_OVERLAY_MASK);
+    op_oef2_sep_free_all(OEF2_OVERLAY_MASK);
     op_mdc_mem_transfer_cue_free_all();
     EE_PROTO(int (*)(void), opus_clip_off_all_in_battle)();
     g_OpSysFlags.overlayActive = 1;
@@ -828,7 +869,7 @@ void op_ovl_effect_init(void)
 void op_ovl_effect_free(void)
 {
     OpDebugPrintf(g_OpOvlEffectFreeMsg);
-    op_oef2_tex_clut_ovl_clear(0xFFFF);
+    op_oef2_tex_clut_ovl_clear(OEF2_OVERLAY_MASK);
     opus_check_forced_draw();
     opus_ffxfocus_free();
     opus_map_rgba_free();
@@ -837,7 +878,7 @@ void op_ovl_effect_free(void)
     opus_clip_on_all_in_battle();
     TkStopVibrate(7);
     if (g_OpSysFlags.battleActive == 0) {
-        op_oef2_sep_free_all(0xFFFF);
+        op_oef2_sep_free_all(OEF2_OVERLAY_MASK);
     }
     g_OpSysFlags.overlayActive = 0;
     g_OpSysFlags.hC = 0;
@@ -947,7 +988,7 @@ monster:
             return -1;
         }
         g_OpEtEffLastKey = effectKey;
-        if ((u32)(entry - 4) >= 4) {
+        if ((u32)(entry - OP_BIND_ENTRY_FIRST) >= OP_BIND_ENTRY_COUNT) {
             if (hw->monsterIndex != 0) {
                 entry = hw->monsterIndex;
             }
@@ -991,7 +1032,7 @@ void op_et_eff_off_signal(int key)
     if (index >= 0) {
         OpEffectStatus *status = &owu_eff_status[index];
 
-        status->sub->flags.events |= 0x4000;
+        status->sub->flags.events |= OP_SIGNAL_OFF;
         OpDebugPrintf(g_OpEtEffOffSignalFmt, key);
     }
 }
@@ -1051,18 +1092,21 @@ void func_00298430(void) {
 
 int op_et_chr_draw_set(Chr *chr, int off) {
     int index = opus_get_chr_status_index(chr, 0, 0);
-    s8 *drawOff;
+    u8 *drawOff;
+    int handleIndex;
     int wasDrawn;
 
     if (index < 0) {
         return 0;
     }
-    drawOff = owu_chr_drawoff[owu_chr_status[index].characterIndex] != 0 ? (s8 *)&owu_chr_drawoff[owu_chr_status[index].characterIndex] : (s8 *)&owu_chr_drawoff_back[owu_chr_status[index].characterIndex];
-    wasDrawn = ~*drawOff & 1;
+    handleIndex = owu_chr_status[index].characterIndex;
+    drawOff = owu_chr_drawoff[handleIndex] ? &owu_chr_drawoff[handleIndex] : &owu_chr_drawoff_back[handleIndex];
+    /* DEBT(CAST): EE tests a signed byte, then loads it unsigned to update. */
+    wasDrawn = ~*(s8 *)drawOff & OP_HIDE_CHARACTER;
     if (off) {
-        *(u8 *)drawOff |= 1;
+        *drawOff |= OP_HIDE_CHARACTER;
     } else {
-        *(u8 *)drawOff &= 0xFE;
+        *drawOff &= ~OP_HIDE_CHARACTER;
     }
     return wasDrawn;
 }
@@ -1075,7 +1119,7 @@ int op_et_chr_draw_off(Chr *chr) {
     return op_et_chr_draw_set(chr, 1);
 }
 
-/* DEBT(FAKE): The restore path keeps two copies of the same index to reproduce separate read and clear addresses. */
+/* Save the current hide mask during forced drawing and restore it afterwards. */
 int op_et_draw_flags_switch(Chr *chr, int off)
 {
     sptr index = opus_get_chr_status_index(chr, 0, 0);
@@ -1096,16 +1140,17 @@ int op_et_draw_flags_switch(Chr *chr, int off)
         u8 *back = owu_chr_drawoff_back;
         u8 saved;
 
-        /* both indices become the address of the saved byte: one to read it, one to clear it */
+        /* DEBT(ORDER): merging the read and clear addresses removes the
+         * second address calculation in the original. */
         index = characterIndex;
         characterIndex += (sptr)back;
         index += (sptr)back;
         saved = *(u8 *)characterIndex;
         *(u8 *)index = 0;
-        *drawOff = saved | 0x80;
+        *drawOff = saved | OP_HIDE_SAVED;
     } else {
         u8 *back = owu_chr_drawoff_back;
-        u8 flags = old & 0x7F;
+        u8 flags = old & OP_HIDE_MASK;
         *drawOff = 0;
         back[characterIndex] = flags;
     }
@@ -1145,7 +1190,7 @@ int op_is_not_cur_oef2(struct Oef2Hdr *effect) {
 int opus_monster_index(struct Oef2Hdr *effect) {
     int i;
 
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < OP_MONSTER_COUNT; i++) {
         if (effect == g_OpusHandlePool.resources[i]) {
             return i;
         }
@@ -1156,7 +1201,7 @@ int opus_monster_index(struct Oef2Hdr *effect) {
 int opus_weapon_index(struct Oef2Hdr *effect) {
     int i;
 
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < OP_WEAPON_COUNT; i++) {
         if (effect == g_OpusHandlePool.weapon[i]) {
             return i;
         }
@@ -1173,7 +1218,7 @@ void op_et_chr_reset_all(void) {
 }
 
 void op_et_chr_reset(s32 index) {
-    Chr **handle;
+    sptr *handle;
     Chr *chr;
     OpCharacterStatus *status;
     s32 slot;
@@ -1194,7 +1239,7 @@ void op_et_chr_reset(s32 index) {
             handle = owu_chr_hd;
             slot = 0;
             do {
-                if (*handle == chr) {
+                if (*handle == (sptr)chr) {
                     owu_chr_drawoff_back[slot] = 0;
                     owu_chr_drawoff[slot] = 0;
                     *handle = 0;
@@ -1235,7 +1280,7 @@ int opus_get_chr_status_index(Chr *chr, int key, int add)
         for (i = 0; i < OP_CHARACTER_COUNT; i++) {
             if (owu_chr_status[i].chr == 0) {
                 for (j = 0; j < OP_CHARACTER_COUNT; j++) {
-                    if (owu_chr_hd[j] == chr) {
+                    if (owu_chr_hd[j] == (sptr)chr) {
                         goto found; /* DEBT(GOTO): search hit: leave the nested scans */
                     }
                 }
@@ -1270,7 +1315,7 @@ int opus_get_chr_status_index(Chr *chr, int key, int add)
 found:
     {
         OpCharacterStatus *e = &owu_chr_status[i];
-        owu_chr_hd[j] = chr;
+        owu_chr_hd[j] = (sptr)chr;
         e->key = key;
         e->flags = 0;
         e->characterIndex = j;
@@ -1286,7 +1331,7 @@ int op_et_chr_slot(u32 key) {
     OpCharacterStatus *status;
     int i;
 
-    if ((key & 0xF0000000) == 0) {
+    if ((key & OP_KEY_TYPE_MASK) == 0) {
         key &= 0xFF;
         status = owu_chr_status;
         for (i = 0; i < OP_CHARACTER_COUNT; i++, status++) {
@@ -1342,7 +1387,7 @@ static inline int opFindCharacterIndex(const OpCharacterStatus *status)
 
     j = 0;
     do {
-        if (status->chr == owu_chr_hd[j]) {
+        if ((sptr)status->chr == owu_chr_hd[j]) {
             return j;
         }
         j++;
@@ -1404,10 +1449,10 @@ void opus_change_chrhd_ffx_to_battle(void)
     int j;
 
     for (i = 0; i < OP_BATTLE_HANDLES; i++) {
-        owu_chr_hd[i] = (Chr *)MsGetChrHandle(i);
+        owu_chr_hd[i] = (sptr)MsGetChrHandle(i);
     }
     for (i = 0; i < OP_BATTLE_HANDLES; i++) {
-        Chr *chr = owu_chr_hd[i];
+        sptr chr = owu_chr_hd[i];
 
         if (chr != 0) {
             j = 0;
@@ -1420,7 +1465,7 @@ void opus_change_chrhd_ffx_to_battle(void)
             } while (j < OP_EXTRA_HANDLES);
         }
     }
-    opus_change_osu_en_by_chr_status(g_OpusPools[0]);
+    opus_change_osu_en_by_chr_status(g_OpusPools[OP_POOL_RESIDENT]);
     opus_change_eff_status_en();
     opus_change_chr_status_en();
 }
@@ -1431,7 +1476,7 @@ void opus_change_chrhd_battle_to_ffx(void)
     int j;
 
     for (i = 0; i < OP_BATTLE_HANDLES; i++) {
-        Chr *chr = owu_chr_hd[i];
+        sptr chr = owu_chr_hd[i];
 
         if (chr != 0) {
             owu_chr_hd[i] = 0;
@@ -1445,7 +1490,7 @@ void opus_change_chrhd_battle_to_ffx(void)
             } while (j < OP_EXTRA_HANDLES);
         }
     }
-    opus_change_osu_en_by_chr_status(g_OpusPools[0]);
+    opus_change_osu_en_by_chr_status(g_OpusPools[OP_POOL_RESIDENT]);
     opus_change_eff_status_en();
     opus_change_chr_status_en();
 }
@@ -1485,7 +1530,7 @@ void op_chr_status_reset_exception(Chr *chr) {
 void op_chr_status_reset_exception_wrap(Chr *chr) {
     ScriptThread *active = g_OpActiveThread;
 
-    if (active != 0 && (sptr)active->pool.slots.subs > 0x1AFFFFF) {
+    if (active != 0 && (sptr)active->pool.slots.subs >= BATTLE_EFFECT_OVERLAY_ADDR) {
         g_OpActiveThread = 0;
     }
     op_chr_status_reset_exception(chr);
@@ -1497,74 +1542,77 @@ extern char g_OpEtBindDebugModeFalseMsg[];
 extern char g_OpEtBindCantBindFmt[];
 extern char g_OpEtBindOnFmt[];
 
-void op_et_bindeff(Chr *key)
+/* Attach the four resident monster scripts. A debug override only applies
+ * during startup, so the caller's resource mask is restored afterwards. */
+void op_et_bindeff(Chr *chr)
 {
     HwRegs2008250 *hw = &g_OpDebugControls;
-    int i;
-    OpCharacterStatus *e;
-    struct Oef2Hdr *h;
-    u16 h40;
-    s16 saved_h40;
-    int id;
+    int index;
+    OpCharacterStatus *status;
+    struct Oef2Hdr *effect;
+    u16 resourceMask;
+    s16 savedMask;
+    int key;
 
     if (g_OpEtBindEffOff != 0) {
         return;
     }
-    if (key != 0) {
-        i = opus_get_chr_status_index(key, 0, 0);
-        if (i < 0) {
+    if (chr != 0) {
+        index = opus_get_chr_status_index(chr, 0, 0);
+        if (index < 0) {
             return;
         }
-        e = &owu_chr_status[i];
-        if (e->flags & 1) {
+        status = &owu_chr_status[index];
+        if (status->flags & OP_BIND_ACTIVE) {
             return;
         }
-        h = e->effect;
-        if (h == 0) {
+        effect = status->effect;
+        if (effect == 0) {
             return;
         }
     }
     if (g_OpRuntimeState.mirror != 0) {
-        h40 = hw->resourceMask;
-        saved_h40 = hw->resourceMask;
-        if (key == 0) {
-            key = (Chr *)opd_target_handle_by_index(0);
-            i = opus_get_chr_status_index(key, 0, 0);
-            h = e->effect;
-            if (op_et_monster_add(h) < 0) {
+        resourceMask = hw->resourceMask;
+        savedMask = hw->resourceMask;
+        if (chr == 0) {
+            chr = (Chr *)opd_target_handle_by_index(0);
+            index = opus_get_chr_status_index(chr, 0, 0);
+            /* The original debug path does not reload status after this lookup. */
+            effect = status->effect;
+            if (op_et_monster_add(effect) < 0) {
                 OpDebugPrintf(g_OpEtBindDebugModeFalseMsg);
                 return;
             }
-            h40 = hw->resourceMask;
+            resourceMask = hw->resourceMask;
         }
-        if ((h40 & OP_TEST_MONSTER) && (uptr)h <= 0x1FFFFFF) {
-            h = hw->monster.header;
-            goto ok; /* DEBT(GOTO): skip the resource validation for monster headers */
+        if ((resourceMask & OP_TEST_MONSTER) && (uptr)effect < OP_EE_RAM_SIZE) {
+            effect = hw->monster.header;
+            goto attach; /* DEBT(GOTO): skip resource validation for debug headers */
         }
-        if (h40 != 0) {
-            if (h == 0) {
+        if (resourceMask != 0) {
+            if (effect == 0) {
                 return;
             }
             hw->resourceMask = 0;
         }
     }
-    if (opus_get_monster_index(h) < 0) {
-        OpDebugPrintf(g_OpEtBindCantBindFmt, e->key, key, h);
+    if (opus_get_monster_index(effect) < 0) {
+        OpDebugPrintf(g_OpEtBindCantBindFmt, status->key, chr, effect);
         if (g_OpRuntimeState.mirror != 0) {
-            hw->resourceMask = saved_h40;
+            hw->resourceMask = savedMask;
         }
         return;
     }
-ok:
-    OpDebugPrintf(g_OpEtBindOnFmt, e->key, key, h);
-    id = i + 0x40000000;
-    op_et_eff(h, 0, 4, id + 0x400);
-    op_et_eff(h, 0, 5, id + 0x500);
-    op_et_eff(h, 0, 6, id + 0x600);
-    op_et_eff(h, 0, 7, id + 0x700);
-    e->flags = (e->flags | 1) & 0xFFFD;
+attach:
+    OpDebugPrintf(g_OpEtBindOnFmt, status->key, chr, effect);
+    key = index + OP_KEY_BIND;
+    op_et_eff(effect, 0, 4, key + (4 << 8));
+    op_et_eff(effect, 0, 5, key + (5 << 8));
+    op_et_eff(effect, 0, 6, key + (6 << 8));
+    op_et_eff(effect, 0, 7, key + (7 << 8));
+    status->flags = (status->flags | OP_BIND_ACTIVE) & 0xFFFD;
     if (g_OpRuntimeState.mirror != 0) {
-        hw->resourceMask = saved_h40;
+        hw->resourceMask = savedMask;
     }
 }
 
@@ -1576,9 +1624,9 @@ void op_et_bindeff_off(Chr *chr)
 
     if (index >= 0) {
         status = &owu_chr_status[index];
-        status->flags &= 0xFFFC;
+        status->flags &= ~OP_BIND_STATE_MASK;
         OpDebugPrintf(g_OpEtBindOffFmt, status->key, chr);
-        key = index + 0x40000000;
+        key = index + OP_KEY_BIND;
         opu_et_unit_free_by_id(key + 0x400);
         opu_et_unit_free_by_id(key + 0x500);
         opu_et_unit_free_by_id(key + 0x600);
@@ -1592,9 +1640,9 @@ void op_et_bindeff_off_signal(Chr *chr)
     int key;
 
     if (index >= 0) {
-        owu_chr_status[index].flags &= 0xFFFC;
+        owu_chr_status[index].flags &= ~OP_BIND_STATE_MASK;
         OpDebugPrintf(g_OpEtBindOffSignalFmt, chr);
-        key = index + 0x40000000;
+        key = index + OP_KEY_BIND;
         op_et_eff_off_signal(key + 0x400);
         op_et_eff_off_signal(key + 0x500);
         op_et_eff_off_signal(key + 0x600);
@@ -1609,7 +1657,7 @@ void op_et_bindeff_send_signal(Chr *chr, u16 signal)
 
     if (index >= 0) {
         OpDebugPrintf(g_OpEtBindSendSignalFmt, chr, signal);
-        key = index + 0x40000000;
+        key = index + OP_KEY_BIND;
         op_et_eff_send_signal(key + 0x400, signal);
         op_et_eff_send_signal(key + 0x500, signal);
         op_et_eff_send_signal(key + 0x600, signal);
@@ -1624,7 +1672,7 @@ void op_et_bindeff_send_common_signal(void *chr, int signal)
 
     if (index >= 0) {
         OpDebugPrintf(g_OpEtBindSendCommonSignalFmt, chr, signal);
-        key = index + 0x40000000;
+        key = index + OP_KEY_BIND;
         op_et_eff_send_common_signal(key + 0x400, signal);
         op_et_eff_send_common_signal(key + 0x500, signal);
         op_et_eff_send_common_signal(key + 0x600, signal);
@@ -1635,22 +1683,23 @@ void op_et_bindeff_send_common_signal(void *chr, int signal)
 int op_et_bindeff_draw_set(Chr *chr, int off) {
     int index = opus_get_chr_status_index(chr, 0, 0);
     OpCharacterStatus *status;
-    s8 *drawOff;
+    u8 *drawOff;
     int wasDrawn;
 
     if (index < 0) {
         return 0;
     }
     status = &owu_chr_status[index];
-    if (!(status->flags & 0x1)) {
+    if (!(status->flags & OP_BIND_ACTIVE)) {
         return 0;
     }
-    drawOff = owu_chr_drawoff[status->characterIndex] != 0 ? (s8 *)&owu_chr_drawoff[status->characterIndex] : (s8 *)&owu_chr_drawoff_back[status->characterIndex];
-    wasDrawn = ~*drawOff & 4;
+    drawOff = owu_chr_drawoff[status->characterIndex] ?
+              &owu_chr_drawoff[status->characterIndex] : &owu_chr_drawoff_back[status->characterIndex];
+    wasDrawn = ~*(s8 *)drawOff & OP_HIDE_BIND;
     if (off) {
-        *(u8 *)drawOff |= 4;
+        *drawOff |= OP_HIDE_BIND;
     } else {
-        *(u8 *)drawOff &= 0xFB;
+        *drawOff &= ~OP_HIDE_BIND;
     }
     return wasDrawn;
 }
@@ -1698,17 +1747,17 @@ void op_et_bindeff2(Chr *chr)
 
     if (g_OpEtBindEffOff == 0) {
         effect = g_OpEtEncountOef2Hdr;
-        resourceIndex = opus_get_resource_index(g_OpusPools[0], effect, 1);
-        if (resourceIndex != 0xFF) {
+        resourceIndex = opus_get_resource_index(g_OpusPools[OP_POOL_RESIDENT], effect, 1);
+        if (resourceIndex != OP_NO_RESOURCE) {
             index = opus_get_chr_status_index(chr, 0, 0);
             if (index >= 0) {
-                key = index + 0x50001800;
+                key = index + OP_BIND2_BASE;
                 if (opus_get_eff_status_index(key, 0, 0) <= 0) {
                     if (opus_get_eff_status_index(key, resourceIndex, 1) > 0) {
                         status = &owu_chr_status[index];
                         OpDebugPrintf(g_OpEtBind2OnFmt, status->key, chr);
-                        opu_et_unit(effect, 0, 0x18, key);
-                        status->flags |= 0x10;
+                        opu_et_unit(effect, 0, OP_BIND2_ENTRY, key);
+                        status->flags |= OP_BIND2_ACTIVE;
                         op_et_bindeff2_walk_on(chr);
                         op_et_bindeff2_breath_off(chr);
                         EE_PROTO(int (*)(Chr *), op_et_bindeff2_water_off)(chr);
@@ -1728,29 +1777,30 @@ void op_et_bindeff2_off(Chr *chr)
         status = &owu_chr_status[index];
         status->flags &= 0xF8CF;
         OpDebugPrintf(g_OpEtBindOffFmt, status->key, chr);
-        opu_et_unit_free_by_id(index + 0x50001800);
+        opu_et_unit_free_by_id(index + OP_BIND2_BASE);
     }
 }
 
 int op_et_bindeff2_draw_set(Chr *chr, int off) {
     int index = opus_get_chr_status_index(chr, 0, 0);
     OpCharacterStatus *status;
-    s8 *drawOff;
+    u8 *drawOff;
     int wasDrawn;
 
     if (index < 0) {
         return 0;
     }
     status = &owu_chr_status[index];
-    if (!(status->flags & 0x10)) {
+    if (!(status->flags & OP_BIND2_ACTIVE)) {
         return 0;
     }
-    drawOff = owu_chr_drawoff[status->characterIndex] != 0 ? (s8 *)&owu_chr_drawoff[status->characterIndex] : (s8 *)&owu_chr_drawoff_back[status->characterIndex];
-    wasDrawn = ~*drawOff & 8;
+    drawOff = owu_chr_drawoff[status->characterIndex] ?
+              &owu_chr_drawoff[status->characterIndex] : &owu_chr_drawoff_back[status->characterIndex];
+    wasDrawn = ~*(s8 *)drawOff & OP_HIDE_BIND2;
     if (off) {
-        *(u8 *)drawOff |= 8;
+        *drawOff |= OP_HIDE_BIND2;
     } else {
-        *(u8 *)drawOff &= 0xF7;
+        *drawOff &= ~OP_HIDE_BIND2;
     }
     return wasDrawn;
 }
@@ -1772,11 +1822,12 @@ void op_et_bindeff2_walk(Chr *chr, float *position, int unused1, int unused2)
     if (g_OpEventEffect != 0) {
         index = opus_get_chr_status_index(chr, 0, 0);
         if (index >= 0) {
-            effectIndex = opus_get_eff_status_index(index + 0x50001800, 0, 0);
+            effectIndex = opus_get_eff_status_index(index + OP_BIND2_BASE, 0, 0);
             if (effectIndex > 0) {
                 OpEffectStatus *status = &owu_eff_status[effectIndex];
 
-                walk = opus_osu_set(g_OpusPools[0], status->sub, op_oef2_obj_a_get(g_OpEtEncountOef2Hdr, 0, 0x20), 1);
+                walk = opus_osu_set(g_OpusPools[OP_POOL_RESIDENT], status->sub,
+                                    op_oef2_obj_a_get(g_OpEtEncountOef2Hdr, 0, OP_WALK_ENTRY), 1);
                 if (walk != 0) {
                     op_xyz_scale(walk->params[1].xyz, position, 16.0f);
                 }
@@ -1789,7 +1840,7 @@ void op_et_bindeff2_walk_off(Chr *chr) {
     int index = opus_get_chr_status_index(chr, 0, 0);
 
     if (index >= 0) {
-        owu_chr_status[index].flags |= 0x100;
+        owu_chr_status[index].flags |= OP_BIND2_WALK_OFF;
     }
 }
 
@@ -1797,7 +1848,7 @@ void op_et_bindeff2_walk_on(Chr *chr) {
     int index = opus_get_chr_status_index(chr, 0, 0);
 
     if (index >= 0) {
-        owu_chr_status[index].flags &= 0xFEFF;
+        owu_chr_status[index].flags &= ~OP_BIND2_WALK_OFF;
     }
 }
 
@@ -1805,7 +1856,7 @@ void op_et_bindeff2_breath_off(Chr *chr) {
     int index = opus_get_chr_status_index(chr, 0, 0);
 
     if (index >= 0) {
-        owu_chr_status[index].flags |= 0x200;
+        owu_chr_status[index].flags |= OP_BIND2_BREATH_OFF;
     }
 }
 
@@ -1813,7 +1864,7 @@ void op_et_bindeff2_breath_on(Chr *chr) {
     int index = opus_get_chr_status_index(chr, 0, 0);
 
     if (index >= 0) {
-        owu_chr_status[index].flags &= 0xFDFF;
+        owu_chr_status[index].flags &= ~OP_BIND2_BREATH_OFF;
     }
 }
 
@@ -1821,7 +1872,7 @@ void op_et_bindeff2_water_off(Chr *chr) {
     int index = opus_get_chr_status_index(chr, 0, 0);
 
     if (index >= 0) {
-        owu_chr_status[index].flags |= 0x3400;
+        owu_chr_status[index].flags |= OP_BIND2_WATER_OFF;
     }
 }
 
@@ -1829,46 +1880,46 @@ void op_et_bindeff2_water_on(Chr *chr) {
     int index = opus_get_chr_status_index(chr, 0, 0);
 
     if (index >= 0) {
-        owu_chr_status[index].flags &= 0xCBFF;
+        owu_chr_status[index].flags &= ~OP_BIND2_WATER_OFF;
     }
 }
 
 int op_et_bind_default_water(void) {
-    g_OpSysFlags.bindDefaultFlags = (g_OpSysFlags.bindDefaultFlags & 0xC3FF) | 0x800;
+    g_OpSysFlags.bindDefaultFlags = (g_OpSysFlags.bindDefaultFlags & ~OP_BIND2_DEFAULT_MASK) | OP_BIND2_FIELD_MODE;
     NO_RESULT;
 }
 
 void EtBindDefault_setOnlyBit11(void) {
-    g_OpSysFlags.bindDefaultFlags = (g_OpSysFlags.bindDefaultFlags & 0xC3FF) | 0x800;
+    g_OpSysFlags.bindDefaultFlags = (g_OpSysFlags.bindDefaultFlags & ~OP_BIND2_DEFAULT_MASK) | OP_BIND2_FIELD_MODE;
 }
 
 void EtBindDefault_setBits10to13(void) {
-    g_OpSysFlags.bindDefaultFlags |= 0x3C00;
+    g_OpSysFlags.bindDefaultFlags |= OP_BIND2_DEFAULT_MASK;
 }
 
 void op_et_chr_field_mode_update(void) {
-    g_OpSysFlags.bindDefaultFlags &= 0xF7FF;
+    g_OpSysFlags.bindDefaultFlags &= ~OP_BIND2_FIELD_MODE;
     op_et_chr_field_mode_save();
 }
 
 void EtBindDefault_setBit11(void) {
-    g_OpSysFlags.bindDefaultFlags |= 0x800;
+    g_OpSysFlags.bindDefaultFlags |= OP_BIND2_FIELD_MODE;
 }
 
 void EtBindDefault_clearBit12(void) {
-    g_OpSysFlags.bindDefaultFlags &= 0xEFFF;
+    g_OpSysFlags.bindDefaultFlags &= ~OP_BIND2_WATER_BIT12;
 }
 
 void EtBindDefault_setBit12(void) {
-    g_OpSysFlags.bindDefaultFlags |= 0x1000;
+    g_OpSysFlags.bindDefaultFlags |= OP_BIND2_WATER_BIT12;
 }
 
 void EtBindDefault_clearBit13(void) {
-    g_OpSysFlags.bindDefaultFlags &= 0xDFFF;
+    g_OpSysFlags.bindDefaultFlags &= ~OP_BIND2_WATER_BIT13;
 }
 
 void EtBindDefault_setBit13(void) {
-    g_OpSysFlags.bindDefaultFlags |= 0x2000;
+    g_OpSysFlags.bindDefaultFlags |= OP_BIND2_WATER_BIT13;
 }
 
 int op_et_bindeff2_ripple_check(Chr *chr)
@@ -1883,14 +1934,14 @@ int op_et_bindeff2_ripple_check(Chr *chr)
             break;
         }
         i++;
-    } while (i < 0x12);
+    } while (i < OP_MAP_CHECK_COUNT);
     i = opus_get_chr_status_index(chr, 0, 0);
     if (i < 0) {
         return 0;
     }
     status = &owu_chr_status[i];
-    if (status->flags & 0x10) {
-        status->flags |= 0x400;
+    if (status->flags & OP_BIND2_ACTIVE) {
+        status->flags |= OP_BIND2_RIPPLE_OFF;
     }
     return 0;
 }
@@ -1969,30 +2020,30 @@ u8 opus_get_resource_index(OpusPool *pool, struct Oef2Hdr *effect, int add)
     int i;
 
     if (effect == 0) {
-        return 0xFF;
+        return OP_NO_RESOURCE;
     }
-    for (i = 0; i < 16; i++) {
+    for (i = 0; i < OP_RESOURCE_COUNT; i++) {
         if (pool->resources[i].effect == effect) {
             return i;
         }
     }
     if (!add) {
-        return 0xFF;
+        return OP_NO_RESOURCE;
     }
-    for (i = 0; i < 16; i++) {
+    for (i = 0; i < OP_RESOURCE_COUNT; i++) {
         if (pool->resources[i].effect == 0) {
             pool->resources[i].effect = effect;
             return i;
         }
     }
-    return 0xFF;
+    return OP_NO_RESOURCE;
 }
 
 void opus_free_resource(OpusPool *pool, struct Oef2Hdr *effect) {
     OpusResource *resource = pool->resources;
     int i;
 
-    for (i = 15; i >= 0; i--) {
+    for (i = OP_RESOURCE_COUNT - 1; i >= 0; i--) {
         if (resource->effect == effect) {
             resource->effect = 0;
         }
@@ -2029,7 +2080,7 @@ int opus_get_eff_status_index(int key, int resourceIndex, int add)
             owu_eff_status[i].flags = 0;
             if (MsBattleGetStatus() != 0) {
                 if (key >= 0) {
-                    if ((key & 0xF0000000) == 0) {
+                    if ((key & OP_KEY_TYPE_MASK) == 0) {
                         int magic = MsEffectGetLastMagicNum2(key);
                         if ((u32)(magic - 0x88) < 8) {
                             list = MsGetTargetRandomList(key, &count, 0);
@@ -2095,7 +2146,7 @@ void opus_free_eff_status(int key) {
             owu_eff_status[i].flags = 0;
             owu_eff_status[i].targets[0] = 0;
             owu_eff_status[i].sources[0] = 0;
-            owu_eff_status[i].resourceIndex = 0xFF;
+            owu_eff_status[i].resourceIndex = OP_NO_RESOURCE;
             owu_eff_status[i].terminationSent = 0;
         }
     }
@@ -2111,7 +2162,7 @@ void op_et_eff_init_all(void) {
         owu_eff_status[i].targets[0] = 0;
         owu_eff_status[i].sourceCount = 1;
         owu_eff_status[i].sources[0] = 0;
-        owu_eff_status[i].resourceIndex = 0xFF;
+        owu_eff_status[i].resourceIndex = OP_NO_RESOURCE;
         owu_eff_status[i].terminationSent = 0;
     }
 }
@@ -2145,7 +2196,7 @@ void opus_chr_handles_reset(void)
     /* The original disposal loop scans 16 slots beyond the handle table. */
     for (i = OP_BATTLE_HANDLES; i < 0x100; i++) {
         if (owu_chr_hd[i] != 0) {
-            Ch_Dispose(owu_chr_hd[i]);
+            Ch_Dispose((Chr *)owu_chr_hd[i]);
         }
     }
     for (i = 0; i < OP_BATTLE_HANDLES; i++) {
@@ -2153,7 +2204,7 @@ void opus_chr_handles_reset(void)
     }
     if (MsBattleGetStatus() != 0) {
         for (i = 0; i < OP_BATTLE_HANDLES; i++) {
-            owu_chr_hd[i] = (Chr *)MsGetChrHandle(i);
+            owu_chr_hd[i] = (sptr)MsGetChrHandle(i);
         }
     }
 }
@@ -2182,47 +2233,46 @@ u16 *opu_end_all(ScriptThread *th, u16 *pc)
 extern char g_OpuEndAllErrMsg[];
 extern char g_OpuEndAllOvlTerminateFmt[];
 
-void opus_end_all_sub(int a)
+/* Clear the overlay's three run lists and draw list, then notify battle
+ * of the terminated effect. A negative index searches by slot address. */
+void opus_end_all_sub(int effectIndex)
 {
-    OpusPool *pool = g_OpusPools[1];
-    OpEffectStatus *e;
-    uptr key;
+    OpusPool *pool = g_OpusPools[OP_POOL_OVERLAY];
+    OpEffectStatus *status;
+    uptr slotAddress;
 
     if (pool != 0) {
-        u32 n = pool->slots.count;
+        u32 quadCount = pool->slots.count;
         long i = 0;
 #ifdef FFX_TARGET_JP
-        register u_long128 ones EE_ONLY(__asm__("$10")) = -1; /* DEBT(REG): fill value in t2 */
+        register u_long128 ones EE_ONLY(__asm__("$10")) = -1; /* DEBT(REG): without t2 the fill value takes t1 */
 #else
-        register u_long128 ones __asm__("$11") = -1; /* DEBT(REG): the fill value and i would swap registers */
+        register u_long128 ones __asm__("$11") = -1; /* DEBT(REG): otherwise the fill value takes t2 from i */
 #endif
-
-        /* DEBT(FAKE): the original tests `i < n` before the first pass although i is 0. The empty asm statement makes the
-         * compiler forget that value. */
-        __asm__("" :  : "r"(ones));
-        n >>= 3;
-        if (i < n) {
-            u8 *p0 = (u8 *)pool->slots.lists[0];
-            u8 *p1 = (u8 *)pool->slots.lists[1];
-            u8 *p2 = (u8 *)pool->slots.lists[2];
-            u8 *p3 = (u8 *)pool->slots.draw_list;
+        __asm__("" : : "r"(ones)); /* DEBT(ORDER): keep fill initialization ahead of the empty-list test */
+        quadCount /= sizeof(u_long128) / sizeof(s16);
+        if (i < quadCount) {
+            u8 *list0 = (u8 *)pool->slots.lists[0];
+            u8 *list1 = (u8 *)pool->slots.lists[1];
+            u8 *list2 = (u8 *)pool->slots.lists[2];
+            u8 *drawList = (u8 *)pool->slots.draw_list;
 
             do {
-                OP_FILL4(ones, p0, p1, p2, p3);
+                OP_FILL4(ones, list0, list1, list2, drawList);
                 i++;
-            } while (i < n);
+            } while (i < quadCount);
         }
     }
-    if (a >= 0) {
-        e = &owu_eff_status[a];
-        key = (uptr)e->sub;
+    if (effectIndex >= 0) {
+        status = &owu_eff_status[effectIndex];
+        slotAddress = (uptr)status->sub;
     } else {
         long j;
-        e = owu_eff_status;
-        for (j = 0; j < OP_EFFECT_STATUS_COUNT; j++, e++) {
-            if (e->key != 0) {
-                key = (uptr)e->sub;
-                if (key >= 0x1B00000) {
+        status = owu_eff_status;
+        for (j = 0; j < OP_EFFECT_STATUS_COUNT; j++, status++) {
+            if (status->key != 0) {
+                slotAddress = (uptr)status->sub;
+                if (slotAddress >= BATTLE_EFFECT_OVERLAY_ADDR) {
                     goto found; /* DEBT(GOTO): search hit: skip the not-found error report */
                 }
             }
@@ -2231,61 +2281,68 @@ void opus_end_all_sub(int a)
         return;
     }
 found:
-    if (key >= 0x1B00000 && key <= 0x1F00000) {
-        int h = e->key;
-        opus_free_eff_status(h);
-        OpDebugPrintf(g_OpuEndAllOvlTerminateFmt, h, e);
-        MsEffectTerminate(h);
+    if (slotAddress >= BATTLE_EFFECT_OVERLAY_ADDR && slotAddress <= OP_OVERLAY_SLOT_LIMIT) {
+        int key = status->key;
+        opus_free_eff_status(key);
+        OpDebugPrintf(g_OpuEndAllOvlTerminateFmt, key, status);
+        MsEffectTerminate(key);
     }
 }
 
 
 extern char g_OpEtAstatusChangeFmt[];
 
-void op_et_astatus_effect_change(Chr *key, int v)
+/* MsGetColorStatus also reports Haste and Slow. The status script only
+ * receives these four bits and has a separate entry point for Stone. */
+enum {
+    COLOR_ZOMBIE = 1, COLOR_STONE = 2, COLOR_BERSERK = 4, COLOR_CURSE = 0x20,
+    TINT_BERSERK = 1, TINT_ZOMBIE = 2, TINT_CURSE = 4, TINT_STONE = 8,
+    TINT_MASK = TINT_BERSERK | TINT_ZOMBIE | TINT_CURSE | TINT_STONE
+};
+
+void op_et_astatus_effect_change(Chr *chr, int colorStatus)
 {
-    int i = opus_get_chr_status_index(key, 0, 0);
-    int id;
-    int e;
+    int index = opus_get_chr_status_index(chr, 0, 0);
+    int key;
+    int effectIndex;
     ScriptSub *sub;
     u16 bits;
-    s16 *p;
+    s16 *entry;
 
-    if (i >= 0) {
-        OpCharacterStatus *ce = &owu_chr_status[i];
+    if (index >= 0) {
+        OpCharacterStatus *status = &owu_chr_status[index];
 
-        id = i + 0x60004000;
-        OpDebugPrintf(g_OpEtAstatusChangeFmt, ce->key, key, v);
-        e = opus_get_eff_status_index(id, 0, 0);
-        if (e <= 0) {
-            opu_et_unit(g_OpusHandlePool.cur, 0, 0x40, id);
+        key = index + OP_STATUS_BASE;
+        OpDebugPrintf(g_OpEtAstatusChangeFmt, status->key, chr, colorStatus);
+        effectIndex = opus_get_eff_status_index(key, 0, 0);
+        if (effectIndex <= 0) {
+            opu_et_unit(g_OpusHandlePool.cur, 0, OP_STATUS_ENTRY, key);
             sub = g_OpuCurrentScriptSub;
         } else {
-            OpEffectStatus *se = &owu_eff_status[e];
-
-            sub = se->sub;
+            OpEffectStatus *effect = &owu_eff_status[effectIndex];
+            sub = effect->sub;
         }
-        bits = (v & 1) << 1;
-        if (v & 4) {
-            bits |= 1;
+        bits = (colorStatus & COLOR_ZOMBIE) << 1;
+        if (colorStatus & COLOR_BERSERK) {
+            bits |= TINT_BERSERK;
         }
-        if (v & 0x20) {
-            bits |= 4;
+        if (colorStatus & COLOR_CURSE) {
+            bits |= TINT_CURSE;
         }
-        if (v & 2) {
-            bits |= 8;
+        if (colorStatus & COLOR_STONE) {
+            bits |= TINT_STONE;
         }
-        p = op_oef2_obj_a_get(g_OpusHandlePool.cur, 0, 0x40);
-        if (!(bits & 8)) {
-            if (!(sub->flags.events & 0xF)) {
+        entry = op_oef2_obj_a_get(g_OpusHandlePool.cur, 0, OP_STATUS_ENTRY);
+        if (!(bits & TINT_STONE)) {
+            if (!(sub->flags.events & TINT_MASK)) {
                 OPUS_RESET_TASKS(sub);
-                sub->tasks[0] = (u16 *)((char *)p + *p);
+                sub->tasks[0] = OPUS_HALFWORDS_AT(entry, *entry);
             }
         } else {
-            if (!(sub->flags.events & 8)) {
-                p++;
+            if (!(sub->flags.events & TINT_STONE)) {
+                entry++;
                 OPUS_RESET_TASKS(sub);
-                sub->tasks[0] = (u16 *)((char *)p + *p);
+                sub->tasks[0] = OPUS_HALFWORDS_AT(entry, *entry);
             }
         }
         sub->flags.events = bits;
@@ -2303,7 +2360,7 @@ void op_et_astatus_effect_off(Chr *chr)
     }
     status = &owu_chr_status[index];
     OpDebugPrintf(&g_OpEtAstatusChangeOffFmt, status->key, chr);
-    opu_et_unit_free_by_id(index + 0x60004000);
+    opu_et_unit_free_by_id(index + OP_STATUS_BASE);
     inBattle = MsBattleChrStart() != 0;
     status->primaryRgba = 0x80808080;
     status->secondaryRgba = 0x80808080;
@@ -2333,19 +2390,19 @@ int op_get_chr_status_stone(Chr *chr) {
 }
 
 void op_et_sword_attribute_origin_off(void *unused) {
-    g_OpSysFlags.conditionFlags |= 1;
+    g_OpSysFlags.conditionFlags |= OP_SWORD_ATTRIBUTE_ORIGIN_OFF;
 }
 
 void op_et_sword_attribute_origin_on(void) {
-    g_OpSysFlags.conditionFlags &= 0xFE;
+    g_OpSysFlags.conditionFlags &= ~OP_SWORD_ATTRIBUTE_ORIGIN_OFF;
 }
 
 void op_et_notice3_origin_off(void) {
-    g_OpSysFlags.conditionFlags |= 2;
+    g_OpSysFlags.conditionFlags |= OP_NOTICE3_ORIGIN_OFF;
 }
 
 void op_et_notice3_origin_on(void) {
-    g_OpSysFlags.conditionFlags &= 0xFD;
+    g_OpSysFlags.conditionFlags &= ~OP_NOTICE3_ORIGIN_OFF;
 }
 
 #ifndef FFX_PARTIAL_EE
@@ -2353,7 +2410,7 @@ void op_et_notice3_origin_on(void) {
 int g_OpEtEffLastKey PAL_DATA("op_last_key") = -1;
 
 /* The map-index scan visits all 18 slots, including the second 38. */
-int g_OpMapIndexCheckList[18] PAL_DATA("op_map_checks") = {
+int g_OpMapIndexCheckList[OP_MAP_CHECK_COUNT] PAL_DATA("op_map_checks") = {
     30, 32, 33, 38, 50, 65, 66, 38, 106, 226, 254, 313, 322, 334, 350, 410, 491, 492
 };
 #endif

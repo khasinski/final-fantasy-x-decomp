@@ -302,6 +302,13 @@ typedef struct IdList {
     u16 max_used;
 } IdList;
 
+enum {
+    OP_POOL_RESIDENT = 0,
+    OP_POOL_OVERLAY = 1,
+    OP_RESOURCE_COUNT = 16,
+    OP_NO_RESOURCE = 0xFF
+};
+
 typedef union OpusResource {
     struct Oef2Hdr *effect;
     struct OppAnmBlk *animation;
@@ -318,7 +325,7 @@ typedef struct OpusPool {
     u8 *packetCursor;
     u8 *packetBase;             /* NULL selects the shared packet buffer at g_OpEffectPacketBufPtr */
     int camera;
-    OpusResource resources[16];
+    OpusResource resources[OP_RESOURCE_COUNT];
     u8 *buffer;
     int bufferSize;
     void *heap;
@@ -526,6 +533,17 @@ typedef struct OpPaletteSnapshot {
     OpHsv colors[0];
 } OpPaletteSnapshot;
 
+/* opu_et_end dispatches by the high nibble. Character effects use bits
+ * 8..15 for an entry or sequence, and the low byte for the status index.
+ * A plain battle key uses the handle instead (op_et_chr_slot). */
+#define OP_KEY_TYPE_MASK 0xF0000000U
+enum {
+    OP_KEY_WEAPON = 0x30000000,
+    OP_KEY_BIND = 0x40000000,
+    OP_KEY_BIND2 = 0x50000000,
+    OP_KEY_STATUS = 0x60000000
+};
+
 enum { OP_EFFECT_STATUS_COUNT = 0x200 };
 
 /* Script thread slot table (0x20 byte records). */
@@ -543,7 +561,7 @@ typedef struct OpEffectStatus {
     u8 pad1E[2];
 } OpEffectStatus;
 
-enum { OP_MONSTER_COUNT = 8, OP_MONSTER_TEX_SLOTS = 2 };
+enum { OP_MONSTER_COUNT = 8, OP_MONSTER_TEX_SLOTS = 2, OP_WEAPON_COUNT = 4 };
 
 /* ops_init_work clears 0x100 bytes. Each of the eight resource handles
  * owns two texture/palette pairs, reloaded together by op_tex_pool_load. */
@@ -551,16 +569,16 @@ typedef struct HandlePool {
     struct Oef2Hdr *cur;
     struct Oef2Hdr *ovl;
     struct Oef2Hdr *encounter;
-    u8 flags[4];
-    struct Oef2Hdr *weapon[4];              /* 0x10 */
+    u8 flags[OP_WEAPON_COUNT];
+    struct Oef2Hdr *weapon[OP_WEAPON_COUNT]; /* 0x10 */
     u8 pad20[0x20];
     struct Oef2Hdr *resources[OP_MONSTER_COUNT]; /* 0x40 */
     union {
         u8 bits[OP_MONSTER_COUNT]; /* opus_get_monster_gstex and opus_get_monster_gsclut */
         s8 used[OP_MONSTER_COUNT]; /* opu_tc_load tests bit 7 */
     } textureMask;              /* 0x60 */
-    u8 weaponSequence[4];       /* 0x68 */
-    s8 weaponLevel[4];          /* 0x6C */
+    u8 weaponSequence[OP_WEAPON_COUNT]; /* 0x68 */
+    s8 weaponLevel[OP_WEAPON_COUNT];    /* 0x6C */
     u8 pad70[0x10];
     struct Oef2Texture *tex[OP_MONSTER_COUNT][OP_MONSTER_TEX_SLOTS]; /* 0x80 */
     struct Oef2Clut *clut[OP_MONSTER_COUNT][OP_MONSTER_TEX_SLOTS];   /* 0xC0 */
