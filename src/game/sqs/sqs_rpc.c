@@ -761,6 +761,9 @@ void SqsSeBlockWaveLoad(int block, int wait)
     }
 }
 
+/* In the driver bit 31 of an effect number marks a separately loaded effect. The commands set it if their argument
+ * separate is 1. The two queries below work the other way round than their names say: the first looks for the number
+ * as it is, thus for a common effect, and the second sets bit 31 before it looks. SndIsSepPlay calls them that way. */
 int SqsSeSeparatePlaying(int index)
 {
     *g_SqsRpcSendBuf = index;
