@@ -1310,7 +1310,15 @@ typedef struct EncGridCell {
     float rotation[4];
 } EncGridCell;
 
-enum { ENC_GRID_SIDE = 12 };
+enum {
+    ENC_GRID_SIDE = 12,
+    ENC_GRID_STEP = 64,
+    ENC_GRID_MAKE = 0, ENC_GRID_DRAW = 1, ENC_WAVE_DRAW = 2,
+    ENC_WAIT_BATTLE = 4,
+    ENC_MODELS_MAKE = 8, ENC_MODELS_UPDATE = 9,
+    ENC_MODELS_DRAW = 10, ENC_MODELS_REFLECT = 11,
+    ENC_RAYS_MAKE = 12, ENC_RAYS_DRAW = 13
+};
 typedef struct EncGrid {
     s16 h0;
     u16 width, height, depth;
@@ -1338,7 +1346,12 @@ typedef struct EncModelDrawCommand {
     s16 arg4;
 } EncModelDrawCommand;
 
-enum { ENC_MODEL_MOVING = 1 };
+enum {
+    ENC_MODEL_MOVING = 1,
+    ENC_MODELS_START = 1, ENC_MODELS_DONE = 0x8000, /* ScriptSub.flags.events */
+    ENC_SURFACE_FLAGS = MODEL_REQ_FLOAT_VERTICES | MODEL_REQ_POINT_LIGHTS | MODEL_REQ_MODEL_ZBUF | MODEL_REQ_PATH3,
+    ENC_MODEL_FLAGS = ENC_SURFACE_FLAGS | MODEL_REQ_CULL_BACK
+};
 
 typedef struct EncModel {
     u8 active, flags;
@@ -1363,7 +1376,7 @@ typedef struct EncModels {
     OpusPool *pool;
     ScriptSub *sub;
     u8 pad18[0x48];
-    float local[4][4];
+    MatrixRows local;
     u8 padA0[0x40];
     Vec4 upper, lower;
     float maxRadius;
@@ -1373,12 +1386,19 @@ typedef struct EncModels {
 
 int opus_encount4_size_get(Oef2Hdr *resource, int index, int count);
 void opus_encount4_init(EncModels *models, Oef2Hdr *resource, OpusPool *pool, ScriptSub *sub, EncModelInitCommand *command);
-int opus_encount4_calc(EncModels *p, ScriptThread *th, OpusPool *obj300, ScriptSub *sub, ScriptSub *no, s16 *pc);
+int opus_encount4_calc(EncModels *models, ScriptThread *th, OpusPool *pool, ScriptSub *sub, ScriptSub *slot, s16 *pc);
 void opus_encount4_draw(void *models, void *command);
 void opus_encount4_ref_draw(void *models, void *command);
 /* One ray per pixel along the 512 by 416 viewport perimeter.
    The final edge writes its UVs after advancing to the next record. */
-enum { ENC_RAYS = 2 * (512 + 416), ENC_RAY_ADDRESS = 0x1D00000 };
+enum {
+    ENC_WIDTH = 512, ENC_HEIGHT = 416,
+    ENC_ORIGIN_X = 2048 - ENC_WIDTH / 2, ENC_ORIGIN_Y = 2048 - ENC_HEIGHT / 2,
+    ENC_TEXELS = 512, ENC_UV_SCALE = ENC_TEXELS * 16,
+    ENC_RAYS = 2 * (ENC_WIDTH + ENC_HEIGHT), ENC_RAY_FADE_TICKS = 16,
+    ENC_RAY_Z = 0xFFFFFF,
+    ENC_RAY_PRIM = GS_PRIM_LINE | GS_PRIM_GOURAUD | GS_PRIM_TEXTURED | GS_PRIM_BLEND
+};
 typedef struct EncRay {
     float center[4], edge[4];
     u32 colors[2];
@@ -1420,7 +1440,7 @@ typedef struct EncRayPacket {
     EncRayPair rays[ENC_RAYS];
 } EncRayPacket;
 
-void opus_encount5_make(EncRayWork *a0, float *a1);
+void opus_encount5_make(EncRayWork *work, float *center);
 void opus_encount5_draw(ScriptThread *th, ScriptSub *sub, EncRayWork *work, float *pos, EncRayPacket *pkt);
 
 typedef struct EncSurfaceCommand {
@@ -1436,25 +1456,23 @@ typedef struct EncWork {
     Oef2Hdr *resource;
     EncSurfaceCommand *command;
     u8 pad14[0xC];
-    float scale[4][4];
-    float local[4][4];
-    float projection[4][4];
+    MatrixRows scale;
+    MatrixRows local;
+    MatrixRows projection;
 } EncWork;
 
-/* Effects at the start of a battle. 0 / 1: make / draw a grid of 12 x 12 x 12 models. 2: the lit surface. 4: wait for
- * MsBattleStartReady. 8, 9, 10: make, move and draw models that fly off, 11: draw them as opus_encount4_ref_draw. 12 / 13: make /
- * draw rays from the centre of the screen to its edge. */
+/* Effects at the start of a battle. The ray list reuses the global packet buffer. */
 u16 *opu_encount(ScriptThread *th, u16 *instruction)
 {
     s16 *pc = (s16 *)instruction;
     ScriptSub *sub = th->sub;
     s16 mode = pc[1];
     Oef2Hdr *resource = th->pool.resources[sub->resourceIndex].effect;
-    u8 unused[0x20]; /* DEBT(PADDING): the original frame has 32 more bytes, no instruction touches them */
+    u8 unused[0x20]; /* DEBT(PADDING): preserve the 160-byte frame. */
     EncGrid *grid;
 
     switch (mode) {
-    case 0: {
+    case ENC_GRID_MAKE: {
         EncGrid *created = op_malloc(th->pool.heap, sizeof(EncGrid));
         EncGrid **slot = &sub->work.grid; /* typed pointer: a store through the union would order all later accesses behind it */
 
@@ -1463,17 +1481,17 @@ u16 *opu_encount(ScriptThread *th, u16 *instruction)
         grid->width = ENC_GRID_SIDE;
         grid->height = ENC_GRID_SIDE;
         grid->depth = ENC_GRID_SIDE;
-        grid->model = op_oef2_a_get(resource, 4, pc[2]);
+        grid->model = op_oef2_a_get(resource, OEF2_TABLE_MODELS, pc[2]);
         pc += 3;
         opus_encount0_init(grid);
         break;
     }
-    case 1:
+    case ENC_GRID_DRAW:
         grid = sub->work.grid;
         opus_encount0_draw(th, sub, grid);
         pc += 2;
         break;
-    case 2: {
+    case ENC_WAVE_DRAW: {
         EncWork *p = sub->work.surface;
         void *local;
         if (p == 0) {
@@ -1497,57 +1515,57 @@ u16 *opu_encount(ScriptThread *th, u16 *instruction)
         op_func_after_ot3d_set(op_ota_encount1_draw, p, (void *)(sptr)th->slotIndex, 1);
         break;
     }
-    case 4:
+    case ENC_WAIT_BATTLE:
         if (MsBattleStartReady() != 0) {
             pc += 2;
         } else {
             th->yieldTicks = 1;
         }
         break;
-    case 8: {
+    case ENC_MODELS_MAKE: {
         EncModels *models = op_malloc(th->pool.heap, opus_encount4_size_get(resource, pc[2], pc[3]));
         EncModelInitCommand *command = (EncModelInitCommand *)pc;
         EncModels **slot = &sub->work.models;
 
         *slot = models;
-        pc += 5;
+        pc += sizeof(*command) / sizeof(*pc);
         opus_encount4_init(models, resource, th->pool.slots.owner, sub, command);
         break;
     }
-    case 9: {
+    case ENC_MODELS_UPDATE: {
         OpusPool *pool = &th->pool;
         ScriptSub *target = opus_no_get(pool, sub, pc[2]);
         if (opus_encount4_calc(sub->work.models, th, pool, sub, target, pc) == 0) {
-            sub->flags.events |= 0x8000;
+            sub->flags.events |= ENC_MODELS_DONE;
         }
         pc += 3;
         break;
     }
-    case 10:
-    case 11: {
+    case ENC_MODELS_DRAW:
+    case ENC_MODELS_REFLECT: {
         EncModels *p = sub->work.models;
         void *local = opus_local_get(th, sub);
         op_m_copy(p->local, local);
-        if (mode == 10) {
+        if (mode == ENC_MODELS_DRAW) {
             op_func_final_set(opus_encount4_draw, p, pc, 1);
         } else {
             op_func_final_set(opus_encount4_ref_draw, p, pc, 1);
         }
-        pc += 5;
+        pc += sizeof(EncModelDrawCommand) / sizeof(*pc);
         break;
     }
-    case 12:
+    case ENC_RAYS_MAKE:
         MMI_SQ_ZERO(0, th);
         th->result.words[0] = 0;
         th->result.words[1] = 0;
-        opus_encount5_make((EncRayWork *)ENC_RAY_ADDRESS, th->result.values[0]);
+        opus_encount5_make((EncRayWork *)OP_GLOBAL_PACKET_BASE, th->result.values[0]);
         pc += 1;
         break;
-    case 13:
+    case ENC_RAYS_DRAW:
         MMI_SQ_ZERO(0, th);
         th->result.vectors[0].x = 2048.0f;
         th->result.vectors[0].y = 2048.0f;
-        opus_encount5_draw(th, sub, (EncRayWork *)ENC_RAY_ADDRESS, sub->pos, th->pool.slots.workBuffer);
+        opus_encount5_draw(th, sub, (EncRayWork *)OP_GLOBAL_PACKET_BASE, sub->pos, th->pool.slots.workBuffer);
         pc += 1;
         break;
     }
@@ -1576,7 +1594,7 @@ void opus_encount0_init(EncGrid *grid)
     rotationZ = rotationY;
     positionZ = rotationY;
     grid->v20[1] = 32.0f;
-    step = 64.0f;
+    step = ENC_GRID_STEP;
     rotationX = 2112.0f;
     for (k = 0; k < grid->depth; k++) {
         positionY = 0.0f;
@@ -1601,15 +1619,13 @@ void opus_encount0_init(EncGrid *grid)
     }
 }
 
-void opus_encount0_draw(ScriptThread *th_arg, ScriptSub *sub_arg, EncGrid *p_arg)
+/* Each axis wraps independently into a cube centred at the script origin. */
+void opus_encount0_draw(ScriptThread *th, ScriptSub *sub, EncGrid *grid)
 {
-    ScriptThread *th = th_arg;
-    ScriptSub *sub = sub_arg;
-    EncGrid *grid = p_arg;
-    OpusPool *pool = &th_arg->pool;
-    void *mC0;
-    void *m40;
-    OpMdDrawReq *ctx = &th_arg->scratch.draw;
+    OpusPool *pool = &th->pool;
+    void *drawMatrix;
+    void *scaleMatrix;
+    OpMdDrawReq *ctx = &th->scratch.draw;
     EncGridCell *p = grid->cells;
     float dx = sub->velocity[1].xyz[0];
     float dy = sub->velocity[1].xyz[1];
@@ -1625,16 +1641,16 @@ void opus_encount0_draw(ScriptThread *th_arg, ScriptSub *sub_arg, EncGrid *p_arg
 
     {
         float unit;
-        uptr value; /* DEBT(TYPE): one register for the draw ID, then the address of the work buffer */
+        uptr value; /* DEBT(TYPE): one register for the draw ID, then the address of the work buffer. */
         u32 word; /* the texture offsets, then the draw parameters */
         u32 flags;
         const s32 *params = &sub->data.draw.params.word;
         ctx->color.packed = 0x80808080;
-        mC0 = th->drawMatrix;
-        m40 = th->workMatrix.values;
+        drawMatrix = th->drawMatrix;
+        scaleMatrix = th->workMatrix.values;
         value = sub->data.draw.mode.drawId;
         ctx->drawId = value;
-        *(u64 *)&ctx->uv.packed = 0;
+        *(u64 *)&ctx->uv.packed = 0; /* DEBT(CAST): keep the UV clear after the ID store. */
         f = sub->params[0].w;
         unit = f * (1.0f / 2097152.0f);
         rz = sub->velocity[0].xyz[2];
@@ -1648,13 +1664,13 @@ void opus_encount0_draw(ScriptThread *th_arg, ScriptSub *sub_arg, EncGrid *p_arg
         ctx->secondMatrix = 0;
         word = *params;
         ctx->x40 = word;
-        ctx->matrix = mC0;
+        ctx->matrix = drawMatrix;
         ctx->workBuffer = (u8 *)value;
-        op_unit_m_scale(m40, unit);
+        op_unit_m_scale(scaleMatrix, unit);
     }
     th->workMatrix.values[1][1] *= sub->params[1].w * (1.0f / 256.0f);
 
-    span = grid->width << 6;
+    span = grid->width * ENC_GRID_STEP;
     halfSpan = (u32)span >> 1;
     for (i = 0; i < grid->width * grid->height * grid->depth; i++, p++) {
         if (th->updatesPaused == 0) {
@@ -1685,9 +1701,9 @@ void opus_encount0_draw(ScriptThread *th_arg, ScriptSub *sub_arg, EncGrid *p_arg
         th->result.vectors[0].z = f;
         th->result.vectors[0].w = 1.0f;
 
-        op_rt_m(th->modelMatrix, m40, p->rotation, th);
-        op_mul_m(th->modelMatrix, opus_local_get(th_arg, sub_arg), th->modelMatrix);
-        op_mul_m(mC0, th->screenMatrix, th->modelMatrix);
+        op_rt_m(th->modelMatrix, scaleMatrix, p->rotation, th);
+        op_mul_m(th->modelMatrix, opus_local_get(th, sub), th->modelMatrix);
+        op_mul_m(drawMatrix, th->screenMatrix, th->modelMatrix);
         ctx->viewMatrix = th->modelMatrix;
         ctx->packet = pool->packetCursor;
         pool->packetCursor = op1_md_draw(grid->model, ctx);
@@ -1698,6 +1714,10 @@ void *op_spr_alloc(int);
 void op_spr_free(int);
 enum {
     ENC_SECTORS = 16,
+    ENC_TURN = 4096,
+    ENC_ANGLE_MASK = ENC_TURN - 1,
+    ENC_SECTOR_ANGLE = ENC_TURN / ENC_SECTORS,
+    ENC_SURFACE_SCRATCH = 0x400,
     ENC_SEGMENTS = 24,
     ENC_RING_POINTS = ENC_SEGMENTS + 1,
     ENC_POINT_COUNT = (ENC_SECTORS + 1) * ENC_RING_POINTS,
@@ -1723,12 +1743,13 @@ typedef union OpusParameterWord {
     u32 word;
 } OpusParameterWord;
 
-void op_ota_encount1_draw(void *arg0, void *slot)
+/* Generate the lit wave in the pool buffer, then draw it over a cleared depth buffer. */
+void op_ota_encount1_draw(void *work, void *slot)
 {
-    EncWork *w = (EncWork *)arg0;
+    EncWork *w = work;
     Oef2TextureCopy buf;
     EncSurface *surface;
-    ScriptThread *mem = op_spr_alloc(0x400);
+    ScriptThread *mem = op_spr_alloc(ENC_SURFACE_SCRATCH);
     EncSurfaceCommand *command = w->command;
     OpMdDrawReq *request = &mem->scratch.draw;
     ScriptSub *source = w->sub;
@@ -1740,23 +1761,23 @@ void op_ota_encount1_draw(void *arg0, void *slot)
     surface = pool->slots.workBuffer;
     op_ota_encount1_surface_make(source, target, &buf.packed, surface, w);
     opps_md_init_notc(request, mem, pool, source, -1);
-    mem->scratch.draw.flags = 0x44C;
+    mem->scratch.draw.flags = ENC_SURFACE_FLAGS;
     request->specular = 0;
-    request->workBuffer = (void *)(uptr)0x01F80000;
+    request->workBuffer = (void *)OP_ENCOUNTER_WORK;
     opps_md_point4_init(request, mem, pool, source, command->lights);
     request->baseLevel = (s32)(source->params[0].w * 0.5f);
-    light = ((OpusParameterWord *)&source->params[1].w)->value; /* DEBT(TYPE): through the union, so that the stores below stay behind it */
+    light = ((OpusParameterWord *)&source->params[1].w)->value; /* DEBT(TYPE): load before writing clip bounds. */
     request->left = 1;
-    request->right = 0x1FF;
+    request->right = ENC_WIDTH - 1;
     request->top = 1;
-    request->bottom = 0x19F;
+    request->bottom = ENC_HEIGHT - 1;
     request->lightLevel = (s32)(light * 0.5f);
     op_m_copy(mem->modelMatrix, w->scale);
     op_mul_m(mem->drawMatrix, w->local, mem->modelMatrix);
     op_mul_m(mem->drawMatrix, w->projection, mem->drawMatrix);
     op_zbuf_fill(0);
     op1_md_draw(&surface->model, request);
-    op_spr_free(0x400);
+    op_spr_free(ENC_SURFACE_SCRATCH);
 }
 
 /* Builds the wavy disc of encounter effect 1: ENC_SECTORS sectors with ENC_RING_POINTS points each, from the centre
@@ -1778,7 +1799,7 @@ void *op_ota_encount1_surface_make(ScriptSub *shape, ScriptSub *wave, Oef2Textur
     void *scale, *local, *projection;
     OmdGT4L *quads = surface->quads;
     OmdGT4L *quad;
-    float mtx[16];
+    MatrixRows mtx;
     s32 screen[4];
     float vec[4];
     Vec4 *vertex;
@@ -1799,7 +1820,7 @@ void *op_ota_encount1_surface_make(ScriptSub *shape, ScriptSub *wave, Oef2Textur
     float y;
     u32 bits;
 
-    model->flag = 0x10;
+    model->flag = OMD_REGION_CLAMP;
     model->pa = offsetof(OmdH, prim);
     model->va = offsetof(EncSurface, vertices);
     model->na = offsetof(EncSurface, normals);
@@ -1816,8 +1837,8 @@ void *op_ota_encount1_surface_make(ScriptSub *shape, ScriptSub *wave, Oef2Textur
     vertex = ENC_VERTICES(model);
     normal = ENC_NORMALS(model);
     for (i = 0; i <= ENC_SECTORS; i++) {
-        angle = i << 8;
-        cosAngle = (angle + 0x400) & 0xFFF;
+        angle = i * ENC_SECTOR_ANGLE;
+        cosAngle = (angle + ENC_TURN / 4) & ENC_ANGLE_MASK;
         size = 0.0f;
         sizeStep = shape->params[0].xyz[0];
         for (j = 0; j < ENC_RING_POINTS; j++) {
@@ -1842,16 +1863,16 @@ void *op_ota_encount1_surface_make(ScriptSub *shape, ScriptSub *wave, Oef2Textur
     turnStep = wave->params[0].xyz[1];
     for (i = 0; i < ENC_RING_POINTS; i++) {
         index = (s32)turn;
-        index &= 0xFFF;
+        index &= ENC_ANGLE_MASK;
         height = eff_sin_t[index] * size;
         vertex = ENC_VERTICES(model) + i;
-        if (index < 0x800) {
+        if (index < ENC_TURN / 2) {
             n = index / 2;
-            n += 0x200;
+            n += ENC_TURN / 8;
         } else {
-            n = index - 0x800;
+            n = index - ENC_TURN / 2;
             n = n / 2;
-            n += 0x200;
+            n += ENC_TURN / 8;
         }
         y = eff_sin_t[n];
         /* DEBT(FAKE): the square root is moved to $f5 and never read; one instruction, no C equivalent */
@@ -1870,7 +1891,7 @@ void *op_ota_encount1_surface_make(ScriptSub *shape, ScriptSub *wave, Oef2Textur
     vertex = ENC_VERTICES(model);
     turn = op_deg_get(0, vertex->x, vertex->z, vertex[1].x, vertex[1].z);
     prev = (s32)turn;
-    prev = (prev - 0x400) & 0xFFF;
+    prev = (prev - ENC_TURN / 4) & ENC_ANGLE_MASK;
     for (i = 0; i < ENC_RING_POINTS; i++) {
         if (i == 0) {
             index = prev;
@@ -1883,18 +1904,18 @@ void *op_ota_encount1_surface_make(ScriptSub *shape, ScriptSub *wave, Oef2Textur
                 turn = op_deg_get(0, vertex->x, vertex->z, vertex[1].x, vertex[1].z);
             }
             index = (s32)turn;
-            index = (index - 0x400) & 0xFFF;
+            index = (index - ENC_TURN / 4) & ENC_ANGLE_MASK;
         }
-        if (index >= 0x800) {
-            index -= 0x1000;
+        if (index >= ENC_TURN / 2) {
+            index -= ENC_TURN;
         }
-        if (prev >= 0x800) {
-            prev -= 0x1000;
+        if (prev >= ENC_TURN / 2) {
+            prev -= ENC_TURN;
         }
-        prev = ((index + prev) / 2) & 0xFFF;
+        prev = ((index + prev) / 2) & ENC_ANGLE_MASK;
         normal = ENC_NORMALS(model) + i;
         xOther = eff_sin_t[prev];
-        y = eff_sin_t[(prev + 0x400) & 0xFFF];
+        y = eff_sin_t[(prev + ENC_TURN / 4) & ENC_ANGLE_MASK];
         for (j = 0; j <= ENC_SECTORS; j++) {
             normal->x *= xOther;
             normal->y *= xOther;
@@ -1913,21 +1934,21 @@ void *op_ota_encount1_surface_make(ScriptSub *shape, ScriptSub *wave, Oef2Textur
     op_mul_m(mtx, projection, mtx);
     MMI_SQ_ZERO(0, vec);
     op_rtp_w1(screen, mtx, vec);
-    xCentre = (float)(screen[0] - 0x7000) / 8192.0f;
-    yCentre = (float)(screen[1] - 0x7300) / 8192.0f;
+    xCentre = (float)(screen[0] - ENC_ORIGIN_X * 16) / ENC_UV_SCALE;
+    yCentre = (float)(screen[1] - ENC_ORIGIN_Y * 16) / ENC_UV_SCALE;
     vec[0] = radius;
     op_rtp_w1(screen, mtx, vec);
-    xScale = (float)(screen[0] - 0x7000) / 8192.0f;
+    xScale = (float)(screen[0] - ENC_ORIGIN_X * 16) / ENC_UV_SCALE;
     vec[0] = -radius;
     op_rtp_w1(screen, mtx, vec);
-    xOther = (float)(screen[0] - 0x7000) / 8192.0f;
+    xOther = (float)(screen[0] - ENC_ORIGIN_X * 16) / ENC_UV_SCALE;
     MMI_SQ_ZERO(0, vec);
     vec[1] = radius;
     op_rtp_w1(screen, mtx, vec);
-    yScale = (float)(screen[1] - 0x7300) / 8192.0f;
+    yScale = (float)(screen[1] - ENC_ORIGIN_Y * 16) / ENC_UV_SCALE;
     vec[1] = -radius;
     op_rtp_w1(screen, mtx, vec);
-    yOther = (float)(screen[1] - 0x7300) / 8192.0f;
+    yOther = (float)(screen[1] - ENC_ORIGIN_Y * 16) / ENC_UV_SCALE;
     xScale -= xCentre;
     if (xScale < 0.0f) {
         xScale = 0.0f - xScale;
@@ -1949,14 +1970,14 @@ void *op_ota_encount1_surface_make(ScriptSub *shape, ScriptSub *wave, Oef2Textur
 
     quad = quads;
     for (i = 0; i < ENC_SECTORS; i++) {
-        angle = i << 8;
-        cosAngle = (angle + 0x400) & 0xFFF;
+        angle = i * ENC_SECTOR_ANGLE;
+        cosAngle = (angle + ENC_TURN / 4) & ENC_ANGLE_MASK;
         n = i * ENC_RING_POINTS;
         sizeStep = shape->params[0].xyz[0];
         size = 0.0f;
         for (j = 0; j < ENC_SEGMENTS; j++) {
             u64 color;
-            register u64 alpha __asm__("$6"); /* DEBT(REG): the opacity stays in the register of index */
+            register u64 alpha __asm__("$6"); /* DEBT(REG): opacity stays in the register of index. */
             float x00, y00, x01, y01, x10, y10, x11, y11;
             float x;
 
@@ -1981,8 +2002,8 @@ void *op_ota_encount1_surface_make(ScriptSub *shape, ScriptSub *wave, Oef2Textur
             y = eff_sin_t[angle] * size;
             x00 = x * xScale;
             y00 = y * yScale;
-            x = eff_sin_t[(cosAngle + 0x100) & 0xFFF] * size;
-            y = eff_sin_t[(angle + 0x100) & 0xFFF] * size;
+            x = eff_sin_t[(cosAngle + ENC_SECTOR_ANGLE) & ENC_ANGLE_MASK] * size;
+            y = eff_sin_t[(angle + ENC_SECTOR_ANGLE) & ENC_ANGLE_MASK] * size;
             x10 = x * xScale;
             y10 = y * yScale;
             sizeStep += shape->params[0].xyz[1];
@@ -1991,8 +2012,8 @@ void *op_ota_encount1_surface_make(ScriptSub *shape, ScriptSub *wave, Oef2Textur
             y = eff_sin_t[angle] * size;
             x01 = x * xScale;
             y01 = y * yScale;
-            x = eff_sin_t[(cosAngle + 0x100) & 0xFFF] * size;
-            y = eff_sin_t[(angle + 0x100) & 0xFFF] * size;
+            x = eff_sin_t[(cosAngle + ENC_SECTOR_ANGLE) & ENC_ANGLE_MASK] * size;
+            y = eff_sin_t[(angle + ENC_SECTOR_ANGLE) & ENC_ANGLE_MASK] * size;
             x11 = x * xScale;
             y11 = y * yScale;
             quad->uv[0].u = (s32)((x00 + xCentre) * 4096.0f);
@@ -2006,7 +2027,7 @@ void *op_ota_encount1_surface_make(ScriptSub *shape, ScriptSub *wave, Oef2Textur
             quad++;
         }
     }
-    ((OmdPrimH *)quad)->ptype = -1;
+    ((OmdPrimH *)quad)->ptype = OMD_PRIM_END;
     return ENC_NORMALS(model) + model->nc;
 }
 
@@ -2018,7 +2039,7 @@ int opus_encount4_size_get(Oef2Hdr *resource, int index, int count)
     int i;
 
     for (i = 0; i < count; i++) {
-        total += ((OmdH *)op_oef2_a_get(resource, 4, index++))->vc;
+        total += ((OmdH *)op_oef2_a_get(resource, OEF2_TABLE_MODELS, index++))->vc;
     }
     /* The original allocation counts only vertices, even though the
      * initializer also advances the buffer for normals. */
@@ -2056,7 +2077,7 @@ void opus_encount4_init(EncModels *models, Oef2Hdr *resource, OpusPool *pool, Sc
         model->active = 1;
         model->flags = 0;
         model->age = 0;
-        omd = op_oef2_a_get(resource, 4, index);
+        omd = op_oef2_a_get(resource, OEF2_TABLE_MODELS, index);
         model->model = omd;
         x = y = z = 0.0f;
         vertex = (T6_LtPt *)((u8 *)omd + omd->va);
@@ -2143,19 +2164,17 @@ void opus_encount4_init(EncModels *models, Oef2Hdr *resource, OpusPool *pool, Sc
 
 
 /* Models start to fly when the edge that params[1].x of the target moves reaches them. Result 0: all have gone. */
-int opus_encount4_calc(EncModels *models_arg, ScriptThread *th, OpusPool *pool, ScriptSub *sub, ScriptSub *slot_arg, s16 *pc)
+int opus_encount4_calc(EncModels *models, ScriptThread *th, OpusPool *pool, ScriptSub *sub, ScriptSub *slot, s16 *pc)
 {
-    u8 unused_mat[0x40]; /* DEBT(PADDING): the original frame has 64 unused bytes, the size of a matrix */
-    EncModels *models = models_arg;
-    ScriptSub *slot = slot_arg;
+    MatrixRows unusedMatrix; /* DEBT(PADDING): preserve the 192-byte frame. */
     EncModel *model;
     int i;
     int anyActive;
     int count;
     float distance; /* width of the group, then the distance of a model from the axis */
 
-    (void)unused_mat;
-    if ((sub->flags.events & 1) != 0 && th->updatesPaused == 0) {
+    (void)unusedMatrix;
+    if ((sub->flags.events & ENC_MODELS_START) != 0 && th->updatesPaused == 0) {
         float left = models->lower.x * 1.2f;
         float right = models->upper.x * 1.2f;
         u32 mode = models->mode;
@@ -2214,7 +2233,7 @@ int opus_encount4_calc(EncModels *models_arg, ScriptThread *th, OpusPool *pool, 
 
         distance = eff_sin_t[angle] * radius;
         model->position[0] = distance * slot->params[0].w * (1.0f / 4096.0f);
-        distance = eff_sin_t[(angle + 0x400) & 0xFFF] * radius;
+        distance = eff_sin_t[(angle + ENC_TURN / 4) & ENC_ANGLE_MASK] * radius;
         model->position[2] = distance * slot->params[0].w * (1.0f / 4096.0f);
         model->position[1] = model->initialY + model->displacement.y;
         model->position[0] += model->displacement.x;
@@ -2239,11 +2258,11 @@ void opus_encount4_draw(void *models, void *command)
 {
     EncModelDrawCommand *drawCommand = command;
     float scale[4];
-    Vec4 camera[4];
-    Vec4 lightColors[4];
-    Vec4 lightPositions[4];
-    Vec4 local[4];
-    Vec4 projected[4];
+    Matrix4 camera;
+    ModelLightTable lightColors;
+    ModelLightTable lightPositions;
+    Matrix4 local;
+    Matrix4 projected;
     OpMdDrawBlock block;
     float rotation[4];
     float position[4];
@@ -2262,11 +2281,11 @@ void opus_encount4_draw(void *models, void *command)
     s16 *lightArgs;
 
     slot = opus_no_get(pool, source, drawCommand->slot);
-    opus_view_screen_matrix(camera);
+    opus_view_screen_matrix(camera.rows);
 
     workBuffer = pool->slots.workBuffer;
     drawId = &slot->data.draw.mode.drawId;
-    block.request.flags = 0x45C;
+    block.request.flags = ENC_MODEL_FLAGS;
     request = &block.request;
     request->workBuffer = workBuffer;
     request->drawId = *drawId;
@@ -2274,10 +2293,10 @@ void opus_encount4_draw(void *models, void *command)
     request->uv.packed = 0;
     request->color.packed = 0x80808080;
     request->specular = slot->data.draw.color.word;
-    localMatrix = local;
-    projectedMatrix = projected;
-    request->lightColors = lightColors;
-    request->lightPositions = lightPositions;
+    localMatrix = local.rows;
+    projectedMatrix = projected.rows;
+    request->lightColors = lightColors.vectors;
+    request->lightPositions = lightPositions.vectors;
     request->matrix = projectedMatrix;
     request->localMatrix = localMatrix;
     request->secondMatrix = 0;
@@ -2296,7 +2315,7 @@ void opus_encount4_draw(void *models, void *command)
                 scale[2] = modelScale;
                 op_unit_m_scale2(localMatrix, scale);
                 op_rt_m(localMatrix, localMatrix, rotation, position);
-                op_mul_m(projectedMatrix, camera, group->local);
+                op_mul_m(projectedMatrix, camera.rows, group->local);
                 op_mul_m(projectedMatrix, projectedMatrix, localMatrix);
                 request->geometry.points = model->vertices;
                 request->geometry.normals = model->normals;
@@ -2312,11 +2331,11 @@ void opus_encount4_ref_draw(void *models, void *command)
 {
     EncModelDrawCommand *drawCommand = command;
     float scale[4];
-    Vec4 camera[4];
-    Vec4 lightColors[4];
-    Vec4 lightPositions[4];
-    Vec4 local[4];
-    Vec4 projected[4];
+    Matrix4 camera;
+    ModelLightTable lightColors;
+    ModelLightTable lightPositions;
+    Matrix4 local;
+    Matrix4 projected;
     OpMdDrawBlock block;
     float rotation[4];
     float position[4];
@@ -2335,11 +2354,11 @@ void opus_encount4_ref_draw(void *models, void *command)
     s16 *lightArgs;
 
     slot = opus_no_get(pool, source, drawCommand->slot);
-    opus_view_screen_matrix(camera);
+    opus_view_screen_matrix(camera.rows);
 
     {
         drawId = &slot->data.draw.mode.drawId;
-        block.request.flags = 0x45C;
+        block.request.flags = ENC_MODEL_FLAGS;
         request = &block.request;
         request->workBuffer = pool->slots.workBuffer;
         request->drawId = *drawId;
@@ -2349,10 +2368,10 @@ void opus_encount4_ref_draw(void *models, void *command)
         ((s32 *)&request->uv)[1] = (s32)(slot->params[0].xyz[1] * 65536.0f);
         *(u32 *)&request->color = slot->data.draw.color.word;
         request->specular = 0;
-        localMatrix = local;
-        projectedMatrix = projected;
-        request->lightColors = lightColors;
-        request->lightPositions = lightPositions;
+        localMatrix = local.rows;
+        projectedMatrix = projected.rows;
+        request->lightColors = lightColors.vectors;
+        request->lightPositions = lightPositions.vectors;
         request->matrix = projectedMatrix;
         request->localMatrix = localMatrix;
         request->secondMatrix = 0;
@@ -2365,8 +2384,8 @@ void opus_encount4_ref_draw(void *models, void *command)
 
         n = source->resourceIndex;
         n *= sizeof(pool->resources[0]);
-        /* DEBT(CAST): entry n / sizeof of the resources, by its byte offset: the offset and the count below share a register */
-        texture = op_oef2_a_get(((OpusPool *)((u8 *)pool + n))->resources[0].effect, 2, 1);
+        /* DEBT(CAST): the byte offset and count share v1. */
+        texture = op_oef2_a_get(((OpusPool *)((u8 *)pool + n))->resources[0].effect, OEF2_TABLE_TEXTURES, 1);
         n = group->count;
         if (n != 0) {
             do {
@@ -2379,7 +2398,7 @@ void opus_encount4_ref_draw(void *models, void *command)
                     scale[2] = modelScale;
                     op_unit_m_scale2(localMatrix, scale);
                     op_rt_m(localMatrix, localMatrix, rotation, position);
-                    op_mul_m(projectedMatrix, camera, group->local);
+                    op_mul_m(projectedMatrix, camera.rows, group->local);
                     op_mul_m(projectedMatrix, projectedMatrix, localMatrix);
                     {
                         float f = slot->params[1].w * 16.0f;
@@ -2407,28 +2426,28 @@ void opus_encount5_make(EncRayWork *work, float *center)
     int i;
 
     work->w00 = 0;
-    for (i = 0; i < 0x200; i++, ray++) {
+    for (i = 0; i < ENC_WIDTH; i++, ray++) {
         ray->edge[0] = (centerX - 256.0f) + (float)i;
         ray->edge[1] = centerY - 208.0f;
         ray->edge[2] = 0.0f;
         ray->edgeUV[0] = (float)i * (1.0f / 512.0f);
         ray->edgeUV[1] = 0.0f;
     }
-    for (i = 0; i < 0x1A0; i++, ray++) {
+    for (i = 0; i < ENC_HEIGHT; i++, ray++) {
         ray->edge[0] = centerX + 256.0f;
         ray->edge[1] = (centerY - 208.0f) + (float)i;
         ray->edge[2] = 0.0f;
         ray->edgeUV[0] = 1.0f;
         ray->edgeUV[1] = (float)i * (1.0f / 512.0f);
     }
-    for (i = 0x1FF; i >= 0; i--, ray++) {
+    for (i = ENC_WIDTH - 1; i >= 0; i--, ray++) {
         ray->edge[0] = (centerX - 256.0f) + (float)i;
         ray->edge[1] = centerY + 208.0f;
         ray->edge[2] = 0.0f;
         ray->edgeUV[0] = (float)i * (1.0f / 512.0f);
         ray->edgeUV[1] = 0.8125f;
     }
-    for (i = 0x19F; i >= 0; i--) {
+    for (i = ENC_HEIGHT - 1; i >= 0; i--) {
         ray->edge[0] = centerX - 256.0f;
         ray->edge[2] = 0.0f;
         ray->edge[1] = (centerY - 208.0f) + (float)i;
@@ -2441,8 +2460,8 @@ void opus_encount5_make(EncRayWork *work, float *center)
         ray->center[0] = centerX;
         ray->center[1] = centerY;
         ray->center[2] = 0.0f;
-        ray->centerUV[0] = (centerX - 1792.0f) * (1.0f / 512.0f);
-        ray->centerUV[1] = (centerY - 1840.0f) * (1.0f / 512.0f);
+        ray->centerUV[0] = (centerX - ENC_ORIGIN_X) * (1.0f / ENC_TEXELS);
+        ray->centerUV[1] = (centerY - ENC_ORIGIN_Y) * (1.0f / ENC_TEXELS);
         ray->colors[0] = 0x80808080;
         ray->colors[1] = 0x80808080;
         ray->f40 = 0.0f;
@@ -2456,14 +2475,12 @@ void opus_encount5_make(EncRayWork *work, float *center)
 
 void FlushCache(int);
 
-void opus_encount5_draw(ScriptThread *th_arg, ScriptSub *sub, EncRayWork *work, float *pos_arg, EncRayPacket *pkt)
+/* Each ray draws a two-vertex line textured from the copied frame. */
+void opus_encount5_draw(ScriptThread *th, ScriptSub *source, EncRayWork *work, float *pos, EncRayPacket *pkt)
 {
-    ScriptThread *th = th_arg;
     EncRay *ray = work->rays;
     EncRayPair *out = pkt->rays;
-    ScriptSub *source = sub;
     s8 *color = (s8 *)source->data.draw.color.channel;
-    float *pos = pos_arg;
     float offsetX = pos[0];
     float offsetY = pos[1];
     s32 centerAlpha;
@@ -2471,18 +2488,18 @@ void opus_encount5_draw(ScriptThread *th_arg, ScriptSub *sub, EncRayWork *work, 
     s32 i; /* ray, then the number of quadwords and of rays in the packet */
     s32 v; /* age of the ray, then the Y coordinate of its edge */
 
-    pkt->setupTag = 0x5000000000000001ULL;
-    pkt->setupRegs = 0xEEEEEULL;
+    pkt->setupTag = SCE_GIF_SET_TAG(1, 0, 0, 0, 0, 5);
+    pkt->setupRegs = GIF_REGS_AD(5);
     pkt->texa = source->data.draw.color.channel[3];
-    pkt->texaReg = 0x3BULL;
-    pkt->clamp = 0x5ULL;
+    pkt->texaReg = GS_REG_TEXA;
+    pkt->clamp = SCE_GS_SET_CLAMP(1, 1, 0, 0, 0, 0);
     pkt->clampReg = GS_REG_CLAMP_1;
-    pkt->test = 0x7000DULL;
+    pkt->test = SCE_GS_SET_TEST(1, 6, 0, 0, 0, 0, 1, 3);
     pkt->testReg = GS_REG_TEST_1;
     pkt->alphaLow = source->data.draw.mode.alpha.low;
     pkt->alphaHigh = source->data.draw.mode.alpha.high;
     pkt->alphaReg = GS_REG_ALPHA_1;
-    pkt->tex0 = 0x264A21A00ULL;
+    pkt->tex0 = SCE_GS_SET_TEX0(OP_FRAME_COPY_BASE, 8, SCE_GS_PSMCT16S, 9, 9, 0, 0, 0, 0, 0, 0, 0);
     pkt->tex0Reg = GS_REG_TEX0_1;
 
     centerAlpha = (s32)source->params[1].xyz[2];
@@ -2498,7 +2515,7 @@ void opus_encount5_draw(ScriptThread *th_arg, ScriptSub *sub, EncRayWork *work, 
         }
         if (ray->edgePhase >= 0.3f) {
             v = (s32)((ray->edgePhase - 0.3f) / ray->edgeStep);
-            if (v >= 0x10) {
+            if (v >= ENC_RAY_FADE_TICKS) {
                 ray->edgePhase = 0.0f;
                 ray->alpha = 0;
             } else {
@@ -2506,7 +2523,7 @@ void opus_encount5_draw(ScriptThread *th_arg, ScriptSub *sub, EncRayWork *work, 
             }
         } else {
             v = (s32)(ray->edgePhase / ray->edgeStep);
-            if (v >= 0x10) {
+            if (v >= ENC_RAY_FADE_TICKS) {
                 ray->alpha = 0x80;
             } else {
                 ray->alpha = v * 8;
@@ -2518,7 +2535,7 @@ void opus_encount5_draw(ScriptThread *th_arg, ScriptSub *sub, EncRayWork *work, 
         out->center.stq[2] = 1.0f;
         out->center.x = (s32)(ray->center[0] + offsetX) << 4;
         out->center.y = (s32)(ray->center[1] + offsetY) << 4;
-        out->center.z = 0xFFFFFF;
+        out->center.z = ENC_RAY_Z;
         out->center.adc = 0;
         out->center.rgba[0] = (s8)source->data.draw.color.channel[0];
         out->center.rgba[1] = color[1];
@@ -2532,7 +2549,7 @@ void opus_encount5_draw(ScriptThread *th_arg, ScriptSub *sub, EncRayWork *work, 
         v = (s32)ray->edge[1];
         v <<= 4;
         out->edge.y = v;
-        out->edge.z = 0xFFFFFF;
+        out->edge.z = ENC_RAY_Z;
         out->edge.adc = 0;
         out->edge.rgba[0] = (s8)source->data.draw.color.channel[0];
         out->edge.rgba[1] = color[1];
@@ -2542,13 +2559,14 @@ void opus_encount5_draw(ScriptThread *th_arg, ScriptSub *sub, EncRayWork *work, 
 
     i = (u8 *)out - (u8 *)pkt;
     i >>= 4;
-    i += 0x6FFFFFFF;
+    i += (s32)DMA_TAG_END(0) - 1; /* QWC excludes the DMA tag itself. */
     pkt->dmaTag = i;
     i &= 0xFFFF;
-    i -= 7;
-    i /= 6;
-    pkt->drawTag = (u64)(i | 0x8000) | 0x602CC00000000000ULL;
-    pkt->drawRegs = 0x412412ULL;
+    i -= offsetof(EncRayPacket, rays) / sizeof(Qword) - 1;
+    i /= (s32)(sizeof(EncRayPair) / sizeof(Qword));
+    pkt->drawTag = (u64)(i | GIF_TAG_EOP) | SCE_GIF_SET_TAG(0, 0, 1, ENC_RAY_PRIM, 0, 6);
+    pkt->drawRegs = GIF_REGS3(GIF_REG_ST, GIF_REG_RGBAQ, GIF_REG_XYZF2) |
+                    (GIF_REGS3(GIF_REG_ST, GIF_REG_RGBAQ, GIF_REG_XYZF2) << 12);
     sceGsSyncPath(0, 0);
     FlushCache(0);
     sceDmaSend(g_OpDmaGif, pkt);
