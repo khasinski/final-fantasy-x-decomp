@@ -88,7 +88,7 @@ overlays/ego_screen_shake.h	overlays/shared/ego/camera/screen_shake.h	family	scr
 overlays/ego_se.h	overlays/shared/ego/sound/se.h	original	EgoSe in PAL 09047. EgoSeInit and EgoSeStart pass frame and sound requests to EgoSe.	high	114	822	overlays/shared/ego_se.h	renamed
 overlays/ego_targets_init.h	overlays/shared/ego/character/targets_init.h	family	Declares ego_targets_init_battle and ego_targets_init_simple.	high	117	837	overlays/shared/ego_targets_init.h	renamed
 overlays/ego_tgts.h	overlays/shared/ego/character/tgts.h	original	EgoTgts in PAL 09047. EgoTgts owns the character group initialized and detached by these helpers.	high	48	345	overlays/shared/ego_tgts.h	renamed
-overlays/ego_th.h	overlays/shared/ego/particle/th.h	family	Groups the EgoThTgt homing target, EgoThPaths list and EgoThCst emitter.	high	2	14	overlays/shared/ego_th.h	renamed
+overlays/ego_th.h	overlays/shared/ego/particle/th.h	family	Groups the EgoThTgt homing target, EgoThPaths list and EgoThCst emitter.	high	115	829	overlays/shared/ego_th.h	renamed
 overlays/ego_th_cst.h	overlays/shared/ego/particle/th_cst.h	original	EgoThCst in PAL 09114. EgoThCstAddBp passes position and direction to the EgoThCst path emitter.	high	10	70	overlays/shared/ego_th_cst.h	renamed
 overlays/ego_trail.h	overlays/shared/ego/trail.h	family	EgoVecStk records positions and EgoDttTail draws the ribbon.	high	4	28	overlays/shared/ego_trail.h	renamed
 overlays/ego_trw_gd_hit.h	overlays/group11/09222_seed_cannon/ego_trw_gd_hit.h	original	EgoTrwGdHit in PAL 09222. EgoTrwGdHit moves the parent vector and handles ground bounces.	high	2	14	overlays/shared/ego_trw_gd_hit.h	renamed
@@ -3662,7 +3662,7 @@ overlays/particle_emit_types.h	overlays/shared/particle/particle_emit_types.h	de
 overlays/particle_flight.h	overlays/shared/particle/particle_flight.h	descriptive	Flight holds shape animation, position, color and an animated trail.	high	20	140	overlays/shared/particle_flight.h	renamed
 overlays/particle_motion.inc.c	overlays/group11/09351_hellfire/particle_motion.inc.c	descriptive	PARTICLE_UPDATE advances particle angles and movement from spin and velocity.	high	4	28	overlays/shared/particle_motion.inc.c	renamed
 overlays/particle_node_config.h	overlays/group11/09247_meteor/particle_node_config.h	descriptive	ParticleNodeConfig pairs the heap configuration with 16 initial scale vectors.	high	1	7		renamed
-overlays/particle_node_init.h	overlays/shared/particle/particle_node_init.h	descriptive	Defines ParticleNode and the arguments passed to create it.	high	115	829	overlays/shared/particle_node_init.h	renamed
+overlays/particle_node_init.h	overlays/shared/particle/particle_node_init.h	descriptive	Defines ParticleNode and the arguments passed to create it.	high	0	0	overlays/shared/particle_node_init.h	removed
 overlays/particle_part_scene.h	overlays/group11/09348_ifrit_summon/particle_part_scene.h	descriptive	ParticleParts groups eight objects and their callback tables.	high	2	14	overlays/shared/particle_part_scene.h	renamed
 overlays/particle_pose.h	overlays/shared/particle/particle_pose.h	descriptive	ParticlePoseView exposes rotation and translation as float arrays.	high	3	21	overlays/shared/particle_pose.h	renamed
 overlays/particle_projectile.h	overlays/shared/particle/particle_projectile.h	descriptive	ParticleProjectile pairs a particle object with its flight trail and target.	high	8	59	overlays/shared/particle_projectile.h	renamed
@@ -4108,3 +4108,4 @@ overlays/shared/ego/math/move_vector.h	overlays/shared/ego/math/move_vector.h	de
 overlays/shared/ego/math/spin_angle.h	overlays/shared/ego/math/spin_angle.h	descriptive	EgoSpinAng, angles with an offset that is damped on every frame.	high	2	14		keep
 overlays/shared/script/opus/arcs.h	overlays/shared/script/opus/arcs.h	descriptive	Types of the arcs that the Opus commands draw.	high	132	927		keep
 overlays/shared/target/target_set.h	overlays/shared/target/target_set.h	descriptive	P7Targets, the owner and the targets of the running effect.	high	283	2051		keep
+overlays/group11/09230_blast_punch/spin_vec.h	overlays/group11/09230_blast_punch/spin_vec.h	descriptive	EgoSpinVec, angles that turn with a velocity and an acceleration.	high	1	7		keep

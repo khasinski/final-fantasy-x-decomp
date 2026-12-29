@@ -3,12 +3,12 @@
 
 extern void double_reaper_slash_task(EgoTaskCall *);
 
-void double_reaper_slash_start(SceneTask09317 *task, void *chr, s32 hitCount)
+void double_reaper_slash_start(SceneTask09317 *task, void *targets, s32 targetCount)
 {
     ego_task_init(&task->task, double_reaper_slash_task, task);
     ego_task_push_back(&g_task_tag, &task->task);
 
-    task->hitCount = hitCount;
-    task->chr = chr;
+    task->targetCount = targetCount;
+    task->targets = targets;
     task->state = 0;
 }

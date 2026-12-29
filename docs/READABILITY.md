@@ -884,3 +884,46 @@ Templates named their parameters after the address of the first copy, such as
 say what they change. The Opus runtime took about 30 symbols as parameters; now it has
 three switches. `EgoGoTgt_init` keeps its nested blocks, because the order of the
 loads depends on them.
+
+## Overlay batch 4 · Draw requests and homing paths
+
+From `671d09106f`, 120 files. The count is of fields named after their offset.
+
+| Directory under overlays | Files | Offset field uses | Finding or constraint |
+|---|---:|---:|---|
+| group11/09114_ixion_summon | 2 | 7 → 1 | The target of the arc is an `EgoThTgt`. |
+| group11/09138_thundaga | 3 | 7 → 0 | One work type for both files; each of the three parts has a position, a scale and a matrix. |
+| group11/09139_thundaga_underwater | 1 | 3 → 0 | As 09138. |
+| group11/09199_thors_hammer | 6 | 18 → 0 | Radius, gain and arrival radius of the homing arcs. |
+| group11/09206_shiva_summon | 1 | 5 → 0 | The two props are entries of the common target set. |
+| group11/09230_blast_punch | 4 | 15 → 0 | One `EgoSpinVec` for three files; `EgoLookAng` from the shared header. |
+| group11/09290_toxic_spray | 1 | 5 → 0 | The spray is a common `P8PObj`. |
+| group11/09313_gatling_gun | 1 | 10 → 0 | Fields of the draw request. |
+| group11/09341 | 3 | 20 → 0 | Colour, scale and fog heights of the draw context. |
+| group11/09382_curse | 1 | 3 → 0 | What the two vectors of a droplet are is not known, only that their difference is its place. |
+| group11/09393_hellbiter | 3 | 8 → 0 | Rotation of the caster; delay, target and head of a bite. |
+| group11/09431_total_annihilation | 7 | 7 → 0 | Homing fields. The padding behind an emitter belongs to its type. |
+| shared/draw | 13 | 24 → 0 | Draw request and the scratchpad of the fading model renderers. |
+| shared/ego/math | 4 | 8 → 0 | Names of the vector and matrix nodes. |
+| shared/ego/particle | 12 | 0 → 0 | `EgoThTgt` and `EgoThCst` have no second copy any more. |
+| Other directories | 58 | 121 → 7 | Symbol names and template parameters, see below. |
+| Total | 120 | 261 → 8 | |
+
+The draw request had a field `drawId`. It is not an identifier: the renderer
+puts its two bytes into the GS register ALPHA, as the blend mode and the fixed
+alpha value, and 0 means the mode of the model. It is `alphaBlend` now, in the
+main program too, and `alphaMode` and `alphaFix` where the code writes the bytes
+one at a time.
+
+`LinkedEffectNode` and `ParticleNode` were second copies of `EgoThTgt` and
+`EgoThCst`, the target and the emitter of homing paths. Three floats without a
+name in the one are the homing radius, the homing gain and the arrival radius of
+the other. One store in 09114 keeps a cast, marked `DEBT(CAST)`: with the shared
+type the compiler puts it in another place.
+
+The model renderers with a fade took untyped arguments. They are the Opus slot,
+the bounds of the model, the state of a breaking model and a texture.
+
+A bit in `EgoChrPos` selects the centre of a character instead of the place it
+stands on. About 120 of the uses that the count still shows are not fields of
+this kind, but packet words such as `ui32` and `ul64`.
