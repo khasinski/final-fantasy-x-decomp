@@ -12,6 +12,15 @@ enum {
     ATEL_PC_COUNT = 8
 };
 
+/* Disc group 12 starts each block with the event image. Motion files
+ * begin at index 3 within that same block. */
+enum {
+    ATEL_EVENT_FILE_GROUP = 12, ATEL_FILES_PER_EVENT = 18, ATEL_FIRST_MOTION = 3,
+    ATEL_MAP_NO_CACHE = 1, ATEL_START_EVENT = 0x17, ATEL_DEFAULT_MODE = 0xff
+};
+enum { ATEL_LANG_JP, ATEL_LANG_US, ATEL_LANG_DE, ATEL_LANG_FR, ATEL_LANG_IT, ATEL_LANG_ES, ATEL_LANG_UK };
+enum { ATEL_FADE_BLACK, ATEL_FADE_WHITE };
+
 /* Native operations use a 4-bit table number and 12-bit index. */
 enum {
     ATEL_NATIVE_TABLE_SHIFT = 12, ATEL_NATIVE_INDEX_MASK = 0xfff,

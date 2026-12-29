@@ -191,7 +191,7 @@ void AtelInitTotal(void)
     AtelSetShopRatio(100);
     AtelSetMCFPInWater(-1, -1, -1, -1);
     AtelClearPauseFlag();
-    AtelSetEventMode(0xFF);
+    AtelSetEventMode(ATEL_DEFAULT_MODE);
     AtelSetMenuExecStatus(0);
     AtelClearCallbackQueAll();
     AtelClearBasicWorkCache();

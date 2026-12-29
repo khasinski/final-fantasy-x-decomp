@@ -716,8 +716,7 @@ u8 AtelIsPartyBackupValid(void)
 
 s32 AtelEventGetMotionIndex(s32 eventId, s32 group)
 {
-    enum { GROUPS_PER_EVENT = 18, FIRST_EVENT_GROUP = 3 };
-    return eventId * GROUPS_PER_EVENT + group + FIRST_EVENT_GROUP;
+    return eventId * ATEL_FILES_PER_EVENT + group + ATEL_FIRST_MOTION;
 }
 
 void AtelSetBindObject(Actor *a)

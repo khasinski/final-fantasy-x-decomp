@@ -8,6 +8,11 @@
 #include "ffx/atel_movie.h"
 #include "ffx/chr_atel_ext.h"
 #include "ffx/cd_hdd_install.h"
+#include "ffx/battle_ids.h"
+#include "ffx/effect_overlay.h"
+#include "ffx/inventory_ids.h"
+#include "ffx/menu_screens.h"
+#include "ffx/op_pad.h"
 
 #ifdef FFX_TARGET_SEP28
 #define ATEL_TRACE(args...) printf(args)
@@ -53,9 +58,9 @@ extern const char g_AtelTraceSetOtakara[];
 #define ATEL_TRACE(args...) ((void)0)
 #endif
 
-void AtelRegistMusicNumber(s32 v)
+void AtelRegistMusicNumber(s32 musicId)
 {
-    g_AtelMusicNumber = v;
+    g_AtelMusicNumber = musicId;
 }
 
 s32 AtelGetMusicNumber(void)
@@ -63,14 +68,14 @@ s32 AtelGetMusicNumber(void)
     return g_AtelMusicNumber;
 }
 
-void AtelSetVagStreamVolume(int v)
+void AtelSetVagStreamVolume(int volume)
 {
-    g_AtelVagStreamVolume = v;
+    g_AtelVagStreamVolume = volume;
 }
 
-void AtelSetVoicePan(int v)
+void AtelSetVoicePan(int pan)
 {
-    g_AtelVoicePan = v;
+    g_AtelVoicePan = pan;
 }
 
 u8 AtelGetVagStreamVolume(void)
@@ -83,14 +88,14 @@ u8 AtelGetVoicePan(void)
     return g_AtelVoicePan;
 }
 
-void AtelSetEventMode(int v)
+void AtelSetEventMode(int mode)
 {
-    g_AtelEventMode = v;
+    g_AtelEventMode = mode;
 }
 
 int AtelGetEventMode(void)
 {
-    if (g_AtelEventMode == 0xFF) {
+    if (g_AtelEventMode == ATEL_DEFAULT_MODE) {
         return FFXGetDefaultEventMode();
     }
     return g_AtelEventMode;
@@ -118,16 +123,16 @@ void AtelFreeActorBuffer(int i)
     }
 }
 
-void *AtelAllocActorBuffer(int i, int v)
+void *AtelAllocActorBuffer(int i, int bytes)
 {
     void *buffer;
 
     AtelFreeActorBuffer(i);
     FlushCache(0);
-    buffer = TkMalloc(v);
+    buffer = TkMalloc(bytes);
     FlushCache(0);
     g_AtelActorBuffers[i] = buffer;
-    ATEL_TRACE(g_AtelTraceAllocActorBuffer, buffer, v);
+    ATEL_TRACE(g_AtelTraceAllocActorBuffer, buffer, bytes);
     return buffer;
 }
 
@@ -151,19 +156,19 @@ void AtelSetBinHdrBuffer(int i, void *event)
     g_AtelBinHdrBuffers[i] = event;
 }
 
-void AtelSetMovieState(s32 v)
+void AtelSetMovieState(s32 state)
 {
-    TkGetSaveEventAddress()->movie.state = v;
+    TkGetSaveEventAddress()->movie.state = state;
 }
 
-void AtelSetMovieId(s32 v)
+void AtelSetMovieId(s32 movieId)
 {
-    TkGetSaveEventAddress()->movie.id = v;
+    TkGetSaveEventAddress()->movie.id = movieId;
 }
 
-void AtelSetMovieFlags(s32 v)
+void AtelSetMovieFlags(s32 flags)
 {
-    TkGetSaveEventAddress()->movie.flags = v;
+    TkGetSaveEventAddress()->movie.flags = flags;
 }
 
 s32 AtelGetMovieState(void)
@@ -189,9 +194,9 @@ void AtelClearBattleEndFlags(void)
     r->dispatchAllBattleEndSignals = 0;
 }
 
-void AtelSetDispatchBattleEndSignals(int v)
+void AtelSetDispatchBattleEndSignals(int enabled)
 {
-    TkGetSaveEventAddress()->dispatchAllBattleEndSignals = v;
+    TkGetSaveEventAddress()->dispatchAllBattleEndSignals = enabled;
 }
 
 u16 AtelGetBattleEndTagAlways(void)
@@ -199,9 +204,9 @@ u16 AtelGetBattleEndTagAlways(void)
     return TkGetSaveEventAddress()->dispatchAllBattleEndSignals;
 }
 
-void AtelSetBattleEnd(s32 v)
+void AtelSetBattleEnd(s32 ended)
 {
-    TkGetSaveEventAddress()->battleEnd = v;
+    TkGetSaveEventAddress()->battleEnd = ended;
 }
 
 s32 AtelGetBattleEnd(void)
@@ -276,10 +281,11 @@ int AtelMovieStartPlay(void)
     return r;
 }
 
+/* Changing playback flags keeps the data and both work allocations. */
 void AtelMoviePrepareBuffers(void)
 {
-    int a;
-    int b;
+    int group;
+    int file;
 
     switch (AtelGetMovieState()) {
     case ATEL_MOVIE_CHANGE_FLAGS:
@@ -287,31 +293,31 @@ void AtelMoviePrepareBuffers(void)
         AtelMovieReleaseBuffers(0);
         break;
     case ATEL_MOVIE_LOAD: {
-        s32 *p0 = &g_AtelMovieCdSize;
-        MovieHeader **p1 = &g_AtelMovieHeader;
+        s32 *fileSize = &g_AtelMovieCdSize;
+        MovieHeader **header = &g_AtelMovieHeader;
         AtelPs2DebugString(g_AtelStrMovieInitWait);
         AtelMovieReleaseBuffers(1);
-        MovieGetCdFileInfo(AtelGetSaveMovieId(), &a, &b);
-        ATEL_TRACE(g_AtelTraceMovieFileInfo, AtelGetSaveMovieId(), a, b);
-        *p0 = TkCdSize(a, b);
-        *p1 = TkCdReadWithMalloc(a, b);
+        MovieGetCdFileInfo(AtelGetSaveMovieId(), &group, &file);
+        ATEL_TRACE(g_AtelTraceMovieFileInfo, AtelGetSaveMovieId(), group, file);
+        *fileSize = TkCdSize(group, file);
+        *header = TkCdReadWithMalloc(group, file);
         AtelPs2DebugString(g_AtelStrMovieInitSaTask);
         {
-            int t = sa_task_buff_size_get(1);
+            int bytes = sa_task_buff_size_get(1);
             AtelPs2DebugString(g_AtelStrMovieInitMalloc1);
-            g_AtelMovieTaskBuffer.allocation = TkMalloc(t);
+            g_AtelMovieTaskBuffer.allocation = TkMalloc(bytes);
         }
         AtelPs2DebugString(g_AtelStrMovieInitMalloc1Done);
         {
-            int t = MovieCalcMemWorkSize(*p1);
+            int bytes = MovieCalcMemWorkSize(*header);
             AtelPs2DebugString(g_AtelStrMovieInitMalloc2);
-            g_AtelMovieBuffer.allocation = TkMalloc(t);
+            g_AtelMovieBuffer.allocation = TkMalloc(bytes);
         }
         AtelPs2DebugString(g_AtelStrMovieInitMalloc2Done);
         ATEL_TRACE(g_AtelTraceMovieReady);
         ATEL_TRACE(g_AtelTraceMovieFileNo, AtelGetSaveMovieId());
         ATEL_TRACE(g_AtelTraceMovieMode, AtelGetSaveMovieFlags());
-        ATEL_TRACE(g_AtelTraceMovieData, *p1);
+        ATEL_TRACE(g_AtelTraceMovieData, *header);
         ATEL_TRACE(g_AtelTraceMovieWork, g_AtelMovieBuffer.work);
         ATEL_TRACE(g_AtelTraceMovieTask, g_AtelMovieTaskBuffer.group);
         ATEL_TRACE(g_AtelTraceMovieReady);
@@ -329,11 +335,11 @@ void AtelMoviePrepareBuffers(void)
     }
 }
 
-void AtelSetOnMemoryMovieFileWait(int a, int b)
+void AtelSetOnMemoryMovieFileWait(int movieId, int flags)
 {
     AtelSetMovieState(ATEL_MOVIE_LOAD);
-    AtelSetMovieId(a);
-    AtelSetMovieFlags(b);
+    AtelSetMovieId(movieId);
+    AtelSetMovieFlags(flags);
 }
 
 void AtelMovieReload(void)
@@ -360,27 +366,27 @@ void AtelMovieStopKeepBuffers(void)
     }
 }
 
-void Atel_SetMovieTexture(int a, int b)
+void Atel_SetMovieTexture(int movieId, int flags)
 {
     switch (AtelGetMovieState()) {
     case ATEL_MOVIE_READY:
     case ATEL_MOVIE_CHANGE_FLAGS:
     case ATEL_MOVIE_STOP_KEEP_BUFFERS:
     case ATEL_MOVIE_PLAYING:
-        if (a == AtelGetSaveMovieId()) {
-            if (b == AtelGetSaveMovieFlags()) {
+        if (movieId == AtelGetSaveMovieId()) {
+            if (flags == AtelGetSaveMovieFlags()) {
                 ATEL_TRACE(g_AtelTraceMovieSame);
             } else {
                 ATEL_TRACE(g_AtelTraceMovieChangeMode);
                 AtelSetMovieState(ATEL_MOVIE_CHANGE_FLAGS);
-                AtelSetMovieFlags(b);
+                AtelSetMovieFlags(flags);
             }
         } else {
-            AtelSetOnMemoryMovieFileWait(a, b);
+            AtelSetOnMemoryMovieFileWait(movieId, flags);
         }
         break;
     default:
-        AtelSetOnMemoryMovieFileWait(a, b);
+        AtelSetOnMemoryMovieFileWait(movieId, flags);
         break;
     }
 }
@@ -471,9 +477,9 @@ extern char g_AtelDebugBattleSys[];
 extern char g_AtelDebugBattleDummy[];
 extern char g_AtelDebugSystem[];
 extern char g_AtelDebugError[];
-extern char *g_AtelPartyDebugFormats[7];
+extern char *g_AtelPartyDebugFormats[BTL_MAIN_PARTY];
 extern u32 AtelGetLoveParamDisable(void);
-extern int Atel_CtrlRunning(int v);
+extern int Atel_CtrlRunning(int strict);
 extern int AtelGetBattleStatusDummyEnc(void);
 extern u32 AtelGetBindMaskStatus(void);
 extern int SndSqsIopSoundErrorStatus(void);
@@ -499,7 +505,7 @@ void AtelDebugEventState(EvGameState *gs)
 
     mask = AtelGetLoveParamDisable();
     y = 164;
-    for (i = 0; i < 7; i++, y += 12) {
+    for (i = 0; i < BTL_MAIN_PARTY; i++, y += 12) {
         char *disabled;
         char *joined;
         char *everJoined;
@@ -519,24 +525,24 @@ void AtelDebugEventState(EvGameState *gs)
 
     TODapsSetPos(336, 356);
     switch (MsEventEffectGetStat()) {
-    case 0: effect = g_AtelDebugEffectNop; break;
-    case 6: effect = g_AtelDebugEffectComplete; break;
-    case 1: effect = g_AtelDebugEffectRead; break;
-    case 3: effect = g_AtelDebugEffectReadComplete; break;
-    case 5: effect = g_AtelDebugEffectExec; break;
+    case EFFECT_STATE_IDLE: effect = g_AtelDebugEffectNop; break;
+    case EFFECT_STATE_RELEASE: effect = g_AtelDebugEffectComplete; break;
+    case EFFECT_STATE_READING: effect = g_AtelDebugEffectRead; break;
+    case EFFECT_STATE_WAIT_READY: effect = g_AtelDebugEffectReadComplete; break;
+    case EFFECT_STATE_READY: effect = g_AtelDebugEffectExec; break;
     default: effect = g_AtelDebugEffectUnknown; break;
     }
     TODapsPrintf(g_AtelDebugEffect, effect);
 
     TODapsSetPos(336, 368);
     switch (AtelGetOverlayStatus()) {
-    case 0: overlay = g_AtelDebugOverlayNone; break;
-    case 1: overlay = g_AtelDebugOverlayEffect; break;
-    case 2: overlay = g_AtelDebugOverlayMovie; break;
-    case 3: overlay = g_AtelDebugOverlayMenu; break;
-    case 4: overlay = g_AtelDebugOverlayEffectDone; break;
-    case 5: overlay = g_AtelDebugOverlayMovieDone; break;
-    case 6: overlay = g_AtelDebugOverlayMenuDone; break;
+    case ATEL_OVERLAY_NONE: overlay = g_AtelDebugOverlayNone; break;
+    case ATEL_OVERLAY_EFFECT: overlay = g_AtelDebugOverlayEffect; break;
+    case ATEL_OVERLAY_MOVIE: overlay = g_AtelDebugOverlayMovie; break;
+    case ATEL_OVERLAY_MENU: overlay = g_AtelDebugOverlayMenu; break;
+    case ATEL_OVERLAY_EFFECT_DONE: overlay = g_AtelDebugOverlayEffectDone; break;
+    case ATEL_OVERLAY_MOVIE_DONE: overlay = g_AtelDebugOverlayMovieDone; break;
+    case ATEL_OVERLAY_MENU_DONE: overlay = g_AtelDebugOverlayMenuDone; break;
     default: overlay = g_AtelDebugOverlayError; break;
     }
     TODapsPrintf(g_AtelDebugOverlay, overlay);
@@ -544,11 +550,11 @@ void AtelDebugEventState(EvGameState *gs)
     TODapsSetPos(336, 380);
     TODapsPrintf(g_AtelDebugSif, TkGetIopModLoadedMask());
     TODapsSetPos(336, 392);
-    for (i = 8; i < 18; i++) {
+    for (i = BTL_VALEFOR; i <= BTL_MAGUS_LAST; i++) {
         if (MsGetSavePlyJoin(i)) {
-            summons[i - 8] = g_AtelDebugIn;
+            summons[i - BTL_VALEFOR] = g_AtelDebugIn;
         } else {
-            summons[i - 8] = g_AtelDebugOut;
+            summons[i - BTL_VALEFOR] = g_AtelDebugOut;
         }
     }
     TODapsPrintf(g_AtelDebugSummons, summons[0], summons[1], summons[2], summons[3], summons[4],
@@ -603,15 +609,16 @@ void AtelDebugEventInfo(EvGameState *gs)
 
     TODapsSetPos(301, 8);
     switch (FFXGetLang()) {
-    case 0: TODapsString(g_AtelDebugLangJP); break;
-    case 1: TODapsString(g_AtelDebugLangUS); break;
-    case 2: TODapsString(g_AtelDebugLangDE); break;
-    case 3: TODapsString(g_AtelDebugLangFR); break;
-    case 4: TODapsString(g_AtelDebugLangIT); break;
-    case 5: TODapsString(g_AtelDebugLangES); break;
-    case 6: TODapsString(g_AtelDebugLangUK); break;
+    case ATEL_LANG_JP: TODapsString(g_AtelDebugLangJP); break;
+    case ATEL_LANG_US: TODapsString(g_AtelDebugLangUS); break;
+    case ATEL_LANG_DE: TODapsString(g_AtelDebugLangDE); break;
+    case ATEL_LANG_FR: TODapsString(g_AtelDebugLangFR); break;
+    case ATEL_LANG_IT: TODapsString(g_AtelDebugLangIT); break;
+    case ATEL_LANG_ES: TODapsString(g_AtelDebugLangES); break;
+    case ATEL_LANG_UK: TODapsString(g_AtelDebugLangUK); break;
     default: TODapsString(g_AtelDebugLangError); break;
     }
+    /* Reuse the script pointer. A single expression reschedules the debug print. */
     name = (char *)gs->script;
     name += ((ScrBlobQ *)name)->initOffset;
     TODapsSetPos(336, 8);
@@ -631,7 +638,7 @@ void AtelDebugEventInfo(EvGameState *gs)
     case ATEL_MOVIE_STOP_KEEP_BUFFERS: TODapsString(g_AtelDebugMoviePause); break;
     case ATEL_MOVIE_RELEASE: TODapsString(g_AtelDebugMovieRemove); break;
     }
-    if (gs->controlledActorId != 0xFFFF) {
+    if (gs->controlledActorId != ATEL_NO_ACTOR) {
         ActorState *pos = AtelGetPosWorkAdrs(AtelGetBasicWork(gs->controlledActorId));
         TODapsSetPos(336, 44);
         sprintf(x, g_AtelDebugCoordinate, gs->motion.current[0]);
@@ -682,7 +689,7 @@ void AtelDebugSoundReport(EvGameState *gs)
 
 void Atel_EventFrameHookStub(void)
 {
-    EvGameState *save = AtelChangeCurrentCtrl(0);
+    EvGameState *old = AtelChangeCurrentCtrl(ATEL_EVENT_CTRL);
     EvGameState *gs = AtelGetCurCtrlWork();
 
     if (TODebugGetPadPrintFlag()) {
@@ -720,7 +727,7 @@ void Atel_EventFrameHookStub(void)
             break;
         }
     }
-    AtelSetCurrentCtrl(save);
+    AtelSetCurrentCtrl(old);
 }
 #else
 void func_0014E180(void) {
@@ -756,176 +763,182 @@ void AtelSetPauseFlag(void)
 extern int AtelGetTotalActorNumber2(void);
 extern int get_hdd_err(void);
 
+/* Ignore the D-pad when testing Start. An HDD error can request the
+ * same menu with a message, even when the player did not press Start. */
 void Atel_CheckPause(void)
 {
-    int pad1 = AtelGetControler();
-    int pad2 = AtelGetPadHeld();
-    EvGameState *save;
+    enum {
+        PAUSE_BUTTONS = 0xffff ^ OP_PAD_DIRECTIONS, PAUSE_DELAY_FRAMES = 12,
+        ATEL_PAUSE_MENU = 0x40000000 | TK_MENU_MODE_PAUSE
+    };
+    int pressed = AtelGetControler();
+    int held = AtelGetPadHeld();
+    EvGameState *old;
     EvGameState *gs;
-    int ok;
-    int hdd;
+    int allowed;
+    int hddError;
 
-    pad1 &= 0xFFF;
-    pad2 &= 0xFFF;
-    save = AtelChangeCurrentCtrl(0);
+    pressed &= PAUSE_BUTTONS;
+    held &= PAUSE_BUTTONS;
+    old = AtelChangeCurrentCtrl(ATEL_EVENT_CTRL);
     gs = AtelGetCurCtrlWork();
 
-    gs->eventFlags.w &= ~4;
+    gs->eventFlags.w &= ~ATEL_PAUSE_REQUEST;
     if (g_AtelPauseDelay != 0) {
         g_AtelPauseDelay--;
     }
 
-    ok = 1;
-    hdd = 0;
-    if ((gs->flags.u & 1) == 0) {
+    allowed = 1;
+    hddError = 0;
+    if ((gs->flags.u & ATEL_CTRL_ACTIVE) == 0) {
         AtelClearPauseFlag();
-        ok = 0;
-        g_AtelPauseDelay = 12;
+        allowed = 0;
+        g_AtelPauseDelay = PAUSE_DELAY_FRAMES;
     }
-    if (pad1 == 0x800 && pad2 == pad1 && g_AtelPauseDelay == 0) {
+    if (pressed == OP_PAD_START && held == pressed && g_AtelPauseDelay == 0) {
         AtelSetPauseFlag();
     }
-    if ((gs->flags.u & 8) == 0) {
+    if ((gs->flags.u & ATEL_CTRL_INIT_DONE) == 0) {
         AtelClearPauseFlag();
-        ok = 0;
-        g_AtelPauseDelay = 12;
+        allowed = 0;
+        g_AtelPauseDelay = PAUSE_DELAY_FRAMES;
     }
     if (MovieIsActive() != 0) {
         AtelClearPauseFlag();
-        ok = 0;
-        g_AtelPauseDelay = 12;
+        allowed = 0;
+        g_AtelPauseDelay = PAUSE_DELAY_FRAMES;
     }
-    if (MsBattleCheck_thunk() != 0 || (gs->flags.u & 0x3000000) != 0) {
+    if (MsBattleCheck_thunk() != 0 || (gs->flags.u & ATEL_CTRL_BATTLE_MASK) != 0) {
         AtelClearPauseFlag();
-        ok = 0;
-        g_AtelPauseDelay = 12;
+        allowed = 0;
+        g_AtelPauseDelay = PAUSE_DELAY_FRAMES;
     }
     if (Atel_EffectIdlePoll(0) == 0) {
         AtelClearPauseFlag();
-        ok = 0;
-        g_AtelPauseDelay = 12;
+        allowed = 0;
+        g_AtelPauseDelay = PAUSE_DELAY_FRAMES;
     }
-    if ((gs->flags.u & 0x80000400U) != 0) {
+    if ((gs->flags.u & (ATEL_CTRL_UC_RECOVERY | ATEL_CTRL_SELECTING)) != 0) {
         AtelClearPauseFlag();
-        ok = 0;
-        g_AtelPauseDelay = 12;
+        allowed = 0;
+        g_AtelPauseDelay = PAUSE_DELAY_FRAMES;
     }
     if (AtelGetTotalActorNumber2() == 0) {
         AtelClearPauseFlag();
-        ok = 0;
+        allowed = 0;
     }
     {
-        int r = AtelGetOverlayStatus();
-        if (r < 4) {
-            if (r > 0) {
+        int overlay = AtelGetOverlayStatus();
+        if (overlay < ATEL_OVERLAY_EFFECT_DONE) {
+            if (overlay > ATEL_OVERLAY_NONE) {
                 AtelClearPauseFlag();
-                ok = 0;
-                g_AtelPauseDelay = 12;
+                allowed = 0;
+                g_AtelPauseDelay = PAUSE_DELAY_FRAMES;
             }
         }
     }
-    if ((((u32)gs->eventFlags.w >> 4) & 1) == 0) {
+    if (!gs->eventFlags.b.inputReady) {
         AtelClearPauseFlag();
-        ok = 0;
-        g_AtelPauseDelay = 12;
+        allowed = 0;
+        g_AtelPauseDelay = PAUSE_DELAY_FRAMES;
     }
-    if ((((u32)gs->eventFlags.w >> 3) & 1) == 0) {
+    if (!gs->eventFlags.b.pauseEnabled) {
         AtelClearPauseFlag();
-        ok = 0;
+        allowed = 0;
     }
-    if ((((u32)gs->eventFlags.w >> 1) & 1) != 0) {
+    if (gs->eventFlags.b.jumpPending) {
         AtelClearPauseFlag();
-        ok = 0;
-        g_AtelPauseDelay = 12;
+        allowed = 0;
+        g_AtelPauseDelay = PAUSE_DELAY_FRAMES;
     }
-    if (ok != 0 && g_AtelPauseFlag == 0 && TkGetHddErrorFlag() == 0 && get_hdd_err() != 0) {
-        hdd = 1;
+    if (allowed != 0 && g_AtelPauseFlag == 0 && TkGetHddErrorFlag() == 0 && get_hdd_err() != 0) {
+        hddError = 1;
         g_AtelPauseFlag = 1;
         TkSetHddErrorFlag(1);
     }
 #ifndef FFX_TARGET_JP
     if (TkGetTGS() != 0) {
-        ok = 0;
+        allowed = 0;
     }
 #endif
-    if (ok != 0 && g_AtelPauseFlag != 0) {
+    if (allowed != 0 && g_AtelPauseFlag != 0) {
         ATEL_TRACE(g_AtelTracePause);
-        Sg_MenuSetReserve(hdd | 0x41000000U);
-        gs->eventFlags.w |= 4;
+        Sg_MenuSetReserve(hddError | ATEL_PAUSE_MENU);
+        gs->eventFlags.w |= ATEL_PAUSE_REQUEST;
         AtelClearPauseFlag();
-        g_AtelPauseDelay = 12;
+        g_AtelPauseDelay = PAUSE_DELAY_FRAMES;
     }
-    AtelSetCurrentCtrl(save);
+    AtelSetCurrentCtrl(old);
 }
 
 void AtelExecSoftWareReset(void)
 {
-    EvGameState *save;
+    EvGameState *old;
     EvGameState *gs;
-    int ok;
+    int allowed;
 
-    save = AtelChangeCurrentCtrl(0);
+    old = AtelChangeCurrentCtrl(ATEL_EVENT_CTRL);
     gs = AtelGetCurCtrlWork();
-    ok = gs->flags.u & 1;
-    if (MsBattleCheck_thunk() || (gs->flags.u & 0x3000000)) {
-        ok = 0;
+    allowed = gs->flags.u & ATEL_CTRL_ACTIVE;
+    if (MsBattleCheck_thunk() || (gs->flags.u & ATEL_CTRL_BATTLE_MASK)) {
+        allowed = 0;
     }
     if (Atel_EffectIdlePoll(0) == 0) {
-        ok = 0;
+        allowed = 0;
     }
-    if (gs->flags.u & 0x80000000) {
-        ok = 0;
+    if (gs->flags.u & ATEL_CTRL_UC_RECOVERY) {
+        allowed = 0;
     }
-    if (((u32)gs->eventFlags.w >> 1) & 1) {
-        ok = 0;
+    if (gs->eventFlags.b.jumpPending) {
+        allowed = 0;
     }
     if (MovieIsActive()) {
-        ok = 0;
+        allowed = 0;
     }
     switch (AtelGetOverlayStatus()) {
-    case 1:
-    case 2:
-    case 3:
-        ok = 0;
+    case ATEL_OVERLAY_EFFECT:
+    case ATEL_OVERLAY_MOVIE:
+    case ATEL_OVERLAY_MENU:
+        allowed = 0;
         break;
     }
-    if ((((u32)gs->eventFlags.w >> 4) & 1) == 0) {
-        ok = 0;
+    if (!gs->eventFlags.b.inputReady) {
+        allowed = 0;
     }
     if (AtelGetNowEventJumpId() == 0x15C) {
-        ok = 0;
+        allowed = 0;
     }
     if (AtelGetNowEventJumpId() == 0x15D) {
-        ok = 0;
+        allowed = 0;
     }
-    if (AtelGetNowEventJumpId() == 0x17) {
-        ok = 0;
+    if (AtelGetNowEventJumpId() == ATEL_START_EVENT) {
+        allowed = 0;
     }
-    if ((((u32)gs->eventFlags.w >> 6) & 1) == 0) {
-        ok = 0;
+    if (!gs->eventFlags.b.resetEnabled) {
+        allowed = 0;
     }
     if (TkSndIsStandbyVoice()) {
-        ok = 0;
+        allowed = 0;
     }
     if (TkSndIsReadVoice()) {
-        ok = 0;
+        allowed = 0;
     }
-    AtelSetCurrentCtrl(save);
-    if (ok && TkCheckSoftWareReset()) {
+    AtelSetCurrentCtrl(old);
+    if (allowed && TkCheckSoftWareReset()) {
         AtelResetForSoftReset();
     }
 }
 
-void AtelExecVibrate(int a)
+void AtelExecVibrate(int update)
 {
-    int w[2];
+    int volume[2];
 
-    if (a & 1) {
+    if (update & 1) {
         Vibrate_UpdateVolume();
     }
-    TkGetVibrateVolume(&w[0], &w[1]);
-    Pad_SetActuatorFF(0, 0, w[0] * 2);
-    Pad_SetActuatorFE(0, 0, w[1] * 2);
+    TkGetVibrateVolume(&volume[0], &volume[1]);
+    Pad_SetActuatorFF(0, 0, volume[0] * 2);
+    Pad_SetActuatorFE(0, 0, volume[1] * 2);
 }
 
 void Atel_EventFrame(void)
@@ -963,13 +976,15 @@ void AtelDrawNoTrans(void)
     AtelExecDrawShape();
 }
 
+/* Forced display overrides the menu option, but the first three frames
+ * of the event always suppress the guide map. */
 void AtelDrawSemiTrans(void)
 {
-    EvGameState *gs = AtelGetCtrlWork(0);
+    EvGameState *gs = AtelGetCtrlWork(ATEL_EVENT_CTRL);
     u32 flags;
     int on;
 
-    if (!(gs->flags.u & 1)) {
+    if (!(gs->flags.u & ATEL_CTRL_ACTIVE)) {
         return;
     }
     if (MsBattleCheck_thunk()) {
@@ -977,19 +992,19 @@ void AtelDrawSemiTrans(void)
     }
     flags = gs->flags.u;
     on = 0;
-    if (flags & 0x20000000) {
+    if (flags & ATEL_CTRL_BLITZ_MAP) {
         on = 1;
     }
-    if (flags & 0x10000000) {
+    if (flags & ATEL_CTRL_HIDE_MAP) {
         on = 0;
     }
-    if (flags & 0x40000000) {
+    if (flags & ATEL_CTRL_DRAW_MAP) {
         on = 1;
     }
-    if (!((MsGetSaveMenu()->options.flags >> 6) & 1)) {
+    if (!((MsGetSaveMenu()->options.flags >> SAVE_OPTION_GUIDE_MAP) & 1)) {
         on = 0;
     }
-    if (gs->flags.u & 0x8000000) {
+    if (gs->flags.u & ATEL_CTRL_FORCE_MAP) {
         on = 1;
     }
     if (gs->activeFrames < 3) {
@@ -1078,7 +1093,7 @@ extern void TkMemLock(void *);
 extern int func_2058CF0(int);
 extern int TkCdReadSync(int);
 extern void AtelEventLoadMusic(ScrBlobQ *script);
-extern void AtelEventSetUpSep(ScrBlobQ *a, AtelSepHeader *b, int c);
+extern void AtelEventSetUpSep(ScrBlobQ *script, AtelSepHeader *header, int keepHeader);
 extern void AtelEventSetUpFoot3d(ScrBlobQ *);
 extern void AtelMapLoadNoCache(int);
 extern void AtelMapLoad(int);
@@ -1087,26 +1102,28 @@ extern char *AtelGetBinHdrExpandSoundEvent(ScrBlobQ *p);
 extern void AtelEventPlayMusic(ScrBlobQ *script);
 extern void AtelAllClearEffectFlags2(void);
 
+/* Text, script and SEP offsets are relative to the EV file. The script
+ * in turn owns the offsets for the map, music and background sounds. */
 void AtelEventSetUp(int id)
 {
     AtelDbgWork dbg;
-    int hasDbg;
+    int hasDebugData;
     int mapIdx;
-    char *ev;
+    char *eventData;
     AtelEventHeader *header;
-    ScrBlobQ *s3;
-    int s1;
-    int bufSize;
-    u8 *buf;
-    AtelTextEntry *p8;
+    ScrBlobQ *script;
+    int spFlags;
+    int actorBytes;
+    u8 *actorBuffer;
+    AtelTextEntry *text;
 #ifndef FFX_TARGET_JP
-    AtelTextEntry *p14;
+    AtelTextEntry *alternateText;
 #endif
 
     AtelPs2DebugString(g_AtelSetupMsgInitWork);
     AtelResetMsgWindowBanks();
     AtelEventSetUpHookStub();
-    AtelSetOverlayStatus(0);
+    AtelSetOverlayStatus(ATEL_OVERLAY_NONE);
     AtelClearPauseFlag();
     MsBattleExeClear();
     AtelSetShopRatio(100);
@@ -1131,92 +1148,92 @@ void AtelEventSetUp(int id)
         func_2058750();
     }
     AtelPs2DebugString(g_AtelSetupMsgLoadEvent);
-    ev = TkCdReadWithMallocWithMessage(0xC, id * 0x12);
+    eventData = TkCdReadWithMallocWithMessage(ATEL_EVENT_FILE_GROUP, id * ATEL_FILES_PER_EVENT);
     AtelPs2DebugString(g_AtelSetupMsgLoadEventDone);
-    if (ev[0] != 'E' || ev[1] != 'V') {
+    if (eventData[0] != 'E' || eventData[1] != 'V') {
         ATEL_TRACE(g_AtelTraceNoEvent);
         AtelPs2DebugString(g_AtelSetupMsgNoEvent);
         while (1) {
         }
     }
-    p8 = 0;
+    text = 0;
 #ifndef FFX_TARGET_JP
-    p14 = 0;
+    alternateText = 0;
 #endif
     AtelPs2DebugString(g_AtelSetupMsgInitBinHdr);
-    AtelSetBinHdrBuffer(0, ev);
-    header = (AtelEventHeader *)ev;
-    s3 = (ScrBlobQ *)(ev + header->scriptOffset);
-    AtelPs2DebugString2((char *)s3 + s3->initOffset);
-    s1 = AtelGetBinHdrExpandSpFlags(s3);
-    mapIdx = AtelGetMapIndex(s3, 0);
+    AtelSetBinHdrBuffer(ATEL_EVENT_CTRL, eventData);
+    header = (AtelEventHeader *)eventData;
+    script = (ScrBlobQ *)(eventData + header->scriptOffset);
+    AtelPs2DebugString2((char *)script + script->initOffset);
+    spFlags = AtelGetBinHdrExpandSpFlags(script);
+    mapIdx = AtelGetMapIndex(script, 0);
     AtelPs2DebugString(g_AtelSetupMsgInitBinHdrDone);
     AtelPs2DebugString(g_AtelSetupMsgInitBattle);
     MsBattleInitAtEvent(mapIdx);
     AtelPs2DebugString(g_AtelSetupMsgInitBattleDone);
     AtelPs2DebugString(g_AtelSetupMsgInitActorBuf);
-    bufSize = AtelGetActorBufferSize(s3);
-    buf = AtelAllocActorBuffer(0, bufSize);
+    actorBytes = AtelGetActorBufferSize(script);
+    actorBuffer = AtelAllocActorBuffer(ATEL_EVENT_CTRL, actorBytes);
     AtelPs2DebugString(g_AtelSetupMsgInitActorBufDone);
     if (header->textOffset != 0) {
-        p8 = (AtelTextEntry *)(ev + header->textOffset);
+        text = (AtelTextEntry *)(eventData + header->textOffset);
     }
 #ifndef FFX_TARGET_JP
     if (header->alternateTextOffset != 0) {
-        p14 = (AtelTextEntry *)(ev + header->alternateTextOffset);
+        alternateText = (AtelTextEntry *)(eventData + header->alternateTextOffset);
     }
 #endif
     if (header->transferOffset != 0) {
-        char *p10 = ev + header->transferOffset;
+        struct FtcHdr *transfer = (struct FtcHdr *)(eventData + header->transferOffset);
         AtelPs2DebugString(g_AtelSetupMsgRegistFtc);
-        AtelRegistExpandFTCAdrs((sptr)p10);
-        TOFTCTransfer(p10);
+        AtelRegistExpandFTCAdrs((sptr)transfer);
+        TOFTCTransfer(transfer);
         AtelPs2DebugString(g_AtelSetupMsgRegistFtcDone);
     } else {
         AtelRegistExpandFTCAdrs(0);
     }
     if (TkIsDebug()) {
         int i;
-        hasDbg = func_20590E8(0, id);
-        if (hasDbg != 0) {
+        hasDebugData = func_20590E8(0, id);
+        if (hasDebugData != 0) {
             func_2058FE8(0, id);
         }
-        for (i = 0; i < 8; i++) {
-            char *b = func_2058D28(0, i);
-            int c = func_2058D48(0, i);
-            void *a;
-            if (c == 0) {
+        for (i = 0; i < (int)(sizeof(dbg.entries) / sizeof(dbg.entries[0])); i++) {
+            char *source = func_2058D28(0, i);
+            int size = func_2058D48(0, i);
+            void *buffer;
+            if (size == 0) {
                 break;
             }
             TkMemUnlock(func_2058D08(0, i));
-            a = func_2058D08(0, i);
-            dbg.entries[i].buffer = a;
-            dbg.entries[i].source = b;
-            dbg.entries[i].size = c;
+            buffer = func_2058D08(0, i);
+            dbg.entries[i].buffer = buffer;
+            dbg.entries[i].source = source;
+            dbg.entries[i].size = size;
         }
         dbg.count = i;
-        if (hasDbg != 0) {
+        if (hasDebugData != 0) {
 #ifdef FFX_TARGET_JP
-            AtelActorSetUp(buf, s3, p8, func_2058CF0(0), &dbg, bufSize);
+            AtelActorSetUp(actorBuffer, script, text, func_2058CF0(0), &dbg, actorBytes);
 #else
-            AtelActorSetUp2(buf, s3, p8, p14, func_2058CF0(0), &dbg, bufSize);
+            AtelActorSetUp2(actorBuffer, script, text, alternateText, func_2058CF0(0), &dbg, actorBytes);
 #endif
             for (i = 0; i < dbg.count; i++) {
                 TkMemLock(func_2058D08(0, i));
             }
         } else {
 #ifdef FFX_TARGET_JP
-            AtelActorSetUp(buf, s3, p8, 0, 0, bufSize);
+            AtelActorSetUp(actorBuffer, script, text, 0, 0, actorBytes);
 #else
-            AtelActorSetUp2(buf, s3, p8, p14, 0, 0, bufSize);
+            AtelActorSetUp2(actorBuffer, script, text, alternateText, 0, 0, actorBytes);
 #endif
         }
     } else {
         AtelPs2DebugString(g_AtelSetupMsgActorSetup);
 #ifdef FFX_TARGET_JP
-        AtelActorSetUp(buf, s3, p8, 0, 0, bufSize);
+        AtelActorSetUp(actorBuffer, script, text, 0, 0, actorBytes);
 #else
-        AtelActorSetUp2(buf, s3, p8, p14, 0, 0, bufSize);
+        AtelActorSetUp2(actorBuffer, script, text, alternateText, 0, 0, actorBytes);
 #endif
         AtelPs2DebugString(g_AtelSetupMsgActorSetupDone);
     }
@@ -1225,23 +1242,23 @@ void AtelEventSetUp(int id)
     AtelPs2DebugString(g_AtelSetupMsgCdReadSync1Done);
     ATEL_TRACE(g_AtelTraceAutoMusic);
     AtelPs2DebugString(g_AtelSetupMsgLoadMusic);
-    AtelEventLoadMusic(s3);
+    AtelEventLoadMusic(script);
     AtelPs2DebugString(g_AtelSetupMsgLoadMusicDone);
     ATEL_TRACE(g_AtelTraceSpk);
     {
         int off = header->sepOffset;
-        AtelSepHeader *pC = off ? (AtelSepHeader *)(ev + off) : 0;
+        AtelSepHeader *sepHeader = off ? (AtelSepHeader *)(eventData + off) : 0;
         AtelPs2DebugString(g_AtelSetupMsgRegistSep);
-        AtelEventSetUpSep(s3, pC, 1);
+        AtelEventSetUpSep(script, sepHeader, 1);
     }
     AtelPs2DebugString(g_AtelSetupMsgRegistSepDone);
     SndSepLock(0);
     AtelPs2DebugString(g_AtelSetupMsgClearFoot);
     SndEventClearPcToActorFoot();
     AtelPs2DebugString(g_AtelSetupMsgSetupFoot3D);
-    AtelEventSetUpFoot3d(s3);
+    AtelEventSetUpFoot3d(script);
     AtelPs2DebugString(g_AtelSetupMsgLoadMap);
-    if (s1 & 1) {
+    if (spFlags & ATEL_MAP_NO_CACHE) {
         AtelMapLoadNoCache(mapIdx);
     } else {
         AtelMapLoad(mapIdx);
@@ -1254,21 +1271,21 @@ void AtelEventSetUp(int id)
         AtelPs2DebugString(g_AtelSetupMsgSetupGuideMapDone);
     }
     AtelPs2DebugString(g_AtelSetupMsgRegistFoot);
-    AtelEventRegistFootInfo(s3);
+    AtelEventRegistFootInfo(script);
     AtelPs2DebugString(g_AtelSetupMsgRegistFootDone);
     AtelPs2DebugString(g_AtelSetupMsgSetEventSnd);
-    SndEventSetSoundEvent((void *)AtelGetBinHdrExpandSoundEvent(s3));
+    SndEventSetSoundEvent((u32 *)AtelGetBinHdrExpandSoundEvent(script));
     AtelPs2DebugString(g_AtelSetupMsgSetEventSndDone);
     SndResetFootStatus();
     AtelPs2DebugString(g_AtelSetupMsgKickBg);
-    AtelEventKickBGSep(s3, 1);
+    AtelEventKickBGSep(script, 1);
     AtelPs2DebugString(g_AtelSetupMsgKickBgDone);
     AtelPs2DebugString(g_AtelSetupMsgKickIop);
     TkSndUpdate();
     TkSyncV(0);
     AtelPs2DebugString(g_AtelSetupMsgKickIopDone);
     AtelPs2DebugString(g_AtelSetupMsgPlayMusic);
-    AtelEventPlayMusic(s3);
+    AtelEventPlayMusic(script);
     AtelPs2DebugString(g_AtelSetupMsgPlayMusicDone);
     AtelPs2DebugString(g_AtelSetupMsgKickIop2);
     TkSndUpdate();
@@ -1277,8 +1294,8 @@ void AtelEventSetUp(int id)
     AtelAllClearEffectFlag();
     AtelAllClearEffectFlags2();
     AtelPs2DebugString(g_AtelSetupMsgRegistVolume);
-    AtelSetVagStreamVolume(0x7F);
-    AtelSetVoicePan(0x3F);
+    AtelSetVagStreamVolume(127);
+    AtelSetVoicePan(63);
     AtelPs2DebugString(g_AtelSetupMsgRegistVolumeDone);
     Yn_GuideMapSetDispProg(1);
     AtelPs2DebugString(g_AtelSetupMsgCdReadSync2);
@@ -1287,7 +1304,7 @@ void AtelEventSetUp(int id)
 }
 
 void AtelEventRemove(void) {
-    if (AtelGetCtrlWorkStatus(0) != 0) {
+    if (AtelGetCtrlWorkStatus(ATEL_EVENT_CTRL) != 0) {
         AtelClearShape();
         AtelClearPauseFlag();
         ATEL_TRACE(g_AtelTraceOpEffectFree);
@@ -1310,8 +1327,8 @@ void AtelEventRemove(void) {
         TkStopVibrateAll();
         AtelSetVibrateStreamExt(0);
         AtelSetMenuExecStatus(0);
-        SndMusicStop(0x8AU);
-        SndMusicClear(0x8AU);
+        SndMusicStop(ATEL_MUSIC_FANFARE);
+        SndMusicClear(ATEL_MUSIC_FANFARE);
         AtelRegistExpandFTCAdrs(0);
         AtelClearForcePlaceId();
         AtelClearBattleEndFlags();
@@ -1332,18 +1349,18 @@ void AtelEventRemove(void) {
         ATEL_TRACE(g_AtelTraceRemoveSound);
         AtelEventRemoveSep(1);
         ATEL_TRACE(g_AtelTraceRemoveSound2);
-        AtelClearCtrlSepHeader(0);
+        AtelClearCtrlSepHeader(ATEL_EVENT_CTRL);
         ATEL_TRACE(g_AtelTraceRemoveWave);
         func_002D7C28(-2);
         ATEL_TRACE(g_AtelTraceRemoveCtrl);
-        AtelClearCtrlWorkActive(0);
+        AtelClearCtrlWorkActive(ATEL_EVENT_CTRL);
     }
     ATEL_TRACE(g_AtelTraceRemoveGuideMap);
     AtelEventRemoveGuideMap();
     ATEL_TRACE(g_AtelTraceRemoveActor);
-    AtelFreeActorBuffer(0);
+    AtelFreeActorBuffer(ATEL_EVENT_CTRL);
     ATEL_TRACE(g_AtelTraceRemoveBinhdr);
-    AtelFreeBinHdrBuffer(0);
+    AtelFreeBinHdrBuffer(ATEL_EVENT_CTRL);
     TkSndSetStandbyVoice(0);
     AtelEvent_FreeMovie();
     ATEL_TRACE(g_AtelTraceRemoveMap);
@@ -1395,8 +1412,8 @@ char *AtelGetSummonNameforFinalBattleSelector(int id)
 {
     char *s;
 
-    if (id >= 15) {
-        s = (char *)TkMn2GetCommandName(0x30FF);
+    if (id >= BTL_MAGUS_FIRST) {
+        s = (char *)TkMn2GetCommandName(BTL_CMD_MAGUS_SISTERS);
     } else {
 #ifdef FFX_MSG_EARLY
         s = (char *)TOGetSaveChrName(id);
@@ -1419,16 +1436,18 @@ int AtelCheckCaptMonster(int mode, int group, int minimum, int unused)
 #ifdef FFX_TARGET_SEP28
     MonsterCaptureEntry *entry = g_AtelMonsterCaptureGroups;
 #else
+    /* Walk from the selected column in byte strides. Indexing whole
+     * rows shortens both loops and changes the branch delay slots. */
     MonsterCaptureEntry (*table)[CAPTURE_GROUP_ENTRY_COUNT] = &g_AtelMonsterCaptureGroups;
 #endif
 
     switch (mode) {
-    case 2:
+    case CAPTURE_ALL:
         for (i = 0; i < total; i++) {
             if (MsGetMonsterCapture(i) >= minimum) result++;
         }
         break;
-    case 1:
+    case CAPTURE_GROUP1:
         i = 0;
         if (total > 0) {
 #ifdef FFX_TARGET_SEP28
@@ -1452,7 +1471,7 @@ int AtelCheckCaptMonster(int mode, int group, int minimum, int unused)
 #endif
         }
         break;
-    case 0:
+    case CAPTURE_GROUP0:
         i = 0;
         if (total > 0) {
 #ifdef FFX_TARGET_SEP28
@@ -1480,9 +1499,9 @@ int AtelCheckCaptMonster(int mode, int group, int minimum, int unused)
     return result;
 }
 
-int MsSetSaveCommandWithPrefix(int a, int b, int on)
+int MsSetSaveCommandWithPrefix(int character, int command, int on)
 {
-    return MsSetSaveCommand(a, (b & 0xFFF) | 0x3000, on);
+    return MsSetSaveCommand(character, (command & TABLE_ROW_MASK) | (TABLE_COMMAND << 12), on);
 }
 
 u16 AtelGetItemMapX(void)
@@ -1499,7 +1518,7 @@ u16 AtelGetItemMapY(void)
 /* The September debug display above indexes one format per party member. */
 extern char g_AtelPartyTidusFmt[], g_AtelPartyYunaFmt[], g_AtelPartyAuronFmt[];
 extern char g_AtelPartyKimahriFmt[], g_AtelPartyWakkaFmt[], g_AtelPartyLuluFmt[], g_AtelPartyRikkuFmt[];
-char *g_AtelPartyNameFormats[7] PAL_DATA("atel_party") = {
+char *g_AtelPartyNameFormats[BTL_MAIN_PARTY] PAL_DATA("atel_party") = {
     g_AtelPartyTidusFmt, g_AtelPartyYunaFmt, g_AtelPartyAuronFmt,
     g_AtelPartyKimahriFmt, g_AtelPartyWakkaFmt, g_AtelPartyLuluFmt, g_AtelPartyRikkuFmt
 };
