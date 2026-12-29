@@ -230,6 +230,7 @@ int TkMenuGetSummonTotalMax(void) {
     return g_TkMenuSummonTotalMax;
 }
 
+/* The full list also contains characters who joined earlier and have since left. */
 int TkMenuGetPlayerListMax(void) {
     if (TkMenuMainGetIgnoreJoinFlag()) {
         return g_TkMenuPlayerCount;
@@ -256,7 +257,7 @@ void MenuParty_RefreshMask(void) {
     g_TkMenuPartyBits = 0;
     for (i = 0; i < TkMenuGetInPartyCount(); i++) {
         player = g_TkMenuPlayerList[i];
-        if (player != 0xFF) {
+        if (player != BTL_NO_ACTOR) {
             g_TkMenuPartyBits |= 1 << player;
         }
     }
@@ -368,18 +369,21 @@ u8 *TkMenuGetItemHelp(int id) {
     return pos;
 }
 
+/* Name color on the main screen. The early releases use the stricter low-HP threshold. */
+enum { NAME_NORMAL = 0, NAME_ABSENT = 1, NAME_LOW_HP = 2 };
+
 int MenuPlayer_DamageClass2(int id)
 {
     int hp = TkMenuGetHP(id);
     int maxHp = TkMenuGetMaxHP(id);
 
     if (MsGetSavePlyJoin(id) == 0 && MsGetSavePlyJoined(id) == 1) {
-        return 1;
+        return NAME_ABSENT;
     }
 #ifdef FFX_MSG_EARLY
-    return MsCalcWeakLevel(hp, maxHp) > 1 ? 2 : 0;
+    return MsCalcWeakLevel(hp, maxHp) > 1 ? NAME_LOW_HP : NAME_NORMAL;
 #else
-    return MsCalcWeakLevel(hp, maxHp) > 0 ? 2 : 0;
+    return MsCalcWeakLevel(hp, maxHp) > 0 ? NAME_LOW_HP : NAME_NORMAL;
 #endif
 }
 
@@ -389,15 +393,15 @@ int MenuPlayer_DamageClass(int id)
     int maxHp = TkMenuGetMaxHP(id);
 
     if (MsGetSavePlyJoin(id) == 0 && TkMenuMainGetIgnoreJoinFlag() == 0) {
-        return 1;
+        return NAME_ABSENT;
     }
     if (MsGetSavePlyJoin(id) == 0 && MsGetSavePlyJoined(id) == 1) {
-        return 1;
+        return NAME_ABSENT;
     }
 #ifdef FFX_MSG_EARLY
-    return MsCalcWeakLevel(hp, maxHp) > 1 ? 2 : 0;
+    return MsCalcWeakLevel(hp, maxHp) > 1 ? NAME_LOW_HP : NAME_NORMAL;
 #else
-    return MsCalcWeakLevel(hp, maxHp) > 0 ? 2 : 0;
+    return MsCalcWeakLevel(hp, maxHp) > 0 ? NAME_LOW_HP : NAME_NORMAL;
 #endif
 }
 
@@ -405,6 +409,8 @@ extern int g_TkMenuPlayerJoinedMask;
 extern u8 *MsGetSaveInParty(int *);
 extern u8 *MsGetSaveOutParty(int *);
 
+/* Keep the active formation first, followed by reserves, then past members.
+ * The battle result screen builds its own list. Seymour is excluded from all three passes. */
 void TOPlayerListInit(int openMode)
 {
     int partyCount;
@@ -421,7 +427,7 @@ void TOPlayerListInit(int openMode)
     joined_mask = 0;
     g_TkMenuPartyBits = 0;
     for (i = 0; i < partyCount; i++) {
-        if (party[i] != 0xFF && party[i] != 7 && mode != TK_MENU_MODE_BTL_END) {
+        if (party[i] != BTL_NO_ACTOR && party[i] != BTL_SEYMOUR && mode != TK_MENU_MODE_BTL_END) {
             g_TkMenuPlayerList[count] = party[i];
             count++;
             mask |= 1 << party[i];
@@ -431,7 +437,7 @@ void TOPlayerListInit(int openMode)
     g_TkMenuInPartyCount = count;
     party = MsGetSaveOutParty(&partyCount);
     for (i = 0; i < partyCount; i++) {
-        if (party[i] != 0xFF && party[i] != 7 && mode != TK_MENU_MODE_BTL_END) {
+        if (party[i] != BTL_NO_ACTOR && party[i] != BTL_SEYMOUR && mode != TK_MENU_MODE_BTL_END) {
             g_TkMenuPlayerList[count] = party[i];
             count++;
             mask |= 1 << party[i];
@@ -439,8 +445,8 @@ void TOPlayerListInit(int openMode)
     }
     g_TkMenuPlayerListMax = count;
     g_TkMenuPlayerListMask = mask;
-    for (i = 0; i < 8; i++) {
-        if (MsGetSavePlyJoined(i) && i != 7 && mode != TK_MENU_MODE_BTL_END) {
+    for (i = 0; i <= BTL_SEYMOUR; i++) {
+        if (MsGetSavePlyJoined(i) && i != BTL_SEYMOUR && mode != TK_MENU_MODE_BTL_END) {
             joined_mask |= 1 << i;
 #ifdef TK_MENU_TRACE
             if ((mask >> i) & 1) {
@@ -472,6 +478,7 @@ void TOPlayerListInit(int openMode)
     g_TkMenuCurrentPlayerPos = 0;
 }
 
+/* The list omits empty slots, but reserve positions in the save always start at slot 3. */
 void TkMenuExchangePlayerPos(int first, int target)
 {
     int outCount;
@@ -517,6 +524,10 @@ void TkMenuExchangePlayerPos(int first, int target)
     MenuParty_RefreshMask();
 }
 
+/* Yuna's command list uses a single Magus Sisters entry. Both menu lists expand that
+ * entry into the three characters. Only the selectable list checks availability. */
+enum { AEON_SLOTS = BTL_PLAYER_SLOTS - BTL_VALEFOR, MAGUS_GROUP = 100 };
+
 void TOSummonListInit(int unused)
 {
     MenuCommandEntry *tbl = MsMenuStatusNum(0, 0);
@@ -527,25 +538,26 @@ void TOSummonListInit(int unused)
 
     g_TkMenuSummonEnableMask = 0;
     slot = g_TkMenuSummonList;
-    slot += 9;
-    for (i = 9; i >= 0; i--) {
-        *slot-- = 0xFF;
+    slot += AEON_SLOTS - 1;
+    for (i = AEON_SLOTS - 1; i >= 0; i--) {
+        *slot-- = BTL_NO_ACTOR;
     }
     g_TkMenuSummonListMax = 0;
-    max = TkMenuGetCommandMax(tbl, 5, 1, 0);
-    ofs = TkMenuGetCommandOffset(tbl, 5, 1, 0);
+    max = TkMenuGetCommandMax(tbl, 5, BTL_YUNA, 0);
+    ofs = TkMenuGetCommandOffset(tbl, 5, BTL_YUNA, 0);
     g_TkMenuSummonTotalMax = max;
     for (i = 0; i < max; i++) {
+        /* Combining the indices changes the saved registers for this loop. */
         u16 id = (tbl + i)[ofs].id;
 
-        if (id == 0x64) {
-            if (MsGetSavePlyJoin(0xF) != 0) {
-                g_TkMenuSummonList[g_TkMenuSummonListMax++] = 0xF;
-                g_TkMenuSummonEnableMask |= 1 << 0xF;
-                g_TkMenuSummonList[g_TkMenuSummonListMax++] = 0x10;
-                g_TkMenuSummonEnableMask |= 1 << 0x10;
-                g_TkMenuSummonList[g_TkMenuSummonListMax++] = 0x11;
-                g_TkMenuSummonEnableMask |= 1 << 0x11;
+        if (id == MAGUS_GROUP) {
+            if (MsGetSavePlyJoin(BTL_CINDY) != 0) {
+                g_TkMenuSummonList[g_TkMenuSummonListMax++] = BTL_CINDY;
+                g_TkMenuSummonEnableMask |= 1 << BTL_CINDY;
+                g_TkMenuSummonList[g_TkMenuSummonListMax++] = BTL_SANDY;
+                g_TkMenuSummonEnableMask |= 1 << BTL_SANDY;
+                g_TkMenuSummonList[g_TkMenuSummonListMax++] = BTL_MINDY;
+                g_TkMenuSummonEnableMask |= 1 << BTL_MINDY;
             }
         } else {
             if (MsGetSavePlyJoin(id) != 0) {
@@ -553,10 +565,10 @@ void TOSummonListInit(int unused)
                 g_TkMenuSummonEnableMask |= 1 << id;
             }
         }
-        if (id == 0x64) {
-            g_TkMenuSummonIdTable[i++] = 0xF;
-            g_TkMenuSummonIdTable[i++] = 0x10;
-            g_TkMenuSummonIdTable[i] = 0x11;
+        if (id == MAGUS_GROUP) {
+            g_TkMenuSummonIdTable[i++] = BTL_CINDY;
+            g_TkMenuSummonIdTable[i++] = BTL_SANDY;
+            g_TkMenuSummonIdTable[i] = BTL_MINDY;
         } else {
             g_TkMenuSummonIdTable[i] = id;
         }
@@ -564,11 +576,14 @@ void TOSummonListInit(int unused)
     g_TkMenuCurrentSummonPos = 0;
 }
 
+/* Allocation and cleanup cover the full pool. Only the first half is updated and drawn. */
+enum { WINDOW_POOL_SIZE = 32, WINDOW_FRAME_SLOTS = 16, WINDOW_DATA_WORDS = 16 };
+
 void MenuMain_ResetWindow(Task *window) {
     s32 *entry;
     s32 index;
 
-    index = 0xF;
+    index = WINDOW_DATA_WORDS - 1;
     window->x00 = 0;
     window->x04 = 0;
     window->onRegister = 0;
@@ -588,13 +603,13 @@ void MenuMain_ResetWindow(Task *window) {
     window->itemCount = 0;
     window->firstRow = 0;
     window->targetRow = 0;
-    window->group = 0;
+    window->group = TK_GROUP_DEFAULT;
     window->layer = 1;
     window->requiredSelections = 0;
     window->listMode = 0;
     window->results[1] = -1;
     window->owner = 1;
-    window->switchMode = 0;
+    window->switchMode = TK_SWITCH_PLAYER;
     window->active = 0;
     window->closeRequested = 0;
     window->selectionStep = 0;
@@ -604,7 +619,7 @@ void MenuMain_ResetWindow(Task *window) {
     window->x50 = 0;
     window->openRatio = 0;
     window->openStep = 0;
-    entry = &MENU_RAW(window)->words[15];
+    entry = &MENU_RAW(window)->words[WINDOW_DATA_WORDS - 1];
     do {
         *entry = 0;
         index -= 1;
@@ -642,7 +657,7 @@ Task *TkMenuMainAllocWindow(void)
 {
     int i;
 
-    for (i = 0; i < 32; i++) {
+    for (i = 0; i < WINDOW_POOL_SIZE; i++) {
         if (g_TkMenuMainWindows[i].active == 0) {
             return MenuMain_ResetWindowRet(&g_TkMenuMainWindows[i]);
         }
@@ -658,7 +673,7 @@ int TkMenuMainCountFreeWindows(void)
     int i;
     int count = 0;
 
-    for (i = 0; i < 32; i++) {
+    for (i = 0; i < WINDOW_POOL_SIZE; i++) {
         if (!g_TkMenuMainWindows[i].active) {
             count++;
         }
@@ -670,7 +685,7 @@ void TkMenuMainFreeWindowGroup(int group)
 {
     int i;
 
-    for (i = 0; i < 32; i++) {
+    for (i = 0; i < WINDOW_POOL_SIZE; i++) {
         if (g_TkMenuMainWindows[i].active == 1 && g_TkMenuMainWindows[i].group == group) {
             TkMenuMainFreeWindow(&g_TkMenuMainWindows[i]);
         }
@@ -682,8 +697,8 @@ void TkMenuWindowStepFade(Task *window) {
     if (window->openRatio < 0) {
         window->openRatio = 0;
     }
-    if (window->openRatio >= 0x1000) {
-        window->openRatio = 0x1000;
+    if (window->openRatio >= TK_FADE_FULL) {
+        window->openRatio = TK_FADE_FULL;
     }
 }
 
@@ -693,7 +708,7 @@ void TOMenuCloseMainWindows(int owner)
     int canClose;
     int i;
 
-    for (i = 0; i < 16; i++) {
+    for (i = 0; i < WINDOW_FRAME_SLOTS; i++) {
         window = &g_TkMenuMainWindows[i];
         if (window->owner != owner) {
             continue;
@@ -727,10 +742,10 @@ void TkMenuDrawLayer(int layer)
         TkVU1SyncPath();
         TOMenuOpenPktBuffTmp();
         TODrawScissorXYWH(0, 0, MENU_SCREEN_W - 1, MENU_SCREEN_H - 1);
-        TOSeqDrawLayer(1, layer);
+        TOSeqDrawLayer(TO_SEQ_MENU, layer);
         TOMenuDrawKickTmp();
         TkVU1SyncPath();
-        for (i = 0; i < 16; i++) {
+        for (i = 0; i < WINDOW_FRAME_SLOTS; i++) {
             if (g_TkMenuMainWindows[i].layer == layer && g_TkMenuMainWindows[i].draw != 0) {
                 g_TkMenuMainWindows[i].draw(&g_TkMenuMainWindows[i]);
             }
@@ -742,8 +757,8 @@ void MenuMain_ResetAllWindows(void)
 {
     int i;
 
-    for (i = 0; i < 32; i++) {
-        i = i < 0 ? 0 : (i < 32 ? i : 31);
+    for (i = 0; i < WINDOW_POOL_SIZE; i++) {
+        i = i < 0 ? 0 : (i < WINDOW_POOL_SIZE ? i : WINDOW_POOL_SIZE - 1);
         MenuMain_ResetWindow(&g_TkMenuMainWindows[i]);
     }
 }
@@ -773,11 +788,11 @@ void TkMenuSetHelpMessage(u8 *message) {
 void TkMenuHelpWindowUpdate(Task *window)
 {
     TkMenuMainGetCmdSlide();
-    g_TkMenuHelpWindowAnim += 0x555;
+    g_TkMenuHelpWindowAnim += TK_FADE_FULL / 3;
     g_TkMenuHelpRatio += g_TkMenuHelpRatioDiff2;
-    g_TkMenuHelpRatio = g_TkMenuHelpRatio < 0 ? 0 : (g_TkMenuHelpRatio > 0x1000 ? 0x1000 : g_TkMenuHelpRatio);
-    if (g_TkMenuHelpWindowAnim >= 0x1000) {
-        g_TkMenuHelpWindowAnim = 0x1000;
+    g_TkMenuHelpRatio = g_TkMenuHelpRatio < 0 ? 0 : (g_TkMenuHelpRatio > TK_FADE_FULL ? TK_FADE_FULL : g_TkMenuHelpRatio);
+    if (g_TkMenuHelpWindowAnim >= TK_FADE_FULL) {
+        g_TkMenuHelpWindowAnim = TK_FADE_FULL;
     }
 }
 
@@ -787,12 +802,15 @@ void TkMenuHelpWindowDraw(Task *window)
     {
         TkVU1SyncPath();
         TOMenuOpenPktBuffTmp();
-        TODrawMenuPlateXYWC2_Rfix(0x45, 0x46, g_TOHelpWinX, g_TOHelpWinY, g_TOHelpWinW, g_TOHelpWinColor0, g_TOHelpWinColor1);
-        TODrawMenuPlateXYWC2_Rfix(6, 7, g_TOHelpPlateX, g_TOHelpPlateY, g_TOHelpPlateW, g_TOHelpPlateColor0, g_TOHelpPlateColor1);
+        TODrawMenuPlateXYWC2_Rfix(MENU_SHAPE_HELP_WINDOW, MENU_SHAPE_HELP_WINDOW_BAR,
+                                 g_TOHelpWinX, g_TOHelpWinY, g_TOHelpWinW, g_TOHelpWinColor0, g_TOHelpWinColor1);
+        TODrawMenuPlateXYWC2_Rfix(MENU_SHAPE_HELP_PLATE, MENU_SHAPE_HELP_PLATE_BAR,
+                                 g_TOHelpPlateX, g_TOHelpPlateY, g_TOHelpPlateW, g_TOHelpPlateColor0, g_TOHelpPlateColor1);
 #ifdef FFX_TARGET_JP
-        EE_PROTO(int (*)(int, int, int), TOMkpShapeXY)(0x3E, g_TOHelpWinX + 0x50, g_TOHelpWinY);
+        /* The JP call reserves the return register for a result. */
+        EE_PROTO(int (*)(int, int, int), TOMkpShapeXY)(MENU_SHAPE_HELP_LABEL, g_TOHelpWinX + 0x50, g_TOHelpWinY);
 #else
-        TOMkpShapeXY(0x3E, g_TOHelpWinX + 0x50, g_TOHelpWinY);
+        TOMkpShapeXY(MENU_SHAPE_HELP_LABEL, g_TOHelpWinX + 0x50, g_TOHelpWinY);
 #endif
         if (TkMenuHelpMessage != 0)
         {
@@ -824,10 +842,10 @@ void TOMenuMainWindowOpen(void)
         *check = 0;
     }
     window->layer = 6;
-    window->group = 1;
+    window->group = TK_GROUP_HELP;
     window->x = 0;
     window->y = 9;
-    window->width = 0x200;
+    window->width = MENU_SCREEN_W;
     TkMenuHelpMessage = 0;
     g_TkMenuHelpMessagePtr = 0;
     g_TkMenuHelpWindowAnim = 0;
@@ -851,6 +869,20 @@ void TOReadMessageFileAsync(int id, void *buf, int unused);
 #define MENU_START_READ(group, id, buf) TODVDFileStartRead(group, id, buf)
 #endif
 
+enum {
+    MENU_FILES = 0x12, SAVE_ICON_FILES = 0x2A,
+    MENU_FILE_SCRIPT = 0xC, MENU_FILE_TEXT = 0xD,
+    MENU_FILE_PLAYERS = 0x10, MENU_FILE_SUMMONS = 0x11, MENU_FILE_SMALL_FACES = 0x12
+};
+
+enum {
+    READ_INIT, READ_WAIT_DRIVE, READ_SKIP_SMALL_FACES, READ_WAIT_SKIP, READ_START_FACES,
+    READ_SCRIPT, READ_WAIT_SCRIPT, READ_TEXT, READ_WAIT_TEXT, READ_SMALL_FACES,
+    READ_WAIT_SMALL_FACES = 11, READ_PLAYERS = 13, READ_WAIT_PLAYERS = 15,
+    READ_SUMMONS = 17, READ_WAIT_SUMMONS = 19, READ_ICON = 22, READ_WAIT_ICON, READ_DONE
+};
+
+/* Tutorials need the ATEL script and localized text before the common face textures and save icon. */
 void TOMenuFirstReadProc(Task *task)
 {
     s32 *state = &task->control.step;
@@ -858,101 +890,102 @@ void TOMenuFirstReadProc(Task *task)
     TOMenuGetControlPad();
     TOMenuGetControlPadTrg();
     switch (*state) {
-    case 0:
-        *state = 1;
+    case READ_INIT:
+        *state = READ_WAIT_DRIVE;
         break;
-    case 1:
+    case READ_WAIT_DRIVE:
         if (TkCdReadSync(1) == 0) {
             if ((g_TkMenuMainMode & TK_MENU_MODE_MASK) == TK_MENU_MODE_TUTO) {
 #ifdef TK_MENU_TRACE
                 printf(g_TkTraceTutorialMode);
 #endif
-                *state = 5;
+                *state = READ_SCRIPT;
             } else {
-                *state = 9;
+                *state = READ_SMALL_FACES;
             }
         }
         break;
-    case 2:
-        *state = 3;
+    case READ_SKIP_SMALL_FACES:
+        *state = READ_WAIT_SKIP;
         break;
-    case 3:
+    case READ_WAIT_SKIP:
         if (TkCdReadSync(1) == 0) {
-            *state = 4;
+            *state = READ_START_FACES;
         }
         break;
-    case 5:
+    case READ_SCRIPT:
 #ifdef TK_MENU_TRACE
         printf(g_TkTraceAtelBinAddress, MENU_ATEL_SCRIPT);
 #endif
-        MENU_START_READ(0x12, 0xC, MENU_ATEL_SCRIPT);
-        *state = 6;
+        MENU_START_READ(MENU_FILES, MENU_FILE_SCRIPT, MENU_ATEL_SCRIPT);
+        *state = READ_WAIT_SCRIPT;
         break;
-    case 6:
+    case READ_WAIT_SCRIPT:
         if (TODVDFileReadPoll() == 0) {
 #ifdef TK_MENU_TRACE
             printf(g_TkTraceAtelBinDone);
 #endif
-            *state = 7;
+            *state = READ_TEXT;
         }
         break;
-    case 7:
+    case READ_TEXT:
 #ifdef TK_MENU_TRACE
         printf(g_TkTraceAtelMsbAddress, MENU_ATEL_TEXT);
 #endif
-        MENU_START_READ(TOGetMenuLangFileGroup(), 0xD, MENU_ATEL_TEXT);
-        *state = 8;
+        MENU_START_READ(TOGetMenuLangFileGroup(), MENU_FILE_TEXT, MENU_ATEL_TEXT);
+        *state = READ_WAIT_TEXT;
         break;
-    case 8:
+    case READ_WAIT_TEXT:
         if (TODVDFileReadPoll() == 0) {
 #ifdef TK_MENU_TRACE
             printf(g_TkTraceAtelMsbDone);
 #endif
-            MENU_CALL_AND_SET_STATE(TOMenuAtelStart(), state, 9);
+            MENU_CALL_AND_SET_STATE(TOMenuAtelStart(), state, READ_SMALL_FACES);
         }
         break;
-    case 9:
-        MENU_START_READ(0x12, 0x12, (void *)TO_BUF_SMALL_FACE_ADDR);
-        *state = 11;
+    case READ_SMALL_FACES:
+        MENU_START_READ(MENU_FILES, MENU_FILE_SMALL_FACES, (void *)TO_BUF_SMALL_FACE_ADDR);
+        *state = READ_WAIT_SMALL_FACES;
         break;
-    case 11:
+    case READ_WAIT_SMALL_FACES:
         if (TODVDFileReadPoll() != 0) {
             break;
         }
-    case 4:
-        *state = 13;
+        /* fallthrough */
+    case READ_START_FACES:
+        *state = READ_PLAYERS;
         break;
-    case 13:
-        MENU_START_READ(0x12, 0x10, (void *)TO_BUF_SUB0_ADDR);
-        *state = 15;
+    case READ_PLAYERS:
+        MENU_START_READ(MENU_FILES, MENU_FILE_PLAYERS, (void *)TO_BUF_SUB0_ADDR);
+        *state = READ_WAIT_PLAYERS;
         break;
-    case 15:
+    case READ_WAIT_PLAYERS:
         if (TODVDFileReadPoll() == 0) {
-            *state = 17;
+            *state = READ_SUMMONS;
         }
         break;
-    case 17:
-        MENU_START_READ(0x12, 0x11, (void *)TO_BUF_SUB1_ADDR);
-        *state = 19;
+    case READ_SUMMONS:
+        MENU_START_READ(MENU_FILES, MENU_FILE_SUMMONS, (void *)TO_BUF_SUB1_ADDR);
+        *state = READ_WAIT_SUMMONS;
         break;
-    case 19:
+    case READ_WAIT_SUMMONS:
         if (TODVDFileReadPoll() == 0) {
-            *state = 22;
+            *state = READ_ICON;
         }
         break;
-    case 22:
+    case READ_ICON:
 #ifdef TK_MENU_TRACE
         printf(g_TkTraceReadIcon);
 #endif
-        MENU_READ_AND_SET_STATE(0x2A, 0, MENU_SAVE_ICON, state, 23);
+        MENU_READ_AND_SET_STATE(SAVE_ICON_FILES, 0, MENU_SAVE_ICON, state, READ_WAIT_ICON);
         break;
-    case 23:
+    case READ_WAIT_ICON:
         if (TkCdReadSync(1) == 0) {
             g_TkMenuMainActiveMask &= ~(1U << TK_MENU_FIRST_READ);
-            *state = 24;
+            *state = READ_DONE;
         }
         break;
-    case 24:
+    case READ_DONE:
         g_TOMenuFirstReadEndFlag = 1;
         break;
     }
@@ -1029,6 +1062,7 @@ void TkMenuMainActiveMenu(int menu, int arg)
     }
 }
 
+/* Windows with owner 0 process input before the screens. Higher owner numbers update afterwards. */
 void TkMenuUpdateAll(void)
 {
     int (*update)();
@@ -1058,7 +1092,7 @@ void TkMenuUpdateAll(void)
     TOMenuCloseMainWindows(6);
     TOMenuCloseMainWindows(7);
     TOMenuCloseMainWindows(8);
-    TOSeqCtrl(1);
+    TOSeqCtrl(TO_SEQ_MENU);
 }
 
 extern u8 g_TkMenuColor0R, g_TkMenuColor0B, g_TkMenuColor0G, g_TkMenuColor0A;
@@ -1134,6 +1168,7 @@ void MenuMain_Reset(int mode, int arg)
     TkMenuSetPlayerSwitchEnabled(1);
 }
 
+/* Keep the menu loop running even with no active screens while a read or event callback is pending. */
 u32 MenuMain_BusyMask(void) {
     u32 mask = g_TkMenuMainActiveMask;
 
@@ -1204,7 +1239,7 @@ void TkMenuMainOpenMode(u32 mode, u32 arg)
         TkMenuMainRegistMenu(TK_MENU_NAME_ENTRY, &g_TkMenuNameEntryProcs);
         TkMenuMainActiveMenu(TK_MENU_NAME_ENTRY, arg);
         if (arg >= 0x20) {
-            TkMenuAppearMainCmdWindow(0, 0x18);
+            TkMenuAppearMainCmdWindow(0, TK_TITLE_WORD_ENTRY);
         } else {
             TkMenuAppearMainCmdWindow(0, TK_MENU_NAME_ENTRY);
         }
@@ -1417,7 +1452,7 @@ void TkMenuMainLoop(int mode)
     g_TkMn2MainFrameRatio = 0x80;
     TkMn2SetMainFrameRatioDiff(0);
     TOInitMenuGraph();
-    TOSeqInitScene(1);
+    TOSeqInitScene(TO_SEQ_MENU);
     AtelEnterMenuCallback(mode);
     MenuMain_Reset(openMode, arg);
     TkMenuMainOpenMode(openMode, arg);
@@ -1539,20 +1574,21 @@ void TkMenuRefreshPartyList(void) {
     TOSummonListInit(0);
 }
 
-void TkMenuPause(int flag)
+/* Wait for Start to be released so the opening press cannot also dismiss the pause screen. */
+void TkMenuPause(int showMessage)
 {
     s32 frameCount;
     int done;
     int step;
-    int mask = 0x800;
+    int resumeButtons = OP_PAD_START;
     EvGameState *prev;
     EvGameState *work;
 
     prev = AtelChangeCurrentCtrl(0);
     work = AtelGetCurCtrlWork();
     TkMn2SetFontShade(0x80, 0x80, 0x80, 0x80);
-    if (flag != 0) {
-        mask = 0xFFFF;
+    if (showMessage != 0) {
+        resumeButtons = 0xFFFF;
     }
     if (work->f210.b.b4) {
         SgDBuffDc *db = Sg_GetDBuffDC(&frameCount);
@@ -1586,7 +1622,7 @@ void TkMenuPause(int flag)
             TkVU1SyncPath_thunk();
             TkMn2DrawInitPacket();
             if (gray == 0x40) {
-                if (flag != 0) {
+                if (showMessage != 0) {
                     u8 *msg = TOMenuGetSaveMes(0x2032);
                     u32 wh = TkMn2StringWidthHeight(msg);
                     u32 x = MENU_SCREEN_W, y = MENU_SCREEN_H;
@@ -1595,7 +1631,7 @@ void TkMenuPause(int flag)
                     x -= w;
                     TkMn2DrawMesL(x >> 1, y >> 1, msg, 0);
                 } else {
-                    TkMn2DrawShapeXY(0x100, 0xD0, 0x1FD);
+                    TkMn2DrawShapeXY(MENU_SCREEN_W / 2, MENU_SCREEN_H / 2, 0x1FD);
                 }
             }
             TkMn2DrawKickSyncPacket();
@@ -1607,7 +1643,7 @@ void TkMenuPause(int flag)
             trg = TOMenuGetControlPadTrg();
             pad = TOMenuGetControlPad();
             FileReadMain();
-            if ((trg & mask) && waitRelease == 0 && gray == 0x40) {
+            if ((trg & resumeButtons) && waitRelease == 0 && gray == 0x40) {
                 step = 4;
                 done = 1;
             }
@@ -1657,7 +1693,7 @@ extern char g_TkMenuSaTaskOverflowMsg[];
 extern char g_TkMenuStartAssertEmptyMsg[];
 extern int g_TkMenuCdGroup25File0Size;
 extern int g_TkMenuSaveIconSize;
-extern void TkMenuPause(int flag);
+extern void TkMenuPause(int showMessage);
 extern void TkMn2InitWork(void);
 extern void TkMn2GetMainPos(void);
 extern int TkCalcImportantListMax(void);
@@ -1697,7 +1733,7 @@ void TkMenuStart(int request)
     Sg_SetTkAntiXYB(0, 0, 0x80);
     Sg_SetTkAntiEnable(0);
     g_TkMenuCdGroup25File0Size = TkCdSize(0x25, 0);
-    g_TkMenuSaveIconSize = TkCdSize(0x2A, 0);
+    g_TkMenuSaveIconSize = TkCdSize(SAVE_ICON_FILES, 0);
     TkCalcImportantListMax();
     TkMenuMainSetIgnoreJoinFlag(0);
     TkMenuMainLoop(mode);
