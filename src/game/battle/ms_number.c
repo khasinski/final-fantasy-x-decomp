@@ -5,6 +5,7 @@
  * cursor and number positions of each character to the screen and draws the Doom countdown. */
 #include "common.h"
 #include "ffx/battle_core_ext.h"
+#include "ffx/battle_ids.h"
 #include "ffx/battle_excel.h"
 #include "ffx/battle_tables.h"
 #include "ffx/battle_number_event.h"
@@ -221,8 +222,7 @@ void MsNumberDrawProcess(void)
     int x, y;
     int state = g_BtlStatus;
 
-    /* Stop drawing Doom during the end delay, Game Over cleanup and final exit. */
-    if (state != 0x1F && state != 0x20 && state != 0x21) {
+    if (state != BTL_PHASE_WAIT_END && state != BTL_PHASE_WAIT_GAME_OVER_EFFECT && state != BTL_PHASE_FINISHED) {
         for (i = 0; i < BTL_CHR_MAX; i++) {
             c = MsGetChr(i);
             if (c->inUse != 0 && c->participation.bytes.active != 0 && ((c->params.statusFlags2 >> BTL_ST2_DOOM) & 1) != 0 && c->shown != 0 && c->opacity != 0.0) {
