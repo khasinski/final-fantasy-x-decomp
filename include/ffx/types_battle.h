@@ -204,9 +204,36 @@ enum BattleStatusEffectFlags {
     BTL_STATUS_GROUP_80 = 0x80
 };
 
+/* Weapon and command damageFormula values handled by MsCalcDamageCommand. */
+enum BattleDamageFormula {
+    BTL_FORMULA_PHYSICAL = 1,
+    BTL_FORMULA_IGNORE_DEFENSE = 2,
+    BTL_FORMULA_MAGIC = 3,
+    BTL_FORMULA_IGNORE_MAGIC_DEFENSE = 4,
+    BTL_FORMULA_CURRENT_RATIO = 5,
+    BTL_FORMULA_FIXED = 6,
+    BTL_FORMULA_MAGIC_RECOVERY = 7,
+    BTL_FORMULA_MAX_RATIO = 8,
+    BTL_FORMULA_FIXED_RANDOM = 9,
+    BTL_FORMULA_MAX_MP_RATIO = 10,
+    BTL_FORMULA_BASE_CTB_RATIO = 11,
+    BTL_FORMULA_CURRENT_MP_RATIO = 12,
+    BTL_FORMULA_CURRENT_CTB_RATIO = 13,
+    BTL_FORMULA_STRENGTH_LIMIT = 14,
+    BTL_FORMULA_MAGIC_CUBED = 15,
+    BTL_FORMULA_CASTER_MAX_HP = 16,
+    BTL_FORMULA_SCALE_WITH_HP = 17,
+    BTL_FORMULA_SCALE_WITH_MP = 18,
+    BTL_FORMULA_SCALE_WITH_LOST_HP = 19,
+    BTL_FORMULA_MAGIC_LIMIT = 20,
+    BTL_FORMULA_GIL = 21,
+    BTL_FORMULA_TARGET_KILLS = 22,
+    BTL_FORMULA_MULTIPLE_OF_9999 = 23
+};
+
 /* Rate indices 0..11 select status bits. Indices 12..24 have turn counters. */
 typedef struct BattleStatusRates {
-    u8 rate[25];
+    u8 rate[BTL_STATUS_RATE_COUNT];
     u8 turns[BTL_TIMED_COUNT];
 } BattleStatusRates;
 
@@ -261,6 +288,13 @@ typedef struct BattleAutoAbility {
     u8 rank;
     u8 variant;
 } BattleAutoAbility;
+
+/* Low bits shared by command damageFlags and the hit and effect masks. */
+enum {
+    BTL_DAMAGE_HP = 1,
+    BTL_DAMAGE_MP = 2,
+    BTL_DAMAGE_CTB = 4
+};
 
 /* One hit. MsMergeDamage sums HP, MP and CTB changes across a slot. */
 typedef struct BtlDamageEntry {

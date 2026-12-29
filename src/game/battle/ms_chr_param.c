@@ -12,6 +12,14 @@
 #include "ffx/battle_party_stats.h"
 #include "ffx/battle_number_event.h"
 
+enum {
+    UNARMED_ATTACK_POWER = 16,
+    EQUIPMENT_STATUS_CAP = 0xFE, /* Leave 0xFF for unconditional status effects. */
+    AUTO_ABILITY_INDEX_MASK = 0xFFF,
+    AUTO_ABILITY_CONDITIONAL = 1
+};
+
+/* The weapon supplies the formula. Both pieces contribute passive abilities. */
 void MsSetRamChrParam(int chr_id)
 {
     SaveEquipment *equipment[2];
@@ -39,15 +47,15 @@ void MsSetRamChrParam(int chr_id)
         equipment[i] = MsGetSaveWeapon(chr->params.equipmentIds[i], 0);
     }
 
-    params->damageFormula = 1;
-    params->attackPower = 0x10;
+    params->damageFormula = BTL_FORMULA_PHYSICAL;
+    params->attackPower = UNARMED_ATTACK_POWER;
     params->critBonus = 0;
     params->attackElements = 0;
     params->elementAbsorb = 0;
     params->elementNull = 0;
     params->elementResist = 0;
     params->elementWeak = 0;
-    for (i = 0; i < 0x19; i++) {
+    for (i = 0; i < BTL_STATUS_RATE_COUNT; i++) {
         params->attackStatus.rate[i] = 0;
     }
     for (i = 0; i < BTL_TIMED_COUNT; i++) {
@@ -64,7 +72,7 @@ void MsSetRamChrParam(int chr_id)
     params->extraAutoStatus.flags = 0;
     params->extraAutoStatus.timed = 0;
     params->extraAutoStatus.flags2 = 0;
-    for (i = 0; i < 0x19; i++) {
+    for (i = 0; i < BTL_STATUS_RATE_COUNT; i++) {
         params->statusResist[i] = 0;
     }
     params->extraStatusResist = 0;
@@ -82,20 +90,22 @@ void MsSetRamChrParam(int chr_id)
             for (j = 0; j < 4; j++) {
                 u16 abilityId = equipment[i]->abilities[j];
                 if (abilityId != 0 && abilityId != 0xFF) {
-                    BattleAutoAbility *ability = MsGetExcelData(abilityId & 0xFFF, btl.autoAbilityTable, 0);
+                    BattleAutoAbility *ability = MsGetExcelData(abilityId & AUTO_ABILITY_INDEX_MASK, btl.autoAbilityTable, 0);
                     params->attackElements |= ability->attackElements;
                     params->elementAbsorb |= ability->elements[0];
                     params->elementNull |= ability->elements[1];
                     params->elementResist |= ability->elements[2];
                     params->elementWeak |= ability->elements[3];
-                    for (k = 0; k < 0x19; k++) {
-                        params->attackStatus.rate[k] = MsCheckRange(params->attackStatus.rate[k] + ability->attackStatus.rate[k], 0, 0xFE);
+                    for (k = 0; k < BTL_STATUS_RATE_COUNT; k++) {
+                        params->attackStatus.rate[k] = MsCheckRange(
+                            params->attackStatus.rate[k] + ability->attackStatus.rate[k], 0, EQUIPMENT_STATUS_CAP);
                     }
                     for (k = 0; k < BTL_TIMED_COUNT; k++) {
-                        params->attackStatus.turns[k] = MsCheckRange(params->attackStatus.turns[k] + ability->attackStatus.turns[k], 0, 0xFE);
+                        params->attackStatus.turns[k] = MsCheckRange(
+                            params->attackStatus.turns[k] + ability->attackStatus.turns[k], 0, EQUIPMENT_STATUS_CAP);
                     }
                     params->attackStatusFlags |= ability->attackStatusFlags;
-                    if (ability->flags & 1) {
+                    if (ability->flags & AUTO_ABILITY_CONDITIONAL) {
                         params->hasConditionalAuto = 1;
                         params->extraAutoStatus.flags |= ability->autoStatus.flags;
                         params->extraAutoStatus.timed |= ability->autoStatus.timed;
@@ -105,7 +115,7 @@ void MsSetRamChrParam(int chr_id)
                         params->baseAutoStatus.timed |= ability->autoStatus.timed;
                         params->baseAutoStatus.flags2 |= ability->autoStatus.flags2;
                     }
-                    for (k = 0; k < 0x19; k++) {
+                    for (k = 0; k < BTL_STATUS_RATE_COUNT; k++) {
                         params->statusResist[k] = MsCheckRange(params->statusResist[k] + ability->statusResist[k], 0, 0xFF);
                     }
                     params->extraStatusResist |= ability->resistFlags;
@@ -127,32 +137,34 @@ void MsSetCTBlistEntry(int slot, int id, const s32 *ctb) {
     btl.turnOrder[slot].value = (u16)ctb[id];
 }
 
+/* Only finite Haste and Slow durations tick down in the preview. */
 void MsAdvanceCTBlistChr(int id, int rank, s32 *ctb, u8 *hasteTurns, u8 *slowTurns) {
     BtlChr *c = MsGetChr(id);
     ctb[id] += MsGetNextCTB(c, rank, hasteTurns[id], slowTurns[id]);
-    if ((u8)(hasteTurns[id] - 1) < 0xFD) {
+    if ((u8)(hasteTurns[id] - 1) < BTL_STATUS_TURNS_MAX) {
         hasteTurns[id]--;
     }
-    if ((u8)(slowTurns[id] - 1) < 0xFD) {
+    if ((u8)(slowTurns[id] - 1) < BTL_STATUS_TURNS_MAX) {
         slowTurns[id]--;
     }
 }
 
 extern u8 *MsOrderCalc(s32 *);
 extern BattleCommand g_MsBtlPreviewCommand; /* btl.previewCommand */
-extern CtbListEntry g_BtlCtbList[32]; /* btl.turnOrder */
+extern CtbListEntry g_BtlCtbList[BTL_CTB_LIST_SIZE]; /* btl.turnOrder */
 
+/* Preview the selected action first, then resolve each group of tied actors together. */
 CtbListEntry *MsGetCTBlist(s32 *out_cnt)
 {
-    s32 ctb[0x20];
-    u8 hasteTurns[0x20];
-    u8 slowTurns[0x20];
+    s32 ctb[BTL_CTB_LIST_SIZE];
+    u8 hasteTurns[BTL_CTB_LIST_SIZE];
+    u8 slowTurns[BTL_CTB_LIST_SIZE];
     s32 order_cnt;
     int act_id = -1;
     int ord_idx;
-    int cost = 3;
+    int cost = BTL_CTB_DEFAULT_RANK;
     u8 *ord_list;
-    int i, slot;
+    int slot;
     GameState *gs = &btl;
 
     if (gs->hasPreviewCommand != 0) {
@@ -160,7 +172,7 @@ CtbListEntry *MsGetCTBlist(s32 *out_cnt)
         cost = MsCalcCostCTB(&gs->previewCommand);
     }
 
-    for (slot = 0; slot < 0x1F; slot++) {
+    for (slot = 0; slot < BTL_CHR_MAX; slot++) {
         BtlChr *c = MsGetChr(slot);
         hasteTurns[slot] = c->params.statusTurns[BTL_HASTE];
         slowTurns[slot] = c->params.statusTurns[BTL_SLOW];
@@ -182,18 +194,18 @@ CtbListEntry *MsGetCTBlist(s32 *out_cnt)
         MsAdvanceCTBlistChr(act_id, cost, ctb, hasteTurns, slowTurns);
     }
 
-    while (slot < 0x20) {
+    while (slot < BTL_CTB_LIST_SIZE) {
         if (order_cnt <= 0) {
             int min_val = -2;
             MsOrderInit();
-            for (ord_idx = 0; ord_idx < 0x1F; ord_idx++) {
+            for (ord_idx = 0; ord_idx < BTL_CHR_MAX; ord_idx++) {
                 if (ctb[ord_idx] >= 0) {
                     if (ctb[ord_idx] < min_val || min_val < 0) {
                         min_val = ctb[ord_idx];
                     }
                 }
             }
-            for (ord_idx = 0; ord_idx < 0x1F; ord_idx++) {
+            for (ord_idx = 0; ord_idx < BTL_CHR_MAX; ord_idx++) {
                 if (ctb[ord_idx] == min_val) {
                     MsOrderRegist(ord_idx);
                 }
@@ -206,17 +218,17 @@ CtbListEntry *MsGetCTBlist(s32 *out_cnt)
         }
         MsSetCTBlistEntry(slot, ord_list[ord_idx], ctb);
         slot++;
-        MsAdvanceCTBlistChr(ord_list[ord_idx], 3, ctb, hasteTurns, slowTurns);
+        MsAdvanceCTBlistChr(ord_list[ord_idx], BTL_CTB_DEFAULT_RANK, ctb, hasteTurns, slowTurns);
         ord_idx++;
         order_cnt--;
     }
 
-    for (; slot < 0x20; slot++) {
+    for (; slot < BTL_CTB_LIST_SIZE; slot++) {
         btl.turnOrder[slot].id = -1;
         btl.turnOrder[slot].value = 0;
     }
     if (out_cnt != 0) {
-        *out_cnt = 0x20;
+        *out_cnt = BTL_CTB_LIST_SIZE;
     }
     return g_BtlCtbList;
 }
@@ -253,7 +265,7 @@ void *MsGetRamChrName(int id) {
 
 #ifdef FFX_BTL_US
 int MsGetRamChrNameSize(int id) {
-    return MsCheckRamChrNameConvert(id) ? 40 : BTL_NAME_SIZE;
+    return MsCheckRamChrNameConvert(id) ? sizeof(MsGetChr(id)->params.displayName) : BTL_NAME_SIZE;
 }
 #else
 int MsGetRamChrNameSize(void) {
@@ -306,5 +318,6 @@ int MsGetRamChrMegas(int id) {
 }
 
 int MsGetRamChrMonster(int id) {
-    return (u32)((u8)id - 0x14) < 8;
+    /* Actor IDs are bytes, including values passed in sign-extended form. */
+    return (u32)((u8)id - BTL_MON_TOP) < BTL_MON_COUNT;
 }
