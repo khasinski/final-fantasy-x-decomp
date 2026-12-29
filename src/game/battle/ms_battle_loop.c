@@ -33,6 +33,25 @@ enum BattleCameraRequest {
     CAM_RESET_TARGET = 0x84
 };
 
+/* BtlChr.actionState controls damage and cleanup independently of the
+ * command queue, which can wait for a target, a defense or a payment. */
+enum ActorActionState {
+    ACTION_IDLE = 0,
+    ACTION_FINISH = 1,
+    ACTION_STARTED = 2,
+    ACTION_EXECUTING = 3,
+    ACTION_WAIT_CUE = 4,
+    ACTION_WAIT_HIT_EFFECTS = 5
+};
+
+enum {
+    MESSAGE_OUT_OF_RANGE = 0x300E,
+    MESSAGE_COPYCAT_FAILED = 0x3016,
+    MESSAGE_MIX_FAILED = 0x3017,
+    MOTION_MIX_START = 0x1D,
+    MOTION_MIX_FAILED = 0x22
+};
+
 void MsBattleProcess_Status(void);
 void MsBattleProcess_ChrDamage(void);
 void MsBattleProcess_InputCue(void);
@@ -757,17 +776,20 @@ u8 *MsOrderCalc(int *n);
 int MsRegistInputCue(int id, int priority, int turnInput, int sub);
 int MsLimitTypeTurnCheck(int id, BtlChr *c);
 
+/* Actors already at zero CTB claim input first. The clock advances
+ * only on frames where nobody is ready to act. */
 int MsBattleProcess_Order(void) {
     int count;
     u8 *order;
     BtlChr *c;
     int i;
 
+    /* EE reads a signed byte even for this zero test. */
     if ((s8)btl.pad11[0] != 0 || btl.commandQueue.inputCount != 0) {
         return 0;
     }
     MsOrderInit();
-    for (i = 0; i < 31; i++) {
+    for (i = 0; i < BTL_CHR_MAX; i++) {
         c = MsGetChr(i);
         if (c->inputCueCount == 0 && c->participation.bytes.active != 0 && c->condition.bytes.death == 0 && !((c->params.statusFlags >> BTL_ST_STONE) & 1) && c->params.ctb == 0 && c->actionOn != 0) {
             MsOrderRegist(i);
@@ -783,7 +805,7 @@ int MsBattleProcess_Order(void) {
         btl.commandQueue.ctbTicks++;
         if ((s8)btl.commandQueue.ctbTicks >= (s8)btl.commandQueue.ctbInterval) {
             btl.commandQueue.ctbTicks = 0;
-            for (i = 0; i < 31; i++) {
+            for (i = 0; i < BTL_CHR_MAX; i++) {
                 c = MsGetChr(i);
                 if (c->inputCueCount == 0 && c->participation.bytes.active != 0 && c->condition.bytes.death == 0 && !((c->params.statusFlags >> BTL_ST_STONE) & 1)) {
                     int next_ctb;
@@ -794,7 +816,7 @@ int MsBattleProcess_Order(void) {
                     next_ctb = next_ctb - 1;
                     if (next_ctb <= 0) {
                         next_ctb = 0;
-                        c->commandCtbCost = 3;
+                        c->commandCtbCost = BTL_CTB_DEFAULT_RANK;
                         if (c->actionOn == 0) {
                             next_ctb = c->params.baseCtb;
                         }
@@ -813,10 +835,10 @@ int MsCheckChrDamageEnd(BtlChr *c) {
     int r = 0;
     int v;
     if (btl.f2103 == 0 && c->hitEffectCount == 0 && btl.nextEffectCount == 0) {
-        v = 1;
+        v = ACTION_FINISH;
         r = 1;
     } else {
-        v = 5;
+        v = ACTION_WAIT_HIT_EFFECTS;
     }
     c->actionState = v;
     return r;
@@ -836,19 +858,19 @@ void MsBattleProcess_ChrDamage(void)
     if (MsBtlReadCueLevel() != 0 || MsSEPtransAmount() != 0) {
         return;
     }
-    for (i = 0; i < 31; i++) {
+    for (i = 0; i < BTL_CHR_MAX; i++) {
         BtlChr *c = MsGetChr(i);
         int done;
         int aeonReturned;
         BattleCommand *cmd;
 
-        if (c->actionState == 0 || c->actionState == 4) {
+        if (c->actionState == ACTION_IDLE || c->actionState == ACTION_WAIT_CUE) {
             continue;
         }
-        if (c->actionState == 5) {
+        if (c->actionState == ACTION_WAIT_HIT_EFFECTS) {
             MsCheckChrDamageEnd(c);
-        } else if ((s8)c->fAB2 == 0) {
-            if (c->effectState == 0 || c->effectState == 6) {
+        } else if ((s8)c->fAB2 == 0) { /* Without s8 the load becomes lbu. */
+            if (c->effectState == EFFECT_STATE_IDLE || c->effectState == EFFECT_STATE_RELEASE) {
                 if (btl.titleWindowFrames > 0 && btl.titleWindowDuration - 0x14 < btl.titleWindowFrames) {
                     continue;
                 }
@@ -864,7 +886,8 @@ void MsBattleProcess_ChrDamage(void)
 #ifdef FFX_TARGET_SEP28
                 printf(g_MsChrDamageEndFmt, i, c->effectState, c->inputCueCount, c->commandCueCount);
 #endif
-                while (MsSetDamage(i, -5, 0x400) != 0) {
+                /* Drain pending hits and release their damage slots. */
+                while (MsSetDamage(i, BTL_SELECT_ACTIVE, 0x400) != 0) {
                 }
                 cmd = MsGetChrCommand2(i);
                 if (cmd->actionIndex + 1 >= cmd->actionCount) {
@@ -873,7 +896,7 @@ void MsBattleProcess_ChrDamage(void)
                 MsCheckChrDamageEnd(c);
             }
         }
-        if (c->actionState != 1) {
+        if (c->actionState != ACTION_FINISH) {
             continue;
         }
         done = 1;
@@ -886,8 +909,8 @@ void MsBattleProcess_ChrDamage(void)
             cmd->actionIndex++;
             if (cmd->actionIndex < cmd->actionCount) {
                 done = 0;
-                c->actionState = 4;
-                cmd->cueState = 0;
+                c->actionState = ACTION_WAIT_CUE;
+                cmd->cueState = BTL_CUE_READY;
             }
         }
         MsEffectCameraCall(-1, 0);
@@ -895,29 +918,29 @@ void MsBattleProcess_ChrDamage(void)
         if (btl.keepScreenFocus == 0) {
             MsScreenFocusResetAll();
         }
-        switch ((s8)(c->actionKind - 1)) {
-        case 0:
+        switch (c->actionKind) {
+        case BTL_ACTION_SUMMON:
             btl.chrMotionOutStarted = 0;
             MsSetChrPosAfterSummon(btl.exchangedForSummonId, btl.summoner, 1);
             MsSetVoiceCheck(btl.summoner, 0xC, 1, 0, 0);
             break;
-        case 1:
+        case BTL_ACTION_AEON_DEATH:
             aeonReturned = 1;
             MsReturnSummon(0);
             break;
-        case 2:
+        case BTL_ACTION_DISMISS:
             MsReturnSummon(1);
             break;
-        case 3:
+        case BTL_ACTION_ESCAPE:
             MsSetEscapeFlag(i, c, 1);
             break;
-        case 4:
+        case BTL_ACTION_FLEE:
             MsSetEscapeFlagAll(1);
             break;
-        case 5:
+        case BTL_ACTION_SWITCH:
             MsBtlChrFree(i, 0xC);
             break;
-        case 6:
+        case BTL_ACTION_CHECK_POSITION:
             btl.ending.bytes.checkPartyPosition = 1;
             break;
         }
@@ -925,7 +948,7 @@ void MsBattleProcess_ChrDamage(void)
             btl.musicLowered = 0;
             MsMusicVolume(0x7F, 0x1E);
         }
-        btl.parsedCommandId = 0xFF;
+        btl.parsedCommandId = BTL_EMPTY_SLOT;
         btl.touchIgnoredChrs = 0;
         btl.effects.bytes.cursorActive = 0;
         btl.reflected = 0;
@@ -953,7 +976,7 @@ void MsBattleProcess_ChrDamage(void)
             MsSetBtlChrWeight(i, 1);
         }
         if (done != 0) {
-            c->actionState = 0;
+            c->actionState = ACTION_IDLE;
             c->params.doublecast = 0;
 #ifndef FFX_TARGET_JP
             btl.doublecastActions = 0;
@@ -965,21 +988,22 @@ void MsBattleProcess_ChrDamage(void)
         if (MsCheckRestMotion(i, c) != 0) {
             MsSetMotion(i, 0, 0, 0, 1, 0, 0);
         }
-        EE_PROTO(int (*)(int), Sg_Blur)(0); /* an int result is reserved here; overlays declare it void */
+        /* A void prototype moves the commandEndPending load from v1 to v0. */
+        EE_PROTO(int (*)(int), Sg_Blur)(0);
         {
             int endPending = btl.commandEndPending;
             if (endPending != 0 && (MsGetEndBattleStatus(0) == 0 || btl.commandQueue.inputCount != 0 || aeonReturned != 0 || btl.forceActionEndCamera != 0)) {
                 btl.framesSinceAction = 0;
                 btl.commandEndPending = 0;
 #ifdef FFX_TARGET_JP
-                MsAtelRequestCamera(0, i, 0x1C, 0xFFFF, 1, 1, 0, 0);
+                MsAtelRequestCamera(0, i, CAM_COMMAND_END, 0xFFFF, 1, 1, 0, 0);
 #else
 #ifdef FFX_BTL_LEGACY
                 if (btl.commandQueue.count == 0) {
 #else
                 if (btl.commandQueue.count == 0 || btl.forceActionEndCamera != 0) {
 #endif
-                    MsAtelRequestCamera(0, i, 0x1C, 0xFFFF, 1, 1, 0, 0);
+                    MsAtelRequestCamera(0, i, CAM_COMMAND_END, 0xFFFF, 1, 1, 0, 0);
                 } else {
                     btl.pendingCameraRequest = 1;
                 }
@@ -999,7 +1023,7 @@ int MsCheckRestMotion(int id, BtlChr *c) {
 
 void MsSetDeathAll(void) {
     int i;
-    for (i = 0; i < 31; i++) {
+    for (i = 0; i < BTL_CHR_MAX; i++) {
         MsSetDeath(i, 1);
     }
 }
@@ -1010,6 +1034,8 @@ extern int MsCheckStatusBeforeAction(int, BtlChr *);
 extern void TOSetBtlActiveChr(int);
 
 
+/* Recheck the front of the queue after applying status effects. They
+ * can remove the actor or supply a forced command in place of input. */
 void MsBattleProcess_InputCue(void)
 {
     BattleCommand ent;
@@ -1024,14 +1050,14 @@ void MsBattleProcess_InputCue(void)
         int regen;
         int need_menu;
 
-        if (cue == 0 || cue->cueState != 0) {
+        if (cue == 0 || cue->cueState != BTL_CUE_READY) {
             break;
         }
         id = cue->id;
         if (MsBtlChrNumCheck(id) != 0) {
             c = MsGetChr(id);
             regen = MsCheckRegenBeforeAction(c);
-            if (regen == 2) {
+            if (regen == 2) { /* Regen can deal damage to a zombie. */
                 if (btl.commandQueue.count != 0) {
                     break;
                 }
@@ -1042,7 +1068,7 @@ void MsBattleProcess_InputCue(void)
             }
             MsCheckStatusBeforeAction(id, c);
             cue = MsGetInputCue();
-            if (cue == 0 || cue->cueState != 0) {
+            if (cue == 0 || cue->cueState != BTL_CUE_READY) {
                 break;
             }
             if (c->condition.bytes.death == 0 && MsGetEndBattleStatus(0) == 0) {
@@ -1052,19 +1078,19 @@ void MsBattleProcess_InputCue(void)
                 btl.latestActor = id;
                 btl.pendingUseItem = 0;
                 if (btl.commandQueue.count == 0) {
-                    MsAtelRequestCamera(0, id, 0x3E, 0xFFFF, 0, 1, 0, 0);
+                    MsAtelRequestCamera(0, id, CAM_INPUT, 0xFFFF, 0, 1, 0, 0);
                 }
                 if (c->inputActionRequested == 0) {
                     c->inputActionRequested = 1;
-                    MsActionRequest(id, 0xFF, 1, 0, 2, 0);
+                    MsActionRequest(id, BTL_NO_ACTOR, 1, 0, BTL_REQUEST_SCRIPT_ONLY, 0);
                     if (MsGetRamChrSummon(id) != 0) {
-                        MsActionRequest(id, 0xFF, 0xC, 1, 2, 0);
+                        MsActionRequest(id, BTL_NO_ACTOR, 0xC, 1, BTL_REQUEST_SCRIPT_ONLY, 0);
                     }
                 }
                 if (btl.cameraState != 0) {
                     break;
                 }
-                cue->cueState = 1;
+                cue->cueState = BTL_CUE_RUNNING;
                 c->inputCueIndex = 0;
                 c->inputActionRequested = 0;
                 need_menu = 1;
@@ -1109,7 +1135,7 @@ void MsBattleProcess_InputCue(void)
 int MsCheckAutoInput(int id, BtlChr *c) {
     s8 r = c->autoInput;
     int v;
-    if (id == 0xE) {
+    if (id == BTL_YOJIMBO) {
         v = MsGetYoujinbouCom() / 4;
         if ((u8)brnd(0x11) < v) {
             r = 1;
@@ -1134,6 +1160,8 @@ extern int MsSetTargetsMotion(int, BattleCommand *, int, int *);
 extern int MsSetChrMimic(int, BtlChr *, BattleCommand *);
 int MsCheckChrHold(int id, BtlChr *chr, BattleCommand *command);
 
+/* Only the front command advances. Target recovery, defense, Mix and
+ * payment can hold it across frames before MsParseCommand runs. */
 int MsCommandCueProcess(void)
 {
     int far_cnt;
@@ -1149,11 +1177,12 @@ int MsCommandCueProcess(void)
         BtlChr *c;
         int kind;
 
-        if (e == 0 || e->cueState == 1) {
+        if (e == 0 || e->cueState == BTL_CUE_RUNNING) {
             break;
         }
         id = e->id;
         c = MsGetChr(id);
+        /* Keep the signed byte load for the sleep recovery flag. */
         if (c->hitTerminateFlag != 0 || (s8)c->sleepRecoverFlag != 0) {
             break;
         }
@@ -1161,38 +1190,38 @@ int MsCommandCueProcess(void)
         if (MsBtlChrNumCheck(id) != 0 && (u32)kind < 2) {
             ok = 1;
             switch (e->cueState) {
-            case 2:
-                if (MsCountChrReady(btl.requestedTargets) == 0) {
-                    e->cueState = 1;
-                    c->actionState = 3;
-                }
-                break;
-            case 3:
-                if (MsDefenseProcess() != 0) {
-                    btl.defenseState = 2;
-                    e->cueState = 1;
-                    c->targets = e->actions[e->actionIndex].targets;
-                    c->actionState = 3;
-                }
-                break;
-                case 6:
+                case BTL_CUE_WAIT_TARGETS:
+                    if (MsCountChrReady(btl.requestedTargets) == 0) {
+                        e->cueState = BTL_CUE_RUNNING;
+                        c->actionState = ACTION_EXECUTING;
+                    }
+                    break;
+                case BTL_CUE_WAIT_DEFENSE:
+                    if (MsDefenseProcess() != 0) {
+                        btl.defenseState = 2;
+                        e->cueState = BTL_CUE_RUNNING;
+                        c->targets = e->actions[e->actionIndex].targets;
+                        c->actionState = ACTION_EXECUTING;
+                    }
+                    break;
+                case BTL_CUE_WAIT_PAYMENT:
                     if (MsPaymentProcess(c) != 0) {
-                        e->cueState = 1;
-                        c->actionState = 3;
+                        e->cueState = BTL_CUE_RUNNING;
+                        c->actionState = ACTION_EXECUTING;
                         c->params.consent = 0;
                     }
                     break;
-                case 4:
+                case BTL_CUE_MIX:
                     if (c->adjustPos != 0 || c->dying != 0) {
                         break;
                     }
                     c->targets = 0;
                     c->fF5 = 1;
-                    MsSetMotion(id, 0x1D, 1, 0, 1, 0, 0);
-                    MsAtelRequestCamera(0, id, 0x46, 0xFFFF, 0, 1, 0, 0);
-                    e->cueState = 5;
+                    MsSetMotion(id, MOTION_MIX_START, 1, 0, 1, 0, 0);
+                    MsAtelRequestCamera(0, id, CAM_MIX, 0xFFFF, 0, 1, 0, 0);
+                    e->cueState = BTL_CUE_WAIT_MIX;
                     /* fallthrough */
-                case 5:
+                case BTL_CUE_WAIT_MIX:
                     if (MsSetRikkuLimit(id, c, e) != 0) {
                         break;
                     }
@@ -1202,14 +1231,14 @@ int MsCommandCueProcess(void)
                         break;
                     }
 #ifndef FFX_TARGET_JP
-                    if (id == 5 && MsCheckChrHold(5, c, e) != 0) {
+                    if (id == BTL_LULU && MsCheckChrHold(BTL_LULU, c, e) != 0) {
                         break;
                     }
 #ifdef FFX_TARGET_SEP28
                     printf(g_MsCommandActionFmt, id, kind, e->actionIndex);
 #endif
                     if (btl.pendingCameraRequest != 0) {
-                        MsAtelRequestCamera(0, id, 0x1C, 0xFFFF, 1, 1, 0, 0);
+                        MsAtelRequestCamera(0, id, CAM_COMMAND_END, 0xFFFF, 1, 1, 0, 0);
                         btl.pendingCameraRequest = 0;
                     }
 #endif
@@ -1219,10 +1248,10 @@ int MsCommandCueProcess(void)
                         int targets = 0;
                         int mimic_fail = MsSetChrMimic(id, c, e);
 
-                        e->cueState = ret;
+                        e->cueState = BTL_CUE_RUNNING;
                         e->reflectStep = 0;
                         c->commandCueIndex = 0;
-                        c->actionState = 2;
+                        c->actionState = ACTION_STARTED;
                         c->fAA9 = ret;
                         c->activeCommandSub = kind;
                         btl.effects.bytes.cursorActive = ret;
@@ -1240,9 +1269,9 @@ int MsCommandCueProcess(void)
                                 if (e->actionCount == 0) {
                                     c->fAB4 = ret;
                                     if (kind == 0) {
-                                        MsActionRequest(id, 0xFF, 0, 1, 0, e);
+                                        MsActionRequest(id, BTL_NO_ACTOR, 0, 1, BTL_REQUEST_QUEUE, e);
                                     } else {
-                                        MsActionRequest(id, 0xFF, 3, 1, kind, e);
+                                        MsActionRequest(id, BTL_NO_ACTOR, 3, 1, kind, e);
                                     }
                                 } else if (e->actionIndex == 0) {
                                     c->fAB4 = 0;
@@ -1257,7 +1286,7 @@ int MsCommandCueProcess(void)
                             }
 #endif
                         }
-                        if (e->priority == 0x30 && MsAutoCommandStatusCheck(c, 1, 1, 1) == 0) {
+                        if (e->priority == CUE_AUTO_PHOENIX && MsAutoCommandStatusCheck(c, 1, 1, 1) == 0) {
                             targets = 0;
                             e->actions[sub].targets = 0;
                         }
@@ -1265,23 +1294,23 @@ int MsCommandCueProcess(void)
                         c->actionKind = e->actionKind;
                         if (mimic_fail == 0 && e->actionCount != 0 && MsCalcMagic(e, sub) != 0) {
                             c->targets = targets;
-                            MsActionTarget(targets, id, e, sub, 2, 1);
+                            MsActionTarget(targets, id, e, sub, 2, BTL_REQUEST_INSERT);
                             if (MsSetTargetsMotion(id, e, sub, &far_cnt) != 0) {
                                 c->commandTargets = c->targets;
                                 MsCalcCommand(e, sub);
                                 {
                                     int tgt = c->targets;
                                     if (tgt == 0 || e->actions[sub].targets != 0) {
-                                        c->actionState = 3;
+                                        c->actionState = ACTION_EXECUTING;
                                         MsPayGIL(btl.commandGil);
                                         if (MsCountChrReady(targets) != 0) {
-                                            c->actionState = 4;
-                                            e->cueState = 2;
+                                            c->actionState = ACTION_WAIT_CUE;
+                                            e->cueState = BTL_CUE_WAIT_TARGETS;
                                         }
                                         if (btl.defenseState != 0) {
                                             MsDefenseStartProcess();
-                                            c->actionState = 4;
-                                            e->cueState = 3;
+                                            c->actionState = ACTION_WAIT_CUE;
+                                            e->cueState = BTL_CUE_WAIT_DEFENSE;
                                         }
                                         ok = 1;
                                     }
@@ -1293,22 +1322,22 @@ int MsCommandCueProcess(void)
                             printf(g_MsActionFarFmt, far_cnt, (s8)c->fAB4, MsCheckTurnInputCue(id), mimic_fail);
 #endif
                             if (mimic_fail != 0) {
-                                MsMessageCueRegist(BTL_MSG_COMMAND, id, 0x3016, 0x1B, 0x23);
+                                MsMessageCueRegist(BTL_MSG_COMMAND, id, MESSAGE_COPYCAT_FAILED, BTL_MSG_SKIP_BELOW, BTL_MSG_DURATION);
                             } else {
                                 int retry = 0;
 
                                 MsUseItem(id, e, 1);
                                 if (far_cnt != 0 && (s8)c->fAB4 == 0) {
                                     retry = 1;
-                                    MsMessageCueRegist(BTL_MSG_COMMAND, id, 0x300E, 0x1B, 0x23);
+                                    MsMessageCueRegist(BTL_MSG_COMMAND, id, MESSAGE_OUT_OF_RANGE, BTL_MSG_SKIP_BELOW, BTL_MSG_DURATION);
                                 } else if (c->params.mixResolved != 0) {
                                     retry = 0;
-                                    MsMessageCueRegist(BTL_MSG_COMMAND, id, 0x3017, 0x1B, 0x23);
-                                    MsSetMotion(id, 0x22, 1, 1, 1, 0, 0);
+                                    MsMessageCueRegist(BTL_MSG_COMMAND, id, MESSAGE_MIX_FAILED, BTL_MSG_SKIP_BELOW, BTL_MSG_DURATION);
+                                    MsSetMotion(id, MOTION_MIX_FAILED, 1, 1, 1, 0, 0);
                                 }
                                 if (retry != 0 && MsCheckTurnInputCue(id) != 0) {
                                     btl.effects.bytes.cursorActive = 0;
-                                    c->actionState = 0;
+                                    c->actionState = ACTION_IDLE;
                                     c->params.commandInputActive = 1;
                                     MsExeInputCue(id, 0);
                                     MsDeleteCommandCue(id, c->commandCueIndex, 0);
@@ -1320,22 +1349,22 @@ int MsCommandCueProcess(void)
                         }
                         if (c->params.consent != 0) {
                             MsPaymentProcessStart(c);
-                            c->actionState = 4;
-                            e->cueState = 6;
+                            c->actionState = ACTION_WAIT_CUE;
+                            e->cueState = BTL_CUE_WAIT_PAYMENT;
                         }
                     }
                     break;
-                }
-                if (e->cueState == 1 && ok != 0) {
-                    c->command = *e;
-                    MsParseCommand(e);
-                }
-                break;
-            } else {
-                MsDeleteInputCue(id, c->inputCueIndex, 0, 0);
-                MsDeleteCommandCue(id, 0, 0);
-                MsBattleError(g_MsCommandCueErrMsg);
             }
+            if (e->cueState == BTL_CUE_RUNNING && ok != 0) {
+                c->command = *e;
+                MsParseCommand(e);
+            }
+            break;
+        } else {
+            MsDeleteInputCue(id, c->inputCueIndex, 0, 0);
+            MsDeleteCommandCue(id, 0, 0);
+            MsBattleError(g_MsCommandCueErrMsg);
+        }
     }
     return ret;
 }
