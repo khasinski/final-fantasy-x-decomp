@@ -1,55 +1,43 @@
-#include "shared/ego/effect_scheduler.h"
+#include "target_flight.h"
 #include "shared/ego/node/attach.h"
 
-typedef struct EgoGoTgt {
-    EgoVec base;
-    u8 pad30[0x10];
-    float f40;
-    float f44;
-    float f48;
-    float f4C;
-    float f50;
-    float f54;
-    int f58;
-    int f5C;
-    u8 f60;
-    u8 f61;
-} EgoGoTgt;
-
-typedef struct EgoGoTgtInitArg {
-    EgoGoTgt *node;
+typedef struct {
+    EgoGoTgt *flight;
     EgoNode *parent;
-    int f8;
-    float fC;
-    float f10;
-} EgoGoTgtInitArg;
+    EgoNode *source;
+    float speed;
+    float acceleration;
+} EgoGoTgtInit;
 
 extern EgoClass g_ego_go_tgt_class; /* EgoGoTgt */
 
-void EgoGoTgt_init(EgoGoTgtInitArg *a0)
+void EgoGoTgt_init(EgoGoTgtInit *message)
 {
-    EgoGoTgtInitArg *arg = a0;
-    EgoGoTgt *n = arg->node;
+    EgoGoTgtInit *args = message;
+    EgoGoTgt *flight = args->flight;
 
-    EgoAttachNode(&n->base.node, arg->parent, &g_ego_go_tgt_class);
+    EgoAttachNode(&flight->base.node, args->parent, &g_ego_go_tgt_class);
     {
-        int f8 = arg->f8;
-        int six = 6;
-        n->base.v.w = 1.0f;
-        n->f60 = 3;
-        n->f40 = 0.0f;
-        n->f44 = 0.0f;
-        n->f48 = 0.0f;
-        n->f4C = 0.0f;
-        n->f58 = f8;
+        EgoNode *source = args->source;
+        int index = 6;
+
+        flight->base.v.w = 1.0f;
+        flight->mode = GO_TGT_CENTER;
+        flight->direction[0] = 0.0f;
+        flight->direction[1] = 0.0f;
+        flight->direction[2] = 0.0f;
+        flight->direction[3] = 0.0f;
+        flight->source = source;
         {
-            float fC = arg->fC;
-            n->f5C = six;
-            n->f50 = fC;
+            float speed = args->speed;
+
+            flight->index = index;
+            flight->speed = speed;
             {
-                float f10 = arg->f10;
-                n->f61 = 0;
-                n->f54 = f10;
+                float acceleration = args->acceleration;
+
+                flight->finished = 0;
+                flight->acceleration = acceleration;
             }
         }
     }

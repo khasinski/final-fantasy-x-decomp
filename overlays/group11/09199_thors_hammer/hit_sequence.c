@@ -87,7 +87,7 @@ void ixion_thors_hammer_hits_task(EgoTaskCall *call)
         for (i = 0; i < targets->count; i++) {
             Target *target = &targets->targets[i];
 
-            if (((w->pending >> i) & 1) && target->h284 != 0) {
+            if (((w->pending >> i) & 1) && target->bounces != 0) {
                 EgoVec *position = &g_target_part_vecs[0][i];
                 EgoVec *scale = &g_target_part_vecs[1][i];
                 EgoStdMat *mat = &g_target_part_mats[i];

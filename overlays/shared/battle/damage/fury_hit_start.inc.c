@@ -1,5 +1,5 @@
-/* Start of one hit of a Fury scene. The including file defines OVL_9458_FUNC, OVL_9458_M5 (number of the
- * particle on a flying target; the others get number 0) and OVL_9458_UNSCALED (the particle keeps its size). */
+/* Start of one hit of a Fury scene. The including file defines FURY_HIT_START_FUNC, FURY_HIT_FLYING_PARTICLE (number of the
+ * particle on a flying target; the others get number 0) and FURY_HIT_UNSCALED (the particle keeps its size). */
 #include "multi_hit.h"
 #include "shared/battle/resident_api.h"
 
@@ -15,7 +15,7 @@ extern EgoPartRes *g_particle_cfg;
 extern struct HeapMgr g_particle_heap_mgr;
 extern struct Oef2Hdr *g_effect_oef2;
 
-void OVL_9458_FUNC(MultiHitStrike *strike, EgoChr *target, float size)
+void FURY_HIT_START_FUNC(MultiHitStrike *strike, EgoChr *target, float size)
 {
     ego_task_init(&strike->task, ego_multi_hit_strike_damage_task, strike);
     ego_task_push_back(&g_task_tag, &strike->task);
@@ -26,7 +26,7 @@ void OVL_9458_FUNC(MultiHitStrike *strike, EgoChr *target, float size)
     strike->scale.v.x = 1.0f;
     strike->scale.v.y = 1.0f;
     strike->scale.v.z = 1.0f;
-#ifdef OVL_9458_UNSCALED
+#ifdef FURY_HIT_UNSCALED
     strike->scale.v.w = size;
 #else
     strike->scale.v.w = size * 1.1f;
@@ -35,7 +35,7 @@ void OVL_9458_FUNC(MultiHitStrike *strike, EgoChr *target, float size)
 
     if (ego_chr_is_flying(target->id) != 0) {
         ego_chr_get_optpos17_grounded(target, &strike->position.v, 0);
-        ego_part_init(&strike->part, &g_effect_root, &strike->transform, g_particle_cfg, &g_particle_heap_mgr, OVL_9458_M5);
+        ego_part_init(&strike->part, &g_effect_root, &strike->transform, g_particle_cfg, &g_particle_heap_mgr, FURY_HIT_FLYING_PARTICLE);
     } else {
         ego_chr_get_optpos17_grounded(target, &strike->position.v, 1);
         strike->position.v.y -= 0.2f;

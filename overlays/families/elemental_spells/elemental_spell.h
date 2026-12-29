@@ -1,5 +1,5 @@
-#ifndef OVL_9141_TYPES_H
-#define OVL_9141_TYPES_H
+#ifndef ELEMENTAL_SPELL_H
+#define ELEMENTAL_SPELL_H
 
 #include "shared/ego/effect_scheduler.h"
 
@@ -27,4 +27,4 @@ typedef char ElementalSpellLayout[
     sizeof(ElementalSpell) == 0x2E0 ? 1 : -1];
 #endif
 
-#endif /* OVL_9141_TYPES_H */
+#endif /* ELEMENTAL_SPELL_H */

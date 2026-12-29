@@ -4,22 +4,22 @@
 #include "shared/ego/task_and_control_init.h"
 
 typedef struct {
-    TargetGroup *obj;    /* 0x00 */
-    float f04;           /* 0x04 */
-    float f08;           /* 0x08 */
+    TargetGroup *group;   /* 0x00 */
+    float velocity;          /* 0x04 */
+    float gravity;          /* 0x08 */
 } EgoTgtsStartFallArg;
 
 extern EgoStdMat g_root_mat;
 
-void EgoTgts_start_fall(EgoTgtsStartFallArg *a0)
+void EgoTgts_start_fall(EgoTgtsStartFallArg *args)
 {
-    TargetGroup *s2 = a0->obj;
+    TargetGroup *group = args->group;
     Target *it;
     int i;
 
-    s2->flags = (s2->flags & ~2) | 4;
-    it = s2->targets;
-    for (i = 0; i < s2->count; i++, it++) {
+    group->flags = (group->flags & ~TARGETS_FOLLOW_GROUP) | TARGETS_FALL;
+    it = group->targets;
+    for (i = 0; i < group->count; i++, it++) {
         void *m[4];
         int r = MsRnd();
         float f;
@@ -35,9 +35,9 @@ void EgoTgts_start_fall(EgoTgtsStartFallArg *a0)
             EgoStdMat **parent = &it->drawable.transform.parent;
             *parent = &g_root_mat;
         }
-        it->w288 = (1 - (r & 2)) * (r & 0xFFF);
-        it->h284 = 0;
-        it->f280 = a0->f04;
+        it->spin = (1 - (r & 2)) * (r & 0xFFF);
+        it->bounces = 0;
+        it->fallSpeed = args->velocity;
     }
-    s2->f1714 = a0->f08;
+    group->gravity = args->gravity;
 }

@@ -75,7 +75,7 @@
         "text_start": "0x01B0A598",
         "text_end": "0x01B0A658",
         "syms": {
-          "g_vtable_a598": "0x01B09170"
+          "g_ego_th_cst_class": "0x01B09170"
         }
       },
       {
@@ -83,7 +83,7 @@
         "text_start": "0x01B031A8",
         "text_end": "0x01B03268",
         "syms": {
-          "g_vtable_a598": "0x01B01858"
+          "g_ego_th_cst_class": "0x01B01858"
         }
       }
     ]

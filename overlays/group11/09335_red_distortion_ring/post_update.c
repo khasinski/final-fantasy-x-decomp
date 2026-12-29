@@ -10,15 +10,15 @@ extern int printf(char *fmt, ...);
 
 void opus_ovl_run_post_unchecked(void)
 {
-    OvlR6Obj *o = g_OpusPools[1];
+    OpusPool *pool = g_OpusPools[1];
 
     (void)*(volatile u32 *)0x10000000; /* volatile: EE T0_COUNT (HW MMIO) */
-    if (o->w58 == 0) {
-        o->w54 = g_OpEffectPacketCursor;
+    if (pool->packetBase == 0) {
+        pool->packetCursor = g_OpEffectPacketCursor;
     }
     opu_main_host(1, 2);
-    if (o->w58 == 0) {
-        g_OpEffectPacketCursor = o->w54;
+    if (pool->packetBase == 0) {
+        g_OpEffectPacketCursor = pool->packetCursor;
     }
 }
 

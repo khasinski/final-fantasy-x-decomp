@@ -6,9 +6,9 @@
 extern Oef2Hdr g_effect_oef2;
 extern u8 g_work_mem[];
 
-OvlR6Obj *opu_init(int a, void *b, Oef2Hdr *c, void *d, int e, int f, int g);
+OpusPool *opu_init(int a, void *b, Oef2Hdr *c, void *d, int e, int f, int g);
 
-void opus_ovl_init(OvlR6Obj *);
+void opus_ovl_init(OpusPool *);
 void op_oef2_set(Oef2Hdr *, void *);
 extern u8 g_tex_data_oef2[];
 #define SHARED_WORK_MEMORY g_work_mem

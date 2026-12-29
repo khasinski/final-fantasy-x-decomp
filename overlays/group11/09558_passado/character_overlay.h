@@ -14,7 +14,7 @@ typedef struct {
     EgoNode node;
     u8 pad1C[4];
     float matrix[4][4];
-    s32 pair[2];
+    u32 tex0[2];                /* GS register TEX0 of the texture */
     EgoNode *source;            /* EgoChr */
     EgoStdMat *transform;
     EgoVec *light;
@@ -23,13 +23,13 @@ typedef struct {
     u32 color;
     u8 baseLevel, lightLevel;
     u8 pad82[2];
-    float f84, f88, f8C, f90;
+    float fogEdgeY, fogBlendHeight, fogEdgeYGoal, fogEdgeYStep;
     float progress, step;
-    u32 w9C;
-    u16 hA0, hA2;
-    u16 flags, mode, hA8;
+    u32 clutData;
+    u16 clutAddress, clutSize16;
+    u16 flags, mode, rampWidth;
     s16 delay;
-    u8 bAC;
+    u8 clutFormat;
     u8 padAD[3];
 } CharacterDraw;
 

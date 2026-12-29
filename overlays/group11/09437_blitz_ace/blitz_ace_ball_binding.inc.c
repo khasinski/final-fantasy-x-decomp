@@ -1,50 +1,44 @@
 #include "common.h"
 
+#include "shared/target/target_set.h"
+
+/* The part of the scene that binds the ball, see blitz_ace_scene.h. */
 typedef struct {
     u8 pad00[0x1F18];
-    int w1F18;
-    int w1F1C;
-} ObjA310;
+    int partner;
+    int partnerModel;           /* -1 = no partner */
+} BallScene;
 
-typedef struct {
-    u32 pad00;
-    int cnt;
-    u8 pad08[0xD];
-    u8 b15;
-    u8 b16;
-    u8 pad17[0xAD];
-    void *pC4;
-    void *pC8;
-} ObjAE0;
+/* Numbers of the ball and of the partner in the target set. */
+enum { BALL_CHR = 32, PARTNER_CHR = 33 };
 
-extern ObjAE0 g_targets;
-extern ObjA310 *g_scene_work;
+extern BallScene *g_scene_work;
 
-extern void *OVL_9437_GET_ELEM(int);
+extern void *effect_chr_alloc_with_mgrp(int);
 extern int Ch_EnClip(void *, int);
 extern void Ch_BindToElem(void *, void *, int);
 
-void OVL_9437_FUNC(void)
+void blitz_ace_bind_ball_props(void)
 {
-    ObjA310 *s3 = g_scene_work;
-    ObjAE0 *s1 = &g_targets;
-    void *s2 = 0;
-    void *s0;
+    BallScene *scene = g_scene_work;
+    P7Targets *targets = &g_targets;
+    void *partner = 0;
+    void *chr;
 
-    if (s3->w1F1C != -1) {
-        s0 = OVL_9437_GET_ELEM(s3->w1F1C);
-        s1->b16 = 0x21;
-        s1->pC8 = s0;
-        Ch_EnClip(s0, 0);
-        s2 = s0;
-        s1->cnt++;
+    if (scene->partnerModel != -1) {
+        chr = effect_chr_alloc_with_mgrp(scene->partnerModel);
+        targets->ids[2] = PARTNER_CHR;
+        targets->handles[PARTNER_CHR] = (sptr)chr;
+        Ch_EnClip(chr, 0);
+        partner = chr;
+        targets->count++;
     }
-    s0 = OVL_9437_GET_ELEM(0x4029);
-    s1->b15 = 0x20;
-    s1->pC4 = s0;
-    Ch_EnClip(s0, 0);
-    s1->cnt++;
-    if (s2 != 0) {
-        Ch_BindToElem(s0, s2, (s3->w1F18 == 6) ? 4 : OVL_9437_ALT_BONE);
+    chr = effect_chr_alloc_with_mgrp(0x4029);
+    targets->ids[1] = BALL_CHR;
+    targets->handles[BALL_CHR] = (sptr)chr;
+    Ch_EnClip(chr, 0);
+    targets->count++;
+    if (partner != 0) {
+        Ch_BindToElem(chr, partner, (scene->partner == 6) ? 4 : BALL_HAND_BONE);
     }
 }

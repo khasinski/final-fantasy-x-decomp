@@ -3,14 +3,14 @@
  * applies the result of the command to that target. If the caster is in the party, every particle also makes the pad
  * vibrate. The effect ends when all particles are done. */
 #include "shared/particle/particle_config.h"
-#include "group11/09615_mighty_guard/effect_messages.h"
+#include "shared/target/target_set.h"
 
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];
 extern u8 g_particle_prop_ops[];
 extern u8 particle_apply_damage[];
 extern u8 g_sound_cmds[];
-extern OvlHdr g_ovl_hdr;
+
 extern void *g_particle_heap_buf;
 extern void *g_ppp_packet_buf;
 extern P8PppMgr g_ovl_mgr;
@@ -39,7 +39,7 @@ int mighty_guard_scene_init(void)
     g_particle_heap_buf = p;
     mgr->cfg = P8ParticleConfig(g_ovl_res, 0);
     particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
-    for (i = 0; i < g_ovl_hdr.count; i++) {
+    for (i = 0; i < g_targets.count; i++) {
         P8PObj *ctx = &g_target_particles[i];
         u8 *q;
         particle_mgr_start(mgr, ctx, 0, 0.1f, delay, 20, particle_apply_damage);

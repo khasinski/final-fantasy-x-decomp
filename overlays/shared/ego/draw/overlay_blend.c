@@ -1,23 +1,17 @@
 #include "shared/ego/character/power_character_overlay.h"
 
 typedef struct {
-    u16 unk00, unk02;
-    int unk04;
-    u8 unk08;
-} ChrOvrBlend;
-
-typedef struct {
     EgoChrOvr *overlay;
-    ChrOvrBlend *blend;
-} ChrOvrBlendParams;
+    Oef2Clut *clut;
+} ChrOvrClut;
 
-void EgoChrOvr_set_blend_params(ChrOvrBlendParams *arg)
+void EgoChrOvr_set_blend_params(ChrOvrClut *arg)
 {
-    ChrOvrBlend *blend = arg->blend;
+    Oef2Clut *clut = arg->clut;
     EgoChrOvr *overlay = arg->overlay;
 
-    overlay->unkA0 = blend->unk00;
-    overlay->unk94 = blend->unk04;
-    overlay->unkA2 = blend->unk02;
-    overlay->unkAC = blend->unk08;
+    overlay->clutAddress = clut->address;
+    overlay->clutData = clut->data;
+    overlay->clutSize16 = clut->size16;
+    overlay->clutFormat = clut->format;
 }

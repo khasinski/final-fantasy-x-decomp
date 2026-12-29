@@ -16,12 +16,20 @@ typedef struct {
     EgoIVec rotation;
     EgoVec position;
     EgoVec scale;
-    float f280;
-    s16 h284;
-    u16 age;
-    int w288;
+    float fallSpeed;            /* 0x280 */
+    s16 bounces;                /* 0x284 0 while it falls for the first time */
+    u16 flags;                  /* 0x286 TARGET_LANDED */
+    int spin;                   /* 0x288 turn around y on every frame of the first fall */
     float heightAboveGround;
 } Target;
+
+enum { TARGET_LANDED = 1 };
+
+enum {
+    TARGETS_FOLLOW_GROUP = 2,       /* the targets keep their places in the group */
+    TARGETS_FALL = 4,
+    TARGETS_SPECIAL_CENTER = 8
+};
 
 typedef struct {
     EgoNode node;
@@ -36,7 +44,7 @@ typedef struct {
     EgoVec scale;
     EgoIVec rotation;
     int count;
-    float f1714;
+    float gravity;
     u8 *ids;
     int w171C;
     int sourceId;

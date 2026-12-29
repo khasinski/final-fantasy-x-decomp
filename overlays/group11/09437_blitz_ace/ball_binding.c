@@ -1,4 +1,2 @@
-#define OVL_9437_FUNC blitz_ace_bind_ball_props
-#define OVL_9437_GET_ELEM effect_chr_alloc_with_mgrp
-#define OVL_9437_ALT_BONE 14
+#define BALL_HAND_BONE 14
 #include "blitz_ace_ball_binding.inc.c"

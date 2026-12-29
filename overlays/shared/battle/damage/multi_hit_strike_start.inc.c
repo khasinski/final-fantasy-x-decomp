@@ -1,4 +1,4 @@
-/* Start of one hit. The including file defines OVL_9539_FUNC, OVL_9539_SCALE and OVL_9539_M5 (number of the particle). */
+/* Start of one hit. The including file defines STRIKE_START_FUNC, STRIKE_SCALE and STRIKE_PARTICLE (number of the particle). */
 #include "multi_hit.h"
 #include "shared/battle/resident_api.h"
 
@@ -14,7 +14,7 @@ extern struct HeapMgr g_particle_heap_mgr;
 extern struct Oef2Hdr *g_effect_oef2;
 extern int g_caster_id;
 
-void OVL_9539_FUNC(MultiHitStrike *strike, EgoChr *target, float size)
+void STRIKE_START_FUNC(MultiHitStrike *strike, EgoChr *target, float size)
 {
     ego_task_init(&strike->task, ego_multi_hit_strike_task, strike);
     ego_task_push_back(&g_task_tag, &strike->task);
@@ -26,14 +26,14 @@ void OVL_9539_FUNC(MultiHitStrike *strike, EgoChr *target, float size)
     strike->scale.v.x = 1.0f;
     strike->scale.v.y = 1.0f;
     strike->scale.v.z = 1.0f;
-    strike->scale.v.w = size * OVL_9539_SCALE;
+    strike->scale.v.w = size * STRIKE_SCALE;
     ego_std_mat_init(&strike->transform, &g_scene_root, &g_root_mat, &strike->position, &g_root_rot, &strike->scale);
-    ego_part_init(&strike->part, &g_effect_root, &strike->transform, g_particle_cfg, &g_particle_heap_mgr, OVL_9539_M5);
+    ego_part_init(&strike->part, &g_effect_root, &strike->transform, g_particle_cfg, &g_particle_heap_mgr, STRIKE_PARTICLE);
 
     ego_se_init(&strike->se, &g_scene_root, &g_root_mat, &strike->position, g_effect_oef2, 0);
     ego_se_start(&strike->se, 0);
 
-#ifndef OVL_9539_NO_SYS_CALL
+#ifndef STRIKE_NO_SYS_CALL
     MsSetDamage(g_caster_id, target->id, 32);
 #endif
 

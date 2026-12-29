@@ -1,64 +1,56 @@
 #include "common.h"
 #include "ffx/oef2_sound.h"
+#include "families/death_magic/reaper_target.h"
 
-typedef struct {
-    int w00;
-    int w04;
-    int w08;
-    u8 pad0C[0x14];
-    u8 s20[0x40];
-    float s60[16];
-} Elem3AF0;
-
-extern int OVL_9487_D0;
-extern Oef2SoundCue *OVL_9487_D1;
-extern int OVL_9487_D2;
-extern int OVL_9487_D3;
-extern int OVL_9487_D4;
+extern int g_effect_id;
+extern Oef2SoundCue *g_hit_sound_cue;
+extern int g_hits_done;
+extern int g_hit_target_count;
+extern int g_hit_started_count;
 
 #ifdef FFX_EFFECT_JP
-extern int OVL_9487_FN0(void *);
+extern int death_fury_ppp_step_part(void *);
 #else
-extern void OVL_9487_FN0(void *);
+extern void death_fury_ppp_step_part(void *);
 #endif
 extern int MsSetDamage(int a, int v, int z);
-extern int OVL_9487_FN1(void *);
+extern int particle_free_pobject_done(void *);
 
-int OVL_9487_FUNC(Elem3AF0 *a0)
+int reaper_targets_update(ReaperTarget *targets)
 {
-    Elem3AF0 *p = a0;
+    ReaperTarget *target = targets;
     int i;
 
-    for (i = 0; i < OVL_9487_D4; i++, p++) {
-        if (p->w08 != 0) {
-            if (p->w08 == 35) {
-                op_oef2_se_3d_on(OVL_9487_D1, p->s60, 256);
+    for (i = 0; i < g_hit_started_count; i++, target++) {
+        if (target->framesLeft != 0) {
+            if (target->framesLeft == REAPER_FRAMES) {
+                op_oef2_se_3d_on(g_hit_sound_cue, target->partMatrix, 256);
             }
-            OVL_9487_FN0(p->s20);
-            if (--p->w08 == 20) {
+            death_fury_ppp_step_part(target->part);
+            if (--target->framesLeft == REAPER_HIT_FRAME) {
                 int a;
-                if (++OVL_9487_D4 > OVL_9487_D3) {
-                    OVL_9487_D4 = OVL_9487_D3;
+                if (++g_hit_started_count > g_hit_target_count) {
+                    g_hit_started_count = g_hit_target_count;
                 }
-                a = OVL_9487_D0;
+                a = g_effect_id;
 #ifndef FFX_EFFECT_JP
                 __asm__("" : "+r"(a) : : "memory"); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
 #endif
-                MsSetDamage(a, p->w00, 0);
+                MsSetDamage(a, target->id, 0);
             }
-            if (p->w08 == 0) {
-                int dummy = OVL_9487_D4;
+            if (target->framesLeft == 0) {
+                int dummy = g_hit_started_count;
                 __asm__("" : : "r"(dummy)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-                OVL_9487_FN1(p->s20);
+                particle_free_pobject_done(target->part);
             }
         }
     }
-    p = a0;
-    for (i = 0; i < OVL_9487_D3; i++, p++) {
-        if (p->w08 != 0) {
+    target = targets;
+    for (i = 0; i < g_hit_target_count; i++, target++) {
+        if (target->framesLeft != 0) {
             return 1;
         }
     }
-    OVL_9487_D2 = 1;
+    g_hits_done = 1;
     return 0;
 }

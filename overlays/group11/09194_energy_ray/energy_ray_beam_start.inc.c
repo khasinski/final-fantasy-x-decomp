@@ -2,7 +2,7 @@
 #include "ffx/oef2.h"
 
 /* 0x29E0: one matrix in the short version, two in the long one */
-#if SCENE_54A0_SUB29E0_SIZE == 0x150
+#ifdef BEAM_IS_SHORT
 typedef EnergyRayShortBeam SceneBeam;
 #else
 typedef EnergyRayLongBeam SceneBeam;
@@ -77,7 +77,7 @@ static __inline__ void ego_lzr_init(TrailEffect *laser, EgoNode *parent, EgoStdM
     EgoLzr_init(&m);
 }
 
-void SCENE_54A0_FUNC(SceneBeam *beam, EgoStdMat *target)
+void BEAM_START_FUNC(SceneBeam *beam, EgoStdMat *target)
 {
     EgoFloat4 unused[2]; /* DEBT(PADDING): 32 bytes of the stack, nothing uses them */
     int projected;

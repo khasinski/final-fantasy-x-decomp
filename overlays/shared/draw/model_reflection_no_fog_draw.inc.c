@@ -9,7 +9,7 @@ extern void op_md_ref_uv_make(void *omd, void *req, void *spr, void *uv_buf, s32
 
 extern u32 g_OpTexSizeTable[];
 
-void P1_MD_4FD0_FUNC(P1MdOmd *omd, P1MdReq *req, P1MdArg2 *arg2, void *arg3, P1MdArg4Tex *arg4)
+void REFLECTION_DRAW_FUNC(P1MdOmd *omd, P1MdReq *req, P1MdArg2 *arg2, void *arg3, P1MdArg4Tex *arg4)
 {
     s32 count;
     P1MdSprTex *spr;
@@ -45,14 +45,14 @@ next_prim:
         spr->tag0 = 0x902DC00000008001UL;
         spr->reglist0 = 0x0000000412412412UL;
         spr->tex0 = arg4->tex0;
-#ifdef P1_MD_4FD0_UNPACK_PRIM_COLOR
+#ifdef REFLECTION_DRAW_UNPACK_PRIM_COLOR
         P1_MD_UNPACK_PRIM_COLOR(prim, spr);
 #endif
         P1_MD_UV_SCROLL_AND_KICK_STATE(spr, g_OpTexSizeTable, req->uv_u, req->uv_v);
         count = prim->tri_cnt;
         g_OpDrawStats.submittedTriangles += count;
         prim++;
-        P1_MD_DRAW_TRIS_4FD0(prim, count, vtx_buf, nrm_buf, spr, P1_MD_4FD0_VTX_SHIFT);
+        P1_MD_DRAW_TRIS_REFLECTION(prim, count, vtx_buf, nrm_buf, spr, REFLECTION_DRAW_VTX_SHIFT);
         goto next_prim; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     default:
         break;

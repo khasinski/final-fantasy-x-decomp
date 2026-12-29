@@ -372,7 +372,7 @@
     "discovered_code_bytes": 388,
     "syms": {
       "g_effect_id": "0x01B007A0",
-      "sound_resource_1": "0x01B007AC",
+      "g_hit_sound_cue": "0x01B007AC",
       "g_hits_done": "0x01B00AA4",
       "g_hit_target_count": "0x01B032C0",
       "g_hit_started_count": "0x01B032C4",

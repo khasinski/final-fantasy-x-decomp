@@ -3,6 +3,8 @@ struct Oef2Hdr;
 #include "shared/battle/resident_api.h"
 #include "target_center.h"
 #include "shared/ego/api.h"
+#include "shared/ego/math/move_vector.h"
+#include "shared/ego/math/spin_angle.h"
 #include "shared/ego/character/tgts.h"
 
 typedef struct {
@@ -11,21 +13,6 @@ typedef struct {
     u8 pad1C[0x10];
     s32 ticks; /* 0x2C */
 } SpitTaskWork;
-
-typedef struct {
-    EgoVec base;
-    EgoFloat4 startPos; /* 0x30 */
-    u8 pad40[8];
-    float speed;        /* 0x48 */
-    float accel;        /* 0x4C */
-    float f50;          /* 0x50 */
-} EgoMoveVec;
-
-typedef struct {
-    EgoIVec base;
-    s32 angle[3];       /* 0x30 */
-    s32 speed[3];       /* 0x3C */
-} EgoSpinAng;
 
 extern EgoChr *g_swallowed_ego_chr;
 extern s32 g_caster_id;
@@ -137,8 +124,8 @@ void ego_regurgitate_spit_task(EgoTaskCall *task)
             EgoChr *casterChr = &g_caster_ego_chr;
 
             call_move_vec_init(movePos, &g_scene_root, boneOffsetPos);
-            call_chr_get_optpos(casterChr, 0xF, &movePos->startPos);
-            movePos->accel = 0.02f;
+            call_chr_get_optpos(casterChr, 0xF, &movePos->from);
+            movePos->speed = 0.02f;
             ego_vec_init(targetScale, &g_scene_root);
             targetScale->v.x = 0.001f;
             targetScale->v.y = 0.001f;
@@ -169,19 +156,19 @@ void ego_regurgitate_spit_task(EgoTaskCall *task)
         EgoIVec *casterAng = &g_caster_ang;
         float zero;
 
-        sceVu0CopyVector(&movePos->startPos, &bonePos->v);
+        sceVu0CopyVector(&movePos->from, &bonePos->v);
         call_move_vec_rebind(movePos, boneNegZPos);
         zero = 0.0f;
-        movePos->f50 = zero;
-        movePos->speed = 0.4f;
-        movePos->accel = zero;
+        movePos->acceleration = zero;
+        movePos->progress = 0.4f;
+        movePos->speed = zero;
         call_spin_ang_init(spinAng, &g_scene_root, 0.95f);
         spinAng->angle[0] = casterAng->v.x;
         spinAng->angle[1] = casterAng->v.y;
         spinAng->angle[2] = casterAng->v.z;
-        spinAng->speed[0] = (1 - (MsRnd() & 2)) * 0x40000;
-        spinAng->speed[1] = -((1 - (MsRnd() & 2)) * 0x20000);
-        spinAng->speed[2] = (1 - (MsRnd() & 2)) * 0x10000;
+        spinAng->offset[0] = (1 - (MsRnd() & 2)) * 0x40000;
+        spinAng->offset[1] = -((1 - (MsRnd() & 2)) * 0x20000);
+        spinAng->offset[2] = (1 - (MsRnd() & 2)) * 0x10000;
         targetMat->rotationNode = &spinAng->base;
         call_chr_play_motion_loop(g_swallowed_ego_chr, 16);
         work->state++;
@@ -214,11 +201,11 @@ void ego_regurgitate_spit_task(EgoTaskCall *task)
 
         ego_vec_init(hitPos, &g_scene_root);
         call_target_center(tgts, &hitPos->v, &g_root_pos);
-        sceVu0CopyVector(&movePos->startPos, &movePos->base.v);
+        sceVu0CopyVector(&movePos->from, &movePos->base.v);
         call_move_vec_rebind(movePos, hitPos);
-        movePos->speed = 0.4f;
-        movePos->accel = -0.001f;
-        movePos->f50 = 0.0f;
+        movePos->progress = 0.4f;
+        movePos->speed = -0.001f;
+        movePos->acceleration = 0.0f;
         work->state = 50;
         work->ticks = 0;
         break;

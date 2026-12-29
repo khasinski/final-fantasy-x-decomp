@@ -2,9 +2,9 @@
 #include "shared/ego/node/node_visit.h"
 #include "shared/ego/particle/th_cst.h"
 
-extern void (*OVL_9190_ROT_FN)(void *, void *);
-extern u8 OVL_9190_DATA0[];
-extern u8 OVL_9190_DATA1[];
+extern void (*g_ego_rot_mtx_funcs)(void *, void *);
+extern u8 g_ego_world_screen_mtx[];
+extern u8 g_ego_packet_ptr[];
 extern void KeThCp_Update(ThCpUpdate *);
 extern void KeThCp_Draw(void *paths, void *matrix, void *scale, void *timing, void *packet, unsigned long alpha,
                         unsigned long test, void *color);
@@ -16,10 +16,10 @@ static __inline__ EgoFloat4 *apply_matrix_inplace(EgoFloat4 *v, EgoFloat4 *mtx)
 }
 
 /* EgoThCst_visit of the older class: the direction comes from the angles of a rotation node. */
-void OVL_9190_FUNC(EgoIter *visit)
+void EgoThCst_visit(EgoIter *visit)
 {
     EgoFloat4 rotation[4];
-    EgoFloat4 direction = { OVL_9190_DIR_INIT };
+    EgoFloat4 direction = { HOMING_PATH_START_DIRECTION };
     ThCpUpdate step;
     float scale[2] = { 1.0f, 13.0f / 12.0f };
     EgoNode *node = visit->cur;
@@ -57,12 +57,12 @@ void OVL_9190_FUNC(EgoIter *visit)
         targetVisit.mark = visit->mark;
         targetVisit.cur->klass->methods[EGO_NODE_VISIT].visit(&targetVisit);
 
-#define OVL_9190_DO_ROT() \
-        OVL_9190_ROT_FN(rotation, &((EgoIVec *)emitter->transform)->v); \
+#define HOMING_PATH_ROTATE() \
+        g_ego_rot_mtx_funcs(rotation, &((EgoIVec *)emitter->transform)->v); \
         apply_matrix_inplace(&direction, rotation);
 
-#ifndef OVL_9190_ROT_AFTER_HELPER
-        OVL_9190_DO_ROT();
+#ifndef HOMING_PATH_ROTATE_AFTER_ADD
+        HOMING_PATH_ROTATE();
 #endif
 
         if (emitter->flags & EGO_TH_START_PATH) {
@@ -76,13 +76,13 @@ void OVL_9190_FUNC(EgoIter *visit)
                 EgoThCstAddBp *argument = message;
                 start.position = position;
                 message->direction = &direction;
-                OVL_9190_HELPER(argument);
+                EgoThCst_add_bp(argument);
             }
             emitter->flags &= ~EGO_TH_START_PATH;
         }
 
-#ifdef OVL_9190_ROT_AFTER_HELPER
-        OVL_9190_DO_ROT();
+#ifdef HOMING_PATH_ROTATE_AFTER_ADD
+        HOMING_PATH_ROTATE();
 #endif
 
         {
@@ -99,7 +99,7 @@ void OVL_9190_FUNC(EgoIter *visit)
         }
         KeThCp_Update(&step);
 
-        KeThCp_Draw(&emitter->pathState, OVL_9190_DATA0, scale, emitter->timing, OVL_9190_DATA1, 0x48, 0x51801UL,
+        KeThCp_Draw(&emitter->pathState, g_ego_world_screen_mtx, scale, emitter->timing, g_ego_packet_ptr, 0x48, 0x51801UL,
                     &emitter->tintR);
     }
 }

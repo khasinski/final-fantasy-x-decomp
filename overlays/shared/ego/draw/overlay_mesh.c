@@ -4,7 +4,7 @@
 
 typedef struct {
     EgoChrOvr *overlay;
-    float unk04, unk08, unk0C, unk10;
+    float fogBlendHeight, fogEdgeY, fogEdgeYGoal, fogEdgeYStep;
 } ChrOvrFadeRange;
 
 /* Arguments of EgoChrOvr_build_mdc, see ego_chr_ovr_build_mdc. */
@@ -27,11 +27,11 @@ void EgoChrOvr_set_fade_range(ChrOvrFadeRange *arg)
 {
     EgoChrOvr *overlay = arg->overlay;
 
-    overlay->unk80 = arg->unk04;
+    overlay->fogBlendHeight = arg->fogBlendHeight;
     overlay->flags |= 4;
-    overlay->unk7C = arg->unk08;
-    overlay->unk84 = arg->unk0C;
-    overlay->unk88 = arg->unk10;
+    overlay->fogEdgeY = arg->fogEdgeY;
+    overlay->fogEdgeYGoal = arg->fogEdgeYGoal;
+    overlay->fogEdgeYStep = arg->fogEdgeYStep;
 }
 
 /* One half of the GS register TEX0; the base of the texels is in the first one, the base of the CLUT in the second. */

@@ -1,5 +1,5 @@
 /* One function shared by containers 09487, 09730; the includer declares the types and externs. */
-int reaper_targets_init(Elem3900 *p)
+int reaper_targets_init(ReaperTarget *target)
 {
     int flag;
     int i;
@@ -12,14 +12,14 @@ int reaper_targets_init(Elem3900 *p)
         do {
             int id = g_target_ids[i];
             int a = g_effect_id;
-            p->f00 = id;
+            target->id = id;
             MsGetDamageStatus(a, id, &flag, 0, 0, 0, 0, 0);
-            p->f08 = 0x23;
-            p->f04 = flag & 1;
-            Ch_OptposGet(MsGetChrHandle(p->f00), 0x10, p->f10);
-            death_fury_ppp_start_part(p->f20, p->f10);
+            target->framesLeft = REAPER_FRAMES;
+            target->damageFlag = flag & 1;
+            Ch_OptposGet(MsGetChrHandle(target->id), 0x10, target->position);
+            death_fury_ppp_start_part(target->part, target->position);
             i++;
-            p++;
+            target++;
             n = g_hit_target_count;
         } while (i < n);
     }

@@ -25,9 +25,9 @@ void EgoChrOvr_init(ChrOvrInit *arg)
     overlay->transform = arg->transform;
     overlay->delay = 1;
     overlay->color = 0x80808080;
-    overlay->unk7C = 20000.0f;
+    overlay->fogEdgeY = 20000.0f;
     overlay->model = 0;
-    overlay->unk80 = 0.0f;
+    overlay->fogBlendHeight = 0.0f;
     overlay->offsetU = 0;
     overlay->offsetV = 0;
     overlay->texMode = 0;

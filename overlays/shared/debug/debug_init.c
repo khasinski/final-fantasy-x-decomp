@@ -5,10 +5,10 @@ extern HeapCfg *g_particle_cfgs[64];
 extern int g_particle_slot_keys[64];
 extern Slot80 g_particle_slots[64];
 extern HeapMgr g_particle_heap_mgr;
-extern OvlR6Obj *g_OpusOverlayPool;
+extern OpusPool *g_OpusOverlayPool;
 
 /* 0x01B00438: overlay init */
-void opus_ovl_init_debug_direct(OvlR6Obj *th)
+void opus_ovl_init_debug_direct(OpusPool *pool)
 {
     Slot80 *slot;
     int *cnt;
@@ -17,12 +17,12 @@ void opus_ovl_init_debug_direct(OvlR6Obj *th)
 
     op_vram_clear(0x3400, 0x800);
     if (g_OpDebugMode != 0) {
-        h = g_OpDebugControls.h40;
-        g_OpDebugControls.h40 = 0x10;
+        h = g_OpDebugControls.resourceMask;
+        g_OpDebugControls.resourceMask = OP_TEST_EXTRA;
         opu_test_data_read(1);
-        g_OpDebugControls.h40 = h;
+        g_OpDebugControls.resourceMask = h;
     }
-    th->vt50 = g_overlay_header;
+    pool->callbacks = (OpusCallbacks *)g_overlay_header;
     slot = g_particle_slots;
     cnt = g_particle_slot_keys;
     for (i = 0; i < 0x40; i++) {
@@ -36,7 +36,7 @@ void opus_ovl_init_debug_direct(OvlR6Obj *th)
         g_particle_cfgs[i] = 0;
     }
     memset(&g_particle_heap_mgr, 0, sizeof(HeapMgr));
-    th->p0C = (u8 *)th + 0x21200;
+    pool->slots.memory = (u8 *)pool + 0x21200;
 }
 
 /* 0x01B00550 */

@@ -19,7 +19,7 @@ extern HeapMgr g_particle_heap_mgr;
 extern Oef2Hdr g_effect_oef2;
 extern u8 g_work_mem[];
 
-OvlR6Obj *opu_init(int a, void *b, Oef2Hdr *c, void *d, int e, int f, int g);
+OpusPool *opu_init(int a, void *b, Oef2Hdr *c, void *d, int e, int f, int g);
 
 void opus_ovl_part_reset_all(int a);
 
@@ -54,16 +54,16 @@ void opus_ovl_callback3c_stub(void)
 
 void opus_ovl_run_post(void)
 {
-    OvlR6Obj *o = g_OpusPools[1];
+    OpusPool *pool = g_OpusPools[1];
 
     (void)*(volatile u32 *)0x10000000; /* volatile: EE T0_COUNT (HW MMIO) */
-    if (o != 0) {
-        if (o->w58 == 0) {
-            o->w54 = g_OpEffectPacketCursor;
+    if (pool != 0) {
+        if (pool->packetBase == 0) {
+            pool->packetCursor = g_OpEffectPacketCursor;
         }
         opu_main_host(1, 2);
-        if (o->w58 == 0) {
-            g_OpEffectPacketCursor = o->w54;
+        if (pool->packetBase == 0) {
+            g_OpEffectPacketCursor = pool->packetCursor;
         }
     }
 }
@@ -111,10 +111,10 @@ void opus_ovl_part_reset_all(int a)
     }
 }
 
-int opus_ovl_part_free(ScriptSub *o)
+int opus_ovl_part_free(ScriptSub *sub)
 {
-    if (o->drawSelector == OPUS_PARTICLE_DRAW) {
-        Slot80 **particle = &o->work.particle;
+    if (sub->drawSelector == OPUS_PARTICLE_DRAW) {
+        Slot80 **particle = &sub->work.particle;
         Slot80 *s = *particle;
         if (s != 0) {
             HeapMgr *m = &g_particle_heap_mgr;
@@ -123,7 +123,7 @@ int opus_ovl_part_free(ScriptSub *o)
             _pppAllFreePObject(s);
             g_particle_slot_keys[s->slotIndex] = 0;
             *particle = 0;
-            o->drawSelector = 0;
+            sub->drawSelector = 0;
         }
     }
     NO_RESULT;
@@ -147,12 +147,12 @@ void opus_ovl_part_unload_oef2(Oef2Hdr *res)
     }
 }
 
-void opus_ovl_part_init_heap(OvlR6Obj *o)
+void opus_ovl_part_init_heap(OpusPool *pool)
 {
     HeapMgr *m = &g_particle_heap_mgr;
 
     if (m->res == 0) {
-        pppInitEnv(m, 0, o->heapBuffer, o->heapSize);
+        pppInitEnv(m, 0, pool->buffer, pool->bufferSize);
         if (g_OpDebugMode != 0) {
             op_heap_display_set_heap(m, 0x8003);
         }

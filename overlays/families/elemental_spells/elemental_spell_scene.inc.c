@@ -52,7 +52,7 @@ static __inline__ void call_EgoBgVal_start_fade(ModelLight *light, int mode, flo
     EgoBgVal_start_fade(&m);
 }
 
-void OVL_9130_FUNC(ElementalStrike *strike) {
+void elemental_spell_ego_scene_init(ElementalStrike *strike) {
     ego_task_init(&strike->task, ego_strike_damage_task, strike);
     ego_task_push_back(&g_task_tag, &strike->task);
 
@@ -61,13 +61,13 @@ void OVL_9130_FUNC(ElementalStrike *strike) {
 
     ego_chr_init(&g_target_ego_chr, &g_scene_root, g_target_ids, 0);
 
-#ifdef OVL_9130_2FB8_EARLY
+#ifdef SPELL_POSITION_BEFORE_INIT
     ego_chr_get_optpos17_grounded(&g_target_ego_chr, &strike->position.v, 0);
 #endif
 
     ego_vec_init(&strike->position, &g_scene_root);
 
-#if !defined(OVL_9130_2FB8_AFTER) && !defined(OVL_9130_2FB8_EARLY)
+#if !defined(SPELL_POSITION_AFTER_MATRIX) && !defined(SPELL_POSITION_BEFORE_INIT)
     ego_chr_get_optpos17_grounded(&g_target_ego_chr, &strike->position.v, 0);
 #endif
 
@@ -75,13 +75,13 @@ void OVL_9130_FUNC(ElementalStrike *strike) {
     strike->scale.v.x = 1.0f;
     strike->scale.v.y = 1.0f;
     strike->scale.v.z = 1.0f;
-    strike->scale.v.w = OVL_9130_F1;
+    strike->scale.v.w = SPELL_PARTICLE_SCALE;
     ego_std_mat_init(
         &strike->transform, &g_scene_root, &g_root_mat,
         &strike->position, &g_effect_rot, &strike->scale
     );
 
-#ifdef OVL_9130_2FB8_AFTER
+#ifdef SPELL_POSITION_AFTER_MATRIX
     ego_chr_get_optpos17_grounded(&g_target_ego_chr, &strike->position.v, 0);
 #endif
 
@@ -90,7 +90,7 @@ void OVL_9130_FUNC(ElementalStrike *strike) {
         g_particle_cfg, &g_particle_heap_mgr, 0
     );
 
-#ifdef OVL_9130_SINGLE_AD10
+#ifdef SPELL_ONE_SOUND
     ego_se_init(&g_scene_ses[0], &g_scene_root, &strike->transform, &g_root_pos, g_effect_oef2, 0);
     ego_se_start(&g_scene_ses[0], 0);
 #else
@@ -101,7 +101,7 @@ void OVL_9130_FUNC(ElementalStrike *strike) {
     ego_se_start(&g_scene_ses[1], 0);
 #endif
 
-#ifdef OVL_9130_HAS_TAIL
+#ifdef SPELL_DIMS_BACKGROUND
     init_background_light(&g_bg_light, &g_effect_root);
 
     g_bg_light.factors[3] = 0.5f;

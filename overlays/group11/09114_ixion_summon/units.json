@@ -2710,7 +2710,7 @@
     "discovered_code_bytes": 192,
     "functions": 1,
     "syms": {
-      "g_vtable_19d8": "0x01B0AE00"
+      "g_ego_th_cst_class": "0x01B0AE00"
     },
     "container_layouts": [
       {
@@ -2718,7 +2718,7 @@
         "text_start": "0x01B119D8",
         "text_end": "0x01B11A98",
         "syms": {
-          "g_vtable_19d8": "0x01B0AE00"
+          "g_ego_th_cst_class": "0x01B0AE00"
         }
       },
       {
@@ -2726,7 +2726,7 @@
         "text_start": "0x01B0F7F8",
         "text_end": "0x01B0F8B8",
         "syms": {
-          "g_vtable_19d8": "0x01B09F30"
+          "g_ego_th_cst_class": "0x01B09F30"
         }
       },
       {
@@ -2734,7 +2734,7 @@
         "text_start": "0x01B11A10",
         "text_end": "0x01B11AD0",
         "syms": {
-          "g_vtable_19d8": "0x01B0BD60"
+          "g_ego_th_cst_class": "0x01B0BD60"
         }
       },
       {
@@ -2742,7 +2742,7 @@
         "text_start": "0x01B20EC8",
         "text_end": "0x01B20F88",
         "syms": {
-          "g_vtable_19d8": "0x01B19A80"
+          "g_ego_th_cst_class": "0x01B19A80"
         }
       },
       {
@@ -2750,7 +2750,7 @@
         "text_start": "0x01B0EDC0",
         "text_end": "0x01B0EE80",
         "syms": {
-          "g_vtable_19d8": "0x01B09F40"
+          "g_ego_th_cst_class": "0x01B09F40"
         }
       }
     ]

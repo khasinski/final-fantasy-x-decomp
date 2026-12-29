@@ -9,15 +9,7 @@
 #include "tasks.h"
 #include "shared/battle/resident_api.h"
 #include "ffx/oef2.h"
-
-/* Position that moves from its start to `target`. */
-typedef struct EgoMoveVec {
-    EgoVec node;
-    EgoFloat4 start;            /* 0x30 */
-    EgoVec *target;             /* 0x40 */
-    float progress;             /* 0x44 */
-    float step;                 /* 0x48 */
-} EgoMoveVec;
+#include "shared/ego/math/move_vector.h"
 
 extern s32 g_start_state;
 extern struct Oef2Hdr *g_effect_oef2;
@@ -441,9 +433,9 @@ loop:
             moveTarget = &g_offset_positions[0].node;
             move = &g_moving_part_pos;
             ego_move_vec_init(move, &g_scene_root, moveTarget);
-            sceVu0CopyVector(&move->start, &centerMat->worldMatrix[3]);
-            centerMat->positionNode = &move->node;
-            move->step = 0.35f;
+            sceVu0CopyVector(&move->from, &centerMat->worldMatrix[3]);
+            centerMat->positionNode = &move->base;
+            move->progress = 0.35f;
             ego_chr_draw_init_simple(chrDraw, &g_effect_root, 255);
             ego_vec_init(offset, &g_scene_root);
             offset->v.x = 0.0f;
@@ -474,7 +466,7 @@ loop:
                 ego_bone_mat_init(joint, &g_scene_root, &g_root_pos, &g_root_rot, &g_ego_unit_scale);
                 joint->chr = MsGetWeaponHandle(g_target_ids, 0);
                 joint->bone = 0;
-                ego_th_tgt_init(link, &g_scene_root, &move->node, 0);
+                ego_th_tgt_init(link, &g_scene_root, &move->base, 0);
                 link->f30 = 30.0f;
                 link->f34 = 1.0f;
                 link->f38 = 2.0f;
@@ -488,7 +480,7 @@ loop:
         }
         break;
     case 40:
-        if (op_oef2_tex_clut_cue_check(2) == 0 && g_moving_part_pos.progress >= 1.0f) {
+        if (op_oef2_tex_clut_cue_check(2) == 0 && g_moving_part_pos.ratio >= 1.0f) {
             EgoStdMat *mat = &g_scene_mats[1];
             EgoNdPart *part = &g_scene_parts[0];
             ParticleNode *arc;

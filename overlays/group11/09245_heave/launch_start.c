@@ -73,12 +73,12 @@ void heave_launch_start(HeaveLaunchWork *work, EgoChr *target, EgoChrs *targets,
 
     ego_chr_set_org_mtx(target, &g_launch_mats[1]);
 
-    work->f2C = work->f38 = g_launch_vecs[1].v.y;
-    work->f2C -= MsGetChrBtlPosHeight(target->id);
-    work->f2C += -MsGetChrHeight(target->id) * 0.2f;
-    work->f34 = 1.0f;
-    work->f30 = 0.05f;
-    work->f28 = 25.0f;
+    work->impactY = work->groundY = g_launch_vecs[1].v.y;
+    work->impactY -= MsGetChrBtlPosHeight(target->id);
+    work->impactY += -MsGetChrHeight(target->id) * 0.2f;
+    work->turnLeft = 1.0f;
+    work->turnStep = 0.05f;
+    work->speed = 25.0f;
     work->state = 0;
     g_launch_vecs[1].v.y -= 25.0f;
 }

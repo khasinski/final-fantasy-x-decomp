@@ -10,57 +10,57 @@ extern int g_caster_id;
 extern float MsGetChrHeight(s32);
 extern float MsGetChrBtlPosHeight(s32);
 
-void EgoTgts_visit_fall(EgoShortVisit *a0) {
+void EgoTgts_visit_fall(EgoShortVisit *visit) {
     EgoFloat4 pos;
 
-    EgoVisitShortChildren(a0);
+    EgoVisitShortChildren(visit);
 
-    if (a0->done & 1) {
-        TargetGroup *o = (TargetGroup *)a0->cur;
+    if (visit->done & 1) {
+        TargetGroup *group = (TargetGroup *)visit->cur;
         Target *it;
         s32 i;
-        if (o->flags & 2) {
-            it = o->targets;
-            for (i = 0; i < o->count; i++, it++) {
-                sceVu0CopyVector(&it->position.v, &o->positions[i]);
+        if (group->flags & TARGETS_FOLLOW_GROUP) {
+            it = group->targets;
+            for (i = 0; i < group->count; i++, it++) {
+                sceVu0CopyVector(&it->position.v, &group->positions[i]);
             }
         }
-        if (o->flags & 4) {
-            it = o->targets;
-            for (i = 0; i < o->count; i++, it++) {
+        if (group->flags & TARGETS_FALL) {
+            it = group->targets;
+            for (i = 0; i < group->count; i++, it++) {
                 float vel;
                 float ground;
-                if (it->age & 1) {
+                if (it->flags & TARGET_LANDED) {
                     continue;
                 }
-                it->f280 += o->f1714;
+                it->fallSpeed += group->gravity;
                 ego_chr_get_ground_pos(&it->character, &pos);
                 pos.x = it->position.v.y;
-                if (it->h284 <= 0) {
+                if (it->bounces <= 0) {
                     pos.y -= MsGetChrHeight(it->character.id) * 0.5f;
                 } else {
                     if (MsGetChrFly(it->character.id) != 0) {
                         pos.y += MsGetChrBtlPosHeight(it->character.id);
                     }
                 }
-                vel = it->f280;
+                vel = it->fallSpeed;
                 if (vel >= 0.0f && (ground = pos.y, pos.x + vel >= ground)) {
-                    if (it->h284 > 0) {
+                    if (it->bounces > 0) {
                         it->position.v.y = ground;
-                        it->age |= 1;
+                        it->flags |= TARGET_LANDED;
                     } else {
                         float t = (ground - it->position.v.y) / vel;
-                        it->h284++;
-                        it->f280 = vel * -0.22f;
+                        it->bounces++;
+                        it->fallSpeed = vel * -0.22f;
                         it->position.v.y = ground - vel * t;
-                        if (it->h284 > 0) {
+                        if (it->bounces > 0) {
                             ego_chr_get_yaw16(&it->character, &it->rotation.v);
                             MsSetDamage(g_caster_id, it->character.id, 0);
                         }
                     }
                 } else {
-                    if (it->h284 <= 0) {
-                        it->rotation.v.y += it->w288;
+                    if (it->bounces <= 0) {
+                        it->rotation.v.y += it->spin;
                     }
                     it->position.v.y += vel;
                 }
@@ -69,6 +69,6 @@ void EgoTgts_visit_fall(EgoShortVisit *a0) {
     }
 }
 
-void EgoTgts_push_front(EgoAppendChildArg *a0) {
-    EgoAppendChild(a0);
+void EgoTgts_push_front(EgoAppendChildArg *visit) {
+    EgoAppendChild(visit);
 }

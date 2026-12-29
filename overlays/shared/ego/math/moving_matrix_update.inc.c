@@ -2,13 +2,13 @@
 #include "shared/ego/node/node_visit.h"
 #include "shared/draw/vu0_overlay.h"
 
-extern void (*OVL_9617_ROT_TBL[])(void *, void *);
+extern void (*g_ego_rot_mtx_funcs[])(void *, void *);
 
 extern void sceVu0Normalize(void *, void *);
 extern void sceVu0InversMatrix(void *, void *);
 extern void sceVu0MulVector(void *, void *, void *);
-#ifdef OVL_9617_TAIL_FN
-extern void OVL_9617_TAIL_FN(void **);
+#ifdef MOV_MAT_TAIL_FUNC
+extern void MOV_MAT_TAIL_FUNC(void **);
 #endif
 
 /* dst = a * b; returns dst. */
@@ -18,7 +18,7 @@ static inline EgoFloat4 *mul_matrix(EgoFloat4 *dst, EgoFloat4 *a, EgoFloat4 *b)
     return dst;
 }
 
-void OVL_9617_FUNC(EgoIter *visit)
+void EgoMovMat_visit(EgoIter *visit)
 {
     EgoFloat4 mat0[4];
     EgoFloat4 mat1[4];
@@ -55,7 +55,7 @@ void OVL_9617_FUNC(EgoIter *visit)
         parent->node.klass->methods[EGO_NODE_VISIT].visit(&m3);
     }
 
-    OVL_9617_ROT_TBL[mat->base.order](mat0, &mat->base.rotationNode->v);
+    g_ego_rot_mtx_funcs[mat->base.order](mat0, &mat->base.rotationNode->v);
     sceVu0MulMatrix(mat->base.localRotation, mat->turn, mat0);
     sceVu0ScaleVector(&scale, &mat->base.scaleNode->v, mat->base.scaleNode->v.w * mat->scaleFactor);
     sceVu0ScaleVector(&mat->base.localMatrix[0], &mat->base.localRotation[0], scale.x);
@@ -88,8 +88,8 @@ void OVL_9617_FUNC(EgoIter *visit)
         EGO_MOV_MAT_MOVING(mat) = 0;
     }
 
-#ifdef OVL_9617_TAIL_FN
+#ifdef MOV_MAT_TAIL_FUNC
     tailArg = mat->character;
-    OVL_9617_TAIL_FN(&tailArg);
+    MOV_MAT_TAIL_FUNC(&tailArg);
 #endif
 }

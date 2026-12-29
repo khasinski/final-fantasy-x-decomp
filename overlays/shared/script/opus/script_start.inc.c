@@ -2,14 +2,14 @@
 #include "ffx/oef2.h"
 void opus_ovl_boot(int a)
 {
-    V6DebugState *hw = &g_OpDebugControls;
+    HwRegs2008250 *hw = &g_OpDebugControls;
     void *end = g_work_mem;
     Oef2Hdr *h;
 
     if (g_OpDebugMode == 0) {
         (&g_OpusHandlePool)->ovl = &g_effect_oef2;
-    } else if (hw->h40 & 0x10) {
-        (&g_OpusHandlePool)->ovl = hw->wA8;
+    } else if (hw->resourceMask & OP_TEST_EXTRA) {
+        (&g_OpusHandlePool)->ovl = hw->extra.header;
     } else {
         (&g_OpusHandlePool)->ovl = &g_effect_oef2;
     }

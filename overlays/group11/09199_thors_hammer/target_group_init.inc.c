@@ -174,7 +174,7 @@ void EgoTgts_init(TargetGroupInit *args)
     group->w171C = args->w0C;
     group->sourceId = args->sourceId;
     group->flags = args->flags;
-    group->flags |= 2;
+    group->flags |= TARGETS_FOLLOW_GROUP;
     /* Both cases ask for the same list; the compiler merged the calls but the test of bit 0 is left. */
     if (group->flags & 1) {
         group->ids = MsGetTargetList(group->sourceId, &group->count);
@@ -184,11 +184,11 @@ void EgoTgts_init(TargetGroupInit *args)
     for (i = 0, target = group->targets; i < group->count; i++, target++) {
         attach_character(&target->character, args->parent, group->ids[i]);
 #ifdef TARGET_GROUP_SPECIAL_CENTER
-        target->age = 0;
+        target->flags = 0;
 #else
         get_position_r(&target->character, &position);
         get_ground2(&target->character, &sum);
-        target->age = 0;
+        target->flags = 0;
         target->heightAboveGround = position.y - sum.y;
 #endif
     }
@@ -202,7 +202,7 @@ void EgoTgts_init(TargetGroupInit *args)
             get_center(&group->targets[i].character, &group->center.v);
             group->center.v.w = 1.0f;
             sceVu0CopyVector(&group->special_position, &group->center.v);
-            group->flags |= 8;
+            group->flags |= TARGETS_SPECIAL_CENTER;
             goto center_ready; /* goto: search hit: skip remaining targets and average calculation */
         }
         get_center(&group->targets[i].character, &position);

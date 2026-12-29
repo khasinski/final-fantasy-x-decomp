@@ -123,7 +123,7 @@ typedef char IxionGroupLayout[
     sizeof(IxionGroupCenter) == 12 && offsetof(IxionGroupCenter, dst) == 4 &&
     sizeof(IxionFall) == 12 && offsetof(IxionFall, gravity) == 8 &&
     sizeof(Target) == 0x290 && offsetof(Target, position.v) == 0x240 &&
-    offsetof(Target, rotation.v) == 0x210 && offsetof(Target, f280) == 0x280 &&
+    offsetof(Target, rotation.v) == 0x210 && offsetof(Target, fallSpeed) == 0x280 &&
     offsetof(TargetGroup, targets) == 0xB0 && offsetof(TargetGroup, center.v) == 0x16A0 &&
     offsetof(TargetGroup, count) == 0x1710 && offsetof(TargetGroup, flags) == 0x1724 &&
     sizeof(TargetGroup) == 0x1730 ? 1 : -1];

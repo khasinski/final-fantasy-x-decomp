@@ -3,14 +3,13 @@
  * applies the result of the command to its own target after 20 frames, and the effect ends when all particles are
  * done. 09616 is the version with smaller particles. */
 #include "shared/particle/particle_config.h"
-#include "effect_messages.h"
+#include "shared/target/target_set.h"
 
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];
 extern u8 g_particle_prop_ops[];
 extern u8 particle_apply_damage[];
 extern u8 g_sound_cmds[];
-extern OvlHdr g_targets;
 extern void *g_particle_heap_buf;
 extern void *g_ppp_packet_buf;
 extern P8PppMgr g_ovl_mgr;

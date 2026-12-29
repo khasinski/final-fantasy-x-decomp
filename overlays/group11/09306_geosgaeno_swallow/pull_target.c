@@ -3,6 +3,8 @@
 #include "shared/ego/task_and_control_init.h"
 #include "shared/battle/resident_api.h"
 #include "shared/ego/api.h"
+#include "shared/ego/math/move_vector.h"
+#include "shared/ego/math/spin_angle.h"
 #include "shared/ego/paired_beams.h"
 /* PAL 0x01B01F48: effect state machine (particle setup, fades, target messages). */
 
@@ -12,21 +14,6 @@ typedef struct {
     u8 pad1C[0x10];
     s32 timer; /* 0x2C */
 } SwallowPullWork;
-
-typedef struct {
-    EgoVec base;
-    EgoFloat4 startPos; /* 0x30 */
-    u8 pad40[8];
-    float speed;        /* 0x48 */
-    float accel;        /* 0x4C */
-    float f50;          /* 0x50 */
-} EgoMoveVec;
-
-typedef struct {
-    EgoIVec base;
-    s32 angle[3];       /* 0x30 */
-    s32 speed[3];       /* 0x3C */
-} EgoSpinAng;
 
 extern s32 g_caster_id;
 extern u8 g_target_ids;
@@ -136,8 +123,8 @@ void ego_swallow_pull_task(EgoTaskCall *a0)
             EgoIVec *ofsAng = &g_caster_ofs_ang;
 
             call_move_vec_init(movePos, &g_scene_root, bonePos);
-            ego_chr_get_pos(tgt, &movePos->startPos);
-            movePos->accel = 0.0005f;
+            ego_chr_get_pos(tgt, &movePos->from);
+            movePos->speed = 0.0005f;
             ego_vec_init(targetScale, &g_scene_root);
             targetScale->v.x = 0.001f;
             targetScale->v.y = 0.001f;
@@ -149,7 +136,7 @@ void ego_swallow_pull_task(EgoTaskCall *a0)
             call_chr_play_motion_loop(tgt, 0x51);
             MsEffectSetMotion(tgt->id, 0x51);
             MsEffectSetSpeed(tgt->id, 0x200);
-            movePos->f50 = 0.000005f;
+            movePos->acceleration = 0.000005f;
             fp->state++;
             fp->timer = 0;
         }
@@ -158,7 +145,7 @@ void ego_swallow_pull_task(EgoTaskCall *a0)
     case 12:
         if (fp->timer >= 90) {
             MsEffectSetSpeed(tgt->id, 0x300);
-            g_target_move_pos.f50 = 0.00008f;
+            g_target_move_pos.acceleration = 0.00008f;
             fp->state++;
             fp->timer = 0;
         }
@@ -183,21 +170,21 @@ void ego_swallow_pull_task(EgoTaskCall *a0)
         s32 r;
 
         call_optpos_init(optpos, sceneRoot, g_caster_chr, 0xF);
-        sceVu0CopyVector(&movePos->startPos, &boneOffsetPos->v);
+        sceVu0CopyVector(&movePos->from, &boneOffsetPos->v);
         call_move_vec_rebind(movePos, optpos);
         z = 0.0f;
-        movePos->f50 = z;
-        movePos->speed = 0.4f;
-        movePos->accel = z;
+        movePos->acceleration = z;
+        movePos->progress = 0.4f;
+        movePos->speed = z;
         call_spin_ang_init(spinAng, sceneRoot, 0.95f);
         spinAng->angle[0] = casterAng->v.x;
         spinAng->angle[1] = casterAng->v.y;
         spinAng->angle[2] = casterAng->v.z;
-        spinAng->speed[0] = (1 - (MsRnd() & 2)) << 16;
-        spinAng->speed[1] = -((1 - (MsRnd() & 2)) << 15);
+        spinAng->offset[0] = (1 - (MsRnd() & 2)) << 16;
+        spinAng->offset[1] = -((1 - (MsRnd() & 2)) << 15);
         r = MsRnd() & 2;
         targetMat->rotationNode = &spinAng->base;
-        spinAng->speed[2] = (1 - r) << 14;
+        spinAng->offset[2] = (1 - r) << 14;
         call_chr_play_motion_loop(tgt, 0x10);
         fp->state++;
         fp->timer = 0;

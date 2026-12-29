@@ -12,7 +12,7 @@ extern u8 g_work_mem[];
 
 extern void opus_ovl_init_debug_direct(void *);
 extern int opus_ovl_part_find_cfg(void *);
-extern OvlR6Obj *opu_init(int a, void *b, Oef2Hdr *c, void *d, int e, int f, int g);
+extern OpusPool *opu_init(int a, void *b, Oef2Hdr *c, void *d, int e, int f, int g);
 
 #include "shared/script/opus/debug_script_start.inc.c"
 

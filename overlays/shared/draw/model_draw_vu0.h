@@ -186,12 +186,12 @@ typedef struct {
 } P1MdEnv;
 
 /* These are copies of the macros in src/game/op/op_md_vu0.h that the overlays carry, and variants of them:
- *   P1_MD_DRAW_TRIS_4818   lit triangles with a reflection map; vertices 1 << vtx_shift bytes apart
- *   P1_MD_DRAW_TRIS_4FD0   the same without light
- *   P1_MD_DRAW_TRIS_2FE0   lit triangles that fade by the weights of their vertices (spr->uv_buf)
- *   P1_MD_DRAW_TRIS_3078   and with the colour of the group and fog
- *   P1_MD_DRAW_TRIS_73A8   lit triangles that can be broken: per face an index into the pieces, -1 = whole, -2 = gone
- *   P1_MD_DRAW_TRIS_7938   and with fog
+ *   P1_MD_DRAW_TRIS_REFLECTION_FOG   lit triangles with a reflection map; vertices 1 << vtx_shift bytes apart
+ *   P1_MD_DRAW_TRIS_REFLECTION   the same without light
+ *   P1_MD_DRAW_TRIS_WEIGHT_FADE_VTX16   lit triangles that fade by the weights of their vertices (spr->uv_buf)
+ *   P1_MD_DRAW_TRIS_WEIGHT_FADE   and with the colour of the group and fog
+ *   P1_MD_DRAW_TRIS_DISSOLVE_VTX16   lit triangles that can be broken: per face an index into the pieces, -1 = whole, -2 = gone
+ *   P1_MD_DRAW_TRIS_DISSOLVE   and with fog
  *   P1_MD_TRANSFORM_VERTS_5E50   projects the vertices, their weights go down with the height and the distance
  *   P1_MD_TRANSFORM_VERTS_5F98   and with fog */
 #if VU0_ASM
@@ -409,7 +409,7 @@ typedef struct {
 /* INLINE_ASM: Render a batch of lit textured triangles (ptype 0x10) with UV-table lookup, VU0 clip/cull,
  * and double-buffered GIF DMA kick. Evidence: COP2 macro-mode instructions; MMI/128-bit instructions;
  * vnop padding for VU0 pipeline hazards; .set noreorder with hand-filled delay slots; trapping add/addi. */
-#define P1_MD_DRAW_TRIS_4818(prim, count, vtx_buf, nrm_buf, spr, vtx_shift) \
+#define P1_MD_DRAW_TRIS_REFLECTION_FOG(prim, count, vtx_buf, nrm_buf, spr, vtx_shift) \
     { \
     P1_MD_SAVE_REGS(vtx_buf, spr); \
     __asm__ volatile( \
@@ -788,8 +788,8 @@ typedef struct {
 /* INLINE_ASM: Render a batch of unlit textured triangles (ptype 0x10) with UV-table lookup, VU0 clip/cull,
  * and double-buffered GIF DMA kick. Evidence: COP2 macro-mode instructions; MMI/128-bit instructions;
  * vnop padding for VU0 pipeline hazards; .set noreorder with hand-filled delay slots; trapping add/addi.
- * DEBT(REG): nrm_buf is not read here; P1_MD_DRAW_TRIS_4818, the lit form of the same block, reads it. */
-#define P1_MD_DRAW_TRIS_4FD0(prim, count, vtx_buf, nrm_buf, spr, vtx_shift) \
+ * DEBT(REG): nrm_buf is not read here; P1_MD_DRAW_TRIS_REFLECTION_FOG, the lit form of the same block, reads it. */
+#define P1_MD_DRAW_TRIS_REFLECTION(prim, count, vtx_buf, nrm_buf, spr, vtx_shift) \
     { \
     P1_MD_SAVE_REGS(vtx_buf, spr); \
     __asm__ volatile( \
@@ -1057,7 +1057,7 @@ typedef struct {
  * spr+0x400, inline 16-bit UV unpacking, VU0 clip/cull, fog-in-Z copy, and double-buffered GIF DMA kick.
  * Evidence: COP2 macro-mode instructions; MMI/128-bit instructions; vnop padding for VU0 pipeline hazards;
  * .set noreorder with hand-filled delay slots; trapping add/addi. */
-#define P1_MD_DRAW_TRIS_3078(prim, count, vtx_buf, nrm_buf, spr) \
+#define P1_MD_DRAW_TRIS_WEIGHT_FADE(prim, count, vtx_buf, nrm_buf, spr) \
     { \
     P1_MD_SAVE_REGS(vtx_buf, spr); \
     __asm__ volatile( \
@@ -1328,11 +1328,11 @@ typedef struct {
           "$16", "$17", "$18", "memory"); \
     }
 
-/* INLINE_ASM: 09335 variant of P1_MD_DRAW_TRIS_3078 (16-byte vertex stride, constant 0x80808080 base
+/* INLINE_ASM: 09335 variant of P1_MD_DRAW_TRIS_WEIGHT_FADE (16-byte vertex stride, constant 0x80808080 base
  * colour, and masked XYZ output without fog-in-Z copy). Evidence: COP2 macro-mode instructions; MMI/128-bit
  * instructions; vnop padding for VU0 pipeline hazards; .set noreorder with hand-filled delay slots; trapping
  * add/addi. */
-#define P1_MD_DRAW_TRIS_2FE0(prim, count, vtx_buf, nrm_buf, spr) \
+#define P1_MD_DRAW_TRIS_WEIGHT_FADE_VTX16(prim, count, vtx_buf, nrm_buf, spr) \
     { \
     P1_MD_SAVE_REGS(vtx_buf, spr); \
     __asm__ volatile( \
@@ -1870,7 +1870,7 @@ typedef struct {
  * (spr+0x420/0x424/0x430), VU0 clip/cull, fog-in-Z copy, and double-buffered GIF DMA kick.
  * Evidence: COP2 macro-mode instructions; MMI/128-bit instructions; vnop padding for VU0 pipeline hazards;
  * .set noreorder with hand-filled delay slots; trapping add/addi. */
-#define P1_MD_DRAW_TRIS_7938(prim, count, vtx_buf, nrm_buf, spr, tail_branch) \
+#define P1_MD_DRAW_TRIS_DISSOLVE(prim, count, vtx_buf, nrm_buf, spr, tail_branch) \
     { \
     P1_MD_SAVE_REGS(vtx_buf, spr); \
     __asm__ volatile( \
@@ -2289,10 +2289,10 @@ typedef struct {
           "$16", "$17", "$18", "memory"); \
     }
 
-/* INLINE_ASM: 09335 variant of P1_MD_DRAW_TRIS_7938 (16-byte vertex stride, masked XYZ output without
+/* INLINE_ASM: 09335 variant of P1_MD_DRAW_TRIS_DISSOLVE (16-byte vertex stride, masked XYZ output without
  * fog-in-Z copy). Evidence: COP2 macro-mode instructions; MMI/128-bit instructions; vnop padding for VU0
  * pipeline hazards; .set noreorder with hand-filled delay slots; trapping add/addi. */
-#define P1_MD_DRAW_TRIS_73A8(prim, count, vtx_buf, nrm_buf, spr) \
+#define P1_MD_DRAW_TRIS_DISSOLVE_VTX16(prim, count, vtx_buf, nrm_buf, spr) \
     { \
     P1_MD_SAVE_REGS(vtx_buf, spr); \
     __asm__ volatile( \
@@ -2885,13 +2885,13 @@ static inline void p1MdTransformFaded(const P1MdOmd *omd, OpMdDrawReq *req, void
 #define P1_MD_RUN(prim, count, vtx, shift, nrm, spr, pieces, form) \
     ((prim) = (void *)(uptr)p1MdDrawTriangles(prim, count, vtx, shift, nrm, spr, (const Vu0Vec *)(spr)->uv_buf, pieces, form), \
      (count) = 0)
-#define P1_MD_DRAW_TRIS_4818(prim, count, vtx_buf, nrm_buf, spr, vtx_shift) \
+#define P1_MD_DRAW_TRIS_REFLECTION_FOG(prim, count, vtx_buf, nrm_buf, spr, vtx_shift) \
     P1_MD_RUN(prim, count, vtx_buf, (vtx_shift)[0] - '0', nrm_buf, spr, 0, P1_MD_LIT | P1_MD_ENV)
-#define P1_MD_DRAW_TRIS_4FD0(prim, count, vtx_buf, nrm_buf, spr, vtx_shift) \
+#define P1_MD_DRAW_TRIS_REFLECTION(prim, count, vtx_buf, nrm_buf, spr, vtx_shift) \
     ((void)(nrm_buf), P1_MD_RUN(prim, count, vtx_buf, (vtx_shift)[0] - '0', 0, spr, 0, P1_MD_ENV))
-#define P1_MD_DRAW_TRIS_2FE0(prim, count, vtx_buf, nrm_buf, spr) \
+#define P1_MD_DRAW_TRIS_WEIGHT_FADE_VTX16(prim, count, vtx_buf, nrm_buf, spr) \
     P1_MD_RUN(prim, count, vtx_buf, 4, nrm_buf, spr, 0, P1_MD_LIT | P1_MD_FADE)
-#define P1_MD_DRAW_TRIS_3078(prim, count, vtx_buf, nrm_buf, spr) \
+#define P1_MD_DRAW_TRIS_WEIGHT_FADE(prim, count, vtx_buf, nrm_buf, spr) \
     P1_MD_RUN(prim, count, vtx_buf, 5, nrm_buf, spr, 0, P1_MD_LIT | P1_MD_FADE | P1_MD_PRIM_COLOR | P1_MD_FOG)
 #define P1_MD_DRAW_BREAKING(prim, count, vtx, shift, nrm, spr, form) \
     do { \
@@ -2901,9 +2901,9 @@ static inline void p1MdTransformFaded(const P1MdOmd *omd, OpMdDrawReq *req, void
         _pieces.pieces = (u8 *)(spr)->pieces; \
         P1_MD_RUN(prim, count, vtx, shift, nrm, spr, &_pieces, form); \
     } while (0)
-#define P1_MD_DRAW_TRIS_73A8(prim, count, vtx_buf, nrm_buf, spr) \
+#define P1_MD_DRAW_TRIS_DISSOLVE_VTX16(prim, count, vtx_buf, nrm_buf, spr) \
     P1_MD_DRAW_BREAKING(prim, count, vtx_buf, 4, nrm_buf, spr, P1_MD_LIT | P1_MD_PRIM_COLOR)
-#define P1_MD_DRAW_TRIS_7938(prim, count, vtx_buf, nrm_buf, spr, tail_branch) \
+#define P1_MD_DRAW_TRIS_DISSOLVE(prim, count, vtx_buf, nrm_buf, spr, tail_branch) \
     P1_MD_DRAW_BREAKING(prim, count, vtx_buf, 5, nrm_buf, spr, P1_MD_LIT | P1_MD_PRIM_COLOR | P1_MD_FOG)
 
 #define P1_MD_TRANSFORM_FADED(omd, req, spr, fog) \

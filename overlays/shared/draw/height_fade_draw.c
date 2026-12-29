@@ -1,5 +1,5 @@
-#define P1_MD_3078_FUNC opus_md_draw_y_fade
-#define P1_MD_3078_SUBFUNC opus_md_vertex_y_fade
-#define P1_MD_3078_VTX_SHIFT 5
-#define P1_MD_3078_UNPACK_PRIM_COLOR
+#define HEIGHT_FADE_DRAW_FUNC opus_md_draw_y_fade
+#define HEIGHT_FADE_DRAW_SUBFUNC opus_md_vertex_y_fade
+#define HEIGHT_FADE_DRAW_VTX_SHIFT 5
+#define HEIGHT_FADE_DRAW_UNPACK_PRIM_COLOR
 #include "model_height_fade_draw.inc.c"

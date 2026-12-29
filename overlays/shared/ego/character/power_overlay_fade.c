@@ -3,7 +3,7 @@
 typedef struct {
     EgoChrOvr *overlay;
     int frames;
-    u16 unk08;
+    u16 rampWidth;
 } ChrOvrAlphaFade;
 
 void EgoChrOvr_start_alpha_fade(ChrOvrAlphaFade *arg)
@@ -12,13 +12,13 @@ void EgoChrOvr_start_alpha_fade(ChrOvrAlphaFade *arg)
     float frames = arg->frames;
     float rate = 1.0f;
     s16 value;
-    u16 unkA8;
+    u16 rampWidth;
 
     overlay->alphaFade = rate;
-    value = arg->unk08;
-    unkA8 = value;
+    value = arg->rampWidth;
+    rampWidth = value;
     rate /= frames;
     overlay->flags |= 8;
-    overlay->unkA8 = unkA8;
+    overlay->rampWidth = rampWidth;
     overlay->alphaRate = rate;
 }

@@ -38,12 +38,12 @@ typedef struct {
     EgoVec targetOffset;        /* 0x360 */
     EgdBlur blur;               /* 0x390 */
     u8 pad3B8[8];
-#ifndef OVL_68A0_VARIANT_9577
+#ifndef SUMMON_CAMERA_DARK_ANIMA
     AnimaViewport viewport;     /* 0x3C0 */
 #endif
 } SummonCameraWork;
 
-#if defined(__R5900__) && !defined(OVL_68A0_VARIANT_9577)
+#if defined(__R5900__) && !defined(SUMMON_CAMERA_DARK_ANIMA)
 /* In 09196 the camera occupies 0x01B02C50 up to g_scene_work at 0x01B032C0. */
 typedef char SummonCameraLayout[
     sizeof(SummonCameraWork) == 0x670 &&
@@ -148,7 +148,7 @@ static __inline__ void ego_chr_cloth_reset(EgoChr *chr)
     EgoChr_cloth_reset_thunk(&m);
 }
 
-#ifndef OVL_68A0_VARIANT_9577
+#ifndef SUMMON_CAMERA_DARK_ANIMA
 /* ego_chr_set_hide() of task_and_control_init.h through the forwarder of this overlay */
 static __inline__ void ego_chr_set_hide_by_thunk(EgoChr *chr, int hide)
 {
@@ -159,7 +159,7 @@ static __inline__ void ego_chr_set_hide_by_thunk(EgoChr *chr, int hide)
 }
 #endif
 
-void OVL_68A0_FUNC(EgoTaskCall *call)
+void SUMMON_CAMERA_FUNC(EgoTaskCall *call)
 {
     SummonCameraWork *work = call->context;
     EgoChr *aeon = &g_target_ego_chr;
@@ -202,10 +202,10 @@ void OVL_68A0_FUNC(EgoTaskCall *call)
             ego_bg_val_init(&g_bg_light, &g_precam_effect_root);
 
             work->targetOffset.v.x = 0.0f;
-            work->targetOffset.v.y = OVL_68A0_C12;
+            work->targetOffset.v.y = SUMMON_CAMERA_TARGET_Y;
             work->targetOffset.v.z = 0.0f;
             work->eyeOffset.v.x = 4000.0f;
-            work->eyeOffset.v.y = OVL_68A0_C5;
+            work->eyeOffset.v.y = SUMMON_CAMERA_EYE_Y;
             work->eyeOffset.v.z = -10000.0f;
             g_camera_mat.target = &g_target_mat;
             g_camera_mat.eye = &g_target_mat;
@@ -224,7 +224,7 @@ void OVL_68A0_FUNC(EgoTaskCall *call)
 
             ego_chr_cloth_reset(aeon);
 
-#ifndef OVL_68A0_VARIANT_9577
+#ifndef SUMMON_CAMERA_DARK_ANIMA
             MsEffectSetMotion(g_target_ids, 0xB9);
 #endif
             g_camera_state++;
@@ -328,7 +328,7 @@ void OVL_68A0_FUNC(EgoTaskCall *call)
             break;
 
         case 100:
-#ifdef OVL_68A0_VARIANT_9577
+#ifdef SUMMON_CAMERA_DARK_ANIMA
             if (MsGetBattleScene() == 0x024B0005) {
                 work->rotation.v.y = 0;
             }
@@ -455,7 +455,7 @@ void OVL_68A0_FUNC(EgoTaskCall *call)
             g_camera_mat.target = &work->viewFrame;
             work->eyeFrame.rotationNode = &g_caster_rot;
             g_camera_mat.eye = &g_scene_origin_mat;
-#ifdef OVL_68A0_VARIANT_9577
+#ifdef SUMMON_CAMERA_DARK_ANIMA
             work->eyeOffset.v.x = 30.0f;
             work->eyeOffset.v.y = -70.0f;
             work->eyeOffset.v.z = -150.0f;
@@ -527,7 +527,7 @@ void OVL_68A0_FUNC(EgoTaskCall *call)
 
         case 71:
             if (stateTime >= 2.0f) {
-#ifdef OVL_68A0_VARIANT_9577
+#ifdef SUMMON_CAMERA_DARK_ANIMA
                 g_camera_state = 72;
 #else
                 ego_chr_set_hide_by_thunk(aeon, 0);

@@ -1,27 +1,27 @@
 #include "character_overlay.h"
 
 typedef struct {
-    CharacterDraw *obj;
+    CharacterDraw *draw;
     int mode;
-    int *pair;
+    u32 *tex0;
 } ModeMessage;
 
-void EgoChrOvr_set_mode(ModeMessage *a0)
+void EgoChrOvr_set_mode(ModeMessage *args)
 {
-    CharacterDraw *o = a0->obj;
-    int mode = a0->mode;
+    CharacterDraw *draw = args->draw;
+    int mode = args->mode;
 
-    o->flags &= ~2;
+    draw->flags &= ~2;
     switch (mode) {
     case 0:
-        o->flags |= 2;
+        draw->flags |= 2;
         break;
     case 2:
-        o->flags |= 2;
+        draw->flags |= 2;
     case 1:
-        o->pair[0] = a0->pair[0];
-        o->pair[1] = a0->pair[1];
+        draw->tex0[0] = args->tex0[0];
+        draw->tex0[1] = args->tex0[1];
         break;
     }
-    o->mode = a0->mode;
+    draw->mode = args->mode;
 }

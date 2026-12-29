@@ -28,7 +28,7 @@ typedef struct {
     EgoStdMat *transform;
 } InitArgsB;
 
-extern EgoClass OVL_NODE_INIT_B_VTABLE; /* EgoThCst */
+extern EgoClass g_ego_th_cst_class; /* EgoThCst */
 extern void KeThCp_Init(void *);
 
 static inline EgoThCst *set_path(EgoThCst *object, EgoNode *target, EgoVec *origin, EgoStdMat *transform,
@@ -45,10 +45,10 @@ static inline EgoThCst *set_path(EgoThCst *object, EgoNode *target, EgoVec *orig
     return object;
 }
 
-void OVL_NODE_INIT_B_FUNC(InitArgsB *args)
+void EgoThCst_init(InitArgsB *args)
 {
     EgoThCst *object = args->object;
 
-    EgoAttachNode(&object->node, args->parent, &OVL_NODE_INIT_B_VTABLE);
+    EgoAttachNode(&object->node, args->parent, &g_ego_th_cst_class);
     set_path(object, args->target, args->origin, args->transform, args->pool, args->timing);
 }

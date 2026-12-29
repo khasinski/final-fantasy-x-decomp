@@ -12,10 +12,10 @@ typedef struct {
     EgoIVec rotation;
     EgoVec position;
     EgoVec scale;
-    float f280;      /* 0x280 */
-    s16 h284;        /* 0x284 */
-    u16 age;        /* 0x286 */
-    int w288;        /* 0x288 */
+    float fallSpeed; /* 0x280 */
+    s16 bounces;     /* 0x284 */
+    u16 flags;       /* 0x286 */
+    int spin;               /* 0x288 */
     float heightAboveGround;      /* 0x28C */
 } FallingTarget;          /* 0x290 */
 
@@ -29,16 +29,16 @@ typedef char FallingTargetLayout[
 
 extern void EgoChr_get_btl_pos_thunk(void *);
 
-void EgoTgts_start_fall(IxionFall *a0)
+void EgoTgts_start_fall(IxionFall *args)
 {
-    TargetGroup *s2 = a0->group;
-    void *slots = s2->targets;
+    TargetGroup *group = args->group;
+    void *slots = group->targets;
     FallingTarget *it;
     int i;
 
-    s2->flags = (s2->flags & ~2) | 4;
+    group->flags = (group->flags & ~TARGETS_FOLLOW_GROUP) | TARGETS_FALL;
     it = slots;
-    for (i = 0; i < s2->count; i++, it++) {
+    for (i = 0; i < group->count; i++, it++) {
         EgoChrQuery m;
         int r = MsRnd();
         float f;
@@ -51,9 +51,9 @@ void EgoTgts_start_fall(IxionFall *a0)
         it->position.v.y -= (f - 0.99f) * 300.0f + 100.0f;
         it->rotation.v.z += 0x8000;
         it->transform.parent = &g_root_mat.transform;
-        it->w288 = (1 - (r & 2)) * (r & 0xFFF);
-        it->h284 = 0;
-        it->f280 = a0->velocity;
+        it->spin = (1 - (r & 2)) * (r & 0xFFF);
+        it->bounces = 0;
+        it->fallSpeed = args->velocity;
     }
-    s2->f1714 = a0->gravity;
+    group->gravity = args->gravity;
 }

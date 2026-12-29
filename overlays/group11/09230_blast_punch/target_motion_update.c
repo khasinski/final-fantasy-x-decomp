@@ -7,17 +7,7 @@
 
 typedef float Vector[4];
 
-typedef struct {
-    EgoVec base;
-    Vector origin;
-    Vector direction;
-    float speed;
-    float acceleration;
-    EgoNode *source;
-    int index;
-    u8 mode;
-    u8 finished;
-} EgoGoTgt;
+#include "target_flight.h"
 
 typedef struct {
     EgoNode *source;
@@ -54,17 +44,17 @@ void EgoGoTgt_visit(EgoIter *ctx)
         sub.mark = ctx->mark;
         EgoVisitNode(&sub);
         switch (m->mode) {
-        case 0:
+        case GO_TGT_POSITION:
             args.basic.source = m->source;
             args.basic.result = target;
             EgoChr_get_pos_thunk(&args.basic);
             break;
-        case 1:
+        case GO_TGT_BOTTOM:
             args.basic.source = m->source;
             args.basic.result = target;
             EgoChr_get_bottom_pos_thunk(&args.basic);
             break;
-        case 2: {
+        case GO_TGT_OPTPOS: {
             EgoNode *source = m->source;
             int index = m->index;
             args.indexed.source = source;
@@ -73,12 +63,12 @@ void EgoGoTgt_visit(EgoIter *ctx)
             EgoChr_get_optpos_thunk(&args.indexed);
             break;
         }
-        case 3:
+        case GO_TGT_CENTER:
             args.basic.source = m->source;
             args.basic.result = target;
             EgoChr_get_center_pos_thunk(&args.basic);
             break;
-        case 4:
+        case GO_TGT_TOP:
             args.basic.source = m->source;
             args.basic.result = target;
             EgoChr_get_top_pos_thunk(&args.basic);
@@ -87,7 +77,7 @@ void EgoGoTgt_visit(EgoIter *ctx)
         m->speed += m->acceleration;
         traveled = m->direction[3] + m->speed;
         m->direction[3] = traveled;
-        PROJECT_TO_DISTANCE(&m->base.v.x, target, m->origin, m->direction);
+        PROJECT_TO_DISTANCE(&m->base.v.x, target, &m->origin.x, m->direction);
         if (traveled >= target[0]) {
             m->finished = 1;
         }

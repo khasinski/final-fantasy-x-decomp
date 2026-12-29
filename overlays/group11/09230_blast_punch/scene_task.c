@@ -9,6 +9,7 @@
 #include "shared/battle/resident_api.h"
 #include "shared/ego/math/chr_pos2.h"
 #include "ego_ovr_mat.h"
+#include "target_flight.h"
 
 typedef struct {
     EgoTask task;
@@ -17,13 +18,6 @@ typedef struct {
     s32 timer;
 } BlastPunchScene;
 
-typedef struct {
-    EgoVec base;
-    EgoFloat4 targetPos;
-    u8 pad40[0x21];
-    u8 arrived;
-    u8 pad62[0xE];
-} EgoGoTgt;
 
 typedef struct {
     EgoIVec base;
@@ -234,7 +228,7 @@ again:
                 EgoNdPart *part2 = &g_fist_flight_part;
 
                 ego_go_tgt_init(goTgt, &g_scene_root, &tgts->chrs[0], 10.0f, 0.5f);
-                sceVu0CopyVector(&goTgt->targetPos, &boneMat->base.worldMatrix[3]);
+                sceVu0CopyVector(&goTgt->origin, &boneMat->base.worldMatrix[3]);
                 ego_spin_vec_init(spin0, &g_scene_root);
                 spin0->w30 = 0x1555;
                 ego_ovr_mat_init(ovrMat, &g_scene_root, &goTgt->base, &spin0->base, &g_ego_unit_scale,
@@ -258,7 +252,7 @@ again:
         break;
 
     case 20:
-        if (g_fist_flight.arrived) {
+        if (g_fist_flight.finished) {
             EgoTgts *tgts = &g_target_group;
             BlastPunchLookAng *lookAng = &D_01B01330;
             EgoIVec *rot = &g_fist_bone_rot[1];

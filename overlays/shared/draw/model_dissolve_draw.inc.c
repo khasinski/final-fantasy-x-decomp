@@ -10,7 +10,7 @@ extern void op_md_vertex_point4_plus_ffx_fog(void *omd, void *req, void *spr);
 
 extern u32 g_OpTexSizeTable[];
 
-s32 P1_MD_7938_FUNC(P1MdOmd *omd, P1MdReq *req, void *arg2, void *arg3, P1MdArg4Range *arg4, s32 arg5)
+s32 DISSOLVE_DRAW_FUNC(P1MdOmd *omd, P1MdReq *req, void *arg2, void *arg3, P1MdArg4Range *arg4, s32 arg5)
 {
     P1MdSprExt *spr;
     void *nrm_buf;
@@ -31,7 +31,7 @@ s32 P1_MD_7938_FUNC(P1MdOmd *omd, P1MdReq *req, void *arg2, void *arg3, P1MdArg4
     P1_MD_INIT_FOG_SPECULAR(req->ambient, req->fog_alpha, fog, spr);
     {
         u8 *base = req->vtx_base;
-        u8 *nrm = base + (omd->vtx_cnt << P1_MD_7938_VTX_SHIFT);
+        u8 *nrm = base + (omd->vtx_cnt << DISSOLVE_DRAW_VTX_SHIFT);
         spr->vtx_buf = base;
         spr->nrm_buf = nrm;
         spr->uv_buf = nrm + (omd->nrm_cnt << 4);
@@ -48,9 +48,9 @@ s32 P1_MD_7938_FUNC(P1MdOmd *omd, P1MdReq *req, void *arg2, void *arg3, P1MdArg4
 next_prim:
     switch (prim->type) {
     case 0x10:
-        spr->tag0 = P1_MD_7938_TAG0;
+        spr->tag0 = DISSOLVE_DRAW_TAG0;
         spr->reglist0 = 0x0000000412412412UL;
-        spr->tag1 = P1_MD_7938_TAG1;
+        spr->tag1 = DISSOLVE_DRAW_TAG1;
         spr->reglist1 = 0x0000000412412412UL;
         spr->tex0_lo = prim->tex0_lo + req->tex_off_lo;
         spr->tex0_hi = prim->tex0_hi + (req->tex_off_hi << 5);
@@ -59,10 +59,10 @@ next_prim:
         count = prim->tri_cnt;
         g_OpDrawStats.submittedTriangles += count;
         prim++;
-#ifdef P1_MD_7938_HAS_FOG
-        P1_MD_DRAW_TRIS_7938(prim, count, vtx_buf, nrm_buf, spr, P1_MD_7938_TAIL);
+#ifdef DISSOLVE_DRAW_HAS_FOG
+        P1_MD_DRAW_TRIS_DISSOLVE(prim, count, vtx_buf, nrm_buf, spr, DISSOLVE_DRAW_TAIL);
 #else
-        P1_MD_DRAW_TRIS_73A8(prim, count, vtx_buf, nrm_buf, spr);
+        P1_MD_DRAW_TRIS_DISSOLVE_VTX16(prim, count, vtx_buf, nrm_buf, spr);
 #endif
         goto next_prim; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     default:

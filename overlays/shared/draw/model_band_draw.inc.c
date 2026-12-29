@@ -10,7 +10,7 @@ extern void op_matrix_light4_vector(void *dst, void *a1, void *a2);
 extern void op_md_normal_light4_plus_ffx(void *omd, void *req, void *spr);
 
 
-u16 P1_MD_5F98_FUNC(P1MdOmd *omd, P1MdReq *req, void *arg2, P1MdArg3 *arg3)
+u16 BAND_DRAW_FUNC(P1MdOmd *omd, P1MdReq *req, void *arg2, P1MdArg3 *arg3)
 {
     P1MdSpr *spr;
     void *nrm_buf;
@@ -33,7 +33,7 @@ u16 P1_MD_5F98_FUNC(P1MdOmd *omd, P1MdReq *req, void *arg2, P1MdArg3 *arg3)
         float g;
         u8 *base;
         u8 *nrm;
-#ifdef P1_MD_5F98_HAS_FOG
+#ifdef BAND_DRAW_HAS_FOG
         spr->f414 = arg3->range94.a;
         base = req->vtx_base;
         g = arg3->range94.b;
@@ -45,14 +45,14 @@ u16 P1_MD_5F98_FUNC(P1MdOmd *omd, P1MdReq *req, void *arg2, P1MdArg3 *arg3)
         spr->f418 = g;
         spr->f424 = f1;
         spr->f428 = f1;
-        nrm = base + (omd->vtx_cnt << P1_MD_5F98_VTX_SHIFT);
+        nrm = base + (omd->vtx_cnt << BAND_DRAW_VTX_SHIFT);
         spr->vtx_buf = base;
         spr->nrm_buf = nrm;
         spr->uv_buf = nrm + (omd->nrm_cnt << 4);
         op_matrix_light4_vector(spr->mtx_dst, req->m1, req->m2);
     }
 
-#ifdef P1_MD_5F98_HAS_FOG
+#ifdef BAND_DRAW_HAS_FOG
     P1_MD_TRANSFORM_VERTS_5F98(omd, req, spr);
 #else
     P1_MD_TRANSFORM_VERTS_5E50(omd, req, spr);
@@ -66,7 +66,7 @@ u16 P1_MD_5F98_FUNC(P1MdOmd *omd, P1MdReq *req, void *arg2, P1MdArg3 *arg3)
 next_prim:
     switch (prim->type) {
     case 0x10:
-#ifdef P1_MD_5F98_HAS_FOG
+#ifdef BAND_DRAW_HAS_FOG
         spr->prim_col[0] = 0x43000000;
         spr->prim_col[1] = 0x43000000;
         spr->prim_col[2] = 0x43000000;
@@ -88,10 +88,10 @@ next_prim:
 
             g_OpDrawStats.submittedTriangles += count;
             prim++;
-#ifdef P1_MD_5F98_HAS_FOG
-            P1_MD_DRAW_TRIS_3078(prim, count, vtx_buf, nrm_buf, spr);
+#ifdef BAND_DRAW_HAS_FOG
+            P1_MD_DRAW_TRIS_WEIGHT_FADE(prim, count, vtx_buf, nrm_buf, spr);
 #else
-            P1_MD_DRAW_TRIS_2FE0(prim, count, vtx_buf, nrm_buf, spr);
+            P1_MD_DRAW_TRIS_WEIGHT_FADE_VTX16(prim, count, vtx_buf, nrm_buf, spr);
 #endif
         }
         goto next_prim; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */

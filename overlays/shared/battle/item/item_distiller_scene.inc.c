@@ -19,7 +19,7 @@ extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void effect_poll_particles_and_terminate(P8Task *);
 
-int OVL_9076_FUNC(void)
+int item_distiller_scene_init(void)
 {
     u8 *p = g_ovl_buf;
     P8PppMgr *mgr;
@@ -33,7 +33,7 @@ int OVL_9076_FUNC(void)
     }
     mgr->cfg = P8ParticleConfig(g_ovl_res, 0);
     particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
-    particle_mgr_start(mgr, &g_hit_particle, 0, OVL_9076_ARG6, 0, OVL_9076_ARG4, effect_apply_damage_all);
+    particle_mgr_start(mgr, &g_hit_particle, 0, DISTILLER_START_SCALE, 0, DISTILLER_START_ARG4, effect_apply_damage_all);
     effect_target_get_pos(0, &g_hit_particle.trans, 5);
     p += 0x140000;
     effect_sound_seq_init(p, g_ovl_res, g_sound_cmds);

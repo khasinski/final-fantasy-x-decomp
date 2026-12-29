@@ -3,56 +3,56 @@
 #include "shared/ego/api.h"
 
 typedef struct {
-    float f00;
-    float f04;
-    float f08;
-    float f0C;
-    float f10;
-    float f14;
-} St8458;
+    float speedY;
+    float pad04;
+    float time;
+    float distance;             /* on the ground */
+    float pad10;
+    float angle;
+} Flight;
 
 extern int ballistic_solve_time(int, float, float, float, float *);
 
-void EgoTrwGdHit_init_base(register EgoTrwGdHitInit *s0)
+void EgoTrwGdHit_init_base(register EgoTrwGdHitInit *args)
 {
-    EgoTrwGdHit *n = s0->obj;
-    EgoVec *p = s0->parent;
+    EgoTrwGdHit *throw = args->obj;
+    EgoVec *thrown = args->parent;
     u8 pad08[0x40];
-    St8458 st;
-    float v70[4];
+    Flight flight;
+    float way[4];
     int pad80;
     int i;
 
     (void)pad08;
     (void)pad80;
 
-    EgoNode_attach(s0);
-    vu0_vec3_sub(v70, s0->target, &p->v);
-    st.f0C = vu0_vec3_length_xz(v70);
-    st.f14 = -ego_vec_angle_xz(v70);
-    st.f00 = 5.0f;
+    EgoNode_attach(args);
+    vu0_vec3_sub(way, args->target, &thrown->v);
+    flight.distance = vu0_vec3_length_xz(way);
+    flight.angle = -ego_vec_angle_xz(way);
+    flight.speedY = 5.0f;
 
     for (i = 0; i < 32; i++) {
-        if (ballistic_solve_time(s0->pickLater, v70[1], s0->gravity, st.f00, &st.f08) != 0) {
-            if (st.f08 > s0->minTime) {
+        if (ballistic_solve_time(args->pickLater, way[1], args->gravity, flight.speedY, &flight.time) != 0) {
+            if (flight.time > args->minTime) {
                 break;
             }
         }
-        st.f00 -= 0.5f;
+        flight.speedY -= 0.5f;
     }
 
     if (i == 32) {
-        st.f08 = 1.0f;
+        flight.time = 1.0f;
     }
 
-    *s0->speed = st.f00;
-    n->base.v.x = v70[0] / st.f08;
-    n->base.v.z = v70[2] / st.f08;
-    n->base.v.y = st.f00;
-    n->flightTime = st.f08;
-    n->gravity = s0->gravity;
-    n->bounceCount = 0;
-    n->ticks = 0;
-    n->arrived = 0;
-    n->ground = s0->ground;
+    *args->speed = flight.speedY;
+    throw->base.v.x = way[0] / flight.time;
+    throw->base.v.z = way[2] / flight.time;
+    throw->base.v.y = flight.speedY;
+    throw->flightTime = flight.time;
+    throw->gravity = args->gravity;
+    throw->bounceCount = 0;
+    throw->ticks = 0;
+    throw->arrived = 0;
+    throw->ground = args->ground;
 }

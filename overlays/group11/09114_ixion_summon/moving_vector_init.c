@@ -1,50 +1,28 @@
-#include "shared/ego/effect_scheduler.h"
+#include "shared/ego/math/move_vector.h"
 #include "shared/ego/node/attach.h"
 
 extern EgoClass g_ego_move_vec_class; /* EgoMoveVec */
 
-typedef struct {
-    EgoVec base;
-    u8 pad30[0x10];
-    void *p40;
-    int w44;
-    int w48;
-    int w4C;
-    int w50;
-    int w54;
-} EgoMoveVec;
-
-typedef struct {
-    EgoMoveVec *obj;
-    void *p04;
-} EgoMoveVecResetArg;
-
-typedef struct {
-    EgoMoveVec *obj;
-    EgoNode *parent;
-    void *p08;
-} EgoMoveVecInitArg;
-
-void EgoMoveVec_reset(EgoMoveVecResetArg *a)
+void EgoMoveVec_reset(EgoMoveVecRebind *args)
 {
-    EgoMoveVec *o = a->obj;
+    EgoMoveVec *move = args->move;
 
-    o->base.node.klass = &g_ego_move_vec_class;
-    o->p40 = a->p04;
-    o->w44 = 0;
-    o->w54 = 0;
+    move->base.node.klass = &g_ego_move_vec_class;
+    move->target = args->target;
+    move->ratio = 0;
+    move->frames = 0;
 }
 
-void EgoMoveVec_init(EgoMoveVecInitArg *a)
+void EgoMoveVec_init(EgoMoveVecInit *args)
 {
-    EgoMoveVec *o = a->obj;
+    EgoMoveVec *move = args->move;
 
-    EgoAttachNode(&o->base.node, a->parent, &g_ego_move_vec_class);
-    o->p40 = a->p08;
-    o->base.v.w = 1.0f;
-    o->w48 = 0;
-    o->w4C = 0;
-    o->w50 = 0;
-    o->w54 = 0;
-    o->w44 = 0;
+    EgoAttachNode(&move->base.node, args->parent, &g_ego_move_vec_class);
+    move->target = args->target;
+    move->base.v.w = 1.0f;
+    move->progress = 0;
+    move->speed = 0;
+    move->acceleration = 0;
+    move->frames = 0;
+    move->ratio = 0;
 }

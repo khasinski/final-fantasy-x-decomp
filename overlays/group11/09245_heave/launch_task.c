@@ -36,13 +36,13 @@ retry:
     switch (ctx->state) {
     case 0:
         {
-            float t = ctx->f34 - ctx->f30;
-            ctx->f34 = t;
+            float t = ctx->turnLeft - ctx->turnStep;
+            ctx->turnLeft = t;
             g_launch_rots[2].v.y += 0x2000;
-            g_launch_vecs[1].v.y -= ctx->f28 * t;
+            g_launch_vecs[1].v.y -= ctx->speed * t;
             g_launch_rots[2].v.x = -(int)((1.0f - t) * 32768.0f);
-            if (ctx->f34 < 0.0f) {
-                ctx->f28 = 0.0f;
+            if (ctx->turnLeft < 0.0f) {
+                ctx->speed = 0.0f;
                 g_launch_rots[2].v.x = -0x8000;
                 ctx->timer = 0;
                 ctx->state++;
@@ -72,10 +72,10 @@ retry:
         }
         /* fallthrough */
     case 2:
-        g_launch_vecs[1].v.y -= ctx->f28;
+        g_launch_vecs[1].v.y -= ctx->speed;
         g_launch_rots[2].v.y += 0x2000;
-        ctx->f28 -= 0.4f;
-        if (g_launch_vecs[1].v.y >= ctx->f2C) {
+        ctx->speed -= 0.4f;
+        if (g_launch_vecs[1].v.y >= ctx->impactY) {
             EgoStdMat *landingMat = &g_landing_part_mat;
             ego_part_init(&g_landing_part, &g_effect_root, landingMat,
                           g_particle_cfg, &g_particle_heap_mgr, 0);
@@ -100,7 +100,7 @@ retry:
             g_launch_rots[2].v.x = 0;
             g_launch_rots[2].v.y = 0;
             g_launch_rots[2].v.z = 0;
-            g_launch_vecs[1].v.y = ctx->f38;
+            g_launch_vecs[1].v.y = ctx->groundY;
             MsEffectSetSpeed(ctx->target->id, 0x100);
             MsEffectSetMotion(ctx->target->id, 0x38);
             MsSetDamage(g_caster_id, ctx->target->id, 2);

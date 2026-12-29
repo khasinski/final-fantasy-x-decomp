@@ -20,7 +20,7 @@
     "functions": 1,
     "discovered_code_bytes": 192,
     "syms": {
-      "g_vtable_19d8": "0x01B0AA30"
+      "g_ego_th_cst_class": "0x01B0AA30"
     }
   },
   {

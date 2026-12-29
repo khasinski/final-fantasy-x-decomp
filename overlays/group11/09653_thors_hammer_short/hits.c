@@ -52,7 +52,7 @@ void thors_hammer_short_hits_task(EgoTaskCall *call)
         for (i = 0; i < targets->count; i++) {
             Target *target = &targets->targets[i];
 
-            if (((work->pending >> i) & 1) && target->h284 != 0) {
+            if (((work->pending >> i) & 1) && target->bounces != 0) {
                 EgoVec *position = &g_target_part_vecs[0][i];
                 EgoVec *scale = &g_target_part_vecs[1][i];
                 EgoStdMat *mat = &g_target_part_mats[i];

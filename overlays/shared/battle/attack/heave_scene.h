@@ -16,11 +16,11 @@ typedef struct HeaveLaunchWork {
     EgoChr *target;             /* 0x1C */
     EgoChr *caster;             /* 0x20 */
     EgoChrs *targets;           /* 0x24 */
-    float f28;                  /* 0x28 */
-    float f2C;                  /* 0x2C */
-    float f30;                  /* 0x30 */
-    float f34;                  /* 0x34 */
-    float f38;                  /* 0x38 */
+    float speed;                /* 0x28 up, negative while it falls */
+    float impactY;              /* 0x2C height where the head hits the ground */
+    float turnStep;             /* 0x30 */
+    float turnLeft;             /* 0x34 1 = upright, 0 = upside down */
+    float groundY;              /* 0x38 height before the launch */
     u8 pad3C[0x08];             /* 0x3C */
     int timer;                  /* 0x44 */
     u8 pad48[0x04];             /* 0x48 */
@@ -52,7 +52,7 @@ typedef char HeaveSceneLayout[
     offsetof(HeaveLaunchWork, target) == 0x1C &&
     offsetof(HeaveLaunchWork, caster) == 0x20 &&
     offsetof(HeaveLaunchWork, targets) == 0x24 &&
-    offsetof(HeaveLaunchWork, f28) == 0x28 &&
+    offsetof(HeaveLaunchWork, speed) == 0x28 &&
     offsetof(HeaveLaunchWork, timer) == 0x44 &&
     offsetof(HeaveLaunchWork, se) == 0x4C &&
     offsetof(HeaveDelayWork, state) == 0x18 &&
