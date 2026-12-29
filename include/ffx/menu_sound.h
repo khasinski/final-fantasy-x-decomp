@@ -11,6 +11,7 @@
 #define MENU_SE_SPHERE_LEVEL 0x80000017 /* an AP row flashes */
 #define MENU_SE_REWARD_COUNT 0x80000018 /* loops while tallying AP or gil */
 #define MENU_SE_EQUIP 0x80000038
+#define MENU_SE_OVERDRIVE_TIMER 0x8000004E /* runs while accepting timed Overdrive input */
 #define MENU_SE_HEAL 0x80000062 /* an item or command gives HP or MP back */
 #define MENU_SE_CUSTOMIZE 0x80000063 /* added an ability to a weapon or armor */
 #define MENU_SE_OVERDRIVE_MODE 0x80000064 /* another mode is set */
