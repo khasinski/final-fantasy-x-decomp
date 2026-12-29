@@ -1,6 +1,11 @@
 #ifndef FFX_GS_REGS_H
 #define FFX_GS_REGS_H
 
+/* Privileged GS registers. Some transfer paths access only the low byte. */
+#define GS_CSR_ADDR     0x12001000
+#define GS_BUSDIR_ADDR  0x12001040
+#define GS_CSR_FINISH   0x02
+
 /* GS register addresses (A+D) */
 #define GS_REG_RGBAQ      0x01
 #define GS_REG_TEX0_1     0x06
@@ -23,6 +28,7 @@
 #define GS_REG_PABE       0x49
 #define GS_REG_FBA_1      0x4A
 #define GS_REG_FRAME_1    0x4C
+#define GS_REG_FRAME_2    0x4D
 #define GS_REG_ZBUF_1     0x4E
 #define GS_REG_ZBUF_2     0x4F
 #define GS_REG_BITBLTBUF  0x50

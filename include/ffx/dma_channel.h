@@ -39,6 +39,9 @@ typedef struct DmaChannelRegs {
 typedef volatile DmaChannelRegs DmaChannel; /* volatile: DMA channel registers (HW MMIO) */
 
 /* CHCR. STR also reads back as one while a transfer is in progress. */
+#define DMA_CHCR_DIR 0x01  /* transfer from memory */
+#define DMA_CHCR_TTE 0x40  /* tag transfer enable */
+#define DMA_CHCR_TIE 0x80  /* tag interrupt enable */
 #define DMA_CHCR_STR 0x100
 #define DMA_CHCR_SEND_CHAIN (DMA_CHCR_STR | 0x5)
 

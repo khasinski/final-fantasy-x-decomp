@@ -6,6 +6,7 @@
 #include "common.h"
 #include "ffx/gs_regs.h"
 #include "ffx/yi_map.h"
+#include "ffx/vif.h"
 #include "ffx/chr_menu_ext.h"
 #include "ffx/atel_movie.h"
 #include "ffx/movie_work.h"
@@ -536,10 +537,10 @@ void yiRender_addUnpackBlock(YiRenderWork *s, u32 addr, void *src0, u32 count)
     tag->w[3] = 0;
     s->chainEnd = (u_long128 *)(tag + 1);
     s->chainCount++;
-    p->w[0] = 0x11000000;
-    p->w[1] = 0x05000000;
-    p->w[2] = 0x01000404;
-    p->w[3] = addr | (count << 16) | 0x6C000000;
+    p->w[0] = VIF_FLUSH;
+    p->w[1] = VIF_STMOD;
+    p->w[2] = VIF_STCYCL_CODE(4, 4);
+    p->w[3] = VIF_UNPACK_V4_32_CODE(count, addr);
     p++;
     src = (YiQw *)src0;
     for (i = 0; i < count; i++, p++, src++) {
@@ -575,10 +576,10 @@ void yiRender_addDirectBlock(YiRenderWork *s, void *src0, u32 count)
     tag->w[3] = 0;
     s->chainEnd = (u_long128 *)(tag + 1);
     s->chainCount++;
-    p->w[0] = 0x11000000;
-    p->w[1] = 0x05000000;
-    p->w[2] = 0x01000404;
-    p->w[3] = count | 0x51000000;
+    p->w[0] = VIF_FLUSH;
+    p->w[1] = VIF_STMOD;
+    p->w[2] = VIF_STCYCL_CODE(4, 4);
+    p->w[3] = count | VIF_DIRECTHL;
     p++;
     src = (YiQw *)src0;
     for (i = 0; i < count; i++, p++, src++) {
@@ -594,7 +595,7 @@ void yiRender_initpacket(YiRenderWork *s)
 {
     R2Qw *p = (R2Qw *)s->textureHead;
 
-    p->w[3] = 0x51000005;
+    p->w[3] = VIF_DIRECTHL | 5;
     p->w[0] = 0;
     p->w[1] = 0;
     p->w[2] = 0;
@@ -633,7 +634,7 @@ void yiRender_initpacket(YiRenderWork *s)
         q->w[2] = 0x53;
         q->w[3] = 0;
     }
-    p->w[3] = 0x51004001;
+    p->w[3] = VIF_DIRECTHL | 0x4001;
     p->w[0] = 0;
     p->w[1] = 0;
     p->w[2] = 0;
@@ -1059,9 +1060,9 @@ void yiRender_setupparamVU1(YiRenderWork *s)
     p->w[2] = 0;
     p->w[3] = 0;
     p++;
-    p->w[0] = 0x11000000;
-    p->w[2] = 0x01000101;
-    p->w[3] = 0x6C080000;
+    p->w[0] = VIF_FLUSH;
+    p->w[2] = VIF_STCYCL_CODE(1, 1);
+    p->w[3] = VIF_UNPACK_V4_32_CODE(8, 0);
     p->w[1] = 0;
     p++;
     max_v = 0;
@@ -1135,8 +1136,8 @@ void yiRender_setupparamGS(YiRenderWork *s)
     p->w[2] = 0;
     p->w[3] = 0;
     p++;
-    p->w[0] = 0x11000000;
-    p->w[3] = 0x5100000B;
+    p->w[0] = VIF_FLUSH;
+    p->w[3] = VIF_DIRECTHL | 11;
     p->w[1] = 0;
     p->w[2] = 0;
     p++;
@@ -1186,8 +1187,8 @@ void yiRender_setupparamGS(YiRenderWork *s)
     p->w[2] = 0;
     p->w[3] = 0;
     p++;
-    p->w[0] = 0x11000000;
-    p->w[3] = 0x5100000B;
+    p->w[0] = VIF_FLUSH;
+    p->w[3] = VIF_DIRECTHL | 11;
     p->w[1] = 0;
     p->w[2] = 0;
     p++;
@@ -1238,9 +1239,9 @@ void yiPkUnpackMatrixDma(YiMatrix *src, R2Qw *p, int addr) {
     p->w[0] = 0x20000005;
     p->w[3] = 0;
     p++;
-    p->w[0] = 0x11000000;
+    p->w[0] = VIF_FLUSH;
     p->w[2] = 0x1000101;
-    p->w[3] = addr | 0x6C040000;
+    p->w[3] = VIF_UNPACK_V4_32_CODE(4, addr);
     p->w[1] = 0;
     p++;
     __builtin_memcpy(p, src, sizeof(*src));
@@ -1249,7 +1250,7 @@ void yiPkUnpackMatrixDma(YiMatrix *src, R2Qw *p, int addr) {
 void yiPkUnpackMatrix(YiMatrix *src, R2Qw *p, int addr) {
     p->w[0] = 0;
     p->w[1] = 0;
-    p->w[3] = addr | 0x6C040000;
+    p->w[3] = VIF_UNPACK_V4_32_CODE(4, addr);
     p->w[2] = 0;
     p++;
     __builtin_memcpy(p, src, sizeof(*src));
@@ -1271,24 +1272,17 @@ void yiTexSwap_copyClut(YiRenderWork *ctx, YiTexSwapFrame *c) {
 
 /* r778_pkt skips the NEXT tag and references a single quadword of VIF
  * commands. The opening and closing flush packets have separate addresses. */
-enum {
-    YI_VIF_FLUSHE = 0x10 << 24,
-    YI_VIF_FLUSH = 0x11 << 24,
-    YI_VIF_MARK = 0x07 << 24,
-    YI_VIF_BASE = 0x03 << 24,
-    YI_VIF_OFFSET = 0x02 << 24
-};
 u32 g_YiVifBaseOffsetPacket[8] PAL_DATA("yi_vif_base") = {
     DMA_TAG_NEXT(1), 0, 0, 0,
-    YI_VIF_FLUSH, YI_VIF_MARK, YI_VIF_BASE | 0x60, YI_VIF_OFFSET | 0x1d0
+    VIF_FLUSH, VIF_MARK, VIF_BASE | 0x60, VIF_OFFSET | 0x1d0
 };
 u32 g_YiVifFlushPacket[8] PAL_DATA("yi_vif_flush") = {
     DMA_TAG_NEXT(1), 0, 0, 0,
-    YI_VIF_FLUSH, YI_VIF_FLUSH, YI_VIF_FLUSHE, YI_VIF_FLUSHE
+    VIF_FLUSH, VIF_FLUSH, VIF_FLUSHE, VIF_FLUSHE
 };
 u32 g_YiVifFlushEndPacket[8] PAL_DATA("yi_vif_flush_end") = {
     DMA_TAG_NEXT(1), 0, 0, 0,
-    YI_VIF_FLUSH, YI_VIF_FLUSH, YI_VIF_FLUSHE, YI_VIF_FLUSHE
+    VIF_FLUSH, VIF_FLUSH, VIF_FLUSHE, VIF_FLUSHE
 };
 
 /* No GIF loops, EOP set. Uploaded to VU1 address 0x2c. */
