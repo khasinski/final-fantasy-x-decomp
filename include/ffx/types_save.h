@@ -363,30 +363,30 @@ typedef union V2Vec4 { u_long128 q; float f[4]; Vec4 vec; } V2Vec4;
 
 /* 0x130-byte area block, four of them in each MsCameraTrack at 0xC0 */
 typedef struct MsCameraArea {
-    s8 b00;
-    s8 b01;
-    u8 b02;
-    u8 b03;
+    s8 polar;
+    s8 polarAfterLimits;
+    u8 mode;
+    u8 focusFlags;
     u8 nlim;
-    u8 b05;
-    s8 b06;
-    s8 b07;     /* bit flags */
+    u8 limitsDisabled;
+    s8 captureYaw;
+    s8 fadeSkipMask; /* three components, then roll and screen depth */
     ScriptSpline *obj;
     u16 actorIds[2]; /* 0xFFFF means no actor */
     s16 targetIds[2];
     s32 targetBits[2];
-    u8 b1C;
-    u8 b1D;
-    u8 b1E;
+    u8 splineFlags;
+    u8 initNearest;
+    u8 nearestMode;
     u8 pad_1F;
-    float f20;
-    float f24;
+    float splineDistanceScale;
+    float nearestT;
     u8 pad_28[8];
     float v30[4];
     float v40[4];
     float v50[4];
-    float f60, f64;
-    float f68, f6C;
+    float distanceFactor, savedYaw;
+    float splineT, splineStep;
     V2Vec4 v70;
     float v80[4];
     R2Limit lim[5];
@@ -424,9 +424,9 @@ typedef struct {
 
 typedef struct MsCameraTrack { /* 0x5E0 per endpoint in early and US builds, 0x620 in PAL */
     s8 endpoint;
-    s8 b1;
-    s8 b2;
-    s8 b3;
+    s8 polarFade;
+    s8 smoothing;
+    s8 useDirection;
     s8 b4, b5;
     u8 pad6[2];
     float f8;
@@ -442,7 +442,7 @@ typedef struct MsCameraTrack { /* 0x5E0 per endpoint in early and US builds, 0x6
     float v70[4];
     float v80[3];
     float *origin;
-    float v90[3];
+    float shakeOffset[3];
     u8 pad9C[4];
     float shakePhase[3];
     u8 padAC[4];
@@ -568,7 +568,7 @@ typedef struct MsCameraState {
     V2Vec4 up;
     float v10[4];
     float v20[4];
-    MsCameraTrack rec[2]; /* 0x30; area[j].b07 of rec[1] was e650[j].fC7 */
+    MsCameraTrack rec[2]; /* look-at point and eye */
     MsCameraSlot slot[4];
     u8 padC90;
     s8 bC91;
