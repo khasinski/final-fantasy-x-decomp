@@ -170,7 +170,7 @@
     "syms": {}
   },
   {
-    "src": "../../shared/death_project_points.c",
+    "src": "../../shared/draw/dissolve/death_project_points.c",
     "containers": [
       9397,
       9517,

@@ -1,5 +1,5 @@
 #include "shared/motion_sequence.h"
-#include "shared/blur_track.h"
+#include "shared/draw/blur/blur_track.h"
 #include "shared/particle_shake.h"
 #include "shared/effect_types.h"
 #include "common.h"

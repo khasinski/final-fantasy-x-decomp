@@ -1,7 +1,7 @@
 /* The dark frame behind a limit window, one function of 09438 and 09609: the whole screen gets a little darker, and 80 lines
  * at the top and at the bottom fade to a darker colour. The includer defines LIMIT_WINDOW_DRAW; with LIMIT_WINDOW_EXTRA (09609)
  * the window of Wakka is drawn on top. */
-#include "gs_packet.h"
+#include "shared/draw/packet/gs_packet.h"
 
 extern s32 g_limit_fade_timer;
 extern s32 g_framebuffer_captured;

@@ -1,4 +1,4 @@
-#include "shared/effect_interpolation.h"
+#include "shared/math/effect_interpolation.h"
 #include "coin_motion.h"
 #include "shared/resident_api.h"
 

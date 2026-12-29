@@ -1,8 +1,8 @@
 #ifndef FFX_09517_SCENE_H
 #define FFX_09517_SCENE_H
 
-#include "shared/color_track.h"
-#include "shared/light_mgr.h"
+#include "shared/color/color_track.h"
+#include "shared/light/light_mgr.h"
 #include "shared/sound_and_fade.h"
 #include "shared/effect_types.h"
 #include "ffx/mdc_model.h"

@@ -1,9 +1,9 @@
 #include "shared/impact_particle.h"
 #include "vu0.h"
-#include "shared/effect_interpolation.h"
+#include "shared/math/effect_interpolation.h"
 
 #include "shared/resident_api.h"
-#include "shared/vector_quadword.h"
+#include "shared/math/vector_quadword.h"
 
 extern s32 g_breath_start_delay;
 extern s32 g_breath_emit_frames;

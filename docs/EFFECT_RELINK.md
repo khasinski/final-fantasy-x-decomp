@@ -132,7 +132,7 @@ the test continued to frame 477. A longer diagnostic run reached 958.
 
 **Automatic event, file 9755, effect 711.** The compressed replacement
 uses 220,396 of 220,744 bytes. This run uses the ordinary +8,192 ELF
-without instrumentation. The [event update](../overlays/shared/billboard.c)
+without instrumentation. The [event update](../overlays/shared/draw/billboard_particle.c)
 calls `AtelGetEffectFlag` at `0x1b00c60`. PINE observed the JAL target
 `0x14ca50` in place of `0x14aa50`. At 179.14 seconds the game was at
 frame 3,886 and the effect counter at 2. By 201.81 seconds the counters

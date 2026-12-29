@@ -3,7 +3,7 @@
 #include "shared/ego/node/attach.h"
 #include "vu0.h"
 #include "scene_globals.h"
-#include "shared/vu0_overlay.h"
+#include "shared/draw/vu0_overlay.h"
 
 extern EgoClass g_ego_cam_mat_class; /* EgoCamMat */
 extern void EgoNode_append_child(void *);

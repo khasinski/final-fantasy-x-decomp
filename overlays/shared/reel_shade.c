@@ -1,4 +1,4 @@
-#include "gs_primitive.h"
+#include "shared/draw/packet/gs_primitive.h"
 #include "slot_types.h"
 
 extern void reels_slot_draw_frame_border(s32, s32, s32, s32, s32, s32, s32);

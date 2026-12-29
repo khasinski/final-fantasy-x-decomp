@@ -1,7 +1,7 @@
 #include "character_path.h"
 
 #include "resident_api.h"
-#include "vector_ops.h"
+#include "shared/math/vector_ops.h"
 #include "effect_api.h"
 extern int MsSetChrPos(int, P8Point *);
 

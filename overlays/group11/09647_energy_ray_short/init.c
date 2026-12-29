@@ -1,6 +1,6 @@
 /* Set-up of the short energy ray: caster, beam origin and the line on the ground that the beam sweeps. */
 #include "shared/ego/objects.h"
-#include "shared/vector_ops.h"
+#include "shared/math/vector_ops.h"
 #include "ffx/oef2.h"
 #include "shared/resident_api.h"
 

@@ -1,7 +1,7 @@
 #include "shared/script/effect_script.h"
 #include "common.h"
 
-#include "shared/vector_types.h"
+#include "shared/math/vector_types.h"
 #include "resources.h"
 #include "shared/effect_api.h"
 extern s32 g_target_count;

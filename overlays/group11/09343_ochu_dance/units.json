@@ -49,7 +49,7 @@
     ]
   },
   {
-    "src": "../../shared/blur_start.c",
+    "src": "../../shared/draw/blur/blur_start.c",
     "containers": [
       9206,
       9209,
@@ -332,7 +332,7 @@
     ]
   },
   {
-    "src": "../../shared/blur_update.c",
+    "src": "../../shared/draw/blur/blur_update.c",
     "containers": [
       9206,
       9209,

@@ -2,7 +2,7 @@
 """Replace copies of one overlay function (same text, other addresses) by one shared .inc.c.
 
 Copies may differ only in the overlay symbols they reference (func_/D_ with 8 hex digits);
-those become SHARED_* macros the includer defines, like overlays/shared/draw_arcs.inc.c does.
+those become SHARED_* macros the includer defines, like overlays/shared/draw/arcs_draw.inc.c does.
 Use --dry-run to list groups. Pass --apply a JSON object mapping selected group keys
 to descriptive paths relative to overlays/, then verify with tools/dehack.py.
 """

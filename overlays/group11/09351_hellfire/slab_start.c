@@ -1,4 +1,4 @@
-#include "shared/init_model_emitter.h"
+#include "shared/draw/model/model_emitter_init.h"
 #include "shared/effect_api.h"
 
 extern ParticleScene9351 *g_scene_work;

@@ -58404,7 +58404,7 @@
     ]
   },
   {
-    "src": "../../shared/focus_position.c",
+    "src": "../../shared/camera/focus_position.c",
     "containers": [
       9053,
       9054,
@@ -102632,7 +102632,7 @@
     ]
   },
   {
-    "src": "../../shared/screen_camera_matrix.c",
+    "src": "../../shared/draw/screen/screen_camera_matrix.c",
     "containers": [
       9053,
       9054,
@@ -144843,7 +144843,7 @@
     ]
   },
   {
-    "src": "../../shared/bezier_curves.c",
+    "src": "../../shared/math/bezier_curves.c",
     "containers": [
       9053,
       9062,
@@ -145968,7 +145968,7 @@
     ]
   },
   {
-    "src": "../../shared/vector_angles.c",
+    "src": "../../shared/math/vector_angles.c",
     "containers": [
       9053,
       9062,
@@ -147093,7 +147093,7 @@
     ]
   },
   {
-    "src": "../../shared/matrix_transform.c",
+    "src": "../../shared/math/matrix_transform.c",
     "containers": [
       9053,
       9062,
@@ -148218,7 +148218,7 @@
     ]
   },
   {
-    "src": "../../shared/angle_interpolation.c",
+    "src": "../../shared/math/angle_interpolation.c",
     "containers": [
       9053,
       9062,
@@ -150171,7 +150171,7 @@
     ]
   },
   {
-    "src": "../../shared/draw_shape_list.c",
+    "src": "../../shared/draw/shape_list_draw.c",
     "containers": [
       9053,
       9062,
@@ -152575,7 +152575,7 @@
     ]
   },
   {
-    "src": "../../shared/saved_background_color.c",
+    "src": "../../shared/draw/screen/saved_background_color.c",
     "containers": [
       9053,
       9054,
@@ -155123,7 +155123,7 @@
     ]
   },
   {
-    "src": "../../shared/copy_vector.c",
+    "src": "../../shared/math/vector_copy.c",
     "containers": [
       9053,
       9054,

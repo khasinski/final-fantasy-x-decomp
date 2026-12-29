@@ -1,6 +1,6 @@
 #include "mov_mat.h"
 #include "shared/ego/node/node_visit.h"
-#include "shared/vu0_overlay.h"
+#include "shared/draw/vu0_overlay.h"
 
 extern void (*OVL_9617_ROT_TBL[])(void *, void *);
 

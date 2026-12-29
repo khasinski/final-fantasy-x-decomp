@@ -6,7 +6,7 @@
 #include "shared/script/effect_script.h"
 #include "shared/three_pass_mesh_state.h"
 
-#include "shared/vector_ops.h"
+#include "shared/math/vector_ops.h"
 #include "shared/effect_api.h"
 #include "shared/script/scene_scripts.h"
 extern P8Motion g_yuna_motion_seq;

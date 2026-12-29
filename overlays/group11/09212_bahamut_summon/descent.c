@@ -3,7 +3,7 @@
 #include "shared/script/effect_script.h"
 #include "shared/model_trail.h"
 #include "shared/effect_api.h"
-#include "shared/effect_interpolation.h"
+#include "shared/math/effect_interpolation.h"
 
 extern u8 *g_scene_work;
 extern u8 g_particle_mgr[];

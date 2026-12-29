@@ -1,5 +1,5 @@
 #include "bounce_particle.h"
-#include "effect_interpolation.h"
+#include "shared/math/effect_interpolation.h"
 #include "ffx/types.h"
 #include "resident_api.h"
 #include "effect_api.h"

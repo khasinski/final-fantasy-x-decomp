@@ -5,10 +5,10 @@
 #include "effect_types.h"
 #include "sound_and_fade.h"
 #include "model_trail.h"
-#include "color_track.h"
-#include "blur_track.h"
+#include "shared/color/color_track.h"
+#include "shared/draw/blur/blur_track.h"
 #include "animated_trail.h"
-#include "screen_projection.h"
+#include "shared/draw/screen/screen_projection.h"
 
 /* One piece of the broken ice (0xD0 bytes, matches overlays/shared/update_shards.inc.c). */
 typedef struct {

@@ -1,2 +1,2 @@
 #define RING_MESH_FUNCTION opus_ring_mesh_build
-#include "shared/ring_mesh.inc.c"
+#include "shared/draw/mesh/ring_mesh.inc.c"

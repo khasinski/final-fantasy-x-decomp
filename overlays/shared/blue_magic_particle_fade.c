@@ -1,7 +1,7 @@
 #include "shared/script/rcef/rcef_overlay.h"
 #include "shared/script/rcef/rcef_pose.h"
 #include "breath_state.h"
-#include "vu0_overlay.h"
+#include "shared/draw/vu0_overlay.h"
 
 
 extern void aqua_breath_task_end_seq(W3Task *);

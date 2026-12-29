@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/blur_clear.c",
+    "src": "../../shared/draw/blur/blur_clear.c",
     "containers": [
       9577,
       9086
@@ -92,7 +92,7 @@
     ]
   },
   {
-    "src": "../../shared/vector_stack_init.c",
+    "src": "../../shared/math/vector_stack_init.c",
     "containers": [
       9577,
       9086
@@ -124,7 +124,7 @@
     ]
   },
   {
-    "src": "../../shared/vector_stack.c",
+    "src": "../../shared/math/vector_stack.c",
     "containers": [
       9577,
       9086

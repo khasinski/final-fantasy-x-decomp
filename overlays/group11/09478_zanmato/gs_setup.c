@@ -1,4 +1,4 @@
-#include "shared/gs_packet.h"
+#include "shared/draw/packet/gs_packet.h"
 
 void effect_gs_set_test_gequal_zbuf_clamp(void)
 {

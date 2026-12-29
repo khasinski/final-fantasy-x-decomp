@@ -1,6 +1,6 @@
 #include "common.h"
 #include "ffx/oef2.h"
-#include "packet_state.h"
+#include "shared/draw/packet/packet_state.h"
 #include "slot_types.h"
 
 extern ReelsSlot g_reels_slot;

@@ -4590,7 +4590,7 @@
     }
   },
   {
-    "src": "../../shared/draw_scanline_wave.c",
+    "src": "../../shared/draw/scanline_wave_draw.c",
     "cflags": [
       "-O2",
       "-Btools/cc/ee-as-delay/",
@@ -5510,7 +5510,7 @@
     ]
   },
   {
-    "src": "../../shared/draw_ring_wave.c",
+    "src": "../../shared/draw/ring_wave_draw.c",
     "containers": [
       9044,
       9065,
@@ -9363,7 +9363,7 @@
     ]
   },
   {
-    "src": "../../shared/dissolve_sparks.c",
+    "src": "../../shared/draw/dissolve/dissolve_sparks.c",
     "containers": [
       9044,
       9065,
@@ -11215,7 +11215,7 @@
     ]
   },
   {
-    "src": "../../shared/draw_split_scanlines.c",
+    "src": "../../shared/draw/screen/split_scanlines_draw.c",
     "containers": [
       9065,
       9066,

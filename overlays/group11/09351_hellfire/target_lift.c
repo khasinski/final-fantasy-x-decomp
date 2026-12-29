@@ -1,5 +1,5 @@
 #include "shared/model_particle_scene.h"
-#include "shared/effect_interpolation.h"
+#include "shared/math/effect_interpolation.h"
 #include "vu0.h"
 
 #include "shared/resident_api.h"

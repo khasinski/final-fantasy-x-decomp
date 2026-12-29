@@ -73300,7 +73300,7 @@
     ]
   },
   {
-    "src": "../../shared/integer_vector_thunks.c",
+    "src": "../../shared/math/integer_vector_thunks.c",
     "containers": [
       9047
     ],
@@ -81314,7 +81314,7 @@
     ]
   },
   {
-    "src": "../../shared/matrix_rotation.c",
+    "src": "../../shared/math/matrix_rotation.c",
     "cflags": [
       "-O0"
     ],
@@ -85535,7 +85535,7 @@
     ]
   },
   {
-    "src": "../../shared/trajectory_math.c",
+    "src": "../../shared/math/trajectory_math.c",
     "cflags": [
       "-O0"
     ],
@@ -95131,7 +95131,7 @@
     ]
   },
   {
-    "src": "../../shared/angle_conversion.c",
+    "src": "../../shared/math/angle_conversion.c",
     "cflags": [
       "-O0"
     ],

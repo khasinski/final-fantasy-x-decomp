@@ -1,7 +1,7 @@
 #include "vu0.h"
 #include "scene.h"
 #include "shared/resident_api.h"
-#include "shared/vu0_overlay.h"
+#include "shared/draw/vu0_overlay.h"
 
 extern float sceVu0InnerProduct(void *a, void *b);
 extern void sceVu0InterVector(void *dst, void *a, void *b, float t);

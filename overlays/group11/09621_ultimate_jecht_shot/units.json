@@ -67,7 +67,7 @@
     }
   },
   {
-    "src": "../../shared/target_damping.c",
+    "src": "../../shared/camera/target_damping.c",
     "containers": [
       9621,
       9641
@@ -93,7 +93,7 @@
     ]
   },
   {
-    "src": "../../shared/eye_damping.c",
+    "src": "../../shared/camera/eye_damping.c",
     "containers": [
       9621,
       9641
@@ -230,7 +230,7 @@
     }
   },
   {
-    "src": "../../shared/color_fade.c",
+    "src": "../../shared/color/color_fade.c",
     "functions": 1,
     "discovered_code_bytes": 136,
     "container_layouts": [
@@ -391,7 +391,7 @@
     "syms": {}
   },
   {
-    "src": "../../shared/scaled_matrix.c",
+    "src": "../../shared/math/scaled_matrix.c",
     "functions": 1,
     "discovered_code_bytes": 292,
     "container_layouts": [

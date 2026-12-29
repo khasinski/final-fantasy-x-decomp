@@ -8,7 +8,7 @@
 #include "shared/script/rcef/rcef_overlay.h"
 #include "shared/script/rcef/rcef_pose.h"
 #include "vu0.h"
-#include "shared/vu0_overlay.h"
+#include "shared/draw/vu0_overlay.h"
 
 extern int g_particle_prop_ops_tbl[];
 extern u8 g_particle_heap_mgr[0x38];

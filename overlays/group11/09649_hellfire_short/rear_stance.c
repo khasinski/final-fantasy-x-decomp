@@ -1,6 +1,6 @@
 #include "shared/model_particle_scene.h"
 #include "vu0.h"
-#include "shared/effect_interpolation.h"
+#include "shared/math/effect_interpolation.h"
 
 extern ParticleScene9649 *g_scene_work;
 

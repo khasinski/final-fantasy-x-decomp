@@ -1,5 +1,5 @@
 #include "shared/script/opus/lists_draw.h"
-#include "orbit_particles.h"
+#include "shared/draw/orbit_particles.h"
 
 void opus_orbit_particles_init(OpusOrbitPool *list, u32 n)
 {

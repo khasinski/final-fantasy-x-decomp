@@ -2,9 +2,9 @@
 #include "common.h"
 #include "ffx/gs_regs.h"
 #include "ffx/dma_channel.h"
-#include "textured_mesh_matrix.h"
+#include "shared/draw/mesh/textured_mesh_matrix.h"
 #include "vu0.h"
-#include "vu0_overlay.h"
+#include "shared/draw/vu0_overlay.h"
 typedef float Vec[4] __attribute__((aligned(16)));
 typedef Vec Matrix[4];
 typedef union {
@@ -12,7 +12,7 @@ typedef union {
     unsigned long d[2];
     u32 w[4];
 } Word;
-#include "textured_mesh_geometry.h"
+#include "shared/draw/mesh/textured_mesh_geometry.h"
 #include "shared/script/opus/lists_draw.h"
 
 extern int sceGsSyncPath(int, int);

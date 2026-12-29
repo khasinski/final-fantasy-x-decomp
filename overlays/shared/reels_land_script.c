@@ -4,7 +4,7 @@
  * weapon flies at the targets and deals the damage. Also used by 09735, 09737, 09739 and 09741 (other languages). */
 #include "motion_sequence.h"
 #include "reels_scene_work.h"
-#include "packet_state.h"
+#include "shared/draw/packet/packet_state.h"
 
 extern EffectScriptWord g_limit_window_script_code;
 extern EffectScriptWord *g_reel_result_scripts[];

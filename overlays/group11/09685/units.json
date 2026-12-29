@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/death_vector_debug.c",
+    "src": "../../shared/debug/death_vector_debug.c",
     "containers": [
       9685
     ],

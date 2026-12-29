@@ -158,7 +158,7 @@
     }
   },
   {
-    "src": "../../shared/effect_overlay_blend.c",
+    "src": "../../shared/draw/overlay/effect_overlay_blend.c",
     "containers": [
       9310,
       9392,

@@ -1,7 +1,7 @@
 #ifndef FFX_09437_SCENE_H
 #define FFX_09437_SCENE_H
 
-#include "color_track.h"
+#include "shared/color/color_track.h"
 #include "sound_and_fade.h"
 #include "effect_types.h"
 #include "overdrive_effect_runtime.h"

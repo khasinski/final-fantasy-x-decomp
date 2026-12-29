@@ -1,24 +1,24 @@
 /* Lit textured mesh renderer for one model part: loads the character's textures, back-face and guard-band culls
  * each triangle on VU0 and streams 20-triangle GIF packets from two alternating scratchpad banks. */
 #include "vu0.h"
-#include "shared/vu0_overlay.h"
+#include "shared/draw/vu0_overlay.h"
 
 typedef float Vec[4];
 typedef Vec Matrix[4];
 
 #include "shared/script/opus/lists_draw.h"
-#include "shared/textured_mesh_geometry.h"
+#include "shared/draw/mesh/textured_mesh_geometry.h"
 
 extern void *Sg_PacketGetPtr(void);
 extern void effect_copy_screen_camera_mtx(Matrix, Matrix);
 extern void effect_get_light_dir_mtx(Matrix);
 extern void vu0_project_points(Vec *, Vec *, int);
 
-#include "shared/textured_mesh_matrix.h"
+#include "shared/draw/mesh/textured_mesh_matrix.h"
 
-#include "shared/color_modulate.h"
+#include "shared/color/color_modulate.h"
 #include "ffx/gs_prim.h"
-#include "shared/gs_packet.h"
+#include "shared/draw/packet/gs_packet.h"
 
 #define PACKET_TRIANGLES 20
 #define TRIANGLE_QWC 10

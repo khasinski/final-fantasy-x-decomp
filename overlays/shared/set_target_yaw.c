@@ -1,5 +1,5 @@
 #include "effect_targets.h"
-#include "effect_interpolation.h"
+#include "shared/math/effect_interpolation.h"
 
 /* F3 TU rank 36, first function. The second one (func_01B017E8) is a switch with a .rodata
  * jump table, which verify_overlays.py cannot relocate (it links .text only). */

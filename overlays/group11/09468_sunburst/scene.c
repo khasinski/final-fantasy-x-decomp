@@ -9,7 +9,7 @@
 #include "particle_node.h"
 #include "shared/ego/objects.h"
 #include "shared/ego/character/tgts.h"
-#include "shared/vector_ops.h"
+#include "shared/math/vector_ops.h"
 #include "shared/resident_api.h"
 
 typedef struct {

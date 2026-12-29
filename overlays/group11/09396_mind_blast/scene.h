@@ -1,9 +1,9 @@
 #ifndef OVL_09396_SCENE_H
 #define OVL_09396_SCENE_H
 
-#include "shared/color_track.h"
+#include "shared/color/color_track.h"
 #include "shared/effect_types.h"
-#include "shared/screen_projection.h"
+#include "shared/draw/screen/screen_projection.h"
 
 typedef struct {
     P8PObj shatter[6];         /* 0x000 */

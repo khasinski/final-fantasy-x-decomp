@@ -7,7 +7,7 @@
 #include "ffx/oef2.h"
 #include "shared/sound_and_fade.h"
 #include "shared/effect_api.h"
-#include "shared/effect_interpolation.h"
+#include "shared/math/effect_interpolation.h"
 
 extern u8 g_particle_prop_ops[];
 extern u8 g_caster_sound_cmds[];

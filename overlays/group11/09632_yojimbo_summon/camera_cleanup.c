@@ -1,4 +1,4 @@
-#include "shared/effect_camera.h"
+#include "shared/camera/effect_camera.h"
 #include "common.h"
 
 #include "shared/resident_api.h"

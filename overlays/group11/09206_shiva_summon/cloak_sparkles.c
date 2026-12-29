@@ -1,6 +1,6 @@
 #include "shared/animated_particle_slot.h"
 #include "shared/three_pass_mesh_state.h"
-#include "shared/vector_types.h"
+#include "shared/math/vector_types.h"
 #include "shared/resident_api.h"
 #include "shared/effect_api.h"
 

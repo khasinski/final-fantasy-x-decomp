@@ -1,4 +1,4 @@
-#include "shared/vector_ops.h"
+#include "shared/math/vector_ops.h"
 #include "shared/yojimbo_scene.h"
 
 extern s32 g_caster_motion_seq_done;

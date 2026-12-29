@@ -2,9 +2,9 @@
  * from two alternating scratchpad banks. The colours of the corners are in the mesh.
  * The including file defines DRAW_LIT_MESH, PROJECTION_MATRICES and DEPTH_PARAMS. */
 #include "ffx/gs_prim.h"
-#include "gs_packet.h"
+#include "shared/draw/packet/gs_packet.h"
 #include "vu0.h"
-#include "vu0_overlay.h"
+#include "shared/draw/vu0_overlay.h"
 
 typedef float Vec[4];
 typedef Vec Matrix[4];

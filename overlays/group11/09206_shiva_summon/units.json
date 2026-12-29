@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/set_camera_path.c",
+    "src": "../../shared/camera/camera_path_set.c",
     "containers": [
       9206,
       9209,
@@ -815,7 +815,7 @@
     ]
   },
   {
-    "src": "../../shared/eased_table_track.c",
+    "src": "../../shared/math/eased_table_track.c",
     "containers": [
       9206,
       9209,
@@ -1630,7 +1630,7 @@
     ]
   },
   {
-    "src": "../../shared/interpolate_roll.c",
+    "src": "../../shared/camera/interpolate_roll.c",
     "containers": [
       9206,
       9209,
@@ -2409,7 +2409,7 @@
     ]
   },
   {
-    "src": "../../shared/camera_slot.c",
+    "src": "../../shared/camera/camera_slot.c",
     "containers": [
       9206,
       9209,
@@ -3224,7 +3224,7 @@
     ]
   },
   {
-    "src": "../../shared/depth_scale.c",
+    "src": "../../shared/math/depth_scale.c",
     "containers": [
       9206,
       9209,
@@ -3845,7 +3845,7 @@
     ]
   },
   {
-    "src": "../../shared/camera_callback.c",
+    "src": "../../shared/camera/camera_callback.c",
     "containers": [
       9206,
       9209,
@@ -4615,7 +4615,7 @@
     ]
   },
   {
-    "src": "../../shared/update_roll.c",
+    "src": "../../shared/camera/roll_update.c",
     "containers": [
       9206,
       9209,
@@ -5430,7 +5430,7 @@
     ]
   },
   {
-    "src": "../../shared/effect_camera_depth.c",
+    "src": "../../shared/camera/effect_camera_depth.c",
     "containers": [
       9206,
       9209,
@@ -6164,7 +6164,7 @@
     ]
   },
   {
-    "src": "../../shared/table_track.c",
+    "src": "../../shared/math/table_track.c",
     "containers": [
       9206,
       9209,
@@ -6943,7 +6943,7 @@
     ]
   },
   {
-    "src": "../../shared/orbit_camera.c",
+    "src": "../../shared/camera/orbit_camera.c",
     "containers": [
       9206,
       9209,
@@ -10587,7 +10587,7 @@
     ]
   },
   {
-    "src": "../../shared/camera_manager.c",
+    "src": "../../shared/camera/camera_manager.c",
     "containers": [
       9206,
       9209,
@@ -13833,7 +13833,7 @@
     ]
   },
   {
-    "src": "../../shared/camera_shake.c",
+    "src": "../../shared/camera/camera_shake.c",
     "containers": [
       9206,
       9209,
@@ -15220,7 +15220,7 @@
     ]
   },
   {
-    "src": "../../shared/update_camera_motion.c",
+    "src": "../../shared/camera/camera_motion_update.c",
     "containers": [
       9206,
       9209,
@@ -15827,7 +15827,7 @@
     ]
   },
   {
-    "src": "../../shared/effect_update_camera.c",
+    "src": "../../shared/camera/effect_camera_update.c",
     "containers": [
       9206,
       9209,
@@ -16758,7 +16758,7 @@
     ]
   },
   {
-    "src": "../../shared/set_camera_motion.c",
+    "src": "../../shared/camera/camera_motion_set.c",
     "containers": [
       9206,
       9209,
@@ -17540,7 +17540,7 @@
     ]
   },
   {
-    "src": "../../shared/screen_shake.c",
+    "src": "../../shared/draw/screen/screen_shake.c",
     "containers": [
       9206,
       9207,
@@ -17968,7 +17968,7 @@
     ]
   },
   {
-    "src": "../../shared/zoom_blur.c",
+    "src": "../../shared/draw/blur/zoom_blur.c",
     "containers": [
       9206,
       9209,
@@ -18759,7 +18759,7 @@
     }
   },
   {
-    "src": "../../shared/transform_restore_render_state.c",
+    "src": "../../shared/draw/screen/transform_restore_render_state.c",
     "containers": [
       9206,
       9209,
@@ -18927,7 +18927,7 @@
     ]
   },
   {
-    "src": "../../shared/vu0_project_points.c",
+    "src": "../../shared/draw/vu0_project_points.c",
     "containers": [
       9206,
       9310,

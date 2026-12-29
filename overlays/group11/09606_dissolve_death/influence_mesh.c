@@ -4,4 +4,4 @@
 #define LIGHT_MATRIX effect_get_light_dir_mtx
 #define PROJECT_POINTS vu0_project_points_depth
 #define COMPUTE_ALPHA mesh_fade_points_by_spheres
-#include "shared/draw_influence_mesh.inc.c"
+#include "shared/draw/influence_mesh_draw.inc.c"

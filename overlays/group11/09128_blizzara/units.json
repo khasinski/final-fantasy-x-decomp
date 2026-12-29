@@ -388,7 +388,7 @@
     ]
   },
   {
-    "src": "../../shared/triangle_rotation.c",
+    "src": "../../shared/draw/mesh/triangle_rotation.c",
     "containers": [
       9128,
       9129,
@@ -696,7 +696,7 @@
     ]
   },
   {
-    "src": "../../shared/environment_draw_triangles.c",
+    "src": "../../shared/draw/environment_triangles_draw.c",
     "containers": [
       9128,
       9129,

@@ -2,7 +2,7 @@
 #define OVERLAYS_CHR_VU0_H
 
 #include "vu0.h"
-#include "vu0_overlay.h"
+#include "shared/draw/vu0_overlay.h"
 
 /*
  * Shared VU0/MMI macro-mode helpers and scratchpad/model types for two-pass

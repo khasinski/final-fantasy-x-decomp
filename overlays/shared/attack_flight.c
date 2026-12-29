@@ -1,6 +1,6 @@
 #include "shot_scene.h"
 #include "vu0.h"
-#include "effect_interpolation.h"
+#include "shared/math/effect_interpolation.h"
 
 #include "resident_api.h"
 extern s32 g_attack_hit_particle_ids[];

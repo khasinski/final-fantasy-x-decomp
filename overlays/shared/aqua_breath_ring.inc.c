@@ -4,7 +4,7 @@
  *                                                    mouth and the function after the sweep */
 #include "aqua_breath.h"
 #include "shared/script/rcef/rcef_pose.h"
-#include "vu0_overlay.h"
+#include "shared/draw/vu0_overlay.h"
 
 #define VEC3_ADD(d, a, b) \
     OVL_ADD_XYZ_NR(d, a, b)

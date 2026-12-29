@@ -4,10 +4,10 @@
 #include "motion_path.h"
 #include "shared/bounce_particle.h"
 #include "shared/character_path.h"
-#include "shared/blur_track.h"
+#include "shared/draw/blur/blur_track.h"
 #include "shared/sound_and_fade.h"
 #include "shared/particle_config.h"
-#include "shared/vector_ops.h"
+#include "shared/math/vector_ops.h"
 
 #include "shared/resident_api.h"
 #include "resources.h"

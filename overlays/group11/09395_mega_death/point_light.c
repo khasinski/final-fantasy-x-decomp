@@ -14,7 +14,7 @@ struct Chr;
 
 #define SHARED_FN effect_plight_init_4
 #define SHARED_S1 g_reaper_chr
-#include "shared/character_point_lights_init.inc.c"
+#include "shared/light/character_point_lights_init.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
 

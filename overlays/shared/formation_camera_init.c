@@ -1,5 +1,5 @@
 /* Overlay 09559: rank 321 control array initializer (0x01B02478..0x01B02570). */
-#include "scene_camera.h"
+#include "shared/camera/scene_camera.h"
 #include "formation_camera_state.h"
 
 extern SceneCamera g_scene_cameras[3];

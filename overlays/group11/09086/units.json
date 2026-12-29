@@ -977,7 +977,7 @@
     ]
   },
   {
-    "src": "../../shared/transform_position.c",
+    "src": "../../shared/math/transform_position.c",
     "containers": [
       9086,
       9196,
@@ -1048,7 +1048,7 @@
     ]
   },
   {
-    "src": "../../shared/sum_vectors.c",
+    "src": "../../shared/math/sum_vectors.c",
     "containers": [
       9086,
       9196,
@@ -1172,7 +1172,7 @@
     ]
   },
   {
-    "src": "../../shared/init_vector_pair.c",
+    "src": "../../shared/math/vector_pair_init.c",
     "containers": [
       9086,
       9196,
@@ -1252,7 +1252,7 @@
     ]
   },
   {
-    "src": "../../shared/init_model.c",
+    "src": "../../shared/draw/model/model_init.c",
     "containers": [
       9086,
       9196,
@@ -1571,7 +1571,7 @@
     ]
   },
   {
-    "src": "../../shared/screen_blur.c",
+    "src": "../../shared/draw/screen/screen_blur.c",
     "containers": [
       9086,
       9114,
@@ -1639,7 +1639,7 @@
     ]
   },
   {
-    "src": "../../shared/projected_blur.c",
+    "src": "../../shared/draw/blur/projected_blur.c",
     "containers": [
       9086,
       9196,

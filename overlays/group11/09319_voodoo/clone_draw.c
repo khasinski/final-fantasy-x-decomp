@@ -1,5 +1,5 @@
 #include "ffx/model_work.h"
-#include "shared/mdc_draw.h"
+#include "shared/draw/mdc_draw.h"
 #include "scene.h"
 
 #include "shared/resident_api.h"

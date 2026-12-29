@@ -6,10 +6,10 @@
 #include "shared/motion_sequence.h"
 #include "shared/particle_shake.h"
 #include "shared/character_path.h"
-#include "shared/color_track.h"
+#include "shared/color/color_track.h"
 #include "shared/sound_and_fade.h"
 #include "shared/particle_config.h"
-#include "shared/vector_ops.h"
+#include "shared/math/vector_ops.h"
 
 #include "shared/resident_api.h"
 extern u8 g_particle_prop_ops[];

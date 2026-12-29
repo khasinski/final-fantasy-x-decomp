@@ -7,7 +7,7 @@
 #include "shared/resident_api.h"
 #include "resources.h"
 #include "shared/effect_api.h"
-#include "shared/effect_interpolation.h"
+#include "shared/math/effect_interpolation.h"
 
 
 extern int MsGetChrDir(s32, void *);

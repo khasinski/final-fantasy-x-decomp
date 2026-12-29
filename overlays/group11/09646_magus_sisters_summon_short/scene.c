@@ -4,7 +4,7 @@
  * particles. Then they stand by the first target and glide to their end places. The scene deals no damage. */
 #include "shared/motion_sequence.h"
 #include "shared/script/effect_script.h"
-#include "shared/effect_camera.h"
+#include "shared/camera/effect_camera.h"
 #include "shared/magus_summon_work.h"
 #include "shared/particle_config.h"
 #include "vu0.h"

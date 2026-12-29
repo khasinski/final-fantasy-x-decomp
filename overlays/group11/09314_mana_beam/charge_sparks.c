@@ -2,7 +2,7 @@
 #include "shared/shape_particle.h"
 #include "vu0.h"
 
-#include "shared/vector_types.h"
+#include "shared/math/vector_types.h"
 #include "shared/resident_api.h"
 #include "resources.h"
 

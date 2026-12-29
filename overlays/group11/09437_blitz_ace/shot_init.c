@@ -1,5 +1,5 @@
 #include "common.h"
-#include "shared/vector_ops.h"
+#include "shared/math/vector_ops.h"
 #include "shared/blitz_ace_scene.h"
 
 extern void blitz_ace_ball_trail_track(P8PObj *);

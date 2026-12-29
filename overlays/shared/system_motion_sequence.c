@@ -1,4 +1,4 @@
-#include "camera_math.h"
+#include "shared/camera/camera_math.h"
 
 typedef struct SysMotionEntry {
     int id;

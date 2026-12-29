@@ -5,7 +5,7 @@
 /* The sequence starts the child effects, waits for their frame thresholds, fires the lasers at the
  * mean position of the selected targets and ends when the caster has finished its last motion.
  */
-#include "shared/vector_ops.h"
+#include "shared/math/vector_ops.h"
 #include "scene.h"
 #include "shared/resident_api.h"
 

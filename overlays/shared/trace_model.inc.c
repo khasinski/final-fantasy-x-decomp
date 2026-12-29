@@ -1,6 +1,6 @@
 /* Intersect a directed line with the triangles of a transformed model. */
 #include "vu0.h"
-#include "vu0_overlay.h"
+#include "shared/draw/vu0_overlay.h"
 #include "trail_trace.h"
 
 extern TrailModelTrace TRACE_MODEL;
@@ -8,7 +8,7 @@ extern TrailModelTrace TRACE_MODEL;
 typedef TrailVector Vector;
 typedef Vector Matrix[4];
 
-#include "textured_mesh_geometry.h"
+#include "shared/draw/mesh/textured_mesh_geometry.h"
 
 enum { TRIANGLE_PACKET = 16, END_PACKET = -1 };
 

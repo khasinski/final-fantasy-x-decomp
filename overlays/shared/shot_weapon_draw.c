@@ -1,6 +1,6 @@
 #include "ffx/model_work.h"
 #include "shot_scene.h"
-#include "mdc_draw.h"
+#include "shared/draw/mdc_draw.h"
 #include "vu0.h"
 
 #include "resident_api.h"

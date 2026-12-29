@@ -1,6 +1,6 @@
 #include "shared/effect_types.h"
 #include "shared/effect_api.h"
-#include "shared/effect_interpolation.h"
+#include "shared/math/effect_interpolation.h"
 
 extern P8Targets g_targets;
 extern P8PObj g_hit_particles[];

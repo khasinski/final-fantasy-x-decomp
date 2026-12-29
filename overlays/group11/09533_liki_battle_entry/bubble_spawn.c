@@ -1,6 +1,6 @@
 #include "common.h"
 
-#include "shared/random_unit.h"
+#include "shared/math/random_unit.h"
 #include "shared/resident_api.h"
 #include "effect_runtime.h"
 

@@ -1,4 +1,4 @@
-#include "shared/shard_types.h"
+#include "shared/draw/mesh/shard_types.h"
 
 #ifdef FFX_EFFECT_EARLY_SPRITES
 void opus_scanline_sprites_draw_split(u_long64 *tex);

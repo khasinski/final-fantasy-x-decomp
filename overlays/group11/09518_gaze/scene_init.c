@@ -3,7 +3,7 @@
  * target is an aeon, that particle is larger and the screen flashes white. The caster has a motion of its own for
  * each of its four motion levels. */
 #include "shared/motion_sequence.h"
-#include "shared/color_track.h"
+#include "shared/color/color_track.h"
 #include "shared/sound_and_fade.h"
 #include "shared/particle_config.h"
 

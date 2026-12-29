@@ -1,8 +1,8 @@
 #ifndef FFX_YOJIMBO_SCENE_H
 #define FFX_YOJIMBO_SCENE_H
 
-#include "blur_track.h"
-#include "color_track.h"
+#include "shared/draw/blur/blur_track.h"
+#include "shared/color/color_track.h"
 #include "sound_and_fade.h"
 #include "effect_types.h"
 

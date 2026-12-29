@@ -3,7 +3,7 @@
  * screen and the caster is made invisible. The map is dimmed to half brightness meanwhile. The movement along the
  * path is in shared/character_path.c. */
 #include "shared/character_path.h"
-#include "shared/color_track.h"
+#include "shared/color/color_track.h"
 #include "shared/sound_and_fade.h"
 #include "shared/particle_config.h"
 #include "shared/effect_api.h"

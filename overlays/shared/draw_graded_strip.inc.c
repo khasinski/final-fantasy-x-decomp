@@ -2,7 +2,7 @@
 #include "shared/ego/effect_scheduler.h"
 #include "vu0.h"
 #include "trail_effect.h"
-#include "vu0_overlay.h"
+#include "shared/draw/vu0_overlay.h"
 #include "ffx/omd_type.h"
 
 typedef float Matrix[4][4];

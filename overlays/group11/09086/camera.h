@@ -3,8 +3,8 @@
 
 #include "shared/ego/math/cam_mat.h"
 #include "shared/ego/camera/screen_blur.h"
-#include "shared/blur_node.h"
-#include "shared/model_light_fade.h"
+#include "shared/draw/blur/blur_node.h"
+#include "shared/light/model_light_fade.h"
 
 typedef struct AnimaEventCamera {
     EgoTask task;

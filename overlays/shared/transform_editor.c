@@ -2,7 +2,7 @@
 #include "common.h"
 
 #include "resident_api.h"
-#include "debug_pad.h"
+#include "shared/debug/debug_pad.h"
 #include "reaper_scene_globals.h"
 #include "resident_globals.h"
 extern u16 g_debug_pad_prev_up;

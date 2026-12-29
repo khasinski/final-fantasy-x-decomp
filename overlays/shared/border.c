@@ -1,4 +1,4 @@
-#include "gs_primitive.h"
+#include "shared/draw/packet/gs_primitive.h"
 
 /* A border of two lines: the outer one, and one point further in the inner one. */
 void reels_slot_draw_frame_border(s32 x, s32 y, s32 w, s32 h, s32 outer_gray, s32 inner_gray, s32 alpha) {

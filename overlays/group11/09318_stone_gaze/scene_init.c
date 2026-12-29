@@ -3,10 +3,10 @@
  * starts after 38 frames at the first target, turned against the caster's direction, and applies the damage to all
  * targets. */
 #include "shared/motion_sequence.h"
-#include "shared/color_track.h"
+#include "shared/color/color_track.h"
 #include "shared/particle_config.h"
 #include "shared/effect_api.h"
-#include "shared/effect_interpolation.h"
+#include "shared/math/effect_interpolation.h"
 /* 09318 effect initializer (612 B). */
 
 extern u8 g_ovl_buf[];

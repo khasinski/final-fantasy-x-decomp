@@ -1,7 +1,7 @@
 #include "triangle_scene.h"
 
 #include "shared/resident_api.h"
-#include "shared/vector_ops.h"
+#include "shared/math/vector_ops.h"
 extern void effect_target_get_root_mtx(int, void *);
 extern void effect_target_get_pos(int, void *, int);
 extern void vec3_dir_to_pitch_yaw(void *, void *, void *);

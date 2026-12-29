@@ -171,7 +171,7 @@
     }
   },
   {
-    "src": "../../shared/ground_mesh.c",
+    "src": "../../shared/draw/mesh/ground_mesh.c",
     "containers": [
       9316,
       9317

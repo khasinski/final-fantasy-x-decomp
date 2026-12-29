@@ -1,5 +1,5 @@
 /* Overlay 09530: the compiled-out debug output. */
-#include "shared/effect_debug_output.inc.c"
+#include "shared/debug/effect_debug_output.inc.c"
 
 void func_01B01728(void)
 {

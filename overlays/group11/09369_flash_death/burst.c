@@ -1,4 +1,4 @@
-#include "shared/color_track.h"
+#include "shared/color/color_track.h"
 #include "shared/motion_sequence.h"
 #include "shared/sound_and_fade.h"
 #include "shared/effect_api.h"

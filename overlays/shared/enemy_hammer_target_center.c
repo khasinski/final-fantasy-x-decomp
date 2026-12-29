@@ -1,8 +1,8 @@
 #define TARGET_GROUP_SPECIAL_CENTER
 #include "target_group.h"
-#include "vector_ops.h"
+#include "shared/math/vector_ops.h"
 #include "resident_api.h"
-#include "vu0_overlay.h"
+#include "shared/draw/vu0_overlay.h"
 #include "shared/ego/task_and_control_init.h"
 
 typedef struct {

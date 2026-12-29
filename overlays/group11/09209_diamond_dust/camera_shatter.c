@@ -1,5 +1,5 @@
 #include "common.h"
-#include "shared/vector_types.h"
+#include "shared/math/vector_types.h"
 #include "shared/resident_api.h"
 #include "scene_globals.h"
 

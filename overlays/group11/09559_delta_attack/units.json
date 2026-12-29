@@ -35,7 +35,7 @@
     }
   },
   {
-    "src": "../../shared/sync_flush.c",
+    "src": "../../shared/draw/packet/sync_flush.c",
     "containers": [
       9559,
       9563,
@@ -1783,7 +1783,7 @@
     ]
   },
   {
-    "src": "../../shared/track_setup.c",
+    "src": "../../shared/camera/camera_track_table.c",
     "containers": [
       9559,
       9563,
@@ -1848,7 +1848,7 @@
     ]
   },
   {
-    "src": "../../shared/depth_step.c",
+    "src": "../../shared/math/depth_step.c",
     "containers": [
       9559,
       9563,
@@ -1943,7 +1943,7 @@
     "rodata_start": "0x01B0B718"
   },
   {
-    "src": "../../shared/camera_transitions.c",
+    "src": "../../shared/camera/camera_transitions.c",
     "containers": [
       9559,
       9563,
@@ -2092,7 +2092,7 @@
     ]
   },
   {
-    "src": "../../shared/debug_pause.c",
+    "src": "../../shared/debug/debug_pause.c",
     "containers": [
       9559,
       9563,
@@ -2205,7 +2205,7 @@
     ]
   },
   {
-    "src": "../../shared/track_easing.c",
+    "src": "../../shared/camera/track_easing.c",
     "containers": [
       9559,
       9563,
@@ -2455,7 +2455,7 @@
     ]
   },
   {
-    "src": "../../shared/roll_step.c",
+    "src": "../../shared/camera/roll_step.c",
     "containers": [
       9559,
       9563,
@@ -2658,7 +2658,7 @@
     ]
   },
   {
-    "src": "../../shared/camera_yaw.c",
+    "src": "../../shared/camera/camera_yaw.c",
     "containers": [
       9559,
       9563,
@@ -2912,7 +2912,7 @@
     ]
   },
   {
-    "src": "../../shared/track_step.c",
+    "src": "../../shared/camera/camera_track_step.c",
     "containers": [
       9559,
       9563,
@@ -3170,7 +3170,7 @@
     ]
   },
   {
-    "src": "../../shared/screen_flash.c",
+    "src": "../../shared/draw/screen/screen_flash.c",
     "containers": [
       9559,
       9655,
@@ -4086,7 +4086,7 @@
     ]
   },
   {
-    "src": "../../shared/debug_marker.c",
+    "src": "../../shared/debug/debug_marker.c",
     "containers": [
       9559,
       9563,

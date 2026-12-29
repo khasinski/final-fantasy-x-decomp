@@ -3,7 +3,7 @@
  * screen blur and shake; each target gets three bursts, the first two with only the hit motion, the third with the
  * damage. rainbow_main_task ends the effect when motion, particles, blur and shake are done. */
 #include "shared/motion_sequence.h"
-#include "shared/blur_track.h"
+#include "shared/draw/blur/blur_track.h"
 #include "shared/particle_shake.h"
 #include "attached_particle.h"
 #include "common.h"

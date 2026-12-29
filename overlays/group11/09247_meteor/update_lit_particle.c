@@ -4,7 +4,7 @@
 
 #include "shared/resident_api.h"
 #include "shared/ego/effect_scheduler.h"
-#include "shared/vu0_overlay.h"
+#include "shared/draw/vu0_overlay.h"
 #include "shared/ego/api.h"
 extern HeapMgr *g_PppCurrentHeapMgr;
 extern float g_pppWorldMatrix[16];

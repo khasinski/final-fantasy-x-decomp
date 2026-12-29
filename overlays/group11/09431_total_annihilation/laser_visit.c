@@ -1,6 +1,6 @@
 #include "scene.h"
 #include "shared/ego/node/node_visit.h"
-#include "shared/sprite_animation.h"
+#include "shared/draw/sprite_animation.h"
 #include "shared/resident_api.h"
 
 extern int g_update_paused;                  /* paused */

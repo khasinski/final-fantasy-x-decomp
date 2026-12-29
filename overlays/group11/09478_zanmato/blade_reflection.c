@@ -3,21 +3,21 @@
  * the direction from the model origin to each vertex and shades it by the length of the lit normal; the second pass
  * maps a second texture by the squared view-space normal. */
 #include "vu0.h"
-#include "shared/vu0_overlay.h"
+#include "shared/draw/vu0_overlay.h"
 
 typedef float Vec[4];
 typedef Vec Matrix[4];
 
-#include "shared/textured_mesh_geometry.h"
+#include "shared/draw/mesh/textured_mesh_geometry.h"
 
 struct Oef2Hdr;
 extern struct Oef2Hdr g_effect_oef2_data;
 extern void effect_copy_screen_camera_mtx(Matrix, Matrix);
 extern void vu0_project_points(Vec *, Vec *, int);
 
-#include "shared/textured_mesh_matrix.h"
+#include "shared/draw/mesh/textured_mesh_matrix.h"
 #include "ffx/gs_prim.h"
-#include "shared/gs_packet.h"
+#include "shared/draw/packet/gs_packet.h"
 
 #include "ffx/oef2.h"
 

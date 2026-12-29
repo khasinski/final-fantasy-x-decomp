@@ -4,7 +4,7 @@
 #include "shared/motion_sequence.h"
 #include "shared/particle_config.h"
 #include "shared/effect_api.h"
-#include "shared/effect_interpolation.h"
+#include "shared/math/effect_interpolation.h"
 /* 09220 effect initializer (560 B). */
 
 extern u8 g_ovl_buf[];

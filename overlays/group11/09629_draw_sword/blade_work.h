@@ -2,7 +2,7 @@
 #define FFX_09629_DRAWS_SWORD_TASKS_H
 
 #include "shared/ego/task_and_control_init.h"
-#include "shared/sprite_animation.h"
+#include "shared/draw/sprite_animation.h"
 
 /* The small tasks that draws_sword_scene_task starts */
 

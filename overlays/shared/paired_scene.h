@@ -1,12 +1,12 @@
 #ifndef FFX_PAIRED_SCENE_H
 #define FFX_PAIRED_SCENE_H
 
-#include "color_track.h"
+#include "shared/color/color_track.h"
 #include "mesh_pose.h"
 #include "sound_and_fade.h"
 #include "particle_pose.h"
 #include "ribbon.h"
-#include "screen_projection.h"
+#include "shared/draw/screen/screen_projection.h"
 
 typedef struct {
     float m0[4][4], m1[4][4];       /* of the upper and of the lower half */

@@ -5,7 +5,7 @@
 /* Summon scene controller. It selects affected actors, spawns twelve child effects,
  * applies their motions, and releases the scene after the final particle finishes. */
 #include "scene.h"
-#include "shared/vector_ops.h"
+#include "shared/math/vector_ops.h"
 #include "shared/resident_api.h"
 
 /* 4-byte-aligned view of MeteorRock: 16-byte alignment from EgoVec drops 2 GCSE exprs

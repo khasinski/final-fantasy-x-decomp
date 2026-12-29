@@ -1,7 +1,7 @@
 #include "common.h"
 
 #include "resident_api.h"
-#include "packet_state.h"
+#include "shared/draw/packet/packet_state.h"
 extern s32 g_effect_id;
 extern s32 g_ready_sent;
 extern u8 g_effect_oef2_data;

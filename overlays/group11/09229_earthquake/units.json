@@ -13,7 +13,7 @@
     }
   },
   {
-    "src": "../../shared/earthquake_restore_render_state.c",
+    "src": "../../shared/draw/screen/earthquake_gs_restore.c",
     "containers": [
       9229,
       9563

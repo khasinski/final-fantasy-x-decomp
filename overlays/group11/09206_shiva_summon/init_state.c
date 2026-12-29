@@ -1,7 +1,7 @@
 #include "shared/three_pass_mesh_state.h"
 #include "shared/motion_sequence.h"
-#include "shared/vector_types.h"
-#include "shared/vector_ops.h"
+#include "shared/math/vector_types.h"
+#include "shared/math/vector_ops.h"
 #include "shared/effect_api.h"
 
 extern MeshEffect09206 *g_scene_work;

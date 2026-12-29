@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/point_distance.c",
+    "src": "../../shared/math/point_distance.c",
     "containers": [
       9053,
       9062,
@@ -1128,7 +1128,7 @@
     ]
   },
   {
-    "src": "../../shared/point_distance_xz.c",
+    "src": "../../shared/math/point_distance_xz.c",
     "containers": [
       9053,
       9062,
@@ -3244,7 +3244,7 @@
     ]
   },
   {
-    "src": "../../shared/sample_spline.c",
+    "src": "../../shared/math/spline_sample.c",
     "containers": [
       9053,
       9062,

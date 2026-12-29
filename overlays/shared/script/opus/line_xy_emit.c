@@ -1,4 +1,4 @@
-#include "shared/line_packet.h"
+#include "shared/draw/packet/line_packet.h"
 
 void effect_debug_emit_line_xy(u32 x0, u32 y0, u32 x1, u32 y1, u64 rgba)
 {

@@ -3,16 +3,16 @@
  * and applies the damage when its hit motions are done. This init also copies the ground around the caster into a
  * model with its own texture. The tasks are in scene.c. */
 #include "target_motion.h"
-#include "shared/blur_track.h"
+#include "shared/draw/blur/blur_track.h"
 #include "shared/particle_shake.h"
 #include "shared/particle_config.h"
 
 #include "vu0.h"
 
 #include "shared/resident_api.h"
-#include "shared/vu0_overlay.h"
+#include "shared/draw/vu0_overlay.h"
 #include "shared/effect_api.h"
-#include "shared/init_model_emitter.h"
+#include "shared/draw/model/model_emitter_init.h"
 
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];

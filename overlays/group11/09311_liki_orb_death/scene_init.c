@@ -3,7 +3,7 @@
  * texture. Two particles stand at the caster, and a white flash fades out when the second one starts. The effect ends
  * when the caster's motions and the particles are done. */
 #include "shared/motion_sequence.h"
-#include "shared/color_track.h"
+#include "shared/color/color_track.h"
 #include "shared/particle_config.h"
 #include "caster_shrink.h"
 #include "ffx/op_timed.h"

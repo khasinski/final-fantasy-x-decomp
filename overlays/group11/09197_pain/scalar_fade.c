@@ -1,6 +1,6 @@
-#include "shared/color_and_scalar_fade.h"
+#include "shared/color/color_and_scalar_fade.h"
 #include "vu0.h"
-#include "shared/vu0_overlay.h"
+#include "shared/draw/vu0_overlay.h"
 
 void ego_color_scalar_fade_start(ColorAndScalarFade *a)
 {

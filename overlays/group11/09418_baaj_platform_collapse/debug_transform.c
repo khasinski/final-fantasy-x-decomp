@@ -1,7 +1,7 @@
-/* The debug pad of 09418. Unlike shared/debug_pad_transform.inc.c it returns the new buttons, R1 makes the steps larger, and up makes the
+/* The debug pad of 09418. Unlike shared/debug/debug_pad_transform.inc.c it returns the new buttons, R1 makes the steps larger, and up makes the
  * model smaller. */
 #include "common.h"
-#include "shared/debug_pad.h"
+#include "shared/debug/debug_pad.h"
 
 #include "shared/resident_api.h"
 #include "debug_input.h"

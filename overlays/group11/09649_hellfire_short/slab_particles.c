@@ -8,7 +8,7 @@
 #define MESH_DRAW hellfire_draw_mesh_mtx
 #define MESH_FIRST_MODEL 13
 #include "shared/draw_model_particles.h"
-#include "shared/vu0_overlay.h"
+#include "shared/draw/vu0_overlay.h"
 
 void hellfire_draw_slab_particles(void)
 {

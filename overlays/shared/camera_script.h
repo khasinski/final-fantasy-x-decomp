@@ -1,7 +1,7 @@
 #ifndef OVL_09559_SCENE_H
 #define OVL_09559_SCENE_H
 
-#include "scene_camera.h"
+#include "shared/camera/scene_camera.h"
 #include "scene_objects.h"
 
 /* One view of the camera script. Without `curve` depth goes straight from its first value to the second. */

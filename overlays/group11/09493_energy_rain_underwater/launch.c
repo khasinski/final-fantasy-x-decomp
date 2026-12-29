@@ -1,5 +1,5 @@
 #include "common.h"
-#include "shared/vector_ops.h"
+#include "shared/math/vector_ops.h"
 #include "effect_runtime.h"
 #include "scene.h"
 

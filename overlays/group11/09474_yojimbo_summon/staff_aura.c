@@ -3,7 +3,7 @@
 #include "shared/animated_particle_slot.h"
 #include "ffx/op_timed.h"
 
-#include "shared/vector_ops.h"
+#include "shared/math/vector_ops.h"
 #include "shared/resident_api.h"
 #include "shared/yojimbo_scene.h"
 extern int g_warp_grid_hook_id;

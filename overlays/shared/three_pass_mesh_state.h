@@ -1,7 +1,7 @@
 #ifndef FFX_THREE_PASS_MESH_STATE_H
 #define FFX_THREE_PASS_MESH_STATE_H
 
-#include "blur_track.h"
+#include "shared/draw/blur/blur_track.h"
 #include "mesh_pose.h"
 #include "sound_and_fade.h"
 #include "particle_emit_types.h"

@@ -1,4 +1,4 @@
-#include "effect_interpolation.h"
+#include "shared/math/effect_interpolation.h"
 #include "vu0.h"
 #include "particle_step.h"
 /* Shared 09053-family ppp object update loop (TU rank 17, 912 B, 211 containers). */

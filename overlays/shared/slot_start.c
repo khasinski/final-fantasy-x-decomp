@@ -1,6 +1,6 @@
 #include "common.h"
 #include "ffx/op_timed.h"
-#include "packet_state.h"
+#include "shared/draw/packet/packet_state.h"
 #include "slot_types.h"
 
 extern s32 g_reel_set_by_kind[];

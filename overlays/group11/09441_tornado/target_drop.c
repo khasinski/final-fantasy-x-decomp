@@ -2,7 +2,7 @@
 
 #include "shared/resident_api.h"
 #include "effect_runtime.h"
-#include "shared/effect_interpolation.h"
+#include "shared/math/effect_interpolation.h"
 
 void tornado_targets_drop_task(P8Task *task) {
     float mat[4][4];

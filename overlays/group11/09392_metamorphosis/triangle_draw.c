@@ -2,12 +2,12 @@
 #include "ffx/gs_regs.h"
 #include "ffx/dma_channel.h"
 #include "vu0.h"
-#include "shared/vu0_overlay.h"
-#include "shared/effect_interpolation.h"
+#include "shared/draw/vu0_overlay.h"
+#include "shared/math/effect_interpolation.h"
 
 #include "triangle_particle_mesh.h"
-#include "shared/textured_mesh_matrix.h"
-#include "shared/gs_primitive.h"
+#include "shared/draw/mesh/textured_mesh_matrix.h"
+#include "shared/draw/packet/gs_primitive.h"
 #include "shared/effect_api.h"
 typedef float Matrix[4][4];
 

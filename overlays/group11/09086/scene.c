@@ -4,7 +4,7 @@
 
 #include "shared/resident_api.h"
 #include "scene_globals.h"
-#include "shared/vu0_overlay.h"
+#include "shared/draw/vu0_overlay.h"
 #include "scene.h"
 #include "shared/ego/objects.h"
 #include "shared/ego/trail.h"

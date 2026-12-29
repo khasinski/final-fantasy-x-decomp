@@ -1,5 +1,5 @@
 #include "target_spin.h"
-#include "shared/effect_interpolation.h"
+#include "shared/math/effect_interpolation.h"
 #include "shared/resident_api.h"
 #include "scene_state.h"
 

@@ -1,4 +1,4 @@
-#include "shared/vector_ops.h"
+#include "shared/math/vector_ops.h"
 #include "shared/particle_projectile.h"
 #include "shared/resident_api.h"
 

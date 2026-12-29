@@ -3,7 +3,7 @@
  * task in camera_task.c. The meteor falls towards the caster, stays at a bone of the caster, flies to the center
  * of the targets and breaks into 20 pieces. The damage comes at the end. */
 #include "shot_work.h"
-#include "shared/vector_ops.h"
+#include "shared/math/vector_ops.h"
 #include "shared/resident_api.h"
 
 extern JechtShotCamera g_camera_task;

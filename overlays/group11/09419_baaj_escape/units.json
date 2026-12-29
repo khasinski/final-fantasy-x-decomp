@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/debug_print.c",
+    "src": "../../shared/debug/debug_print.c",
     "containers": [
       9419,
       9420,

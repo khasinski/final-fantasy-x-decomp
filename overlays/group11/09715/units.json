@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/screen_scene.c",
+    "src": "../../shared/draw/screen/screen_scene.c",
     "containers": [
       9715,
       9757
@@ -80,7 +80,7 @@
     ]
   },
   {
-    "src": "../../shared/white_flash.c",
+    "src": "../../shared/color/white_flash.c",
     "containers": [
       9715,
       9757
@@ -99,7 +99,7 @@
     ]
   },
   {
-    "src": "../../shared/flash_callbacks.c",
+    "src": "../../shared/color/flash_callbacks.c",
     "containers": [
       9715,
       9757

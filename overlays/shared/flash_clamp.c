@@ -1,9 +1,9 @@
 #include "shared/ego/node/short_visit.h"
 #include "vu0.h"
 #include "resident_api.h"
-#include "vu0_overlay.h"
+#include "shared/draw/vu0_overlay.h"
 
-#include "color_transition.h"
+#include "shared/color/color_transition.h"
 
 extern void *g_ego_packet_ptr;
 extern void *op_flash_ot(void *a0, u32 a1, unsigned char a2, unsigned char a3);

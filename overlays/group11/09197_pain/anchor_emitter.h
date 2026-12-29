@@ -1,7 +1,7 @@
 #ifndef FFX_09197_ANCHOR_EMITTER_H
 #define FFX_09197_ANCHOR_EMITTER_H
 
-#include "shared/sprite_ring.h"
+#include "shared/draw/sprite_ring.h"
 
 typedef struct {
     EgoNode node;

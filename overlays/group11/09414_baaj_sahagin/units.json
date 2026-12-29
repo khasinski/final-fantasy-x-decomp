@@ -489,7 +489,7 @@
     }
   },
   {
-    "src": "../../shared/look_at.c",
+    "src": "../../shared/math/look_at.c",
     "containers": [
       9414,
       9415

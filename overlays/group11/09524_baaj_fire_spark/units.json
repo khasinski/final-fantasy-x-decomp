@@ -42,7 +42,7 @@
     ]
   },
   {
-    "src": "../../shared/light_control.c",
+    "src": "../../shared/light/light_control.c",
     "containers": [
       9524,
       9392,
@@ -128,7 +128,7 @@
     ]
   },
   {
-    "src": "../../shared/boss_light_init.c",
+    "src": "../../shared/light/light_manager_init.c",
     "containers": [
       9524,
       9392,

@@ -1,4 +1,4 @@
-#include "shared/effect_vector_copy.h"
+#include "shared/math/effect_vector_copy.h"
 #include "shared/motion_sequence.h"
 #include "shared/particle_flight.h"
 #include "vu0.h"

@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/restore_screen.c",
+    "src": "../../shared/draw/screen/screen_restore.c",
     "containers": [
       9062,
       9063,
@@ -2458,7 +2458,7 @@
     ]
   },
   {
-    "src": "../../shared/camera_tasks.c",
+    "src": "../../shared/camera/camera_tasks.c",
     "containers": [
       9062,
       9063,

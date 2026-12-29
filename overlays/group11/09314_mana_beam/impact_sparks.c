@@ -1,6 +1,6 @@
 #include "hit_emitter.h"
 #include "shared/shape_particle.h"
-#include "shared/vector_types.h"
+#include "shared/math/vector_types.h"
 #include "shared/resident_api.h"
 #include "resources.h"
 

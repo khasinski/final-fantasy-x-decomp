@@ -1,4 +1,4 @@
-#include "shared/gs_packet.h"
+#include "shared/draw/packet/gs_packet.h"
 
 /* Alpha and depth test, filtered textures, depth writes on and textures that end at their edge. */
 void effect_gs_set_test_tex1_zbuf_clamp_nowait(void) {

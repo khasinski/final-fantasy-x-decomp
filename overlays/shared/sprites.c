@@ -1,5 +1,5 @@
 #include "vu0.h"
-#include "sprite_animation.h"
+#include "shared/draw/sprite_animation.h"
 #include "camera_script.h"
 
 #include "resident_api.h"

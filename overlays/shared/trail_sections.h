@@ -4,7 +4,7 @@
 /* Trails as a model with a cross-section of three vertices per sample (center, left, right):
  * draw_gap_trail.inc.c and trail_draw_three_vertex_ribbon of 09431. */
 #include "vu0.h"
-#include "vu0_overlay.h"
+#include "shared/draw/vu0_overlay.h"
 
 typedef struct {
     float x, y, z, w;

@@ -52,11 +52,11 @@ s8 Ch_ModelSetHide(void *chr, int index, int hide);
 
 void vec3_from_yaw_len(float *out, int angle, float len)
 {
-#include "shared/vector_from_yaw.inc.c"
+#include "shared/math/vector_from_yaw.inc.c"
 }
 
 #define SHARED_FN scene_screen_flash_draw
-#include "shared/screen_flash.inc.c"
+#include "shared/draw/screen/screen_flash.inc.c"
 #undef SHARED_FN
 
 #ifdef FFX_EFFECT_EARLY_PENANCE

@@ -228,7 +228,7 @@
     ]
   },
   {
-    "src": "../../shared/init_translation.c",
+    "src": "../../shared/math/translation_init.c",
     "containers": [
       9114,
       9115,
@@ -622,7 +622,7 @@
     ]
   },
   {
-    "src": "../../shared/fade_flash.c",
+    "src": "../../shared/color/fade_flash.c",
     "containers": [
       9114,
       9115,
@@ -783,7 +783,7 @@
     ]
   },
   {
-    "src": "../../shared/init_flash.c",
+    "src": "../../shared/color/flash_init.c",
     "containers": [
       9114,
       9115,
@@ -1614,7 +1614,7 @@
     ]
   },
   {
-    "src": "../../shared/update_translation.c",
+    "src": "../../shared/math/translation_update.c",
     "containers": [
       9114,
       9115,
@@ -1980,7 +1980,7 @@
     ]
   },
   {
-    "src": "../../shared/rotate_matrix.c",
+    "src": "../../shared/math/matrix_rotate.c",
     "containers": [
       9114,
       9115,
@@ -2208,7 +2208,7 @@
     ]
   },
   {
-    "src": "../../shared/camera_orbit.c",
+    "src": "../../shared/camera/camera_orbit.c",
     "containers": [
       9114,
       9199,
@@ -2276,7 +2276,7 @@
     ]
   },
   {
-    "src": "../../shared/camera_offset.c",
+    "src": "../../shared/camera/camera_offset.c",
     "containers": [
       9114,
       9199,
@@ -2551,7 +2551,7 @@
     ]
   },
   {
-    "src": "../../shared/camera_eye_damping.c",
+    "src": "../../shared/camera/camera_eye_damping.c",
     "containers": [
       9114,
       9199,
@@ -2605,7 +2605,7 @@
     ]
   },
   {
-    "src": "../../shared/camera_target_damping.c",
+    "src": "../../shared/camera/camera_target_damping.c",
     "containers": [
       9114,
       9199,
@@ -3457,7 +3457,7 @@
     ]
   },
   {
-    "src": "../../shared/update_flash.c",
+    "src": "../../shared/color/flash_update.c",
     "containers": [
       9114,
       9614,
@@ -3599,7 +3599,7 @@
     }
   },
   {
-    "src": "../../shared/camera_positions.c",
+    "src": "../../shared/camera/camera_positions.c",
     "containers": [
       9114,
       9199,
@@ -3690,7 +3690,7 @@
     }
   },
   {
-    "src": "../../shared/draw_projected_blur.c",
+    "src": "../../shared/draw/blur/projected_blur_draw.c",
     "containers": [
       9114,
       9199,

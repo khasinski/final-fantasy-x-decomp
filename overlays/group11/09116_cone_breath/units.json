@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/start_fade.c",
+    "src": "../../shared/color/fade_start.c",
     "containers": [
       9116,
       9128,
@@ -1020,7 +1020,7 @@
     ]
   },
   {
-    "src": "../../shared/start_gray_fade.c",
+    "src": "../../shared/color/gray_fade_start.c",
     "containers": [
       9116,
       9128,
@@ -2040,7 +2040,7 @@
     ]
   },
   {
-    "src": "../../shared/update_fade.c",
+    "src": "../../shared/color/fade_update.c",
     "containers": [
       9116,
       9128,

@@ -7,7 +7,7 @@
 #include "motion_sequence.h"
 #include "particle_flight.h"
 
-#include "vector_types.h"
+#include "shared/math/vector_types.h"
 #include "resident_api.h"
 #include "effect_api.h"
 #ifndef ARG_A2

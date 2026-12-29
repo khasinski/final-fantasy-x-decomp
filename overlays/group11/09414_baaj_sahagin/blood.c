@@ -1,6 +1,6 @@
 /* 09414: a sahagin is eaten. Clouds of blood from the first monster and the smoke. */
 #include "shared/looping_particle.h"
-#include "shared/random_unit.h"
+#include "shared/math/random_unit.h"
 #include "shared/animated_particle.h"
 
 #include "effect_runtime.h"

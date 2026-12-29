@@ -1,5 +1,5 @@
 #include "shared/looping_particle.h"
-#include "shared/random_unit.h"
+#include "shared/math/random_unit.h"
 
 extern Slot80 g_fallrock_parts[];
 extern int g_effect_frame;

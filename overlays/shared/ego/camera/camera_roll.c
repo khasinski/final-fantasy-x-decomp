@@ -1,5 +1,5 @@
 #include "cam_type.h"
-#include "shared/camera_commands.h"
+#include "shared/camera/camera_commands.h"
 
 void EgoCam_set_roll_rad(CameraAngle *a)
 {

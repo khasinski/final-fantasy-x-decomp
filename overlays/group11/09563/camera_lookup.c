@@ -1,4 +1,4 @@
-#include "shared/scene_camera.h"
+#include "shared/camera/scene_camera.h"
 
 extern int g_active_camera_index;
 extern SceneCamera g_scene_cameras[];

@@ -2,7 +2,7 @@
 #define OVL_09433_EGO_ANC_BLD_H
 
 #include "shared/effect_character.h"
-#include "shared/sprite_ring.h"
+#include "shared/draw/sprite_ring.h"
 
 /* Billboards that keep coming out of a bone of a character. */
 typedef struct EgoAncBld {

@@ -1,6 +1,6 @@
 #include "scene_work.h"
 
-#include "shared/vector_ops.h"
+#include "shared/math/vector_ops.h"
 #include "target_api.h"
 typedef __typeof__(((P8Vec *)0)->v) VecF;
 

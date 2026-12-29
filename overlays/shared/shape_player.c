@@ -1,5 +1,5 @@
 #include "ffx/types.h"
-#include "camera_math.h"
+#include "shared/camera/camera_math.h"
 
 /* Motion primitive context reset and keyframe player init (family F11, TU rank 155). */
 

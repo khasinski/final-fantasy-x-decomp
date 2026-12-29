@@ -2,7 +2,7 @@
 #include "shared/animated_particle.h"
 
 #include "effect_runtime.h"
-#include "shared/random_unit.h"
+#include "shared/math/random_unit.h"
 #include "ffx/oef2.h"
 
 #define SMOKE_LIFE 32

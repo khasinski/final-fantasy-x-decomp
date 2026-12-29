@@ -149,7 +149,7 @@
     ],
     "discovered_code_bytes": 16,
     "functions": 2,
-    "src": "../../shared/light_stubs.c",
+    "src": "../../shared/light/light_stubs.c",
     "syms": {
       "g_cue_done": "0x01B003BC",
       "g_ready_sent": "0x01B003C0",
@@ -306,7 +306,7 @@
     }
   },
   {
-    "src": "../../shared/pad_transform.c",
+    "src": "../../shared/debug/pad_transform.c",
     "containers": [
       9541,
       9685,
@@ -456,7 +456,7 @@
     ]
   },
   {
-    "src": "../../shared/packet_debug_lines.c",
+    "src": "../../shared/debug/packet_debug_lines.c",
     "containers": [
       9541,
       9685,
@@ -580,7 +580,7 @@
     ]
   },
   {
-    "src": "../../shared/spatial_debug_vectors.c",
+    "src": "../../shared/debug/spatial_debug_vectors.c",
     "containers": [
       9541,
       9685,

@@ -197,7 +197,7 @@
     "text_start": "0x01B03300"
   },
   {
-    "src": "../../shared/look_direction.c",
+    "src": "../../shared/math/look_direction.c",
     "containers": [
       9525,
       9559,

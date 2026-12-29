@@ -1,7 +1,7 @@
 #include "shared/motion_sequence.h"
 #include "shared/script/effect_script.h"
 #include "common.h"
-#include "shared/vector_ops.h"
+#include "shared/math/vector_ops.h"
 #include "shared/yojimbo_scene.h"
 #include "effect_runtime.h"
 #include "shared/script/scene_scripts.h"

@@ -1,5 +1,5 @@
 #include "shared/resident_api.h"
-#include "shared/vector_types.h"
+#include "shared/math/vector_types.h"
 #include "shared/effect_types.h"
 #include "shared/effect_api.h"
 

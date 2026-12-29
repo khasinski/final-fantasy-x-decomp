@@ -1,6 +1,6 @@
 #include "reels_scene_work.h"
 #include "vu0.h"
-#include "packet_state.h"
+#include "shared/draw/packet/packet_state.h"
 
 extern s32 g_elem_hit_particle_ids[];
 extern s32 g_elem_hit_se_ids[];

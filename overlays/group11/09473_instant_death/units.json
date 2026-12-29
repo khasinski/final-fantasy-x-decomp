@@ -19,7 +19,7 @@
     ]
   },
   {
-    "src": "../../shared/normalize.c",
+    "src": "../../shared/math/vector_normalize_length.c",
     "containers": [
       9064,
       9142,

@@ -1,4 +1,4 @@
-#include "gs_packet.h"
+#include "shared/draw/packet/gs_packet.h"
 
 extern void effect_get_fog_params(s32 *, s32 *);
 

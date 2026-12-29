@@ -1,10 +1,10 @@
 /* Effect 09524: init, main task and flash of a scene without a battle command. After 35 frames its effect script
  * starts five flashes, 30 frames apart: each is a particle at the caster together with a short light. At the end two
  * lights flash once at double strength (lights.c). Then the original lights are restored. No damage is
- * applied. The light manager in shared/boss_light_init.c and shared/light_control.c is also used by Giga-Graviton (09517). */
+ * applied. The light manager in shared/light/light_manager_init.c and shared/light/light_control.c is also used by Giga-Graviton (09517). */
 #include "shared/script/effect_script.h"
 #include "shared/particle_config.h"
-#include "shared/light_manager.h"
+#include "shared/light/light_manager.h"
 
 /* The members of P8PObj that this effect sets, with plain vectors: with the unions of P8PObj
  * (P8Vec) the compiler keeps the order of the stores, unlike retail. */

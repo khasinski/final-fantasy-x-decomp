@@ -1,7 +1,7 @@
 #include "shared/particle_shake.h"
 #include "shared/effect_types.h"
 #include "common.h"
-#include "shared/vector_ops.h"
+#include "shared/math/vector_ops.h"
 
 #include "shared/resident_api.h"
 #include "scene.h"

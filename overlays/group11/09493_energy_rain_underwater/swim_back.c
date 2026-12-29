@@ -1,6 +1,6 @@
 #include "shared/script/effect_script.h"
 #include "common.h"
-#include "shared/vector_ops.h"
+#include "shared/math/vector_ops.h"
 #include "scene.h"
 
 extern void energy_rain_charge_orb_start(void);

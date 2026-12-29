@@ -1,6 +1,6 @@
 /* Overlay 09755: vector and matrix helpers, the compiled-out debug output and the ring of timed effects without messages. */
 #define VECTOR_HELPERS_COPY_ROW2
-#include "shared/vector_helpers.inc.c"
+#include "shared/math/vector_and_view_matrix.inc.c"
 
 void func_01B01258(void)
 {

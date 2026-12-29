@@ -1,6 +1,6 @@
 #include "vu0.h"
 #include "orbit.h"
-#include "shared/vu0_overlay.h"
+#include "shared/draw/vu0_overlay.h"
 
 extern float eff_sin_t[];
 

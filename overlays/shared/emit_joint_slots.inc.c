@@ -1,8 +1,8 @@
 #include "model_particle_scene.h"
 #include "animated_particle_slot.h"
 #include "vu0.h"
-#include "vu0_overlay.h"
-#include "effect_interpolation.h"
+#include "shared/draw/vu0_overlay.h"
+#include "shared/math/effect_interpolation.h"
 
 #define COPY_VEC(dst, src) { MMI_COPY_VEC_A3(dst, src); }
 

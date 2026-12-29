@@ -364,7 +364,7 @@
     }
   },
   {
-    "src": "../../shared/vector_length_xz.c",
+    "src": "../../shared/math/vector_length_xz.c",
     "containers": [
       9222,
       9223,
@@ -412,7 +412,7 @@
     "syms": {}
   },
   {
-    "src": "../../shared/subtract_vectors.c",
+    "src": "../../shared/math/vectors_subtract.c",
     "containers": [
       9222,
       9223,

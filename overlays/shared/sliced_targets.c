@@ -1,5 +1,5 @@
 #include "effect_target_table.h"
-#include "effect_interpolation.h"
+#include "shared/math/effect_interpolation.h"
 #include "paired_scene.h"
 #include "vu0.h"
 

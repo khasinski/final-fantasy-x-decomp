@@ -1,6 +1,6 @@
 #include "animated_particle_slot.h"
 #include "model_particle_scene.h"
-#include "vu0_overlay.h"
+#include "shared/draw/vu0_overlay.h"
 
 extern ParticleScene9607 *EFFECT;
 extern P8PppMgr RESOURCES[];

@@ -1,7 +1,7 @@
 #ifndef FFX_09436_SCENE_H
 #define FFX_09436_SCENE_H
 
-#include "shared/color_track.h"
+#include "shared/color/color_track.h"
 #include "shared/sound_and_fade.h"
 #include "shared/effect_types.h"
 #include "shared/particle_shake.h"

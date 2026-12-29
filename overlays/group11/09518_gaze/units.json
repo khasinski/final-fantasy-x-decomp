@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/flash_start.c",
+    "src": "../../shared/color/flash_start.c",
     "containers": [
       9206,
       9207,
@@ -767,7 +767,7 @@
     ]
   },
   {
-    "src": "../../shared/effect_flash.c",
+    "src": "../../shared/color/effect_flash.c",
     "containers": [
       9206,
       9207,

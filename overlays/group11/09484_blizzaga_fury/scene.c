@@ -1,7 +1,7 @@
 #include "shared/motion_sequence.h"
 #include "shared/effect_types.h"
 #include "effect_runtime.h"
-#include "shared/effect_interpolation.h"
+#include "shared/math/effect_interpolation.h"
 /* 09484 main update (272 B). */
 
 extern P8Motion g_caster_motion_seq;

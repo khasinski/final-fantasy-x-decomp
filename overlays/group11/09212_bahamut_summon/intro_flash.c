@@ -1,5 +1,5 @@
 #include "shared/model_trail.h"
-#include "shared/screen_projection.h"
+#include "shared/draw/screen/screen_projection.h"
 #include "common.h"
 #include "shared/effect_api.h"
 #include "shared/resident_api.h"

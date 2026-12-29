@@ -1,6 +1,6 @@
 #include "shared/diamond_dust_scene.h"
 #include "shared/effect_api.h"
-#include "shared/effect_interpolation.h"
+#include "shared/math/effect_interpolation.h"
 
 extern u8 g_particle_mgr[];
 extern DiamondDustScene *g_scene_work;

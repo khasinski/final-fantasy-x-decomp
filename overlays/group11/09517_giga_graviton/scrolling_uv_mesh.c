@@ -3,21 +3,21 @@
  * (vf5..vf8 and vf9..vf12) and offset (vf17 / vf15). Triangles are back-face and guard-band culled on VU0 and
  * streamed in 20-triangle packets from two alternating scratchpad banks. */
 #include "vu0.h"
-#include "shared/vu0_overlay.h"
+#include "shared/draw/vu0_overlay.h"
 #include "dual_texture_mesh.h"
 
 typedef float Vec[4];
 typedef Vec Matrix[4];
 
-#include "shared/textured_mesh_geometry.h"
+#include "shared/draw/mesh/textured_mesh_geometry.h"
 
 extern void effect_copy_screen_camera_mtx(Matrix, Matrix);
 extern void vu0_project_points_pipelined(Vec *, Vec *, int);
 
-#include "shared/textured_mesh_matrix.h"
+#include "shared/draw/mesh/textured_mesh_matrix.h"
 
 #include "ffx/gs_prim.h"
-#include "shared/gs_packet.h"
+#include "shared/draw/packet/gs_packet.h"
 
 #define PACKET_TRIANGLES 20
 #define TRIANGLE_QWC 23

@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/camera_state.c",
+    "src": "../../shared/camera/camera_state.c",
     "containers": [
       9206,
       9209,
@@ -818,7 +818,7 @@
     ]
   },
   {
-    "src": "../../shared/camera_track.c",
+    "src": "../../shared/camera/camera_track.c",
     "containers": [
       9206,
       9209,
@@ -2041,7 +2041,7 @@
     "rodata_start": "0x01B06AD0"
   },
   {
-    "src": "../../shared/effect_camera_depth_table.c",
+    "src": "../../shared/camera/effect_camera_depth_table.c",
     "containers": [
       9206,
       9209,

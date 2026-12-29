@@ -1,4 +1,4 @@
-#include "vector_ops.h"
+#include "shared/math/vector_ops.h"
 
 typedef struct {
     u8 pad00[0x74];

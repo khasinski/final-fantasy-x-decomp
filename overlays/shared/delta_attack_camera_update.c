@@ -1,4 +1,4 @@
-#include "scene_camera.h"
+#include "shared/camera/scene_camera.h"
 
 extern char D_01B0ADF0[];
 extern char g_kacam_file_name[];
@@ -33,7 +33,7 @@ void op_num(const char *, ...);
 #define SHARED_S9 effect_get_map_center
 #define SHARED_S10 g_msg_field_len
 #define SHARED_S11 vec3_distance
-#include "scene_camera_update_slot.inc.c"
+#include "shared/camera/scene_camera_update_slot.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
 #undef SHARED_S2

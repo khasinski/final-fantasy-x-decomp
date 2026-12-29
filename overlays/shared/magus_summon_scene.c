@@ -5,10 +5,10 @@
 #include "particle_config.h"
 #include "motion_sequence.h"
 #include "shared/script/effect_script.h"
-#include "effect_camera.h"
+#include "shared/camera/effect_camera.h"
 
 #include "resident_api.h"
-#include "vector_ops.h"
+#include "shared/math/vector_ops.h"
 #include "magus_summon_scene_work.h"
 #include "shared/script/scene_scripts.h"
 

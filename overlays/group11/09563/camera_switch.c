@@ -1,4 +1,4 @@
-#include "shared/scene_camera.h"
+#include "shared/camera/scene_camera.h"
 
 extern s32 g_active_camera_index;
 extern SceneCamera g_scene_cameras[4];
@@ -14,5 +14,5 @@ static inline SceneCamera *get_slot(int i)
 
 int effect_camera_set_active(int id)
 {
-#include "shared/scene_camera_switch.inc.c"
+#include "shared/camera/scene_camera_switch.inc.c"
 }

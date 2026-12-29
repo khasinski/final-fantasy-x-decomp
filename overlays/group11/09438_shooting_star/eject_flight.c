@@ -1,6 +1,6 @@
 #include "shared/overdrive_blade_scene.h"
 #include "vu0.h"
-#include "shared/vu0_overlay.h"
+#include "shared/draw/vu0_overlay.h"
 
 extern void effect_target_make_scale_mtx(s32, float *);
 extern void effect_target_make_scale_rot_mtx(s32, float *, float *);

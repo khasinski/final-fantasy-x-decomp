@@ -1,5 +1,5 @@
 #include "common.h"
-#include "shared/vector_ops.h"
+#include "shared/math/vector_ops.h"
 #include "scene.h"
 
 extern float vec3_distance(void *, float *);

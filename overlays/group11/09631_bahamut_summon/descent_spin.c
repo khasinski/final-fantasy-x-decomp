@@ -1,5 +1,5 @@
 #include "scene_work.h"
-#include "shared/effect_interpolation.h"
+#include "shared/math/effect_interpolation.h"
 
 extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
 extern void bahamut_summon_draw_fading_model(void);

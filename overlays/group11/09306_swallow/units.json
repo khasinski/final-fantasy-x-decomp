@@ -192,7 +192,7 @@
     ]
   },
   {
-    "src": "../../shared/move_vector_update.c",
+    "src": "../../shared/math/move_vector_update.c",
     "containers": [
       9306,
       9307,

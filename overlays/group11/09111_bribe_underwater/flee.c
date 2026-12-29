@@ -1,6 +1,6 @@
 #include "shared/motion_sequence.h"
 #include "shared/sound_and_fade.h"
-#include "shared/effect_interpolation.h"
+#include "shared/math/effect_interpolation.h"
 #include "vu0.h"
 
 #include "shared/resident_api.h"

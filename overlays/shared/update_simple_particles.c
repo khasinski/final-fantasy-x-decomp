@@ -1,6 +1,6 @@
 #include "projectile_flight.h"
 #include "ffx/types.h"
-#include "camera_math.h"
+#include "shared/camera/camera_math.h"
 #include "vu0.h"
 #include "effect_api.h"
 #include "ffx/funcs_chr.h"

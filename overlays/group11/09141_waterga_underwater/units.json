@@ -659,7 +659,7 @@
     ]
   },
   {
-    "src": "../../shared/init_angle_base.c",
+    "src": "../../shared/math/angle_base_init.c",
     "containers": [
       9126,
       9127,

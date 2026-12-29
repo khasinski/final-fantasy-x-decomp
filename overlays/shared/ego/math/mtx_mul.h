@@ -4,7 +4,7 @@
 #ifdef FFX_TARGET_JP
 #include "ffx/ee_intr.h"
 #include "vu0.h"
-#include "shared/vu0_overlay.h"
+#include "shared/draw/vu0_overlay.h"
 
 static inline void ego_mtx_mul(void *dst, void *m1, void *m2)
 {

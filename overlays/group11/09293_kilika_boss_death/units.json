@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/dissolve_scene.c",
+    "src": "../../shared/draw/dissolve/dissolve_scene.c",
     "containers": [
       9293,
       9606
@@ -159,7 +159,7 @@
     }
   },
   {
-    "src": "../../shared/sphere_fade.c",
+    "src": "../../shared/color/sphere_fade.c",
     "functions": 1,
     "discovered_code_bytes": 256,
     "container_layouts": [
@@ -178,7 +178,7 @@
     ]
   },
   {
-    "src": "../../shared/dissolve_project_depth.c",
+    "src": "../../shared/draw/dissolve/dissolve_project_depth.c",
     "containers": [
       9293,
       9397,

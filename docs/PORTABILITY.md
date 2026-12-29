@@ -60,7 +60,7 @@ buffer. A host renderer replaces these packets.
 - `opu_mdc_break` reads a pointer from `a8.w`.
 - `op_oef2_a_set` stores native pointers in tables that came from the disc.
 - VU0 assembly in the model drawers uses fixed offsets into `ModelRenderScratch`.
-- `P1MdSpr`, `P1MdSprTex`, `P1MdSprExt` (`overlays/shared/model_draw_vu0.h`) and `ModelRenderScratch` describe the same scratchpad block. Their
+- `P1MdSpr`, `P1MdSprTex`, `P1MdSprExt` (`overlays/shared/draw/model_draw_vu0.h`) and `ModelRenderScratch` describe the same scratchpad block. Their
   layouts differ once pointers have 8 bytes, so the p1 model renderers need one common type.
 - Overlay code that steps through structures by a constant, such as `idx * 0x30`, `<< 8` or `* 0x150`, is wrong if the structure has pointers.
 

@@ -1,7 +1,7 @@
-#include "scene_camera.h"
-#include "effect_interpolation.h"
+#include "shared/camera/scene_camera.h"
+#include "shared/math/effect_interpolation.h"
 
-#include "vector_types.h"
+#include "shared/math/vector_types.h"
 #include "resident_api.h"
 extern int g_camera_marker_enabled;
 extern char g_msg_field_len[];
@@ -79,7 +79,7 @@ void Cam_GetPos(int, int, float *, float *, float *);
 #define SHARED_S33 g_msg_camera_key_eye
 #define SHARED_S34 g_msg_camera_key_ref
 #define SHARED_S35 g_msg_camera_edit_tail
-#include "scene_camera_editor.inc.c"
+#include "shared/debug/scene_camera_editor.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
 #undef SHARED_S2

@@ -654,7 +654,7 @@
     ]
   },
   {
-    "src": "../../shared/gif_dma.c",
+    "src": "../../shared/draw/packet/gif_dma.c",
     "containers": [
       9142,
       9395,
@@ -764,7 +764,7 @@
     ]
   },
   {
-    "src": "../../shared/enable_rendering.c",
+    "src": "../../shared/draw/rendering_enable.c",
     "containers": [
       9142,
       9395,
@@ -810,7 +810,7 @@
     ]
   },
   {
-    "src": "../../shared/disable_rendering.c",
+    "src": "../../shared/draw/rendering_disable.c",
     "containers": [
       9142,
       9395,
@@ -1649,7 +1649,7 @@
     ]
   },
   {
-    "src": "../../shared/screen_coordinates.c",
+    "src": "../../shared/draw/screen/screen_coordinates.c",
     "containers": [
       9142,
       9232,

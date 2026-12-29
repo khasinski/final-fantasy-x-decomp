@@ -3,7 +3,7 @@
 
 #include "shared/resident_api.h"
 #include "effect_runtime.h"
-#include "shared/vu0_overlay.h"
+#include "shared/draw/vu0_overlay.h"
 extern u8 g_hit_sound_cmds[];
 
 extern void effect_target_set_hide_effect(s32, s32);

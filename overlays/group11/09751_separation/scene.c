@@ -57,7 +57,7 @@ OefParticleSlot *particle_slot_pool_alloc(OefParticleSlot *slot, int count)
 
 void vec3_from_yaw_len(float *out, int angle, float len)
 {
-#include "shared/vector_from_yaw.inc.c"
+#include "shared/math/vector_from_yaw.inc.c"
 }
 
 void separation_cue_resources(void *res)

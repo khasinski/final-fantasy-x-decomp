@@ -1,7 +1,7 @@
 #include "common.h"
 
 #include "shared/resident_api.h"
-#include "shared/debug_pad.h"
+#include "shared/debug/debug_pad.h"
 #include "debug_input.h"
 #include "shared/resident_globals.h"
 typedef unsigned int u128 __attribute__((mode(TI)));

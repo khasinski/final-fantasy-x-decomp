@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/clear_vram.c",
+    "src": "../../shared/draw/screen/vram_clear.c",
     "containers": [
       9146,
       9224,

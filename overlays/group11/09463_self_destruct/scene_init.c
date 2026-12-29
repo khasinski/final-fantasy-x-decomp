@@ -3,7 +3,7 @@
  * to all targets; a color flash covers the moment and scene.c hides the caster. The map is darkened during
  * the run. */
 #include "shared/character_path.h"
-#include "shared/color_track.h"
+#include "shared/color/color_track.h"
 #include "shared/particle_config.h"
 
 extern u8 g_particle_prop_ops[];

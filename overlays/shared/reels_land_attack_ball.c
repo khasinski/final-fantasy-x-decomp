@@ -1,10 +1,10 @@
 #include "motion_sequence.h"
 #include "reels_scene_work.h"
 #include "vu0.h"
-#include "effect_interpolation.h"
+#include "shared/math/effect_interpolation.h"
 
 #include "resident_api.h"
-#include "packet_state.h"
+#include "shared/draw/packet/packet_state.h"
 extern s32 g_attack_hit_particle_ids[];
 extern float g_attack_hit_scales[];
 extern const P8MotCmd g_ball_return_motion_cmds[];

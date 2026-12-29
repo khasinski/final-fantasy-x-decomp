@@ -1,6 +1,6 @@
 #include "vu0.h"
 #include "scene.h"
-#include "shared/vu0_overlay.h"
+#include "shared/draw/vu0_overlay.h"
 
 extern void effect_target_get_opt_pos(s32, s32, float *);
 extern float vec3_distance(float *, float *);

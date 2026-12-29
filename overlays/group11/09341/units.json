@@ -34,7 +34,7 @@
     ]
   },
   {
-    "src": "../../shared/fade_range.c",
+    "src": "../../shared/color/fade_range.c",
     "containers": [
       9341,
       9470
@@ -71,7 +71,7 @@
     "syms": {}
   },
   {
-    "src": "../../shared/smoke_overlay_blend.c",
+    "src": "../../shared/draw/overlay/smoke_overlay_blend.c",
     "containers": [
       9341,
       9470
@@ -110,7 +110,7 @@
     }
   },
   {
-    "src": "../../shared/overlay_cleanup.c",
+    "src": "../../shared/draw/overlay/overlay_cleanup.c",
     "containers": [
       9341,
       9470

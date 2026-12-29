@@ -1,5 +1,5 @@
 #include "common.h"
-#include "packet_state.h"
+#include "shared/draw/packet/packet_state.h"
 
 
 u16 effect_controller_get_hist(s32 i) {

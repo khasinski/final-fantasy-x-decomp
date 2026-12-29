@@ -1,8 +1,8 @@
 #include "scene.h"
 #include "shared/resident_api.h"
 #include "effect_runtime.h"
-#include "shared/vector_ops.h"
-#include "shared/effect_interpolation.h"
+#include "shared/math/vector_ops.h"
+#include "shared/math/effect_interpolation.h"
 
 extern u8 g_hit_sound_cmds[];
 extern P8Targets g_targets;

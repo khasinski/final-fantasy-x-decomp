@@ -1,6 +1,6 @@
-#include "effect_camera.h"
+#include "shared/camera/effect_camera.h"
 #include "diamond_dust_scene.h"
-#include "vector_ops.h"
+#include "shared/math/vector_ops.h"
 #include "resident_api.h"
 #include "effect_api.h"
 

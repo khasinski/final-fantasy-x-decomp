@@ -1,8 +1,8 @@
 #include "common.h"
 
-#include "packet_state.h"
+#include "shared/draw/packet/packet_state.h"
 #include "slot_types.h"
-#include "gs_packet.h"
+#include "shared/draw/packet/gs_packet.h"
 
 
 extern void reels_slot_draw_reel_shade(s32, s32);

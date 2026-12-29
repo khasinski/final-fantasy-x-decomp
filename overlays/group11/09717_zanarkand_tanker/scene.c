@@ -3,10 +3,10 @@
  * that some of the particles read. Small sprites fly up from bone 10 of the caster. The effect ends when the main
  * script is done and all particles are gone. */
 #include "shared/script/effect_script.h"
-#include "shared/blur_track.h"
+#include "shared/draw/blur/blur_track.h"
 #include "shared/particle_shake.h"
-#include "shared/color_track.h"
-#include "shared/screen_projection.h"
+#include "shared/color/color_track.h"
+#include "shared/draw/screen/screen_projection.h"
 #include "shared/particle_config.h"
 #include "shared/animated_particle_slot.h"
 #include "shared/effect_types.h"

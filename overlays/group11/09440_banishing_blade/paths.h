@@ -5,9 +5,9 @@
 #include "shared/effect_types.h"
 #include "shared/sound_and_fade.h"
 #include "shared/animated_trail.h"
-#include "shared/color_track.h"
+#include "shared/color/color_track.h"
 #include "shared/hit_sound.h"
-#include "shared/vu0_overlay.h"
+#include "shared/draw/vu0_overlay.h"
 
 typedef float Vec[4];
 

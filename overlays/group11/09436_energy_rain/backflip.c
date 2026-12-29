@@ -1,7 +1,7 @@
 #include "shared/script/effect_script.h"
 #include "common.h"
 #include "scene.h"
-#include "shared/vector_ops.h"
+#include "shared/math/vector_ops.h"
 
 extern float curve_blend_5pt(float, float, float, float, float, float);
 extern float angle_unwrap_signed(float, float);

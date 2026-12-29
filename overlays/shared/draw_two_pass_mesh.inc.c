@@ -4,23 +4,23 @@
  * The including file defines DRAW_TWO_PASS_MESH, TEXTURE_TABLE, GET_PROJECTION_MATRICES, LIGHT_MATRIX and
  * PROJECT_VERTICES. */
 #include "vu0.h"
-#include "vu0_overlay.h"
-#include "color_modulate.h"
+#include "shared/draw/vu0_overlay.h"
+#include "shared/color/color_modulate.h"
 #include "ffx/oef2.h"
 #include "ffx/gs_prim.h"
-#include "gs_packet.h"
+#include "shared/draw/packet/gs_packet.h"
 
 typedef float Vec[4];
 typedef Vec Matrix[4];
 
-#include "textured_mesh_geometry.h"
+#include "shared/draw/mesh/textured_mesh_geometry.h"
 
 extern struct Oef2Hdr TEXTURE_TABLE;
 extern void GET_PROJECTION_MATRICES(Matrix, Matrix);
 extern void LIGHT_MATRIX(Matrix);
 extern void PROJECT_VERTICES(Vec *, Vec *, int);
 
-#include "textured_mesh_matrix.h"
+#include "shared/draw/mesh/textured_mesh_matrix.h"
 
 #define PACKET_TRIANGLES 20
 #define TRIANGLE_QWC 23

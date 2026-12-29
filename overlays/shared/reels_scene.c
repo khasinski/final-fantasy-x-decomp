@@ -1,7 +1,7 @@
 #include "particle_config.h"
 #include "reels_scene_work.h"
 #include "resident_api.h"
-#include "packet_state.h"
+#include "shared/draw/packet/packet_state.h"
 
 extern u8 g_particle_prop_ops;
 extern void reels_overdrive_script_task(P8Task *);

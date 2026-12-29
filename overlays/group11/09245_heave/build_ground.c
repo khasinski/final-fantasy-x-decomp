@@ -6,7 +6,7 @@ extern u8 g_ego_visit_mark;
 
 #include "scene_globals.h"
 #include "ffx/oef2.h"
-#include "shared/init_model_emitter.h"
+#include "shared/draw/model/model_emitter_init.h"
 
 typedef struct {
     u8 pad00[0x18];

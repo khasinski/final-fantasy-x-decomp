@@ -6,7 +6,7 @@
 #include "shared/motion_sequence.h"
 #include "shared/sound_and_fade.h"
 #include "shared/effect_api.h"
-#include "shared/effect_interpolation.h"
+#include "shared/math/effect_interpolation.h"
 #include "vibration_timing.h"
 
 extern unsigned char g_ovl_buf[];

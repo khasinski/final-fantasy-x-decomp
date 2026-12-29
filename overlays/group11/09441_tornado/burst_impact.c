@@ -1,5 +1,5 @@
 #include "scene.h"
-#include "shared/vector_ops.h"
+#include "shared/math/vector_ops.h"
 
 extern void effect_apply_damage_all(P8PObj *);
 

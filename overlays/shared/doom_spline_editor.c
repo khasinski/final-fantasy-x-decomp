@@ -3,7 +3,7 @@
 #include "resident_api.h"
 #include "resident_globals.h"
 #include "doom_scene_state.h"
-#include "debug_pad.h"
+#include "shared/debug/debug_pad.h"
 
 extern s32 g_debug_spline_point_index;
 extern float g_debug_cursor_pos[4];

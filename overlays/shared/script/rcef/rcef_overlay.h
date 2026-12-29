@@ -5,7 +5,7 @@
 #include "ffx/rcef_obj.h"
 #include "ffx/oef2.h"
 #include "ffx/rc_bg_ext.h"
-#include "shared/vu0_overlay.h"
+#include "shared/draw/vu0_overlay.h"
 
 extern RcefMainCtx g_RcefMainCtx;
 extern s32 g_RcefMainFirstTarget;

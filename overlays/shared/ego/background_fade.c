@@ -1,7 +1,7 @@
 /* Shared P6 -O0 helper: light fade setup (hash 753f2c, 224B). */
 #include "effect_scheduler.h"
-#include "shared/model_light_fade.h"
-#include "shared/vu0_overlay.h"
+#include "shared/light/model_light_fade.h"
+#include "shared/draw/vu0_overlay.h"
 
 void EgoBgVal_start_fade(LightFadeSetup *arg)
 {

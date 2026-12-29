@@ -10,7 +10,7 @@
 #include "shared/task/timed/timed_effect.h"
 #include "shared/particle_runtime.h"
 
-#include "shared/vector_normalization.h"
+#include "shared/math/vector_normalization.h"
 #include "shared/resident_api.h"
 #include "shared/looping_particle.h"
 extern int g_cue_done;
@@ -176,7 +176,7 @@ int effect_optional_callbacks_stub(void)
     return 1;
 }
 
-#include "shared/effect_debug_output.inc.c"
+#include "shared/debug/effect_debug_output.inc.c"
 
 void func_01B00B70(void)
 {

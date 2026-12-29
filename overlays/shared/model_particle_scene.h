@@ -1,4 +1,4 @@
-#include "blur_track.h"
+#include "shared/draw/blur/blur_track.h"
 #ifndef FFX_MODEL_PARTICLE_SCENE_H
 #define FFX_MODEL_PARTICLE_SCENE_H
 
@@ -6,7 +6,7 @@
 #include "particle_shake.h"
 #include "sound_and_fade.h"
 #include "motion_sequence.h"
-#include "mdc_draw.h"
+#include "shared/draw/mdc_draw.h"
 #include "vu0.h"
 
 typedef struct {

@@ -3,7 +3,7 @@
 #include "common.h"
 #include "ffx/op_timed.h"
 #include "vu0.h"
-#include "vu0_overlay.h"
+#include "shared/draw/vu0_overlay.h"
 #include "scene_objects.h"
 #include "particle_runtime.h"
 extern u32 g_resource_ready, g_ready_sent, g_motion_ready, g_particles_ready, g_scene_state,

@@ -2,7 +2,7 @@
 #include "ffx/script_slot.h"
 /* Shared P6 -O0 helper (115 instances): P6 ppp effect update node. */
 #include "shared/ego/effect_scheduler.h"
-#include "vu0_overlay.h"
+#include "shared/draw/vu0_overlay.h"
 
 extern void *g_ego_packet_ptr;
 extern EgoFloat4 g_pppWorldMatrix[4];

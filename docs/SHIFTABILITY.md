@@ -272,7 +272,7 @@ against verified bytes, rejecting conflicting rewrites of a shared site.
   additional candidate LUI pairs whose low site lacks a resident relocation.
   Of these, 786 yield `0x28514a` and 131 yield `0x412412`. File 9044 at
   offset `0x2bcc` illustrates the latter, a packet field assignment in
-  [draw_screen_edges.c](../overlays/shared/draw_screen_edges.c).
+  [screen_edges_draw.c](../overlays/shared/draw/screen_edges_draw.c).
   Candidate rows show the hypothetical new value and zero changed words.
   Indirect jumps, pointers in arbitrary resources,
   compressed payloads and overlays outside group 0x11 still require

@@ -35,5 +35,5 @@ void scene_ppp_step_part(Slot80 *part)
 #undef SHARED_FN
 
 #define SHARED_FN scene_screen_flash_draw
-#include "screen_flash.inc.c"
+#include "shared/draw/screen/screen_flash.inc.c"
 #undef SHARED_FN

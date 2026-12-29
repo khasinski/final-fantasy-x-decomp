@@ -1,4 +1,4 @@
-#include "gs_packet.h"
+#include "shared/draw/packet/gs_packet.h"
 
 extern u64 g_GsEnvInitPacket[];
 

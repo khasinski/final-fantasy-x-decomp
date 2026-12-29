@@ -1,6 +1,6 @@
 /* 09415: the sahagins dive. Bubbles around them and the splashes on the water. */
 #include "shared/looping_particle.h"
-#include "shared/random_unit.h"
+#include "shared/math/random_unit.h"
 #include "shared/animated_particle.h"
 
 #include "effect_runtime.h"

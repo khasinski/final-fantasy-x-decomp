@@ -13,7 +13,7 @@
 #include "ffx/mdc_model.h"
 #include "ffx/model_draw_types.h"
 #include "vu0.h"
-#include "shared/vu0_overlay.h"
+#include "shared/draw/vu0_overlay.h"
 #include "shared/penance_actor.h"
 
 /* The caster. Its model is drawn from its own copy, whose vertices can be pulled onto a sphere. */
@@ -126,7 +126,7 @@ void effect_path3_flash_trapezoid(int cur, int start, int in, int hold_end, int 
 }
 
 #define SHARED_FN scene_screen_flash_draw
-#include "shared/screen_flash.inc.c"
+#include "shared/draw/screen/screen_flash.inc.c"
 #undef SHARED_FN
 
 OefParticleSlot *particle_slot_pool_alloc(OefParticleSlot *slot, int count)
@@ -142,7 +142,7 @@ OefParticleSlot *particle_slot_pool_alloc(OefParticleSlot *slot, int count)
 
 void vec3_from_yaw_len(float *out, int angle, float len)
 {
-#include "shared/vector_from_yaw.inc.c"
+#include "shared/math/vector_from_yaw.inc.c"
 }
 
 void penance_death_cue_resources(void *res)

@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/start_shade_pulse.c",
+    "src": "../../shared/color/shade_pulse_start.c",
     "containers": [
       9097,
       9109,
@@ -85,7 +85,7 @@
     ]
   },
   {
-    "src": "../../shared/update_shade_pulse.c",
+    "src": "../../shared/color/shade_pulse_update.c",
     "containers": [
       9097,
       9109,

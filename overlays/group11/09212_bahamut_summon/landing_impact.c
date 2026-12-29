@@ -1,4 +1,4 @@
-#include "shared/blur_track.h"
+#include "shared/draw/blur/blur_track.h"
 #include "shared/particle_shake.h"
 #include "common.h"
 #include "vu0.h"

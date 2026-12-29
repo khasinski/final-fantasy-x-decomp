@@ -54,7 +54,7 @@ typedef struct P3Obj300 {
     u8 pad58[8];
 } P3Obj300;
 
-#include "shared/screen_dome_mesh.h"
+#include "shared/draw/mesh/screen_dome_mesh.h"
 
 /* ScriptThread (include/ffx/types.h) with the draw request at 0x100 spelled out. */
 typedef struct P3Thread {
@@ -89,7 +89,7 @@ typedef struct P3PartList {
     P3PartEnt ent[1];   /* 0x10 */
 } P3PartList;
 
-#include "shared/triangle_fade_pool.h"
+#include "shared/draw/dissolve/triangle_fade_pool.h"
 
 /* Screen-edge particle field (opus_screen_edge_init init, opus_screen_edge_draw packet build). */
 typedef struct P3EdgePart {

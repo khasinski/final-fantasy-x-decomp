@@ -3,7 +3,7 @@
  */
 #include "scene.h"
 #include "shared/effect_api.h"
-#include "shared/gs_primitive.h"
+#include "shared/draw/packet/gs_primitive.h"
 #include "effect_runtime.h"
 
 extern MindBlastWork *g_scene_work;

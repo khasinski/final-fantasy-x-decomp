@@ -1,9 +1,9 @@
 #include "shared/coin_motion.h"
 #include "shared/effect_api.h"
 #include "vu0.h"
-#include "shared/vector_ops.h"
+#include "shared/math/vector_ops.h"
 
-#include "shared/vector_types.h"
+#include "shared/math/vector_types.h"
 #include "shared/resident_api.h"
 
 extern s32 g_throw_bones[];

@@ -6,4 +6,4 @@
 #define MATERIAL_GREEN 128
 #define MATERIAL_UV_SCALE 1.5f
 #define MATERIAL_UV_ALPHA_ARGS float u, float v, int alpha
-#include "draw_animated_uv_mesh.inc.c"
+#include "shared/draw/animated_uv_mesh_draw.inc.c"

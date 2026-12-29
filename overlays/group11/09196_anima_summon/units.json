@@ -346,7 +346,7 @@
     }
   },
   {
-    "src": "../../shared/anima_init_projected_blur.c",
+    "src": "../../shared/draw/blur/anima_projected_blur_init.c",
     "containers": [
       9196,
       9657

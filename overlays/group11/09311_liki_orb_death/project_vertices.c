@@ -1,4 +1,4 @@
-#include "shared/vu0_overlay.h"
+#include "shared/draw/vu0_overlay.h"
 
 /* The matrix is in vf1-vf4 on entry. */
 void vu0_project_points_both(float *src, float *dst, int n, float *secondary, float *matrix)

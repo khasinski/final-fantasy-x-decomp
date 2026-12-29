@@ -1,7 +1,7 @@
 /* Overlay 9575: particle and scene helpers. */
 #include "ffx/types.h"
 
-#include "shared/vector_normalization.h"
+#include "shared/math/vector_normalization.h"
 #include "shared/resident_api.h"
 extern float g_look_dir_up[4];
 extern float g_look_at_up[4];
@@ -52,12 +52,12 @@ void vec4_swap(float *a, float *b)
 
 #define SHARED_FN mtx_look_dir
 #define SHARED_S1 g_look_dir_up
-#include "shared/matrix_look_direction_gcc296.inc.c"
+#include "shared/math/matrix_look_direction_gcc296.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
 
 #define SHARED_FN mtx_look_at
 #define SHARED_S1 g_look_at_up
-#include "shared/matrix_look_at_gcc296.inc.c"
+#include "shared/math/matrix_look_at_gcc296.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1

@@ -151,7 +151,7 @@
     ]
   },
   {
-    "src": "../../shared/line_xyz.c",
+    "src": "../../shared/draw/packet/line_xyz.c",
     "functions": 1,
     "discovered_code_bytes": 268,
     "container_layouts": [
@@ -180,7 +180,7 @@
     ]
   },
   {
-    "src": "../../shared/line_xy.c",
+    "src": "../../shared/draw/packet/line_xy.c",
     "functions": 1,
     "discovered_code_bytes": 260,
     "container_layouts": [

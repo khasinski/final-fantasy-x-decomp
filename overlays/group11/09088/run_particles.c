@@ -3,7 +3,7 @@
 #include "shared/target_list_scene.h"
 
 #include "vu0.h"
-#include "shared/vector_ops.h"
+#include "shared/math/vector_ops.h"
 
 #include "shared/resident_api.h"
 #include "shared/resident_globals.h"

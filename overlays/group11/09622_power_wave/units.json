@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/overlay_mesh.c",
+    "src": "../../shared/draw/overlay/overlay_mesh.c",
     "containers": [
       9622,
       9629,
@@ -252,7 +252,7 @@
     ]
   },
   {
-    "src": "../../shared/overlay_init.c",
+    "src": "../../shared/draw/overlay/overlay_init.c",
     "containers": [
       9622,
       9629,

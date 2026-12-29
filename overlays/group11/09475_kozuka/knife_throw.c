@@ -1,5 +1,5 @@
 #include "triangle_scene.h"
-#include "shared/vector_ops.h"
+#include "shared/math/vector_ops.h"
 #include "effect_runtime.h"
 
 extern void effect_target_get_bone_pos(s32, s32, float *, void *);

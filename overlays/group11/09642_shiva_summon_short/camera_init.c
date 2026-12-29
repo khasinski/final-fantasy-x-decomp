@@ -1,7 +1,7 @@
-#include "shared/effect_camera.h"
+#include "shared/camera/effect_camera.h"
 #include "scene_work.h"
 
-#include "shared/vector_ops.h"
+#include "shared/math/vector_ops.h"
 #include "shared/resident_api.h"
 extern Scene9642 *g_scene_work;
 

@@ -85,7 +85,7 @@ preprocessor branch is inactive.
 `overlays/shared/`, including 949 ordinary C files. The directory
 contains 1,503 files in total. For example,
 [script_start.inc.c](../overlays/shared/script/opus/script_start.inc.c)
-reaches 120 effects and [point_distance.c](../overlays/shared/point_distance.c)
+reaches 120 effects and [point_distance.c](../overlays/shared/math/point_distance.c)
 reaches 159. Shared functions retain separate units for separate compiler
 options or implementations. Keep the Opus runtime and its wrappers, the
 elemental spell template and its initializers, and the four formation updates

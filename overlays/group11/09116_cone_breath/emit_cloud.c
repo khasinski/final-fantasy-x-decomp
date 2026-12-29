@@ -1,10 +1,10 @@
 #include "shared/impact_particle.h"
 #include "ffx/oef2.h"
-#include "shared/effect_interpolation.h"
+#include "shared/math/effect_interpolation.h"
 #include "vu0.h"
 
 #include "shared/resident_api.h"
-#include "shared/vu0_overlay.h"
+#include "shared/draw/vu0_overlay.h"
 extern s32 g_breath_travel_frames;
 extern s32 g_breath_start_delay;
 extern s32 g_breath_emit_frames;

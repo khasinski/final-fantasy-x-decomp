@@ -3,7 +3,7 @@
 
 #include "shared/resident_api.h"
 #include "shared/effect_api.h"
-#include "shared/effect_interpolation.h"
+#include "shared/math/effect_interpolation.h"
 typedef float Vec4[4] __attribute__((aligned(16)));
 
 extern void karma_trail_update_task(P8Task *);

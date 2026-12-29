@@ -6,4 +6,4 @@
 #define TOTAL_REG "$8"
 #define NEXT_ARC_REG "$17"
 #define NEXT_INDEX_REG "$16"
-#include "shared/draw_arcs.inc.c"
+#include "shared/draw/arcs_draw.inc.c"

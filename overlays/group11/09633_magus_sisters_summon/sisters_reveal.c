@@ -1,6 +1,6 @@
 #include "scene_work.h"
 #include "shared/script/effect_script.h"
-#include "shared/effect_interpolation.h"
+#include "shared/math/effect_interpolation.h"
 
 extern float g_glide_in_frames[];
 extern P8PppMgr g_particle_mgr;

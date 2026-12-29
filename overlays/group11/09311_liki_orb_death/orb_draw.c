@@ -1,6 +1,6 @@
 #include "vu0.h"
 #include "caster_shrink.h"
-#include "shared/effect_interpolation.h"
+#include "shared/math/effect_interpolation.h"
 #include "shared/resident_api.h"
 #include "scene_state.h"
 #include "ffx/oef2.h"

@@ -4,7 +4,7 @@
  * to all targets. At the end the hidden characters and the light come back. */
 #include "blast.h"
 #include "shared/ego/objects.h"
-#include "shared/vector_ops.h"
+#include "shared/math/vector_ops.h"
 #include "shared/resident_api.h"
 
 extern struct Oef2Hdr *g_effect_oef2;

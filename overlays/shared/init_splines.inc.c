@@ -1,6 +1,6 @@
 /* Initialize the sixteen cubic splines used by the fading particle effect. */
 #include "vu0.h"
-#include "vu0_overlay.h"
+#include "shared/draw/vu0_overlay.h"
 
 typedef float Vec[4];
 typedef float Matrix[16];

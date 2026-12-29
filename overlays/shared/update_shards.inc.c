@@ -3,7 +3,7 @@
 #include "ice_shard.h"
 #include "ffx/types.h"
 #include "vu0.h"
-#include "effect_interpolation.h"
+#include "shared/math/effect_interpolation.h"
 #include "ffx/oef2.h"
 #ifndef SHARD_WORK_TYPE
 #include "effect_types.h"

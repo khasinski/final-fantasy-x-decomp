@@ -1,6 +1,6 @@
 #include "shared/model_particle_scene.h"
-#include "shared/vector_ops.h"
-#include "shared/effect_interpolation.h"
+#include "shared/math/vector_ops.h"
+#include "shared/math/effect_interpolation.h"
 
 extern ParticleScene9607 *g_scene_work;
 

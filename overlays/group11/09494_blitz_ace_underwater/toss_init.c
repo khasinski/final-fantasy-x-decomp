@@ -1,6 +1,6 @@
 #include "common.h"
 
-#include "shared/vector_ops.h"
+#include "shared/math/vector_ops.h"
 #include "scene.h"
 
 void blitz_ace_ball_toss_init(void)

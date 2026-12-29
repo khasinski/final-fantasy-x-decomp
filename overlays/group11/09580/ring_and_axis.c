@@ -1,5 +1,5 @@
 /* Overlay 09580: vector and matrix helpers, the compiled-out debug output and the ring of timed effects. */
-#include "shared/vector_helpers.inc.c"
+#include "shared/math/vector_and_view_matrix.inc.c"
 
 void func_01B015F8(void)
 {

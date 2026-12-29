@@ -1,5 +1,5 @@
 #include "coin_motion.h"
-#include "effect_interpolation.h"
+#include "shared/math/effect_interpolation.h"
 
 void particle_step_euler_angles_cb(ParticleProjectile *obj)
 {

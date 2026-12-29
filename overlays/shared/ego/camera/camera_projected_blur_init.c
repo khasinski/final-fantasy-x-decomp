@@ -1,4 +1,4 @@
-#include "shared/blur_node.h"
+#include "shared/draw/blur/blur_node.h"
 
 extern EgoClass g_egd_blur2_class; /* EgdBlur2 */
 

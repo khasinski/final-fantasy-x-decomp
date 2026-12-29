@@ -743,7 +743,7 @@
     ]
   },
   {
-    "src": "../../shared/update_look_angle.c",
+    "src": "../../shared/math/look_angle_update.c",
     "containers": [
       9194,
       9197,

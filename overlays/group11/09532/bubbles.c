@@ -2,7 +2,7 @@
 #include "shared/particle_runtime.h"
 #include "shared/animated_particle.h"
 
-#include "shared/random_unit.h"
+#include "shared/math/random_unit.h"
 #include "shared/resident_api.h"
 #include "shared/resident_globals.h"
 #include "effect_runtime.h"

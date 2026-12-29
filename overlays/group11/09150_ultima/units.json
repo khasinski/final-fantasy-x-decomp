@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/start_flash_fade.c",
+    "src": "../../shared/color/flash_fade_start.c",
     "containers": [
       9114,
       9115,

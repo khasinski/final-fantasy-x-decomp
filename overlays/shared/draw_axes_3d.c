@@ -3,7 +3,7 @@
 #include "reaper_scene_globals.h"
 
 #include "resident_api.h"
-#include "clip_vert.h"
+#include "shared/draw/clip_vert.h"
 typedef unsigned long u64;
 
 extern u8 g_pppCameraMatrix[];
@@ -19,7 +19,7 @@ extern void sceVu0DivVectorXYZ(float *, float *, float);
 #define SHARED_S2 vu0_ftoi4_xy
 #define SHARED_S3 effect_debug_emit_line_xyz
 #define SHARED_S4 effect_debug_line_pkt_free
-#include "debug_draw_clipped_line_xyz.inc.c"
+#include "shared/debug/debug_clipped_line_xyz_draw.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
 #undef SHARED_S2
@@ -29,7 +29,7 @@ extern void sceVu0DivVectorXYZ(float *, float *, float);
 #define SHARED_FN effect_debug_draw_axis_cross
 #define SHARED_S1 g_debug_cursor_pos
 #define SHARED_S2 effect_debug_draw_line_3d
-#include "debug_draw_axis_cross.inc.c"
+#include "shared/debug/debug_axis_cross_draw.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
 #undef SHARED_S2

@@ -2899,7 +2899,7 @@
     ]
   },
   {
-    "src": "../../shared/subdivision_size.c",
+    "src": "../../shared/draw/mesh/subdivision_size.c",
     "containers": [
       9044,
       9065,
@@ -4743,7 +4743,7 @@
     ]
   },
   {
-    "src": "../../shared/init_debug.c",
+    "src": "../../shared/debug/debug_init.c",
     "containers": [
       9044,
       9335
@@ -5083,7 +5083,7 @@
     ]
   },
   {
-    "src": "../../shared/init_screen_edges.c",
+    "src": "../../shared/draw/screen/screen_edges_init.c",
     "containers": [
       9044,
       9065,
@@ -8389,7 +8389,7 @@
     ]
   },
   {
-    "src": "../../shared/triangle_fade_pool.c",
+    "src": "../../shared/draw/dissolve/triangle_fade_pool.c",
     "containers": [
       9044,
       9065,
@@ -9318,7 +9318,7 @@
     ]
   },
   {
-    "src": "../../shared/update_triangle_fade.c",
+    "src": "../../shared/draw/dissolve/triangle_fade_update.c",
     "containers": [
       9044,
       9065,
@@ -11445,7 +11445,7 @@
     ]
   },
   {
-    "src": "../../shared/draw_screen_dome.c",
+    "src": "../../shared/draw/screen_dome_draw.c",
     "containers": [
       9044,
       9065,
@@ -17015,7 +17015,7 @@
     ]
   },
   {
-    "src": "../../shared/draw_orbit_particles.c",
+    "src": "../../shared/draw/orbit_particles_draw.c",
     "containers": [
       9044,
       9065,
@@ -19131,7 +19131,7 @@
     ]
   },
   {
-    "src": "../../shared/subdivide_mesh.c",
+    "src": "../../shared/draw/mesh/subdivide_mesh.c",
     "containers": [
       9044,
       9065,
@@ -20056,7 +20056,7 @@
     ]
   },
   {
-    "src": "../../shared/draw_subdivided_mesh.c",
+    "src": "../../shared/draw/subdivided_mesh_draw.c",
     "containers": [
       9044,
       9065,
@@ -20983,7 +20983,7 @@
     ]
   },
   {
-    "src": "../../shared/draw_splines.c",
+    "src": "../../shared/draw/splines_draw.c",
     "containers": [
       9044,
       9065,
@@ -21915,7 +21915,7 @@
     ]
   },
   {
-    "src": "../../shared/collect_faded_triangles.c",
+    "src": "../../shared/draw/dissolve/collect_faded_triangles.c",
     "containers": [
       9044,
       9065,
@@ -23111,7 +23111,7 @@
     ]
   },
   {
-    "src": "../../shared/draw_screen_edges.c",
+    "src": "../../shared/draw/screen_edges_draw.c",
     "containers": [
       9044,
       9065,
@@ -24176,7 +24176,7 @@
     "syms": {}
   },
   {
-    "src": "../../shared/vertex_height_fade.c",
+    "src": "../../shared/draw/dissolve/vertex_height_fade.c",
     "containers": [
       9044,
       9065,
@@ -25105,7 +25105,7 @@
     ]
   },
   {
-    "src": "../../shared/draw_arcs.c",
+    "src": "../../shared/draw/arcs_draw.c",
     "containers": [
       9044,
       9065,
@@ -26031,7 +26031,7 @@
     ]
   },
   {
-    "src": "../../shared/draw_dissolve_sparks.c",
+    "src": "../../shared/draw/dissolve_sparks_draw.c",
     "containers": [
       9044,
       9065,
@@ -26996,7 +26996,7 @@
     ]
   },
   {
-    "src": "../../shared/twist_ring_mesh.c",
+    "src": "../../shared/draw/mesh/twist_ring_mesh.c",
     "containers": [
       9044,
       9065,
@@ -28846,7 +28846,7 @@
     ]
   },
   {
-    "src": "../../shared/draw_height_fade.c",
+    "src": "../../shared/draw/height_fade_draw.c",
     "containers": [
       9044,
       9065,
@@ -30030,7 +30030,7 @@
     ]
   },
   {
-    "src": "../../shared/draw_reflection_fog.c",
+    "src": "../../shared/draw/reflection_fog_draw.c",
     "containers": [
       9044,
       9065,
@@ -30952,7 +30952,7 @@
     ]
   },
   {
-    "src": "../../shared/draw_reflection_no_fog.c",
+    "src": "../../shared/draw/reflection_no_fog_draw.c",
     "containers": [
       9044,
       9065,
@@ -31874,7 +31874,7 @@
     ]
   },
   {
-    "src": "../../shared/draw_band_fog.c",
+    "src": "../../shared/draw/band_fog_draw.c",
     "containers": [
       9044,
       9065,

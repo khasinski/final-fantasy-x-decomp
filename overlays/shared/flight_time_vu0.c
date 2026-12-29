@@ -1,6 +1,6 @@
 #include "common.h"
 #include "vu0.h"
-#include "vu0_overlay.h"
+#include "shared/draw/vu0_overlay.h"
 
 s32 ballistic_solve_time_vu0(float c, float a, float b, s32 pickMax, float *out)
 {

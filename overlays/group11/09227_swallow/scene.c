@@ -10,7 +10,7 @@
 #include "shared/oef_overlay.h"
 #include "vu0.h"
 #include "shared/swallow_scene_globals.h"
-#include "shared/vu0_overlay.h"
+#include "shared/draw/vu0_overlay.h"
 
 extern Slot80 g_mouth_front_part;
 extern Slot80 g_mouth_part;

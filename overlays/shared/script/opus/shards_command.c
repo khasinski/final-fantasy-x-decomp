@@ -1,4 +1,4 @@
-#include "shared/shard_types.h"
+#include "shared/draw/mesh/shard_types.h"
 #include "ffx/funcs.h"
 
 void opus_shards_init(P4SrcModel *src, P4Shards *dst, P4Param *prm);

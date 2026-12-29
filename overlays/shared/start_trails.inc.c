@@ -1,6 +1,6 @@
 #include "model_trail.h"
 #include "vu0.h"
-#include "vu0_overlay.h"
+#include "shared/draw/vu0_overlay.h"
 
 extern SCENE_TYPE *WORK;
 extern u8 MANAGER[];

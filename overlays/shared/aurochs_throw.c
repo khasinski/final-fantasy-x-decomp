@@ -2,7 +2,7 @@
 #include "vu0.h"
 
 #include "resident_api.h"
-#include "vu0_overlay.h"
+#include "shared/draw/vu0_overlay.h"
 extern void effect_apply_damage_all(P8PObj *);
 
 extern float effect_target_get_ground_y(s32);

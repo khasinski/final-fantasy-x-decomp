@@ -1,6 +1,6 @@
 #include "common.h"
 #include "vu0.h"
-#include "effect_camera.h"
+#include "shared/camera/effect_camera.h"
 
 #include "resident_api.h"
 

@@ -4,4 +4,4 @@
 #define P1_MD_7938_TAG1 0x9035C00000008001UL
 #define P1_MD_7938_HAS_FOG
 #define P1_MD_7938_TAIL "b 5b\n\taddi $14, $14, 1\n\t"
-#include "shared/draw_model_dissolve.inc.c"
+#include "shared/draw/model_dissolve_draw.inc.c"

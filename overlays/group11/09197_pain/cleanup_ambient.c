@@ -14,7 +14,7 @@ static int *packedColorDestination;
 #endif
 
 /* A file-scope register has to come before the first function. */
-#include "shared/vu0_overlay.h"
+#include "shared/draw/vu0_overlay.h"
 
 void EgoBgAmb_cleanup(void **command)
 {

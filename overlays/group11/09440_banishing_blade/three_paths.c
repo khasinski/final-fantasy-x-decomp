@@ -1,6 +1,6 @@
 /* Set up three curved paths from the effect origin to the target: one over the middle, one per side. */
 #include "paths.h"
-#include "shared/effect_interpolation.h"
+#include "shared/math/effect_interpolation.h"
 
 void banishing_blade_three_paths_start(void)
 {

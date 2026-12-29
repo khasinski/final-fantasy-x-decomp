@@ -1,6 +1,6 @@
 #include "common.h"
 
-#include "shared/effect_interpolation.h"
+#include "shared/math/effect_interpolation.h"
 #include "scene.h"
 
 extern u8 g_return_blend_curve[];

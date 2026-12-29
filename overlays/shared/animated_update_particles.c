@@ -1,4 +1,4 @@
-#include "effect_interpolation.h"
+#include "shared/math/effect_interpolation.h"
 #include "ffx/types.h"
 #include "animated_particle_slot.h"
 #include "vu0.h"

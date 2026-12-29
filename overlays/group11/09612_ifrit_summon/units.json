@@ -38,7 +38,7 @@
     "text_start": "0x01B02E00"
   },
   {
-    "src": "../../shared/focus.c",
+    "src": "../../shared/camera/default_focus_set.c",
     "containers": [
       9612,
       9632,

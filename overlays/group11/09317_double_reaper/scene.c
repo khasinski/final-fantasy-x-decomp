@@ -3,7 +3,7 @@
  * particle and the hit motions of the targets, and moves back. At the start it also starts the slash task in
  * slash.c, which drives monster 1 in the same way 30 frames later and applies the damage. */
 #include "scene.h"
-#include "shared/vector_ops.h"
+#include "shared/math/vector_ops.h"
 extern EgoChrs g_battle_chrs;
 extern EgoVec g_scene_vecs[4];
 extern EgoStdMat g_scene_mats[2];

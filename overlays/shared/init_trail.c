@@ -2,7 +2,7 @@
 
 #include "vu0.h"
 #include "animated_trail.h"
-#include "vector_ops.h"
+#include "shared/math/vector_ops.h"
 
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 

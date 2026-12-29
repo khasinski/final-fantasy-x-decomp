@@ -16,7 +16,7 @@ a C version for other compilers. A port then replaces a few headers instead of e
 | `include/ffx/yi_vu0.h` | yi map code: palette colour conversion, vertex list transforms |
 | `include/ffx/vu0_lib.h` | The bodies of the libvu0 functions (`sceVu0MulMatrix`, `sceVu0Normalize`, ...) |
 | `include/ffx/vu0_dev.h` | Control registers and data memory of the vector units, for `sceDevVu0*`, `sceDevVu1*` and `sceVu0Mem*` |
-| `overlays/shared/vu0_overlay.h`, `overlays/shared/chr_vu0.h`, `overlays/shared/model_draw_vu0.h` | Battle overlays: vectors, packets and mesh drawers; characters with height fog; the p1 model renderers |
+| `overlays/shared/draw/vu0_overlay.h`, `overlays/shared/chr_vu0.h`, `overlays/shared/draw/model_draw_vu0.h` | Battle overlays: vectors, packets and mesh drawers; characters with height fog; the p1 model renderers |
 | `src/game/particle/eiProg/ppp_bmp_vu0.h`, `ppp_refract_vu0.h` | Packet builders of two particle drawers |
 | `src/game/particle/ke_vu0.h` | The ribbon and the haze sprite of `keTrail.c`, and the bodies of the `KeVu0*` functions |
 | `src/game/op/opp_vu0.h`, `opu/opu_vu0.h`, `src/game/abm/abm_vu0.h` | Trails, lights and script animations; script commands; sphere grid |

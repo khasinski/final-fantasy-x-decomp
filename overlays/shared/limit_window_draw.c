@@ -1,5 +1,5 @@
 #include "common.h"
-#include "packet_state.h"
+#include "shared/draw/packet/packet_state.h"
 
 extern void TOBtlDrawWakkaLimitWindow(void);
 

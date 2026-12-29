@@ -1,6 +1,6 @@
 #include "shared/animated_particle_slot.h"
 #include "shared/script/effect_script.h"
-#include "shared/effect_interpolation.h"
+#include "shared/math/effect_interpolation.h"
 
 #include "shared/resident_api.h"
 #include "scene_state.h"

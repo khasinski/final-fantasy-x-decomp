@@ -1,8 +1,8 @@
 #include "shared/ego/effect_scheduler.h"
 #include "trail_effect.h"
-#include "sprite_animation.h"
+#include "shared/draw/sprite_animation.h"
 #include "vu0.h"
-#include "vu0_overlay.h"
+#include "shared/draw/vu0_overlay.h"
 
 typedef float Matrix[4][4];
 typedef struct {

@@ -3,7 +3,7 @@
 #include "ffx/types.h"
 #include "ffx/op_timed.h"
 
-#include "shared/vector_ops.h"
+#include "shared/math/vector_ops.h"
 #include "shared/resident_api.h"
 #include "shared/yojimbo_scene.h"
 #include "shared/paired_scene.h"

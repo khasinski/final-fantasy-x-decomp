@@ -1,5 +1,5 @@
 #include "vu0.h"
-#include "vu0_overlay.h"
+#include "shared/draw/vu0_overlay.h"
 #include "debris_particle.h"
 
 typedef struct {

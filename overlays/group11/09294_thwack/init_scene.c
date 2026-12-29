@@ -6,7 +6,7 @@
 #include "shared/character_path.h"
 #include "shared/sound_and_fade.h"
 #include "shared/particle_config.h"
-#include "shared/vector_ops.h"
+#include "shared/math/vector_ops.h"
 #include "shared/effect_api.h"
 
 extern u8 g_work_mem[];

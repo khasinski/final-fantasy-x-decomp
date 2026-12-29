@@ -1,5 +1,5 @@
-#include "blur_track.h"
-#include "color_track.h"
+#include "shared/draw/blur/blur_track.h"
+#include "shared/color/color_track.h"
 #include "effect_types.h"
 #include "vu0.h"
 

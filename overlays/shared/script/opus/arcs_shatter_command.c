@@ -1,5 +1,5 @@
 #include "lists_draw.h"
-#include "shared/orbit_particles.h"
+#include "shared/draw/orbit_particles.h"
 
 s16 *opus_cmd_arcs_and_shatter(P1Th *th, s16 *pc)
 {

@@ -1,7 +1,7 @@
 #ifndef FFX_OVL_09115_SPRITE_EMITTER_H
 #define FFX_OVL_09115_SPRITE_EMITTER_H
 
-#include "shared/sprite_ring.h"
+#include "shared/draw/sprite_ring.h"
 
 typedef struct {
     EgoRing ring;

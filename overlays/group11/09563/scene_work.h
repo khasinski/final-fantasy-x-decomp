@@ -1,7 +1,7 @@
 #ifndef FFX_09563_SCENE_H
 #define FFX_09563_SCENE_H
 
-#include "shared/scene_camera.h"
+#include "shared/camera/scene_camera.h"
 #include "ffx/particle_slot.h"
 
 /* Particles and camera keys of the event scene. The field names are guessed from their use. */

@@ -2,10 +2,10 @@
  * draws a lit copy in its place, flashes the screen white and plays the actor's motions. Two particle parts start one
  * after the other, and with the second one the copy fades out over 120 frames. The copy is the class EgoChrOvr, drawn
  * in overlay_draw.c. */
-#include "shared/smoke_character_overlay.h"
+#include "shared/draw/overlay/smoke_character_overlay.h"
 #include "character_matrix.h"
 #include "shared/ego/task_and_control_init.h"
-#include "shared/color_transition.h"
+#include "shared/color/color_transition.h"
 #include "shared/resident_api.h"
 #include "shared/ego/api.h"
 #include "shared/ego/math/chr_pos2.h"

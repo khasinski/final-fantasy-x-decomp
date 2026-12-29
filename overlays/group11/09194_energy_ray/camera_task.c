@@ -1,5 +1,5 @@
 #include "shared/energy_ray_scene.h"
-#include "shared/model_light_fade.h"
+#include "shared/light/model_light_fade.h"
 
 #include "shared/resident_api.h"
 #include "shared/aeon_attack_scene_globals.h"

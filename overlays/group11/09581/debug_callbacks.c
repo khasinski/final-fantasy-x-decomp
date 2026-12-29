@@ -9,7 +9,7 @@ int effect_optional_callbacks_stub(void)
     return 1;
 }
 
-#include "shared/effect_debug_output.inc.c"
+#include "shared/debug/effect_debug_output.inc.c"
 
 void func_01B01010(void)
 {

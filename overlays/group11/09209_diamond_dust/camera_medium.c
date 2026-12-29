@@ -1,5 +1,5 @@
 #include "common.h"
-#include "shared/vector_types.h"
+#include "shared/math/vector_types.h"
 #include "scene_globals.h"
 
 extern Vec3 g_mid_camera_target_keys[2];

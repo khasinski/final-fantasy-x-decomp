@@ -2,7 +2,7 @@
 #define OVL_09394_SCENE_H
 
 #include "common.h"
-#include "shared/light_mgr.h"
+#include "shared/light/light_mgr.h"
 #include "shared/sound_and_fade.h"
 #include "shared/effect_types.h"
 #include "shared/particle_shake.h"

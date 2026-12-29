@@ -1,4 +1,4 @@
-#include "shared/vector_ops.h"
+#include "shared/math/vector_ops.h"
 #include "shared/yojimbo_scene.h"
 
 extern void effect_target_set_hide_effect(int, int);

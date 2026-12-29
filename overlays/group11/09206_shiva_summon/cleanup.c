@@ -1,6 +1,6 @@
 #include "shared/motion_sequence.h"
 #include "shared/resident_api.h"
-#include "shared/camera_track.h"
+#include "shared/camera/camera_track.h"
 extern P8Motion g_yuna_motion_seq;
 extern P8Motion g_shiva_motion_seq;
 

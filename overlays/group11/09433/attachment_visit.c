@@ -8,7 +8,7 @@
 #include "vu0.h"
 
 #include "shared/resident_api.h"
-#include "shared/vu0_overlay.h"
+#include "shared/draw/vu0_overlay.h"
 #include "shared/ego/math/mtx_mul.h"
 
 extern void *g_ego_packet_ptr;

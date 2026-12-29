@@ -1,5 +1,5 @@
 #include "effect_targets.h"
-#include "effect_interpolation.h"
+#include "shared/math/effect_interpolation.h"
 
 /* F3 TU rank 60. */
 

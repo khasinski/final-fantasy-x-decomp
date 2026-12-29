@@ -6,7 +6,7 @@
 #include "shared/particle_config.h"
 #include "vu0.h"
 
-#include "shared/vector_types.h"
+#include "shared/math/vector_types.h"
 #include "shared/resident_api.h"
 #include "shared/effect_api.h"
 

@@ -309,7 +309,7 @@
     }
   },
   {
-    "src": "../../shared/weapon_gs_restore.c",
+    "src": "../../shared/draw/packet/weapon_gs_restore.c",
     "containers": [
       9475,
       9478,

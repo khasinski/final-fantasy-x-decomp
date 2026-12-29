@@ -4,9 +4,9 @@
 #include "animated_trail.h"
 #include "sound_and_fade.h"
 #include "effect_types.h"
-#include "color_track.h"
+#include "shared/color/color_track.h"
 #include "effect_target_table.h"
-#include "screen_projection.h"
+#include "shared/draw/screen/screen_projection.h"
 
 /* The summon of the Magus Sisters (09555, 09646) and of the dark ones (09633). The sisters come as three models that
  * the scene loads itself; they take the chr ids 0x20 to 0x22 and are targets 3 (left), 4 (center) and 5 (right). */

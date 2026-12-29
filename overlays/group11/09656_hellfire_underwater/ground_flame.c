@@ -1,5 +1,5 @@
 #include "shared/model_particle_scene.h"
-#include "shared/vector_ops.h"
+#include "shared/math/vector_ops.h"
 
 extern u8 g_particle_mgr[];
 extern ParticleScene9607 *g_scene_work;

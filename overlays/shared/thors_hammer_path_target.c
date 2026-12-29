@@ -1,5 +1,5 @@
 #include "shared/ego/node/short_visit.h"
-#include "blur_node.h"
+#include "shared/draw/blur/blur_node.h"
 #include "effect_resource_nodes.h"
 #include "shared/ego/node/children.h"
 

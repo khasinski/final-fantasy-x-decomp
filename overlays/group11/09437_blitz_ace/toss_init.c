@@ -1,9 +1,9 @@
 #include "common.h"
 
-#include "shared/vector_ops.h"
+#include "shared/math/vector_ops.h"
 #include "shared/blitz_ace_scene.h"
 #include "vu0.h"
-#include "shared/vu0_overlay.h"
+#include "shared/draw/vu0_overlay.h"
 
 void blitz_ace_ball_toss_init(void)
 {

@@ -1,6 +1,6 @@
 #include "coin_motion.h"
 #include "shared/effect_api.h"
-#include "shared/effect_interpolation.h"
+#include "shared/math/effect_interpolation.h"
 #include "shared/resident_api.h"
 
 extern u8 g_coin_hit_sound_seq[];

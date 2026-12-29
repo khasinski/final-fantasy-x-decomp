@@ -1,5 +1,5 @@
 #include "shared/model_particle_scene.h"
-#include "shared/vector_ops.h"
+#include "shared/math/vector_ops.h"
 #include "shared/effect_api.h"
 
 extern P8Targets g_targets;

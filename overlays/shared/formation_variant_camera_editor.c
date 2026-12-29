@@ -1,7 +1,7 @@
-#include "scene_camera.h"
-#include "effect_interpolation.h"
+#include "shared/camera/scene_camera.h"
+#include "shared/math/effect_interpolation.h"
 
-#include "vector_types.h"
+#include "shared/math/vector_types.h"
 #include "resident_api.h"
 #include "formation_variant_camera_state.h"
 extern int g_camera_marker_enabled;

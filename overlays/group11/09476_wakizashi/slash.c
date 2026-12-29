@@ -1,5 +1,5 @@
-#include "shared/vector_ops.h"
-#include "shared/effect_interpolation.h"
+#include "shared/math/vector_ops.h"
+#include "shared/math/effect_interpolation.h"
 #include "scene.h"
 
 extern void wakizashi_blade_ribbon_task(P8Task *);

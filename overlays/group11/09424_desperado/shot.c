@@ -1,10 +1,10 @@
 #include "shot.h"
 #include "vu0.h"
 
-#include "shared/vector_types.h"
+#include "shared/math/vector_types.h"
 #include "shared/resident_api.h"
 #include "effect_runtime.h"
-#include "shared/effect_interpolation.h"
+#include "shared/math/effect_interpolation.h"
 extern void desperado_blur_shake_reset(P8PObj *);
 
 extern void *particle_mgr_start(void *, void *, s32, float, s32, s32, P8PObjFn);

@@ -3,7 +3,7 @@
  * take the damage and are whirled around for 70 frames along a slanted axis. blender_main_task draws the layer and
  * moves the targets every frame; the sparks and the blur have tasks of their own. */
 #include "shared/motion_sequence.h"
-#include "shared/blur_track.h"
+#include "shared/draw/blur/blur_track.h"
 #include "shared/particle_config.h"
 #include "target_spin.h"
 #include "vu0.h"
@@ -11,7 +11,7 @@
 #include "shared/resident_api.h"
 #include "scene_state.h"
 #include "shared/effect_api.h"
-#include "shared/effect_interpolation.h"
+#include "shared/math/effect_interpolation.h"
 
 extern P8Targets g_targets;
 extern u8 g_particle_prop_ops[];

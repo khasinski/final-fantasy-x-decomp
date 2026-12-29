@@ -1,7 +1,7 @@
 /* Effect 09297 (Death): The dying caster moves to a fixed point of the map, sinks 300 units straight down there and
  * is hidden at the end. An effect script (EffectScript) starts five particle effects around it and at two fixed
  * points, the sinking, the sounds, the camera views and a screen shake at their times. */
-#include "shared/effect_camera.h"
+#include "shared/camera/effect_camera.h"
 #include "shared/particle_shake.h"
 #include "shared/task/task_transition.h"
 #include "shared/character_path.h"

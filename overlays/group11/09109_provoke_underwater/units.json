@@ -463,7 +463,7 @@
     ]
   },
   {
-    "src": "../../shared/reset_draw_packet.c",
+    "src": "../../shared/draw/packet/draw_packet_reset.c",
     "containers": [
       9109,
       9053,

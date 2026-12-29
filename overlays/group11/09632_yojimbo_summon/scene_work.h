@@ -1,8 +1,8 @@
 #ifndef OVL_09632_SCENE_H
 #define OVL_09632_SCENE_H
 
-#include "shared/blur_track.h"
-#include "shared/color_track.h"
+#include "shared/draw/blur/blur_track.h"
+#include "shared/color/color_track.h"
 #include "shared/model_trail.h"
 #include "shared/sound_and_fade.h"
 

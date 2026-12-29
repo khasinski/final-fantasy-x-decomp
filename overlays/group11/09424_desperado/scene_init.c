@@ -3,7 +3,7 @@
  * horizontal direction of that bone has come within 36 degrees of it. This file sets the scene up; the shots and the
  * hit test run as separate tasks. */
 #include "shared/motion_sequence.h"
-#include "shared/blur_track.h"
+#include "shared/draw/blur/blur_track.h"
 #include "shared/particle_shake.h"
 #include "shared/particle_config.h"
 #include "shot.h"

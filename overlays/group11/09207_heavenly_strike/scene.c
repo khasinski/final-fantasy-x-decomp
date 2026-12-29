@@ -3,10 +3,10 @@
  * controller vibration and extra particles on the ground if the target does not fly. The init function sets all of
  * this up with delays, and a small task updates the particles until they are finished. */
 #include "shared/particle_shake.h"
-#include "shared/color_track.h"
+#include "shared/color/color_track.h"
 #include "shared/sound_and_fade.h"
 #include "shared/particle_config.h"
-#include "shared/vector_ops.h"
+#include "shared/math/vector_ops.h"
 #include "shared/effect_api.h"
 
 extern u8 g_particle_prop_ops[];

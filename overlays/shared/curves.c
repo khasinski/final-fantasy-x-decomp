@@ -1,4 +1,4 @@
-#include "sprite_animation.h"
+#include "shared/draw/sprite_animation.h"
 #include "transform_point.h"
 #include "camera_script.h"
 #include "vu0.h"

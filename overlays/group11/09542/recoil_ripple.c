@@ -11,7 +11,7 @@
 #include "shared/task/timed/timed_effect.h"
 #include "shared/looping_particle.h"
 #include "shared/particle_scene_setup.h"
-#include "shared/vector_normalization.h"
+#include "shared/math/vector_normalization.h"
 extern char g_msg_s1_hamon_init[];
 extern char g_msg_s1_hamon_close[];
 
@@ -148,7 +148,7 @@ int effect_optional_callbacks_stub(void)
     return 1;
 }
 
-#include "shared/vector_helpers.inc.c"
+#include "shared/math/vector_and_view_matrix.inc.c"
 
 void func_01B013C0(void)
 {

@@ -1,4 +1,4 @@
-#include "gs_primitive.h"
+#include "shared/draw/packet/gs_primitive.h"
 #include "ffx/oef2.h"
 
 /* The picture of a symbol: its texture, and its upper left corner there. */

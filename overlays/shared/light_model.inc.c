@@ -4,8 +4,8 @@
  * light_basis * light_world * part matrix and the colour matrix into one RGBA colour. Returns the vertex total.
  */
 #include "vu0.h"
-#include "vu0_overlay.h"
-#include "textured_mesh_geometry.h"
+#include "shared/draw/vu0_overlay.h"
+#include "shared/draw/mesh/textured_mesh_geometry.h"
 
 typedef float Vec[4] __attribute__((aligned(16)));
 typedef Vec Matrix[4];

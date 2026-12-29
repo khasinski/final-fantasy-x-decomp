@@ -4,7 +4,7 @@
  * no damage. */
 #include "shared/motion_sequence.h"
 #include "shared/script/effect_script.h"
-#include "shared/effect_camera.h"
+#include "shared/camera/effect_camera.h"
 #include "ffx/oef2.h"
 #include "scene_work.h"
 #include "vu0.h"

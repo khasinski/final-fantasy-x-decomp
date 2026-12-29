@@ -2,7 +2,7 @@
 #include "reels_underwater_scene_work.h"
 #include "ffx/chr_shade.h"
 #include "vu0.h"
-#include "effect_interpolation.h"
+#include "shared/math/effect_interpolation.h"
 
 #include "resident_api.h"
 extern u8 g_effect_oef2_data[];

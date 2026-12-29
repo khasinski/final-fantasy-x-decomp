@@ -3,7 +3,7 @@
  * different single part. These last two draw a model with an environment map (vu0_env_tri_draw). The damage comes at
  * particle frame 18, while the map is dimmed with a blue tint. The underwater version is 09137. */
 #include "vu0.h"
-#include "shared/vector_ops.h"
+#include "shared/math/vector_ops.h"
 #include "ffx/oef2.h"
 #include "shared/sound_and_fade.h"
 #include "shared/effect_api.h"

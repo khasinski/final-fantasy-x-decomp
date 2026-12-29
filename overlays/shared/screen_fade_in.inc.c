@@ -1,5 +1,5 @@
 /* One function shared by containers 09559, 09711: the includer defines SHARED_FN and declares the types and externs. */
-#include "screen_sprite_packet.h"
+#include "shared/draw/packet/screen_sprite_packet.h"
 
 /* Covers the screen with a color that fades in from frame start on and then stays. */
 void SHARED_FN(int cur, int start, int fadeIn, u8 r, u8 g, u8 b)

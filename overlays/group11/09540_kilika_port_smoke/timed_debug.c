@@ -1,5 +1,5 @@
 /* Overlay 09540: the compiled-out debug output and the ring of timed effects. */
-#include "shared/effect_debug_output.inc.c"
+#include "shared/debug/effect_debug_output.inc.c"
 
 void func_01B03068(void)
 {

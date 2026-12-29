@@ -1,7 +1,7 @@
-#include "shared/effect_camera.h"
+#include "shared/camera/effect_camera.h"
 #include "shared/three_pass_mesh_state.h"
 
-#include "shared/vector_ops.h"
+#include "shared/math/vector_ops.h"
 #include "shared/resident_api.h"
 #include "shared/effect_api.h"
 extern MeshEffect09206 *g_scene_work;

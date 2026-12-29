@@ -112,7 +112,7 @@ class OverlayLink(unittest.TestCase):
         self.assertEqual(ov.variant("jp-intl", 515, other), "")
 
     def test_library_selection_is_per_effect(self):
-        ray = {"src": "overlays/shared/trajectory_math.c"}
+        ray = {"src": "overlays/shared/math/trajectory_math.c"}
         pool = {"src": "overlays/shared/task/effect_list_pool.c"}
         self.assertEqual(ov.variant("jp", 178, ray), "")
         self.assertEqual(ov.variant("jp", 3, ray), "jpeffect")

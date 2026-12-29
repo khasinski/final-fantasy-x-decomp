@@ -4,7 +4,7 @@
 #include "common.h"
 #include "shared/resident_api.h"
 #include "shared/oef2_resources.h"
-#include "shared/effect_interpolation.h"
+#include "shared/math/effect_interpolation.h"
 
 extern P8PObj g_hit_particles[];
 extern P8PppMgr g_particle_mgr;

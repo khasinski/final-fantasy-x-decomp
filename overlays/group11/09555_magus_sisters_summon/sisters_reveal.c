@@ -1,5 +1,5 @@
 #include "common.h"
-#include "shared/vector_ops.h"
+#include "shared/math/vector_ops.h"
 #include "scene_state.h"
 #include "shared/magus_summon_scene_work.h"
 

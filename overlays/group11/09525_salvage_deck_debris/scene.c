@@ -7,7 +7,7 @@
 #include "debris.h"
 #include "vu0.h"
 #include "debug_input.h"
-#include "shared/vu0_overlay.h"
+#include "shared/draw/vu0_overlay.h"
 
 extern void *g_pppPacketPtr;
 extern T6_PrOps g_particle_prop_ops[];

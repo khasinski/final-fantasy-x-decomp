@@ -1,4 +1,4 @@
-#include "gs_packet.h"
+#include "shared/draw/packet/gs_packet.h"
 
 /* Configure GS TEST/TEX1/ZBUF/CLAMP state for bilinear textured effect mesh draws. */
 void effect_gs_set_test_tex1_zbuf_clamp(void) {

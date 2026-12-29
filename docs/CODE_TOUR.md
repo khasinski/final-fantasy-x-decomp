@@ -24,7 +24,7 @@ A matching visit mark skips the traversal and the subsequent emitter or tracker 
 at offset `0x108`. The [dispatcher](../src/game/particle/eiProg/pppHeap.c) uses the script class’s
 `callbackIndex` to select an entry. The [shared effect layouts](../overlays/shared/sound_and_fade.h) also describe
 how a [sound task](../overlays/shared/update_sound_follower.c) follows a target and how a
-[fade task](../overlays/shared/update_fade.c) interpolates colors after its delay expires.
+[fade task](../overlays/shared/color/fade_update.c) interpolates colors after its delay expires.
 
 The [part callback walker](../src/game/particle/eiProg/pppMain.c) passes a context to each live script.
 [Scene 09168](../overlays/shared/bind_particle_callbacks.c) uses that context to select up to 13 pointers
@@ -38,7 +38,7 @@ ends the fade even when the stored value wraps around.
 
 ## Drawing
 
-The [MDC draw request](../overlays/shared/mdc_draw.h) describes the 112-byte block that overlay renderers fill
+The [MDC draw request](../overlays/shared/draw/mdc_draw.h) describes the 112-byte block that overlay renderers fill
 with color, matrix and lighting data. In [overlay 09558](../overlays/group11/09558_passado/character_overlay.h), character
 and mesh effects share a linked list of draw nodes. The renderer walks backwards from the last node
 and calls each node’s draw callback.

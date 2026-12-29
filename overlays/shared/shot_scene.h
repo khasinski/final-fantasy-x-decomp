@@ -4,7 +4,7 @@
 #include "shared/script/effect_script.h"
 #include "trail_flight.h"
 #include "animated_particle_slot.h"
-#include "vu0_overlay.h"
+#include "shared/draw/vu0_overlay.h"
 
 typedef TrailScene ReelsScene;
 

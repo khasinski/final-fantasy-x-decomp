@@ -5,7 +5,7 @@
 #include "shared/particle_config.h"
 #include "shared/motion_sequence.h"
 #include "shared/script/effect_script.h"
-#include "shared/effect_camera.h"
+#include "shared/camera/effect_camera.h"
 #include "scene_work.h"
 
 #include "shared/resident_api.h"

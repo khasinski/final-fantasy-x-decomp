@@ -16,7 +16,7 @@
     ]
   },
   {
-    "src": "../../shared/init_fixed_matrix.c",
+    "src": "../../shared/math/fixed_matrix_init.c",
     "containers": [
       9230,
       9251

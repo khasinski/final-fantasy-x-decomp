@@ -1,7 +1,7 @@
 #include "vu0.h"
 
 #include "resident_api.h"
-#include "vu0_overlay.h"
+#include "shared/draw/vu0_overlay.h"
 #include "effect_target_table.h"
 #include "paired_scene.h"
 extern Scene9478 *g_scene;

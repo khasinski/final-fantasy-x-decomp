@@ -72,7 +72,7 @@
     }
   },
   {
-    "src": "../../shared/update_shake.c",
+    "src": "../../shared/camera/shake_update.c",
     "containers": [
       9245,
       9247,
@@ -117,7 +117,7 @@
     ]
   },
   {
-    "src": "../../shared/init_shake.c",
+    "src": "../../shared/camera/shake_init.c",
     "containers": [
       9245,
       9247,
@@ -208,7 +208,7 @@
     }
   },
   {
-    "src": "../../shared/clear_screen_offset.c",
+    "src": "../../shared/draw/screen/screen_offset_clear.c",
     "containers": [
       9245,
       9247,

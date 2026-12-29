@@ -7,7 +7,7 @@
 #include "shared/particle_config.h"
 #include "vu0.h"
 
-#include "shared/vector_types.h"
+#include "shared/math/vector_types.h"
 #include "shared/resident_api.h"
 
 extern u8 g_particle_prop_ops[];

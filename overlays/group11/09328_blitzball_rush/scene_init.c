@@ -11,7 +11,7 @@
 #include "shared/resident_api.h"
 #include "resources.h"
 #include "shared/effect_api.h"
-#include "shared/effect_interpolation.h"
+#include "shared/math/effect_interpolation.h"
 
 extern u8 g_work_mem[];
 extern u8 *g_particle_heap_buf;

@@ -1,4 +1,4 @@
-#include "shared/model_light_fade.h"
+#include "shared/light/model_light_fade.h"
 
 /* -O0 unit (s8 frame pointer). Family F13, the one TU rank 28 function without VU0 inline asm. */
 

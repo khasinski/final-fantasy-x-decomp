@@ -1,4 +1,4 @@
-#include "shared/camera_types.h"
+#include "shared/camera/camera_types.h"
 #include "shared/resident_api.h"
 
 /* Arguments of EgoCam_start_depth_ramp_apply, see shared/ego/camera/camera.h. */

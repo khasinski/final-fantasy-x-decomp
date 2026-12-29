@@ -1,7 +1,7 @@
 #include "common.h"
 #include "ffx/model_draw.h"
 #include "ffx/oef2.h"
-#include "shared/triangle_fade_pool.h"
+#include "shared/draw/dissolve/triangle_fade_pool.h"
 #include "vu0.h"
 
 ScriptSub *opus_no_get(OpusPool *, ScriptSub *, s16);

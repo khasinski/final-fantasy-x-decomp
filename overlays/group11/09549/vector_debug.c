@@ -4,4 +4,4 @@
 #define DEBUG_STUB_C func_01B06490
 #define DEBUG_STUB_D func_01B06498
 #define DEBUG_STUB_E func_01B064A0
-#include "shared/vector_debug_helpers.inc.c"
+#include "shared/debug/bone_matrix_debug.inc.c"

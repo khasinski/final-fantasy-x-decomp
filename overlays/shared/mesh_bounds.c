@@ -2,7 +2,7 @@
 #include "omd_triangle.h"
 #include "vu0.h"
 #include "resident_api.h"
-#include "vu0_overlay.h"
+#include "shared/draw/vu0_overlay.h"
 #include "ffx/omd_type.h"
 
 extern void tri_calc_normal(float *, float *, float *, float *);

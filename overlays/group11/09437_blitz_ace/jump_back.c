@@ -1,6 +1,6 @@
 #include "common.h"
 
-#include "shared/vector_ops.h"
+#include "shared/math/vector_ops.h"
 #include "shared/blitz_ace_scene.h"
 
 extern void op_et_sword_attribute_origin_off(P8Vec *);

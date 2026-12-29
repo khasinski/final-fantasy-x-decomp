@@ -3,7 +3,7 @@
 
 #include "shared/effect_character.h"
 #include "shared/ego/task_and_control_init.h"
-#include "shared/sprite_animation.h"
+#include "shared/draw/sprite_animation.h"
 
 /* The parts of the boss death scene. Every part starts with the task that updates it. */
 

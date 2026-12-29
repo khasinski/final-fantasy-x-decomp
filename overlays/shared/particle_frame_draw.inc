@@ -1,5 +1,5 @@
 #include "frame_particle.h"
-#include "sprite_animation.h"
+#include "shared/draw/sprite_animation.h"
 
 extern FrameParticle PARTICLE_SLOTS[PARTICLE_COUNT];
 extern ShapeAnimation PARTICLE_ANIMATION;

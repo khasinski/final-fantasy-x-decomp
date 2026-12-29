@@ -158,7 +158,7 @@
     ]
   },
   {
-    "src": "../../shared/restore.c",
+    "src": "../../shared/draw/screen/framebuffer_restore.c",
     "containers": [
       9437,
       9438,
@@ -316,7 +316,7 @@
     ]
   },
   {
-    "src": "../../shared/capture.c",
+    "src": "../../shared/draw/screen/framebuffer_capture.c",
     "containers": [
       9437,
       9438,

@@ -3,7 +3,7 @@
  * away the target is and applies the damage to it. This init sets up everything; the effect ends when the motions and
  * all particles are finished. */
 #include "shared/motion_sequence.h"
-#include "shared/blur_track.h"
+#include "shared/draw/blur/blur_track.h"
 #include "shared/sound_and_fade.h"
 #include "shared/particle_config.h"
 

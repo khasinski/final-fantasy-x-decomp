@@ -1,23 +1,23 @@
 /* Textured mesh renderer whose texture coordinates follow the view-space normals: back-face and guard-band culls
  * each triangle on VU0 and streams 20-triangle GIF packets from two alternating scratchpad banks. Unlike the
- * shared overlays/shared/draw_animated_uv_mesh.inc.c it has no UV scroll offset, keeps the UV scale in vf12 and packs
+ * shared overlays/shared/draw/animated_uv_mesh_draw.inc.c it has no UV scroll offset, keeps the UV scale in vf12 and packs
  * XYZ2 with separate fixed-point conversions for xy and zw. */
 #include "vu0.h"
-#include "shared/vu0_overlay.h"
-#include "shared/vector_ops.h"
+#include "shared/draw/vu0_overlay.h"
+#include "shared/math/vector_ops.h"
 
 typedef float Vec[4];
 typedef Vec Matrix[4];
 
-#include "shared/textured_mesh_geometry.h"
+#include "shared/draw/mesh/textured_mesh_geometry.h"
 
 extern void effect_copy_screen_camera_mtx(Matrix, Matrix);
 extern void vu0_project_points(Vec *, Vec *, int);
 
-#include "shared/textured_mesh_matrix.h"
+#include "shared/draw/mesh/textured_mesh_matrix.h"
 
 #include "ffx/gs_prim.h"
-#include "shared/gs_packet.h"
+#include "shared/draw/packet/gs_packet.h"
 
 #define PACKET_TRIANGLES 20
 #define TRIANGLE_QWC 10

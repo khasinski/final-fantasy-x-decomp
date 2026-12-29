@@ -4,7 +4,7 @@
 #include "shared/effect_types.h"
 #include "shared/sound_and_fade.h"
 #include "shared/hit_sound.h"
-#include "shared/color_track.h"
+#include "shared/color/color_track.h"
 
 /* Work memory of the Spiral Cut scene. */
 typedef struct {

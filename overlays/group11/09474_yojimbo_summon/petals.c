@@ -1,4 +1,4 @@
-#include "shared/vector_ops.h"
+#include "shared/math/vector_ops.h"
 #include "shared/yojimbo_scene.h"
 
 extern P8PObj *particle_obj_pool_alloc(void);

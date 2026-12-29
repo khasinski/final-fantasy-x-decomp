@@ -1,9 +1,9 @@
 /* Effect 09606 (Death): the dying caster dissolves, in the same scene as 09293. This init starts the caster's
  * motions, six particles, the sounds, a flash and the darkening of the picture, which goes back after 350 frames. A
  * copy of the caster's model is then drawn that is transparent inside six growing spheres, until nothing is left. The
- * tasks that move and draw all this every frame are in shared/dissolve_scene.c. */
+ * tasks that move and draw all this every frame are in shared/draw/dissolve/dissolve_scene.c. */
 #include "shared/motion_sequence.h"
-#include "shared/color_track.h"
+#include "shared/color/color_track.h"
 #include "shared/sound_and_fade.h"
 #include "shared/particle_config.h"
 #include "vu0.h"

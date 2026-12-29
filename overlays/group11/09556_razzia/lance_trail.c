@@ -3,7 +3,7 @@
 #include "shared/ego/node/short_visit.h"
 #include "vu0.h"
 #include "shared/resident_api.h"
-#include "shared/vu0_overlay.h"
+#include "shared/draw/vu0_overlay.h"
 
 typedef float Vector[4];
 /* ShapeDrawParams, but the original clears its texture offset as one word. */

@@ -1,6 +1,6 @@
 #include "common.h"
 
-#include "vector_ops.h"
+#include "shared/math/vector_ops.h"
 #include "blitz_ace_scene.h"
 
 void blitz_ace_ball_trail_track(P8PObj *o)

@@ -1,7 +1,7 @@
 /* 09524 camera/effect setup (268 B). */
 
-#include "shared/vector_types.h"
-#include "shared/light_manager.h"
+#include "shared/math/vector_types.h"
+#include "shared/light/light_manager.h"
 
 extern LightMgr g_light_mgr;
 

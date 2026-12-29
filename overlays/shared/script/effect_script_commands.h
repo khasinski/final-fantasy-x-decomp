@@ -2,7 +2,7 @@
 #define FFX_EFFECT_SCRIPT_COMMANDS_H
 
 #include "effect_script.h"
-#include "shared/effect_camera.h"
+#include "shared/camera/effect_camera.h"
 #include "shared/effect_types.h"
 
 /* The operands of the 53 instructions (docs/EFFECT_SCRIPT.md). A handler returns the address after its own record.

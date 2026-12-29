@@ -1,7 +1,7 @@
 #include "bahamut_summon_scene.h"
 #include "resident_api.h"
 #include "effect_api.h"
-#include "effect_interpolation.h"
+#include "shared/math/effect_interpolation.h"
 
 extern BahamutSummonWork *g_scene_work;
 

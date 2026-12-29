@@ -2,7 +2,7 @@
 
 #include "shared/resident_api.h"
 #include "vu0.h"
-#include "shared/effect_interpolation.h"
+#include "shared/math/effect_interpolation.h"
 extern ParticleObjectConfig g_targets;
 extern ParticleScene9649 *g_scene_work;
 

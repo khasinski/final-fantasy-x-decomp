@@ -1,6 +1,6 @@
 #include "common.h"
 #include "shared/yojimbo_scene.h"
-#include "shared/vector_ops.h"
+#include "shared/math/vector_ops.h"
 
 extern void vec3_add_rotated_offset(void *rotation, void *position, void *offset);
 extern void effect_target_set_org_mtx(s32 target, void *matrix);

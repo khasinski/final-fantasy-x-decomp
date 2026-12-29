@@ -1,6 +1,6 @@
 #include "common.h"
 
-#include "shared/vector_ops.h"
+#include "shared/math/vector_ops.h"
 #include "shared/resident_api.h"
 #include "scene.h"
 

@@ -1,7 +1,7 @@
 #include "common.h"
 
 #include "resident_api.h"
-#include "clip_vert.h"
+#include "shared/draw/clip_vert.h"
 typedef unsigned long u64;
 
 extern u8 g_pppCameraMatrix[];
@@ -15,12 +15,12 @@ extern void vu0_ftoi4_xy(s32 *dst, float *src);
 extern void sceVu0DivVectorXYZ(void *dst, const void *src, float divisor);
 
 #define DEBUG_LINE_EMIT effect_debug_emit_line_xyz
-#include "effect_debug_draw_line_3d.inc.c"
+#include "shared/debug/effect_debug_line_3d_draw.inc.c"
 
 #define SHARED_FN effect_debug_draw_axis_cross
 #define SHARED_S1 g_debug_cursor_pos
 #define SHARED_S2 effect_debug_draw_line_3d
-#include "debug_draw_axis_cross.inc.c"
+#include "shared/debug/debug_axis_cross_draw.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
 #undef SHARED_S2

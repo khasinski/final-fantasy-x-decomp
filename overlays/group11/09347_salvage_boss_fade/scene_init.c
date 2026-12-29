@@ -4,10 +4,10 @@
  * the actor and ends the effect. */
 #include "shared/motion_sequence.h"
 #include "shared/script/effect_script.h"
-#include "shared/effect_camera.h"
+#include "shared/camera/effect_camera.h"
 #include "shared/sound_and_fade.h"
 #include "shared/particle_config.h"
-#include "shared/vector_types.h"
+#include "shared/math/vector_types.h"
 #include "shared/effect_api.h"
 
 extern s32 g_effect_id;

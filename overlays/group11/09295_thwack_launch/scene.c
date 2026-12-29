@@ -3,7 +3,7 @@
 #include "vu0.h"
 #include "shared/resident_api.h"
 #include "shared/effect_api.h"
-#include "shared/effect_interpolation.h"
+#include "shared/math/effect_interpolation.h"
 
 extern int g_target_count;
 extern MotionPath9295 g_target_paths[];

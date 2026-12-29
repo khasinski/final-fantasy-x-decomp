@@ -1,5 +1,5 @@
 #include "shared/model_particle_scene.h"
-#include "shared/vu0_overlay.h"
+#include "shared/draw/vu0_overlay.h"
 
 extern ParticleScene9607 *g_scene_work;
 extern u32 g_caster_motion_seq_done;

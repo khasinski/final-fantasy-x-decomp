@@ -12,7 +12,7 @@
  */
 #include "shared/oef_overlay.h"
 #include "vu0.h"
-#include "shared/vu0_overlay.h"
+#include "shared/draw/vu0_overlay.h"
 
 void sceVu0ApplyMatrix(void *dst, const void *matrix, const void *src);
 

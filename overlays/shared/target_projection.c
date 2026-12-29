@@ -1,6 +1,6 @@
 /* Project a scene target into screen coordinates. */
-#include "screen_projection.h"
-#include "effect_camera.h"
+#include "shared/draw/screen/screen_projection.h"
+#include "shared/camera/effect_camera.h"
 #include "vu0.h"
 
 #include "resident_api.h"

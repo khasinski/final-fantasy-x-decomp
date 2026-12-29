@@ -1,6 +1,6 @@
 #ifndef FFX_09475_TRIANGLE_SELECTION_H
 #define FFX_09475_TRIANGLE_SELECTION_H
-#include "shared/textured_mesh_geometry.h"
+#include "shared/draw/mesh/textured_mesh_geometry.h"
 
 typedef MeshVector Vec;
 typedef Vec Matrix[4];

@@ -6,7 +6,7 @@
 #include "shared/particle_config.h"
 #include "shared/hit_sound.h"
 
-#include "shared/vector_ops.h"
+#include "shared/math/vector_ops.h"
 
 #include "shared/resident_api.h"
 #include "effect_runtime.h"

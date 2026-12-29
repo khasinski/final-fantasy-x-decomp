@@ -4,7 +4,7 @@
  * the caster. The effect ends when all particles are done. */
 #include "rotating_beam.h"
 #include "shared/particle_config.h"
-#include "shared/effect_interpolation.h"
+#include "shared/math/effect_interpolation.h"
 #include "vu0.h"
 #include "shared/beam_scene_globals.h"
 

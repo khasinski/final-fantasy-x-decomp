@@ -1,4 +1,4 @@
-#include "shared/camera_commands.h"
+#include "shared/camera/camera_commands.h"
 
 void EgoCam_set_eye_src(CameraTarget *command)
 {

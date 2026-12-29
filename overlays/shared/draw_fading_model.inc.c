@@ -1,5 +1,5 @@
 #include "ffx/model_work.h"
-#include "mdc_draw.h"
+#include "shared/draw/mdc_draw.h"
 #include "model_trail.h"
 
 extern SCENE_TYPE *SCENE;

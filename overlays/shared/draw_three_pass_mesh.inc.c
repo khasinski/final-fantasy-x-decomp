@@ -4,11 +4,11 @@
  * The including file defines DRAW_THREE_PASS_MESH, GET_VIEW, EFFECT, TEXTURES and MESH_EFFECT_TYPE. */
 #include "vu0.h"
 #include "three_pass_mesh_state.h"
-#include "vu0_overlay.h"
-#include "color_modulate.h"
+#include "shared/draw/vu0_overlay.h"
+#include "shared/color/color_modulate.h"
 #include "ffx/oef2.h"
 #include "ffx/gs_prim.h"
-#include "gs_packet.h"
+#include "shared/draw/packet/gs_packet.h"
 
 typedef float Vec[4] __attribute__((aligned(16)));
 typedef Vec Matrix[4];

@@ -10,7 +10,7 @@
  */
 #include "vu0.h"
 
-#include "shared/vector_types.h"
+#include "shared/math/vector_types.h"
 #include "scene_globals.h"
 #include "shared/effect_api.h"
 #include "shared/resident_api.h"

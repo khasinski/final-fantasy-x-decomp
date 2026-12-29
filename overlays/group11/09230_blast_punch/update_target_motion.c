@@ -1,7 +1,7 @@
 #include "shared/ego/node/node.h"
 #include "shared/ego/node/node_visit.h"
 #include "vu0.h"
-#include "shared/vu0_overlay.h"
+#include "shared/draw/vu0_overlay.h"
 #include "shared/ego/api.h"
 #include "shared/ego/task_and_control_init.h"
 

@@ -2,7 +2,7 @@
 #include "vu0.h"
 
 #include "triangle_selection.h"
-#include "shared/vu0_overlay.h"
+#include "shared/draw/vu0_overlay.h"
 
 extern float vec3_distance(float *, float *);
 extern void tri_calc_normal(float *, float *, float *, float *);

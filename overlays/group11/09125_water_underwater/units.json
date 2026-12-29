@@ -5575,7 +5575,7 @@
     ]
   },
   {
-    "src": "../../shared/vector_length.c",
+    "src": "../../shared/math/vector_length.c",
     "containers": [
       9047,
       9048,
@@ -6381,7 +6381,7 @@
     ]
   },
   {
-    "src": "../../shared/rotate_matrix_thunk.c",
+    "src": "../../shared/math/matrix_rotate_thunk.c",
     "containers": [
       9047,
       9048,
@@ -13623,7 +13623,7 @@
     ]
   },
   {
-    "src": "../../shared/scale_vector.c",
+    "src": "../../shared/math/scale_vector.c",
     "containers": [
       9047,
       9048,
@@ -14461,7 +14461,7 @@
     ]
   },
   {
-    "src": "../../shared/square_root.c",
+    "src": "../../shared/math/square_root.c",
     "containers": [
       9047,
       9048,
@@ -46871,7 +46871,7 @@
     ]
   },
   {
-    "src": "../../shared/add_vectors.c",
+    "src": "../../shared/math/vector_sum.c",
     "containers": [
       9047,
       9048,

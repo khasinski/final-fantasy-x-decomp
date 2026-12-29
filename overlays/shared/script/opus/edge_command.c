@@ -1,7 +1,7 @@
 /* EE Battle-Effect Overlay: group 0x11, file 09065 (shared by ~131 p4 overlays)
  * .text: 0x01B025E0..0x01B026A4 (1 function, 196B).
  */
-#include "shared/shard_types.h"
+#include "shared/draw/mesh/shard_types.h"
 #include "vu0.h"
 
 extern void opus_screen_edge_init(void *shards, P4Thread *th);

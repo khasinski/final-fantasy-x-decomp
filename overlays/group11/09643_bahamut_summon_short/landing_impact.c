@@ -1,4 +1,4 @@
-#include "shared/blur_track.h"
+#include "shared/draw/blur/blur_track.h"
 #include "shared/particle_shake.h"
 #include "shared/model_trail.h"
 /* EE Battle-Effect Overlay: group 0x11, file 09643 (0x01B02638..0x01B02830)

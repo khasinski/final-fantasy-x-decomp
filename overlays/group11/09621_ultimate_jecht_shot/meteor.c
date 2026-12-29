@@ -1,5 +1,5 @@
 #include "shot_work.h"
-#include "shared/vector_ops.h"
+#include "shared/math/vector_ops.h"
 #include "vu0.h"
 #include "shared/resident_api.h"
 

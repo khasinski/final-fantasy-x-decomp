@@ -9,7 +9,7 @@
 #include "shared/script/effect_script.h"
 #include "common.h"
 #include "paths.h"
-#include "shared/effect_interpolation.h"
+#include "shared/math/effect_interpolation.h"
 
 #include "shared/resident_api.h"
 #include "effect_runtime.h"

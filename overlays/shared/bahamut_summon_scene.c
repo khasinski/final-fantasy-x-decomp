@@ -5,11 +5,11 @@
 #include "particle_config.h"
 #include "motion_sequence.h"
 #include "shared/script/effect_script.h"
-#include "effect_camera.h"
+#include "shared/camera/effect_camera.h"
 #include "bahamut_summon_scene.h"
 
 #include "resident_api.h"
-#include "vector_ops.h"
+#include "shared/math/vector_ops.h"
 #include "effect_api.h"
 #include "shared/script/scene_scripts.h"
 

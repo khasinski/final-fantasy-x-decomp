@@ -1,4 +1,4 @@
-#include "shared/scene_camera.h"
+#include "shared/camera/scene_camera.h"
 
 SceneCamera *scene_camera_get_slot(int);
 void effect_camera_roll_set_lerp(SceneCamera *, float, float, int);

@@ -1,5 +1,5 @@
 #include "ego_bg_val_l.h"
-#include "shared/vu0_overlay.h"
+#include "shared/draw/vu0_overlay.h"
 
 /* Arguments of EgoBgValL_start_fade, see ego_bg_val_l_start_fade. */
 typedef struct {

@@ -1,9 +1,9 @@
 #ifndef OVL_09397_SCENE_H
 #define OVL_09397_SCENE_H
 
-#include "shared/color_track.h"
+#include "shared/color/color_track.h"
 #include "common.h"
-#include "shared/light_mgr.h"
+#include "shared/light/light_mgr.h"
 #include "shared/sound_and_fade.h"
 #include "shared/effect_types.h"
 #include "shared/particle_shake.h"

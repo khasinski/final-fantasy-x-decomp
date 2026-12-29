@@ -2,8 +2,8 @@
 #define FFX_PARTICLE_EMIT_TYPES_H
 
 #include "vu0.h"
-#include "color_track.h"
-#include "zoom_blur.h"
+#include "shared/color/color_track.h"
+#include "shared/draw/blur/zoom_blur.h"
 
 typedef struct {
     float offset[4], angles[4], spin[4], position[4], velocity[4], acceleration[4];

@@ -1,4 +1,4 @@
-#include "shared/mdc_draw.h"
+#include "shared/draw/mdc_draw.h"
 #include "shared/diamond_dust_scene.h"
 #include "shared/resident_api.h"
 #include "shared/effect_api.h"

@@ -1,6 +1,6 @@
 #include "shared/seeded_trail.h"
 #include "vu0.h"
-#include "shared/vu0_overlay.h"
+#include "shared/draw/vu0_overlay.h"
 #include "ffx/haze.h"
 #include "ffx/types.h"
 

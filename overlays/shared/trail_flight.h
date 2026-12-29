@@ -2,7 +2,7 @@
 #define FFX_TRAIL_FLIGHT_H
 
 #include "effect_types.h"
-#include "color_track.h"
+#include "shared/color/color_track.h"
 #include "seeded_trail.h"
 
 /* One thrown ball: straight flights use start and end, the falling

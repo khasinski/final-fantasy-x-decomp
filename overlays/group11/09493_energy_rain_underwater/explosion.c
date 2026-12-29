@@ -1,10 +1,10 @@
 #include "common.h"
-#include "shared/vector_ops.h"
+#include "shared/math/vector_ops.h"
 
 #include "shared/resident_api.h"
 #include "effect_runtime.h"
 #include "scene.h"
-#include "shared/vu0_overlay.h"
+#include "shared/draw/vu0_overlay.h"
 extern u8 g_explosion_success_sound_cmds[];
 extern u8 g_explosion_miss_sound_cmds[];
 extern P8Targets g_targets;

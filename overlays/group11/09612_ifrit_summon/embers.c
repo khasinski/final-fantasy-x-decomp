@@ -1,6 +1,6 @@
 #include "shared/particle_part_scene.h"
 #include "shared/animated_particle_slot.h"
-#include "shared/vector_ops.h"
+#include "shared/math/vector_ops.h"
 
 #include "shared/resident_api.h"
 extern PartScene9612 *g_scene_work;

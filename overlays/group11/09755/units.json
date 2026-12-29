@@ -18,7 +18,7 @@
     ],
     "discovered_code_bytes": 1848,
     "functions": 13,
-    "src": "../../shared/billboard.c",
+    "src": "../../shared/draw/billboard_particle.c",
     "syms": {
       "D_006A3924": "0x006A3924",
       "D_006A3930": "0x006A3930",

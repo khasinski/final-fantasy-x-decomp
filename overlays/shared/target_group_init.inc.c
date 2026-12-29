@@ -1,7 +1,7 @@
 #include "target_group.h"
 #include "character_node_init.h"
-#include "vector_ops.h"
-#include "vu0_overlay.h"
+#include "shared/math/vector_ops.h"
+#include "shared/draw/vu0_overlay.h"
 
 typedef struct {
     EgoChr *character;

@@ -1,7 +1,7 @@
 /* Shared 09053-family helper (TU rank 28, 225 containers): average target position via VU0. */
 #include "effect_particle_api.h"
 #include "vu0.h"
-#include "vu0_overlay.h"
+#include "shared/draw/vu0_overlay.h"
 
 extern u8 *MsGetBattleList(int, int *);
 struct Chr;

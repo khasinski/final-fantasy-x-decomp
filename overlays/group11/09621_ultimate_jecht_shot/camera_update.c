@@ -1,9 +1,9 @@
-#include "shared/camera_types.h"
+#include "shared/camera/camera_types.h"
 #include "shared/ego/node/node_visit.h"
 #include "vu0.h"
 #include "shared/resident_api.h"
 #include "shared/resident_globals.h"
-#include "shared/vu0_overlay.h"
+#include "shared/draw/vu0_overlay.h"
 
 #define ANGLE_SIN(a) eff_sin_t[((a) & 0xFFFF) >> 4]
 #define ANGLE_COS(a) eff_sin_t[(((a) + 0x4000) & 0xFFFF) >> 4]

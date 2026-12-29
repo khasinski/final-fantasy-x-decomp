@@ -1,6 +1,6 @@
 #include "common.h"
 
-#include "shared/effect_interpolation.h"
+#include "shared/math/effect_interpolation.h"
 #include "shared/blitz_ace_scene.h"
 
 extern void blitz_ace_ball_shot_sparks_emit(void);

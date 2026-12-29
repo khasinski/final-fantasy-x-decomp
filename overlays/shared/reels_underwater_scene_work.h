@@ -1,7 +1,7 @@
 #ifndef OVL_09688_SCENE_H
 #define OVL_09688_SCENE_H
 
-#include "color_track.h"
+#include "shared/color/color_track.h"
 #include "effect_types.h"
 #include "shared/script/effect_script.h"
 #include "trail_flight.h"

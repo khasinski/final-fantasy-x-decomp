@@ -1,7 +1,7 @@
 #include "triangle_scene.h"
 #include "effect_runtime.h"
 #include "shared/resident_api.h"
-#include "shared/effect_interpolation.h"
+#include "shared/math/effect_interpolation.h"
 #include "ffx/oef2.h"
 
 typedef unsigned long u64;

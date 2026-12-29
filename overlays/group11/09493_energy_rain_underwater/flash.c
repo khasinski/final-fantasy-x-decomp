@@ -1,4 +1,4 @@
-#include "shared/color_track.h"
+#include "shared/color/color_track.h"
 #include "common.h"
 
 #include "shared/energy_rain_flash.h"

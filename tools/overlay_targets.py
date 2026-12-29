@@ -25,7 +25,7 @@ JP_CLOTH_RESET2 = {70, 150, 152, 178, 420, 478, 533, 570, 597}
 JP_LIBRARY_UNITS = {
     "09168_dispel__opus_runtime", "09169_dispel_underwater__opus_runtime",
     "shared__effect_motion_sequence", "shared__ego__math__matrix_multiply_o0", "shared__init_battle_targets",
-    "shared__init_field_targets", "shared__script__opus__runtime", "shared__trajectory_math",
+    "shared__init_field_targets", "shared__script__opus__runtime", "shared__math__trajectory_math",
 }
 # JP uses the same unscheduled shard and triangle routines as PAL effect 0.
 JP_SOURCES = {
@@ -37,7 +37,7 @@ JP_SOURCES = {
 # Korean effect 662 uses the earlier compiler for these shared units.
 TITLE = {
     "09706__init", "09706__logo_start", "09706__logo_update", "09706__scene", "09706__transforms",
-    "09706__vram_swap", "shared__normalize", "shared__task__timed__timed_effect_ring", "shared__task__timed__timed_ready",
+    "09706__vram_swap", "shared__math__vector_normalize_length", "shared__task__timed__timed_effect_ring", "shared__task__timed__timed_ready",
 }
 
 # Wakka's earlier slot code sends only the reel symbols to the battle system.
@@ -177,7 +177,7 @@ def variant(key, effect, unit):
         if stem in ("shared__projectile_move", "09436_energy_rain__backflip_plan",
                     "09434_spiral_cut__afterimage"):
             return "early"
-    if key == "oct26" and stem in ("shared__draw_split_scanlines", "shared__script__opus__scanline_command"):
+    if key == "oct26" and stem in ("shared__draw__screen__split_scanlines_draw", "shared__script__opus__scanline_command"):
         return "sprites"
     if (key in ("jp", "sep28", "opm", "eudemo", "eubeta") and not 691 <= effect <= 698
             and stem == "shared__task__effect_list_pool"):
@@ -189,7 +189,7 @@ def variant(key, effect, unit):
             return "jpstdio"
     if key == "jp" and stem in JP_LIBRARY_UNITS:
         # These copies omit the arc solver's diagnostic print.
-        if stem == "shared__trajectory_math" and effect in (178, 179, 420, 478):
+        if stem == "shared__math__trajectory_math" and effect in (178, 179, 420, 478):
             return ""
         return "jpeffect"
     if key == "jp" and stem == "shared__ego__character__chr" and effect not in JP_CLOTH_RESET2:

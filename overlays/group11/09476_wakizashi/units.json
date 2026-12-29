@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/cubic_spline.c",
+    "src": "../../shared/math/cubic_spline.c",
     "containers": [
       9476,
       9478,

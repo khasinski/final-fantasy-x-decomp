@@ -1,7 +1,7 @@
 #include "vu0.h"
 #include "shared/model_particle_scene.h"
 #include "shared/effect_api.h"
-#include "shared/effect_interpolation.h"
+#include "shared/math/effect_interpolation.h"
 
 extern void hellfire_foot_sparks_task(P8Task *);
 extern u8 g_particle_mgr[];

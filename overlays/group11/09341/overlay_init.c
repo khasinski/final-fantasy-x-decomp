@@ -1,4 +1,4 @@
-#include "shared/smoke_character_overlay.h"
+#include "shared/draw/overlay/smoke_character_overlay.h"
 #include "shared/ego/node/attach.h"
 
 extern EgoClass g_ego_chr_ovr_class; /* EgoChrOvr */

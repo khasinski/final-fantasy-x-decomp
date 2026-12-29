@@ -1,7 +1,7 @@
 #ifndef FFX_09491_SCENE_H
 #define FFX_09491_SCENE_H
 
-#include "color_track.h"
+#include "shared/color/color_track.h"
 #include "hit_sound.h"
 #include "effect_types.h"
 

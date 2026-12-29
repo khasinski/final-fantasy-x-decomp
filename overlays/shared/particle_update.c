@@ -3,7 +3,7 @@
 #include "vu0.h"
 
 #include "resident_api.h"
-#include "vector_ops.h"
+#include "shared/math/vector_ops.h"
 extern P8PppMgr *g_PppCurrentHeapMgr;
 extern float g_pppWorldMatrix[4][4];
 extern float g_pppCameraMatrix[4][4];

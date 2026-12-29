@@ -150,7 +150,7 @@
     ],
     "discovered_code_bytes": 340,
     "functions": 7,
-    "src": "../../shared/debug_stubs.c",
+    "src": "../../shared/debug/debug_stubs.c",
     "syms": {
       "D_01B00040": "0x01B00040",
       "D_01B00400": "0x01B00400",

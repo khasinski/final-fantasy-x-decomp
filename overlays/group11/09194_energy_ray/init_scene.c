@@ -3,7 +3,7 @@
 #include "ffx/oef2_sound.h"
 #include "shared/energy_ray_scene.h"
 #include "shared/ego/objects.h"
-#include "shared/vector_ops.h"
+#include "shared/math/vector_ops.h"
 #include "ffx/oef2.h"
 
 extern void *g_packet_buf_start;

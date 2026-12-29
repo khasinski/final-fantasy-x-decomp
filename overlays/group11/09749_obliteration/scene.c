@@ -9,7 +9,7 @@
  * Load base: 0x01B00000, .text: 0x01B00618..0x01B019A8 (20 functions)
  */
 #include "shared/oef_particle_slot.h"
-#include "shared/fade_quad_packet.h"
+#include "shared/draw/packet/fade_quad_packet.h"
 #include "ffx/gs_env.h"
 
 typedef struct ObliterationActor {
@@ -77,7 +77,7 @@ float frnd(void);
 
 void vec3_from_yaw_len(float *out, int angle, float len)
 {
-#include "shared/vector_from_yaw.inc.c"
+#include "shared/math/vector_from_yaw.inc.c"
 }
 
 void vec3_rotate_neg_yaw(float *out, int angle, float *in)
@@ -156,7 +156,7 @@ void obliteration_color_scale_step(int cur, int start, int fadeIn, int holdEnd, 
 }
 
 #define SHARED_FN scene_screen_flash_draw
-#include "shared/screen_flash.inc.c"
+#include "shared/draw/screen/screen_flash.inc.c"
 #undef SHARED_FN
 
 void effect_ot_restore_gs_env(void)

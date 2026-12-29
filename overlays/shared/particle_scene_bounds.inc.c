@@ -1,6 +1,6 @@
 #include "model_particle_scene.h"
 #include "vu0.h"
-#include "vu0_overlay.h"
+#include "shared/draw/vu0_overlay.h"
 
 extern ParticleScene9607 *EFFECT;
 extern struct YiMesh1854D8 *BOUNDS_BUFFER;

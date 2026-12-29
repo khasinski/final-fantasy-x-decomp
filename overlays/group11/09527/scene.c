@@ -7,7 +7,7 @@
  * Load base: 0x01B00000, .text: 0x01B005F8..0x01B011D0 (9 functions)
  */
 #include "shared/looping_particle.h"
-#include "shared/vu0_overlay.h"
+#include "shared/draw/vu0_overlay.h"
 
 int printf(const char *format, ...); /* printf */
 void *AtelGetCharHandleFromBindPC2(int chr_id);

@@ -1,7 +1,7 @@
 #include "shared/motion_sequence.h"
 #include "shared/script/effect_script.h"
 #include "shared/particle_part_scene.h"
-#include "shared/vector_ops.h"
+#include "shared/math/vector_ops.h"
 #include "shared/effect_api.h"
 #include "shared/script/scene_scripts.h"
 

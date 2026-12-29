@@ -8,7 +8,7 @@
 
 #include "ribbon.h"
 #include "resident_api.h"
-#include "vu0_overlay.h"
+#include "shared/draw/vu0_overlay.h"
 
 #ifndef RIBBON_DRAW
 #define RIBBON_DRAW ribbon_trail_draw

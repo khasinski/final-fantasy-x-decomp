@@ -1,6 +1,6 @@
 #include "ffx/model_work.h"
 #include "triangle_scene.h"
-#include "shared/mdc_draw.h"
+#include "shared/draw/mdc_draw.h"
 #include "shared/resident_api.h"
 
 extern void effect_copy_screen_camera_mtx(void *, void *);

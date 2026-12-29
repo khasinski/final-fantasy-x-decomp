@@ -1,6 +1,6 @@
 #include "shot.h"
 
-#include "shared/vector_types.h"
+#include "shared/math/vector_types.h"
 #include "shared/resident_api.h"
 #include "effect_runtime.h"
 extern P8Targets g_targets;

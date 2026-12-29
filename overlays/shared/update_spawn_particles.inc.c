@@ -1,7 +1,7 @@
 #include "shared/ego/node/node_visit.h"
 #include "directional_sprite_emitter.h"
 #include "vu0.h"
-#include "vu0_overlay.h"
+#include "shared/draw/vu0_overlay.h"
 
 extern void *g_ego_packet_ptr;
 extern float g_ego_camera_mtx[16];

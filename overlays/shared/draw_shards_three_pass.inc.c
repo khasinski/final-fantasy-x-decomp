@@ -4,7 +4,7 @@
  * with the overlay mesh UVs shifted by (u, v), and a pass whose texture coordinates follow the view-space normals.
  * The including file defines DRAW_SHARD, GET_PROJECTION_MATRICES, GET_FOG_VECTORS and PROJECT_VERTICES. */
 #include "vu0.h"
-#include "vu0_overlay.h"
+#include "shared/draw/vu0_overlay.h"
 #include "ffx/yi_image.h"
 #include "ffx/gs_regs.h"
 #include "ffx/gs_prim.h"
@@ -28,7 +28,7 @@ extern void GET_PROJECTION_MATRICES(ShardMatrix, ShardMatrix);
 extern void GET_FOG_VECTORS(ShardVec, s32 *);
 extern void PROJECT_VERTICES(void *, void *, void *, int);
 
-#include "textured_mesh_matrix.h"
+#include "shared/draw/mesh/textured_mesh_matrix.h"
 
 #define PACKET_TRIANGLES 10
 #define TRIANGLE_QWC 34

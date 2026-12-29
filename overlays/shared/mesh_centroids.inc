@@ -1,6 +1,6 @@
 /* Shared polygon-centroid initializer for group 11 mesh effects. */
 #include "model_particle_mesh.h"
-#include "vector_ops.h"
+#include "shared/math/vector_ops.h"
 
 typedef struct MeshPolyHdr {
     u8 b00;

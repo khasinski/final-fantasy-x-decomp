@@ -1,9 +1,9 @@
 #include "common.h"
 #include "ffx/op_timed.h"
 
-#include "packet_state.h"
+#include "shared/draw/packet/packet_state.h"
 #include "slot_types.h"
-#include "gs_packet.h"
+#include "shared/draw/packet/gs_packet.h"
 
 extern s32 g_reel_stop_bounce_offsets[];
 extern s32 g_effect_id;

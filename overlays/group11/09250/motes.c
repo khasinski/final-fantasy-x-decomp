@@ -1,7 +1,7 @@
 #include "shared/particle_runtime.h"
 #include "shared/particle_slot_pose.h"
 #include "shared/animated_particle.h"
-#include "shared/random_unit.h"
+#include "shared/math/random_unit.h"
 
 #include "shared/resident_api.h"
 #include "scene_globals.h"

@@ -1,5 +1,5 @@
 #include "attached_particle.h"
-#include "shared/effect_interpolation.h"
+#include "shared/math/effect_interpolation.h"
 #include "ffx/types.h"
 
 #include "shared/resident_api.h"

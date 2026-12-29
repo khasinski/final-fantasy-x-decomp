@@ -2,8 +2,8 @@
 #include "ffx/chr_shade.h"
 #include "vu0.h"
 #include "resident_api.h"
-#include "packet_state.h"
-#include "vu0_overlay.h"
+#include "shared/draw/packet/packet_state.h"
+#include "shared/draw/vu0_overlay.h"
 
 extern u8 g_effect_oef2_data[];
 extern u8 g_tex_se_oef2_data[];

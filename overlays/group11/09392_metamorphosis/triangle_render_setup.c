@@ -1,4 +1,4 @@
-#include "shared/gs_packet.h"
+#include "shared/draw/packet/gs_packet.h"
 #include "shared/effect_api.h"
 
 

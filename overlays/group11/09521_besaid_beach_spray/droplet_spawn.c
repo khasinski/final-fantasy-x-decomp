@@ -1,7 +1,7 @@
 #include "shared/particle_step.h"
 #include "shared/particle_runtime.h"
 
-#include "shared/random_unit.h"
+#include "shared/math/random_unit.h"
 #include "shared/resident_api.h"
 #include "shared/splash_part.h"
 #include "effect_runtime.h"

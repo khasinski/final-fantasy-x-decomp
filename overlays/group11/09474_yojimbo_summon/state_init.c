@@ -1,7 +1,7 @@
 #include "common.h"
 #include "shared/resident_api.h"
 #include "shared/yojimbo_scene.h"
-#include "shared/vector_ops.h"
+#include "shared/math/vector_ops.h"
 
 extern s32 g_yuna_motion_seq_done;
 extern s32 g_caster_motion_seq_done;

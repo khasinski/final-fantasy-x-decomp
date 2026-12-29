@@ -2,7 +2,7 @@
 #include "shared/script/effect_script.h"
 #include "common.h"
 #include "scene.h"
-#include "shared/vector_ops.h"
+#include "shared/math/vector_ops.h"
 
 extern u8 *g_shape_packet_buf;
 extern u8 *g_shape_packet_ptr;

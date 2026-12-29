@@ -1,5 +1,5 @@
 #include "shared/particle_part_scene.h"
-#include "shared/vector_ops.h"
+#include "shared/math/vector_ops.h"
 
 extern PartScene9612 *g_scene_work;
 extern s32 g_caster_motion_seq_done;

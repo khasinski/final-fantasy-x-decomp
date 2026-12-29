@@ -1,8 +1,8 @@
 #ifndef FFX_MODEL_TRAIL_H
 #define FFX_MODEL_TRAIL_H
 
-#include "blur_track.h"
-#include "color_track.h"
+#include "shared/draw/blur/blur_track.h"
+#include "shared/color/color_track.h"
 #include "common.h"
 #include "particle_shake.h"
 #include "effect_types.h"

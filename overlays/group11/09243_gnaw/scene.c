@@ -5,7 +5,7 @@
 #include "shared/character_path.h"
 #include "shared/sound_and_fade.h"
 #include "shared/particle_config.h"
-#include "shared/vector_types.h"
+#include "shared/math/vector_types.h"
 #include "shared/resident_api.h"
 #include "shared/effect_api.h"
 
