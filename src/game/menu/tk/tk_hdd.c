@@ -11,6 +11,12 @@
 #include "ffx/particle_tables.h"
 #include "ffx/tk_sprite.h"
 #include "ffx/particle_light.h"
+#include "ffx/menu_screens.h"
+
+enum HddStep {
+    HDD_START_TASK,
+    HDD_WAIT_FOR_TASK
+};
 
 void TkMenuExecHddCopyTask(void)
 {
@@ -29,20 +35,20 @@ void MenuHdd_Close(void)
     }
 }
 
-void TkMenuCtrlHdd(Task *task)
+void TkMenuCtrlHdd(V5Proc *menu)
 {
     TOMenuGetControlPad();
     TOMenuGetControlPadRep();
     TOMenuGetControlPadTrg();
-    switch (task->control.step) {
-    case 0:
+    switch (menu->state) {
+    case HDD_START_TASK:
         MenuHdd_Close();
-        task->control.step = 1;
+        menu->state = HDD_WAIT_FOR_TASK;
         break;
-    case 1:
+    case HDD_WAIT_FOR_TASK:
         if (g_TkMenuHddCopyTaskActive != 0) {
-            TkMenuMainSleepMenu(0x14);
-            TkMenuMainActiveMenu(1, 0);
+            TkMenuMainSleepMenu(TK_MENU_HDD);
+            TkMenuMainActiveMenu(TK_MENU_MAIN, 0);
         }
         break;
     }
@@ -58,7 +64,7 @@ void MenuHdd_DrawNop(void)
     MenuHdd_DrawNop_Inner();
 }
 
-void MenuHdd_RegistNop(void) {
+void MenuHdd_RegistNop(V5Proc *menu, int mode) {
 }
 
 int func_00251080(void)
@@ -66,15 +72,15 @@ int func_00251080(void)
     return 1;
 }
 
-void MenuHdd_WindowReset(int *p)
+void MenuHdd_WindowReset(V5Proc *menu, int arg)
 {
-    p[7] = 0;
+    menu->state = HDD_START_TASK;
 }
 
-void MenuHdd_SleepNop(void) {
+void MenuHdd_SleepNop(V5Proc *menu) {
 }
 
-void MenuHdd_RemoveNop(void) {
+void MenuHdd_RemoveNop(V5Proc *menu) {
 }
 
 #ifndef FFX_TARGET_JP
@@ -117,9 +123,9 @@ int TkCalcCrc16(int size, u8 *data)
 V5Proc g_TkMenuHddProcTable PAL_DATA("tk_hdd") = {
     .update = (int (*)())TkMenuCtrlHdd,
     .draw = (int (*)())MenuHdd_DrawNop,
-    .onRegister = (void (*)(V5Proc *, int))MenuHdd_RegistNop,
-    .activate = (void (*)(V5Proc *, int))MenuHdd_WindowReset,
-    .sleep = (void (*)(V5Proc *))MenuHdd_SleepNop,
-    .remove = (void (*)(V5Proc *))MenuHdd_RemoveNop,
+    .onRegister = MenuHdd_RegistNop,
+    .activate = MenuHdd_WindowReset,
+    .sleep = MenuHdd_SleepNop,
+    .remove = MenuHdd_RemoveNop,
 };
 #endif
