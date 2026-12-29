@@ -89,7 +89,13 @@ typedef struct R2Obj1A44 {
     RcfxForce **forces;
     int w30;
 } R2Obj1A44;
-typedef struct R2Obj19B1 { int w0, w4; float f8; int wC, w10; } R2Obj19B1;
+typedef struct RcbgSprayFade {
+    int state;
+    int particleId;
+    float rollThreshold;
+    int duration;
+    int elapsed;
+} RcbgSprayFade;
 
 
 

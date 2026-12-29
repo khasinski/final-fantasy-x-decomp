@@ -12,18 +12,18 @@
 #include "ffx/battle_fx_ext.h"
 #include "ffx/rc_vu0.h"
 
-void rcbgSetWorldMatrix(void *dst) {
-    sceVu0CopyMatrix(g_RcbgWorldMatrix, dst);
+void rcbgSetWorldMatrix(void *source) {
+    sceVu0CopyMatrix(g_RcbgWorldMatrix, source);
 }
 
-void rcbgSetClipMatrix(float a, float b, float c, float d, float e) {
+void rcbgSetClipMatrix(float width, float height, float distance, float nearZ, float farZ) {
     sceVu0UnitMatrix(g_RcbgClipMatrix);
     g_RcbgClipMatrix[15] = 0;
     g_RcbgClipMatrix[11] = 1.0f;
-    g_RcbgClipMatrix[0] = (c + c) / a;
-    g_RcbgClipMatrix[5] = (c + c) / b;
-    g_RcbgClipMatrix[10] = (e + d) / (e - d);
-    g_RcbgClipMatrix[14] = e * -2.0f * d / (e - d);
+    g_RcbgClipMatrix[0] = (distance + distance) / width;
+    g_RcbgClipMatrix[5] = (distance + distance) / height;
+    g_RcbgClipMatrix[10] = (farZ + nearZ) / (farZ - nearZ);
+    g_RcbgClipMatrix[14] = farZ * -2.0f * nearZ / (farZ - nearZ);
 }
 
 void rcbgSetClipMatrixFromScreen(void) {
@@ -48,41 +48,41 @@ static inline int rcbgClipRest(char *v, int n, int flags) {
     return flags;
 }
 
-int rcbgClipVertex(char *m, char *v, int n) {
-    vu0_clip_begin(m);
-    return rcbgClipRest(v, n, 0x3F);
+int rcbgClipVertex(char *matrix, char *vertices, int count) {
+    vu0_clip_begin(matrix);
+    return rcbgClipRest(vertices, count, 0x3F);
 }
 
-void rcbgFPmGetMatrix(FieldParticleEntry *e, void *sub)
+void rcbgFPmGetMatrix(FieldParticleEntry *entry, void *matrix)
 {
-    float v[4];
+    float angles[4];
     float k = 11.3777781f; /* 0x41360B61 */
-    Vec4 *p = &e->rotation;
+    Vec4 *p = &entry->rotation;
     int ki;
 
-    RC_VEC3_SCALE_F(v, p, k, ki);
-    sceVu0UnitMatrix(sub);
-    rcMat4fSetScaleVec3f(sub, &e->scale);
-    op_rt_m_yxz(sub, sub, v, &e->position);
+    RC_VEC3_SCALE_F(angles, p, k, ki);
+    sceVu0UnitMatrix(matrix);
+    rcMat4fSetScaleVec3f(matrix, &entry->scale);
+    op_rt_m_yxz(matrix, matrix, angles, &entry->position);
 }
 
-void rcbgFPmGetElemMatrix(float *v, Chr *chr, int i)
+void rcbgFPmGetElemMatrix(float *matrix, Chr *chr, int element)
 {
     int k;
 
-    Ch_ElemGetMatrix(chr, i, v);
+    Ch_ElemGetMatrix(chr, element, matrix);
     k = 0x41200000; /* 10.0f */
-    RC_VEC3_SCALE_INPLACE(v, k);
-    RC_VEC3_SCALE_INPLACE(v + 4, k);
-    RC_VEC3_SCALE_INPLACE(v + 8, k);
+    RC_VEC3_SCALE_INPLACE(matrix, k);
+    RC_VEC3_SCALE_INPLACE(matrix + 4, k);
+    RC_VEC3_SCALE_INPLACE(matrix + 8, k);
 }
 
-int rcbgFPmStartList(FieldParticleEntry *e, int n) {
+int rcbgFPmStartList(FieldParticleEntry *e, int count) {
     ParticleAttachment *obj;
     int i;
     int ok = 0;
 
-    for (i = 0; i < n; i++, e++) {
+    for (i = 0; i < count; i++, e++) {
         pppFpGetMngPtr(e->id, 0, &obj);
         if (obj == 0) {
             return ok;
@@ -90,10 +90,10 @@ int rcbgFPmStartList(FieldParticleEntry *e, int n) {
         pppFpResetStick(e->id);
         switch (e->type) {
         case 1:
-            pppFpSetStickChr(e->id, rcefGetChrHandle(e->arg), e->arg2);
+            pppFpSetStickChr(e->id, rcefGetChrHandle(e->targetId), e->element);
             break;
         case 2:
-            pppFpSetStickMap(e->id, e->arg);
+            pppFpSetStickMap(e->id, e->targetId);
             break;
         case 3:
         case 4:
@@ -115,7 +115,7 @@ int rcbgFPmStartList(FieldParticleEntry *e, int n) {
     return ok;
 }
 
-void *rcbgFpGetWork(int id, int i, int j)
+void *rcbgFpGetWork(int id, int entry, int block)
 {
     Slot80 *s;
     ScriptWork *m;
@@ -129,9 +129,9 @@ void *rcbgFpGetWork(int id, int i, int j)
         if (m != 0 && m->cls != 0) {
             h = m->cls->def;
             if (h != 0) {
-                e = &h->ent[i];
+                e = &h->ent[entry];
                 if (e != 0) {
-                    r = (u8 *)m->data + DISC_PTR(s32, e->slot)[j];
+                    r = (u8 *)m->data + DISC_PTR(s32, e->slot)[block];
                 }
             }
         }
@@ -139,7 +139,7 @@ void *rcbgFpGetWork(int id, int i, int j)
     return r;
 }
 
-void *rcbgFpGetWork2(int id, int n, int i, int j)
+void *rcbgFpGetWork2(int id, int instance, int entry, int block)
 {
     Slot80 *s;
     ScriptWork *m;
@@ -151,7 +151,7 @@ void *rcbgFpGetWork2(int id, int n, int i, int j)
     pppFpGetMngPtr(id, &s, 0);
     if (s != 0) {
         m = s->list;
-        for (k = 0; k < n; k++) {
+        for (k = 0; k < instance; k++) {
             if (m != 0) {
                 m = m->next;
             }
@@ -159,9 +159,9 @@ void *rcbgFpGetWork2(int id, int n, int i, int j)
         if (m != 0 && m->cls != 0) {
             h = m->cls->def;
             if (h != 0) {
-                e = &h->ent[i];
+                e = &h->ent[entry];
                 if (e != 0) {
-                    r = (u8 *)m->data + DISC_PTR(s32, e->slot)[j];
+                    r = (u8 *)m->data + DISC_PTR(s32, e->slot)[block];
                 }
             }
         }
@@ -181,7 +181,7 @@ void rcbgFPm097Delete(void *p) {
     _rcFree(p);
 }
 
-void rcbgFPm097Proc000(RcbgObject *arg0);
+void rcbgFPm097Proc000(RcbgObject *object);
 void rcbgFPm097Init(RcbgObject *o) {
     memset(o, 0, 0x40);
     o->id = 0x20008;
@@ -197,9 +197,9 @@ void rcbgFPm097Fini(void *p)
 extern FieldParticleEntry g_RcbgFPm097List[9];
 struct FPm097;
 void rcbgFPm097Proc001(struct FPm097 *o);
-void rcbgFPm097Proc000(RcbgObject *arg0) {
+void rcbgFPm097Proc000(RcbgObject *object) {
     if (rcbgFPmStartList(g_RcbgFPm097List, 9) != 0) {
-        arg0->update = (void (*)(RcbgObject *))rcbgFPm097Proc001;
+        object->update = (void (*)(RcbgObject *))rcbgFPm097Proc001;
     }
 }
 
@@ -208,15 +208,15 @@ typedef struct FPm097 {
     void *p4;
     void *p8;
     void *pC;
-    int w10;
-    float f14;
-    R2Obj19B1 a;
-    R2Obj19B1 b;
+    int sprayReady;
+    float elementY;
+    RcbgSprayFade negativeRoll;
+    RcbgSprayFade positiveRoll;
 } FPm097;
 
-Chr *rcuiMotionProc(int a0);
-void rcbgFpFadeInit(R2Obj19B1 *o, int a, int b, float f);
-void rcbgFPm097shibukiProc(R2Obj19B1 *o);
+Chr *rcuiMotionProc(int characterId);
+void rcbgFpFadeInit(RcbgSprayFade *o, int particleId, int duration, float rollThreshold);
+void rcbgFPm097shibukiProc(RcbgSprayFade *o);
 
 void rcbgFPm097Proc001(FPm097 *o)
 {
@@ -236,30 +236,30 @@ void rcbgFPm097Proc001(FPm097 *o)
     float *ma_row3;
     float *m120_row3;
     float *m160_row3;
-    R2Obj19B1 *pb;
-    R2Obj19B1 *pa;
+    RcbgSprayFade *positive;
+    RcbgSprayFade *negative;
     float zero;
     float f; /* the angle scale, then the chr height term: one variable, so the scale constant sits in an FPU register */
     int i;
 
-    if (o->w10 == 0) {
+    if (o->sprayReady == 0) {
         e = g_RcbgFPm097List;
         for (i = 0; i < 9; i++, e++) {
             if (e->type == 4) {
-                chr = rcuiMotionProc(e->arg);
+                chr = rcuiMotionProc(e->targetId);
                 if (chr != 0) {
                     pppFpIDon((u16)e->id);
-                    if (o->w10 == 0) {
-                        rcbgFPmGetElemMatrix(ma, chr, e->arg2);
-                        o->f14 = 0.0f;
-                        o->w10 = 1;
+                    if (o->sprayReady == 0) {
+                        rcbgFPmGetElemMatrix(ma, chr, e->element);
+                        o->elementY = 0.0f;
+                        o->sprayReady = 1;
                     }
                 }
             }
         }
-        if (o->w10 != 0) {
-            rcbgFpFadeInit(&o->a, 1, 0x1E, -0.15f);
-            rcbgFpFadeInit(&o->b, 4, 0x1E, 0.15f);
+        if (o->sprayReady != 0) {
+            rcbgFpFadeInit(&o->negativeRoll, 1, 0x1E, -0.15f);
+            rcbgFpFadeInit(&o->positiveRoll, 4, 0x1E, 0.15f);
         }
     }
     ang = Yn_SeaGetAng();
@@ -270,8 +270,8 @@ void rcbgFPm097Proc001(FPm097 *o)
             f = 651.8986f;
             RC_VEC3_SCALE(pv, ang, f);
             zero = 0.0f;
-            pa = &o->a;
-            pb = &o->b;
+            negative = &o->negativeRoll;
+            positive = &o->positiveRoll;
             rot[0] = rot[1] = zero;
             sceVu0UnitMatrix(m0);
             op_rt_m_yxz(m0, m0, pv, pos);
@@ -286,7 +286,7 @@ void rcbgFPm097Proc001(FPm097 *o)
             case 4:
                 pppFpGetMngPtr(e->id, 0, &mng);
                 if (mng != 0) {
-                    chr = rcuiMotionProc(e->arg);
+                    chr = rcuiMotionProc(e->targetId);
                     if (chr != 0) {
                         sceVu0UnitMatrix(ma);
                         RC_VEC4_COPY(ma_row3, &e->position);
@@ -300,8 +300,8 @@ void rcbgFPm097Proc001(FPm097 *o)
                         }
                         rcMat4fSetScaleVec3f(me, &e->scale);
                         op_rt_m_yxz(me, me, rot, zero3);
-                        rcbgFPmGetElemMatrix(m160, chr, e->arg2);
-                        m160[13] = o->f14;
+                        rcbgFPmGetElemMatrix(m160, chr, e->element);
+                        m160[13] = o->elementY;
                         sceVu0UnitMatrix(m120);
                         RC_VEC4_COPY(m120_row3, m160_row3);
                         sceVu0MulMatrix(m160, me, ma);
@@ -321,21 +321,21 @@ void rcbgFPm097Proc001(FPm097 *o)
             }
             e++;
         }
-        rcbgFPm097shibukiProc(pa);
-        rcbgFPm097shibukiProc(pb);
+        rcbgFPm097shibukiProc(negative);
+        rcbgFPm097shibukiProc(positive);
     }
 }
 
-void rcbgFpFadeInit(R2Obj19B1 *o, int a, int b, float f) {
-    pppFpIDdispOff(a & 0xFFFF);
-    o->w4 = a;
-    o->f8 = f;
-    o->wC = b;
-    o->w0 = 0;
-    o->w10 = 0;
+void rcbgFpFadeInit(RcbgSprayFade *o, int particleId, int duration, float rollThreshold) {
+    pppFpIDdispOff(particleId & 0xFFFF);
+    o->particleId = particleId;
+    o->rollThreshold = rollThreshold;
+    o->duration = duration;
+    o->state = 0;
+    o->elapsed = 0;
 }
 
-void rcbgFPm097shibukiProc(R2Obj19B1 *o)
+void rcbgFPm097shibukiProc(RcbgSprayFade *o)
 {
     float mtx[16];
     ParticleAttachment *mng;
@@ -343,38 +343,38 @@ void rcbgFPm097shibukiProc(R2Obj19B1 *o)
     float ratio = 0.0f;
     FieldParticleEntry *ent;
 
-    switch (o->w0) {
+    switch (o->state) {
     case 0:
-        if ((o->f8 < 0.0f && sea[2] < o->f8) || (o->f8 > 0.0f && o->f8 < sea[2])) {
-            pppFpIDdispOn((u16)o->w4);
-            pppFpIDon((u16)o->w4);
-            o->w0 = 1;
+        if ((o->rollThreshold < 0.0f && sea[2] < o->rollThreshold) || (o->rollThreshold > 0.0f && o->rollThreshold < sea[2])) {
+            pppFpIDdispOn((u16)o->particleId);
+            pppFpIDon((u16)o->particleId);
+            o->state = 1;
         }
         break;
     case 1:
-        o->w10++;
-        ratio = (float)o->w10 / (float)o->wC;
-        if (o->w10 >= o->wC) {
-            o->w0 = 2;
+        o->elapsed++;
+        ratio = (float)o->elapsed / (float)o->duration;
+        if (o->elapsed >= o->duration) {
+            o->state = 2;
         }
         break;
     case 2:
         ratio = 1.0f;
-        if ((o->f8 < 0.0f && o->f8 < sea[2]) || (o->f8 > 0.0f && sea[2] < o->f8)) {
-            o->w0 = 3;
+        if ((o->rollThreshold < 0.0f && o->rollThreshold < sea[2]) || (o->rollThreshold > 0.0f && sea[2] < o->rollThreshold)) {
+            o->state = 3;
         }
         break;
     case 3:
-        o->w10--;
-        ratio = (float)o->w10 / (float)o->wC;
-        if (o->w10 <= 0) {
-            pppFpIDdispOff((u16)o->w4);
-            pppFpIDoff((u16)o->w4);
-            o->w0 = 0;
+        o->elapsed--;
+        ratio = (float)o->elapsed / (float)o->duration;
+        if (o->elapsed <= 0) {
+            pppFpIDdispOff((u16)o->particleId);
+            pppFpIDoff((u16)o->particleId);
+            o->state = 0;
         }
         break;
     }
-    ent = &g_RcbgFPm097List[o->w4 - 1];
+    ent = &g_RcbgFPm097List[o->particleId - 1];
     ent->scale.y = ratio;
     rcbgFPmGetMatrix(ent, mtx);
     pppFpGetMngPtr(ent->id, 0, &mng);
@@ -507,17 +507,17 @@ void rcbgFPm173ProcKieru(RcbgFPm173 *o)
 }
 
 Chr *AtelGetEventCharHandleFromID(int id);
-void rcbgFPm173Start(void *p, s32 arg1, s32 arg2, s32 arg3) {
-    RcbgFPm173 *arg0 = p;
-    Chr *temp_2;
+void rcbgFPm173Start(void *p, s32 actorId, s32 secondActorId, s32 sequence) {
+    RcbgFPm173 *effect = p;
+    Chr *second;
 
-    arg0->chr = AtelGetEventCharHandleFromID(arg1);
-    temp_2 = AtelGetEventCharHandleFromID(arg2);
-    arg0->state = arg3;
-    arg0->chr2 = temp_2;
-    arg0->time = 0;
-    arg0->active = 1;
-    arg0->done = 0;
+    effect->chr = AtelGetEventCharHandleFromID(actorId);
+    second = AtelGetEventCharHandleFromID(secondActorId);
+    effect->state = sequence;
+    effect->chr2 = second;
+    effect->time = 0;
+    effect->active = 1;
+    effect->done = 0;
 }
 
 void rcbgFPm173End(void *p) {
@@ -538,7 +538,7 @@ void rcbgFPm565Delete(void *p) {
     _rcFree(p);
 }
 
-void rcbgFPm565Proc000(RcbgObject *arg0);
+void rcbgFPm565Proc000(RcbgObject *object);
 void rcbgFPm565Init(RcbgObject *o) {
     memset(o, 0, 0x10);
     o->id = 0x20008;
@@ -553,9 +553,9 @@ void rcbgFPm565Fini(void *p)
 
 extern FieldParticleEntry g_RcbgFPm565List[3];
 void rcbgFPm565Proc001(void);
-void rcbgFPm565Proc000(RcbgObject *arg0) {
+void rcbgFPm565Proc000(RcbgObject *object) {
     if (rcbgFPmStartList(g_RcbgFPm565List, 3) != 0) {
-        arg0->update = (void (*)(RcbgObject *))rcbgFPm565Proc001;
+        object->update = (void (*)(RcbgObject *))rcbgFPm565Proc001;
     }
 }
 

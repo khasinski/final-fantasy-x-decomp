@@ -606,9 +606,9 @@ void rcbgTrxSetNo(RcbgTrx *img, int v);
 int rcbgTrxGetCnt(RcbgTrx *img);
 void rcbgTrxDraw(RcbgObject *item);
 void *rcbgTrxGetEntry(RcbgTrx *img, int n);
-void rcbgSetWorldMatrix(void *dst);
+void rcbgSetWorldMatrix(void *source);
 void rcbgUpdateMatrix(void);
-int rcbgClipVertex(char *m, char *v, int n);
+int rcbgClipVertex(char *matrix, char *vertices, int count);
 void Yn_BgEnd(void);
 void Yn_FieldProc(void);
 void Yn_DrawScene(void);
@@ -798,8 +798,8 @@ void rcbgTrxPairSetNo_thunk(RcbgTrxTex *o, int frame);
 int Yn_FpTrxTexGetCnt(RcbgTrxTex *o);
 void Yn_FpTrxTexSetAddr(RcbgTrxTex *o, V2Tex0 tex);
 void rcbgTrxTexDraw(RcbgTrxTex *o);
-void *rcbgFpGetWork(int id, int i, int j); /* work of program entry i, block j; its type depends on the particle program */
-void rcbgFPm173Start(void *p, int a, int b, int c);
+void *rcbgFpGetWork(int id, int entry, int block); /* block type depends on the particle program */
+void rcbgFPm173Start(void *p, int actorId, int secondActorId, int sequence);
 void rcbgFPm173End(void *p);
 void Yn_PreBgSetData(void *a);
 int Yn_MapPartCount(void);

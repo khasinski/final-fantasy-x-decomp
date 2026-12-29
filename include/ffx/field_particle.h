@@ -21,8 +21,8 @@ extern char g_MsCountryNameJp[], g_MsCountryNameUs[], g_MsCountryNameDe[], g_MsC
 
 typedef struct FieldParticleEntry {
     s16 id;
-    s16 arg;
-    s16 arg2;
+    s16 targetId;
+    s16 element;
     u8 type;
     u8 active;
     u8 pad08[8];
@@ -34,7 +34,7 @@ typedef struct FieldParticleEntry {
 float spline_get_near_point_init(ScriptSpline *sp, float x, float y, float z, int flag);
 float spline_get_near_point(ScriptSpline *sp, float x, float y, float z, float *ox, float *oy, float *oz, int flag);
 
-extern void rcbgFPmGetMatrix(FieldParticleEntry *e, void *sub);
+extern void rcbgFPmGetMatrix(FieldParticleEntry *entry, void *matrix);
 
 extern int g_MsBattleDataLang, g_MsBattleReadState, g_MsBattleReadStep;
 extern void MsBattleExe(int a, int b, int c, int d);
@@ -77,7 +77,7 @@ void rcbgSceneChkLayer(RcbgScene *t);
 void rcbgSceneChkSortLayer(RcbgScene *t);
 extern void rcPrint(char *fmt, ...);extern void rcbgPreDummyInit(void);
 extern void rcbgFpSaveSub(void);
-extern void rcbgPreAddFp(int a);
+extern void rcbgPreAddFp(int mapNo);
 extern int MsBattleGetNum(void);
 extern void *rcefObjNew(void);
 extern void rcefObjInit(void *p);
