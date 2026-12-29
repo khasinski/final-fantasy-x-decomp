@@ -480,3 +480,42 @@ One boundary needs separate review. The last 0x60 bytes assigned to
 The 24 instructions evaluate the same Hermite basis for one scalar.
 Each of the ten ELFs has one copy. No direct jump or aligned pointer
 to its entry was found. The font extent and code totals are unchanged.
+
+## Batch 5 · System, movies and sound
+
+From `56570c54bb`, 19 files: memory, pads, the ID map, the movie player,
+the CD library and the EE side of the sound driver. The ten counters fell
+from **189 to 140**. Args fell from **398 to 4**. No time was recorded
+per file. About 65 other files changed only because shared fields,
+functions or constants got names.
+
+| File under src/game | Lines | Offsets | Pointers | func_ | D_ | temp_ | var_ | phi_ | goto | Pins | Barriers | Args | Finding or constraint |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| chr/ch_effect_packet.c | 207 → 201 | – | – | – | – | – | – | – | – | – | – | 21 → 0 | Packet fields and draw parameters. |
+| chr/tex_anim.c | 608 → 605 | 1 → 0 | – | – | – | – | – | – | – | – | – | 36 → 0 | Animation modes. One offset read became a field. |
+| chr/tex_anim_channel.c | 77 → 77 | – | – | – | – | – | – | – | – | – | – | 10 → 0 | Channel arguments. |
+| libmscd.c | 1919 → 1943 | – | – | – | 1 → 1 | – | – | – | 10 → 10 | – | – | 84 → 0 | Request kinds, index words, log modes. The jumps and one label stay. |
+| main/mem.c | 1159 → 1161 | – | – | 2 → 1 | 31 → 31 | – | – | – | 5 → 5 | – | – | 10 → 0 | Heap owners and the block header. The remaining data names are message strings. |
+| main/sg_dump.c | 110 → 91 | – | – | 9 → 0 | – | – | – | – | – | – | – | 4 → 0 | Named nine developer dump functions. |
+| main/sg_idmap.c | 518 → 485 | – | – | – | – | – | – | – | – | – | – | 32 → 0 | Draw modes and packets. Vertices go through one helper. |
+| movie/movie_audio.c | 388 → 388 | – | – | 1 → 1 | – | – | – | – | – | – | – | – | Sound buffer states and header fields. |
+| movie/movie_cd.c | 271 → 271 | – | – | – | – | – | – | – | – | – | – | 3 → 0 | Ring buffer and sector counts. |
+| movie/movie_str.c | 1943 → 1979 | 5 → 0 | 2 → 2 | – | – | – | – | – | 2 → 2 | 2 → 2 | 5 → 5 | 9 → 0 | IPU commands and work flags. Fields that are only cleared are called unused. |
+| movie/movie_upload.c | 295 → 308 | – | – | – | – | – | – | – | – | 1 → 1 | 5 → 5 | 28 → 0 | DMA and GIF tag parameters. The barriers stay. |
+| movie/moviefunc.c | 1421 → 1444 | – | 3 → 0 | 3 → 3 | 15 → 15 | – | – | – | 3 → 3 | 4 → 4 | 2 → 2 | 37 → 0 | Frame, sound and camera headers. Three literal addresses removed. |
+| snd/snd_music.c | 259 → 261 | – | – | – | – | – | – | – | – | – | – | – | Frame counts, pitch and volume arguments. |
+| snd/snd_stream.c | 433 → 448 | – | – | – | – | 20 → 0 | – | – | – | – | – | 18 → 0 | Sound effect handles and voice ids. |
+| sqs/decode.c | 290 → 292 | – | – | – | – | – | – | – | – | – | – | 36 → 0 | Movie camera data. The spline part is unchanged. |
+| sqs/sqs_rpc.c | 1504 → 1549 | – | – | 2 → 2 | 8 → 8 | – | – | – | – | – | – | 35 → 4 | RPC numbers, command ids and their arguments. The last four Args hits set a callback. |
+| tk/tk_iop.c | 561 → 566 | – | – | 1 → 1 | 24 → 24 | – | – | – | – | – | – | 17 → 0 | Memory card paths and media types. The data names are strings, mostly module names. |
+| tk/tk_pad.c | 892 → 933 | – | – | – | – | – | 10 → 0 | – | – | – | – | 18 → 0 | Pad states. The loop variables have names. |
+| tk/tklib.c | 1386 → 1393 | – | – | 12 → 12 | – | – | – | – | – | – | – | – | File groups, program settings and the start map text. Twelve unknown calls stay. |
+| Total | 14241 → 14395 | 6 → 0 | 5 → 2 | 30 → 20 | 79 → 79 | 20 → 0 | 10 → 0 | – | 20 → 20 | 7 → 7 | 12 → 12 | 398 → 4 | |
+
+The names of the program settings follow the labels that the preview of
+28 September prints when it reads its configuration file. The same bytes
+are used in the later releases without the labels. The setting called
+movie is the argument of the function that sets the spindle for streams.
+
+The Japanese release has a different order of sound driver commands, so
+the command ids depend on the release. The RPC numbers are the same.

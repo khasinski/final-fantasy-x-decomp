@@ -651,9 +651,9 @@
 <rect x="1074.28" y="293" width="0.80" height="13" fill="#22c55e"><title>Sg_DbColor8 | main | 0x11EA68 (44 B) | C</title></rect>
 <rect x="1075.04" y="293" width="8.82" height="13" fill="#22c55e"><title>Sg_DbInitAll (+1 more) | main | 0x11EA98 (556 B) | C</title></rect>
 <rect x="1083.92" y="293" width="3.36" height="13" fill="#22c55e"><title>Sg_Dmy (+1 more) | main | 0x11ECC8 (212 B) | C</title></rect>
-<rect x="1087.35" y="293" width="0.83" height="13" fill="#22c55e"><title>func_0011EDA0 (+1 more) | main | 0x11EDA0 (52 B) | C | src/game/main/sg_dump.c</title></rect>
-<rect x="1088.24" y="293" width="0.80" height="13" fill="#22c55e"><title>func_0011EDD8 | main | 0x11EDD8 (44 B) | C</title></rect>
-<rect x="1089.00" y="293" width="0.83" height="13" fill="#22c55e"><title>func_0011EE08 (+1 more) | main | 0x11EE08 (52 B) | C</title></rect>
+<rect x="1087.35" y="293" width="0.83" height="13" fill="#22c55e"><title>Sg_DumpMatrix (+1 more) | main | 0x11EDA0 (52 B) | C | src/game/main/sg_dump.c</title></rect>
+<rect x="1088.24" y="293" width="0.80" height="13" fill="#22c55e"><title>Sg_DumpBytes | main | 0x11EDD8 (44 B) | C</title></rect>
+<rect x="1089.00" y="293" width="0.83" height="13" fill="#22c55e"><title>Sg_DumpBytesByLabel (+1 more) | main | 0x11EE08 (52 B) | C</title></rect>
 <rect x="1089.89" y="293" width="0.80" height="13" fill="#22c55e"><title>Sg_PcReadSetErrIgnore | main | 0x11EE40 (12 B) | C | src/game/main/util.c</title></rect>
 <rect x="1090.14" y="293" width="0.80" height="13" fill="#22c55e"><title>Sg_PcReadGetLen | main | 0x11EE50 (12 B) | C</title></rect>
 <rect x="1090.40" y="293" width="11.11" height="13" fill="#22c55e"><title>Sg_PcReadL (+2 more) | main | 0x11EE60 (700 B) | C</title></rect>
@@ -3407,7 +3407,7 @@
 <rect x="434.05" y="488" width="5.52" height="13" fill="#22c55e"><title>MsEffectChrMotionOut (+2 more) | battle | 0x1E4CD0 (348 B) | C | src/game/battle/ms_native.c</title></rect>
 <rect x="439.64" y="488" width="3.75" height="13" fill="#22c55e"><title>MsEffectChrGetLoveLoveMax | battle | 0x1E4E30 (236 B) | C</title></rect>
 <rect x="443.45" y="488" width="0.80" height="13" fill="#22c55e"><title>MsGetEffectMemory (+1 more) | battle | 0x1E4F20 (44 B) | C</title></rect>
-<rect x="444.21" y="488" width="31.80" height="13" fill="#22c55e"><title>func_001E4F50 (+4 more) | battle | 0x1E4F50 (2,004 B) | C</title></rect>
+<rect x="444.21" y="488" width="31.80" height="13" fill="#22c55e"><title>MsDebugPrintTargets (+4 more) | battle | 0x1E4F50 (2,004 B) | C</title></rect>
 <rect x="476.07" y="488" width="21.65" height="13" fill="#22c55e"><title>MsGetTargetRandomList (+4 more) | battle | 0x1E5728 (1,364 B) | C</title></rect>
 <rect x="497.78" y="488" width="0.95" height="13" fill="#22c55e"><title>MsAddYoujinbouCom | battle | 0x1E5C80 (60 B) | C</title></rect>
 <rect x="498.80" y="488" width="0.80" height="13" fill="#22c55e"><title>MsGetYoujinbouType | battle | 0x1E5CC0 (12 B) | C</title></rect>
