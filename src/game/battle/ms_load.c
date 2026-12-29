@@ -61,11 +61,11 @@ int yiGetRenderStatus(void);
 void MsCalcChrDirAll(void);
 int MsGetFirstAttack(int);
 void SndSetReverbPlaySwitch(int);
-int MsAtelRequestCamera(int a, int b, int c, int d, int e, int f, Actor *g, int *h);
+int MsAtelRequestCamera(int tag, int source, int first, int second, int restore, int flags, Actor *caller, int *same);
 int MsSetChrVisibleEvent(int, int);
 int MsPlaceMonsters(void);
 u8 MsBtlReadCueLevel(void);
-void MsBtlReadScene(int arg);
+void MsBtlReadScene(int soundBank);
 int MsMessageCueRegist(int, int, int, int, int);
 int MsSEPtransCheck(void);
 int MsCheckHitTerminateAll(void);
@@ -75,7 +75,7 @@ s32 MsAtelRequestSystemCheckExe(int, int, Actor *, int *);
 extern int g_MsMonIconCount14;
 extern int g_MsMonIconCount15;
 extern int g_MsMonIconCount16;
-void MsBtlReadCueRegist(int a, int b, int c, int d, int e);
+void MsBtlReadCueRegist(int type, int chrId, int ownerId, int fileId, int action);
 
 void MsBtlReadManage(void)
 {
@@ -195,10 +195,10 @@ void MsBtlReadManage(void)
             id = i + 20;
             c = MsGetChr(id);
             if (c->chrNum != 0xFFFF && ((s8 *)c)[0x24] != 0) {
-                s32 f04 = c->modelId;
-                s32 f08 = c->motionGroupId;
-                MsBtlReadCueRegist(0, id, id, f04, 0);
-                MsBtlReadCueRegist(2, id, id, f08, 3);
+                s32 model = c->modelId;
+                s32 motionGroup = c->motionGroupId;
+                MsBtlReadCueRegist(0, id, id, model, 0);
+                MsBtlReadCueRegist(2, id, id, motionGroup, 3);
             }
         }
         btl.battlePhase = 15;
@@ -280,8 +280,8 @@ int MsBtlReadSetScene(void) {
     s8 flag = btl.f2109;
     BattleSceneBank *s = &btl.sceneBanks[1];
     MsSceneHeader *p = s->handle;
-    int off1;
-    int off2;
+    int messageOffset;
+    int transferOffset;
     int next;
 
     s->script = (ScrBlobQ *)((u8 *)p + p->scriptOffset);
@@ -290,32 +290,32 @@ int MsBtlReadSetScene(void) {
     s->data = (u8 *)p + p->dataOffset;
     s->messages = 0;
     s->transferData = 0;
-    off1 = p->messageOffset;
-    off2 = p->transferOffset;
+    messageOffset = p->messageOffset;
+    transferOffset = p->transferOffset;
 #ifndef FFX_BTL_EARLY
 #ifdef FFX_TARGET_OCT26
     if (MsGetSaveConfigEnglish() != 0) {
 #else
     if (flag == 0 && MsGetSaveConfigEnglish() != 0) {
 #endif
-        off1 = p->alternateMessageOffset;
-        off2 = 0;
+        messageOffset = p->alternateMessageOffset;
+        transferOffset = 0;
     }
 #endif
-    if (off1 != 0) {
-        s->messages = (BattleTextOffset *)((u8 *)p + off1);
+    if (messageOffset != 0) {
+        s->messages = (BattleTextOffset *)((u8 *)p + messageOffset);
 #ifdef FFX_TARGET_JP
-        if (off2 != 0) {
+        if (transferOffset != 0) {
 #else
-        if (off2 != 0 && flag == 0) {
+        if (transferOffset != 0 && flag == 0) {
 #endif
-            u8 *ptr = (u8 *)p + off2;
+            u8 *ptr = (u8 *)p + transferOffset;
             s->transferData = ptr;
             TOFTCTransfer(ptr);
         }
     }
 #ifdef FFX_TARGET_SEP28
-    printf(g_MsSceneMessageFmt, off1, off2, btl.sceneBanks[0].messages, flag);
+    printf(g_MsSceneMessageFmt, messageOffset, transferOffset, btl.sceneBanks[0].messages, flag);
 #endif
     s->actorCount = s->requests->actorCount;
     btl.underwater = s->scene->mode;
@@ -367,7 +367,7 @@ extern char g_MsMonsterRegistEndFmt[];
 
 int MsBtlReadMonster(void) {
     int i = (s8)btl.monsterReadIndex;
-    CdReadArgs sp0;
+    CdReadArgs callback;
 
     btl.battlePhase = 0xD;
     for (; i < 8; i++) {
@@ -388,9 +388,9 @@ int MsBtlReadMonster(void) {
                 void *buf = 0;
                 int j;
                 for (j = 0; j < i; j++) {
-                    BtlChr *m2 = MsGetMon(j);
+                    BtlChr *other = MsGetMon(j);
                     void *sharedFile;
-                    if (m2->chrNum == m->chrNum && (sharedFile = m2->file.buffer) != 0) {
+                    if (other->chrNum == m->chrNum && (sharedFile = other->file.buffer) != 0) {
                         m->ownsResources = 0;
                         m->ownerId = j + 20;
                         buf = sharedFile;
@@ -403,13 +403,13 @@ int MsBtlReadMonster(void) {
                 if (buf == 0) {
                     Sg_MemSetAlign(0x40);
                     buf = user_malloc(sz, 5, g_MsMonDataMemLabel, -1);
-                    sp0.key = i;
+                    callback.key = i;
                     m->file.buffer = buf;
                     btl.monsterReadIndex = i + 1;
 #ifdef FFX_TARGET_SEP28
                     printf(g_MsMonsterFileReadFmt, id, GetCD()->fileName.pc(id), m->scriptActorCount, m->scriptBin, m, buf);
 #endif
-                    GetCD()->readFile(id, buf, MsBtlReadMonsterDone, &sp0);
+                    GetCD()->readFile(id, buf, MsBtlReadMonsterDone, &callback);
                     return -1;
                 } else {
                     m->file.buffer = buf;
@@ -431,7 +431,7 @@ void MsBtlReadMonsterDone(CdReadRequest *req) {
 void Mon_AttachData(int id) {
     BtlChr *c = MsGetMon(id);
     BattleMonsterFile *h = c->file.monsterFile;
-    int n = h->sectionCount;
+    int sections = h->sectionCount;
 
 #ifdef FFX_TARGET_SEP28
     printf(g_MsMonsterAttachFmt, c->id, c->modelId);
@@ -446,7 +446,7 @@ void Mon_AttachData(int id) {
     if (c->ownsResources != 0) {
         int off = h->soundOffset;
 
-        if (n >= 7 && off != 0) {
+        if (sections >= 7 && off != 0) {
             MsRegistSEdata(c, (u8 *)h + off);
         }
     }
@@ -463,7 +463,7 @@ void MsMonShuffleVariants(void);
 
 void Mon_LoadAll(void) {
     char name[0x10];
-    int n = 0;
+    int scripts = 0;
     int i = 0;
 
     MsSetRamMonData();
@@ -471,13 +471,13 @@ void Mon_LoadAll(void) {
         BtlChr *c = MsGetMon(i);
 
         if (c->file.buffer != 0) {
-            n++;
+            scripts++;
             sprintf(name, g_MsMonsterNameFmt, c->chrNum & 0x3FF);
             MsAtelRegist(1, name, c->battleScript);
         }
         i++;
     } while (i < 8);
-    if (n > 0) {
+    if (scripts > 0) {
         btl.chrScriptsReady = 1;
         MsAtelSetUp(1);
     }
@@ -487,7 +487,7 @@ void Mon_LoadAll(void) {
 }
 
 void MsMonShuffleVariants(void) {
-    u8 arr[16];
+    u8 appearanceCounts[16];
     int i;
 
     for (i = 20; i < 28; i++) {
@@ -502,7 +502,7 @@ void MsMonShuffleVariants(void) {
             }
             if (count >= 2) {
                 for (j = 0; j < count; j++) {
-                    arr[j] = j * 8 + (brnd(MsGetRndChr(i, 0)) & 3);
+                    appearanceCounts[j] = j * 8 + (brnd(MsGetRndChr(i, 0)) & 3);
                 }
                 for (j = i; j < 28; j++) {
                     BtlChr *t = MsGetChr(j);
@@ -510,9 +510,9 @@ void MsMonShuffleVariants(void) {
                         int idx = brnd(MsGetRndChr(j, 0)) % count;
                         int k;
                         count--;
-                        t->appearCount = arr[idx];
+                        t->appearCount = appearanceCounts[idx];
                         for (k = idx; k < count; k++) {
-                            arr[k] = arr[k + 1];
+                            appearanceCounts[k] = appearanceCounts[k + 1];
                         }
                     }
                 }
@@ -522,9 +522,9 @@ void MsMonShuffleVariants(void) {
 }
 
 void MsCDreadWeaponDone(CdReadRequest *req) {
-    int m = req->user.battle.mode;
+    int mode = req->user.battle.mode;
     MsAttachWeaponData(req->user.battle.id);
-    switch (m) {
+    switch (mode) {
     case 0:
         MsBtlReadWeapon();
         break;
@@ -535,7 +535,7 @@ void MsCDreadWeaponDone(CdReadRequest *req) {
 }
 
 int MsCDreadWeapon(int id, BtlChr *c, int mode) {
-    CdReadArgs sp0;
+    CdReadArgs callback;
 
     if (c->file.buffer == 0) {
         int file;
@@ -545,13 +545,13 @@ int MsCDreadWeapon(int id, BtlChr *c, int mode) {
         int group, variant;
 
         if (id < 7) {
-            int q;
+            int base;
             GetCD()->f10(0x28);
             variant = (u8)MsGetSaveWeapon(c->params.equipmentIds[0], 0)->model;
             group = variant / 10;
             variant %= 10;
-            q = group * 8 - 1;
-            file = q + variant;
+            base = group * 8 - 1;
+            file = base + variant;
         } else {
             group = id - 7;
             variant = 0;
@@ -561,13 +561,13 @@ int MsCDreadWeapon(int id, BtlChr *c, int mode) {
         sz = GetCD()->f14(file);
         Sg_MemSetAlign(0x40);
         buf = user_malloc(sz, 5, g_MsReadWeaponMemLabel, id);
-        sp0.key = id;
+        callback.key = id;
         c->file.buffer = buf;
-        sp0.value = mode;
+        callback.value = mode;
 #ifdef FFX_TARGET_SEP28
         printf(g_MsWeaponReadFileFmt, GetCD()->fileName.pc(file), GetCD()->f14(file), id, group, variant);
 #endif
-        GetCD()->readFile(file, buf, MsCDreadWeaponDone, &sp0);
+        GetCD()->readFile(file, buf, MsCDreadWeaponDone, &callback);
         return 0;
     } else {
         MsAttachWeaponData(id);
@@ -594,14 +594,14 @@ int MsBtlReadWeapon(void) {
 void MsAttachWeaponData(int id) {
     BtlChr *c = MsGetChr(id);
     BattleSoundBank *p = c->file.soundBank;
-    s8 f11 = c->ownsResources;
-    int n = p->sectionCount;
+    s8 ownsResources = c->ownsResources;
+    int sections = p->sectionCount;
 
-    if (f11 != 0) {
+    if (ownsResources != 0) {
         int off;
         if (c->effectResource == 0) {
             off = p->extraOffset;
-            if (n < 3 || off == 0) {
+            if (sections < 3 || off == 0) {
                 c->effectResource = 0;
             } else {
                 struct Oef2Hdr *ptr = (struct Oef2Hdr *)((u8 *)p + off);
@@ -610,7 +610,7 @@ void MsAttachWeaponData(int id) {
             }
         }
         off = p->soundOffset;
-        if (n >= 2 && off != 0) {
+        if (sections >= 2 && off != 0) {
             MsRegistSEdata(c, (u8 *)p + off);
         }
     }
@@ -618,16 +618,16 @@ void MsAttachWeaponData(int id) {
 
 void MsBtlReadSceneDone(CdReadRequest *req);
 
-void MsBtlReadScene(int arg) {
+void MsBtlReadScene(int soundBank) {
     int sz;
 
     GetCD()->f10(0x29);
-    sz = GetCD()->f14(arg);
+    sz = GetCD()->f14(soundBank);
     Sg_MemSetAlign(0x40);
     g_MsBtlReadSoundBank = user_malloc(sz, 5, g_MsFootDataMemLabel, -1);
-    GetCD()->readFile(arg, g_MsBtlReadSoundBank, MsBtlReadSceneDone, 0);
+    GetCD()->readFile(soundBank, g_MsBtlReadSoundBank, MsBtlReadSceneDone, 0);
 #ifdef FFX_TARGET_SEP28
-    printf(g_MsFootReadFileFmt, arg, GetCD()->fileName.pc(arg));
+    printf(g_MsFootReadFileFmt, soundBank, GetCD()->fileName.pc(soundBank));
 #endif
 }
 
@@ -664,7 +664,7 @@ void MsBtlReadPlayerProcess(int id, int mode) {
     float pos[4];
     BtlChr *c = MsGetChr(id);
     int mot;
-    int f04;
+    int model;
     Chr *chr;
 
     c->motionReady = 1;
@@ -674,9 +674,9 @@ void MsBtlReadPlayerProcess(int id, int mode) {
     c->params.shownStatusColor = -1;
 #endif
     MsEffectResetMotionDisable(c);
-    f04 = c->modelId;
+    model = c->modelId;
     if (mode != 2) {
-        MsBtlChrRegist(id, f04);
+        MsBtlChrRegist(id, model);
     }
     chr = c->chr;
     if (id < 8) {
@@ -722,13 +722,13 @@ void MsBtlReadPlayerProcess(int id, int mode) {
         MsSetMotion(id, mot, 0, 0, 1, 0, 0);
     }
 #ifdef FFX_TARGET_SEP28
-    printf(g_MsPlayerReadFmt, id, f04, c->systemMotionType, c->gravityMode, c->adjustPos);
+    printf(g_MsPlayerReadFmt, id, model, c->systemMotionType, c->gravityMode, c->adjustPos);
 #endif
 }
 
 void MsBtlReadMonsterProcess(int id, int mode) {
     BtlChr *c = MsGetChr(id);
-    int f04 = c->modelId;
+    int model = c->modelId;
 #ifdef FFX_TARGET_SEP28
     int motion = c->motionGroupId;
 #endif
@@ -758,7 +758,7 @@ void MsBtlReadMonsterProcess(int id, int mode) {
                 break;
             }
         }
-        MsBtlChrRegist(id, f04);
+        MsBtlChrRegist(id, model);
         MsActionRequest(id, 0xFF, 5, 0, 2, 0);
         MsSetMotion(id, 0x27, 0, 0, 1, 0, 0);
         if (c->appearMotionFlag & 2) {
@@ -772,7 +772,7 @@ void MsBtlReadMonsterProcess(int id, int mode) {
         MsSetMotion(id, mot, 0, 0, 1, 0, 0);
         MsStatusEffectCheck(id);
 #ifdef FFX_TARGET_SEP28
-        printf(g_MsMonsterRegistEndFmt, id, c->chrNum, (u8)f04, (u8)motion);
+        printf(g_MsMonsterRegistEndFmt, id, c->chrNum, (u8)model, (u8)motion);
 #endif
     }
 }
@@ -796,15 +796,15 @@ int MsPlaceMonsters(void) {
     int i;
     BtlChr *c;
     Chr *chr;
-    float v[3];
+    float position[3];
     for (i = 20; i < 28; i++) {
         c = MsGetChr(i);
         chr = c->chr;
         if (chr != 0) {
-            MsGetChrBtlPos(i, v);
+            MsGetChrBtlPos(i, position);
             n++;
             Ch_SetHideEvent(chr, 0);
-            Ch_SetPos3(chr, v[0], v[1], v[2]);
+            Ch_SetPos3(chr, position[0], position[1], position[2]);
             if (c->appearSet == 0) {
                 MsSetChrVisibleAppear(i, 0);
             }
@@ -817,12 +817,12 @@ u8 MsBtlReadCueLevel(void) {
     return g_BtlReadCueCount;
 }
 
-int ChN_ReadSystemMGRPsync(int id, int a1);
-void *MsBtlWeaponRegist(int chr_id, int a1, int slot);
+int ChN_ReadSystemMGRPsync(int id, int systemMotionType);
+void *MsBtlWeaponRegist(int chr_id, int readPending, int slot);
 int MsGetSaveWeaponModel(int id);
 BtlChr *MsGetWeapon(int id, int slot);
 int MsBtlReadCueRegistWeapon(int id);
-void MsBtlReadCueRegist(int a, int b, int c, int d, int e);
+void MsBtlReadCueRegist(int type, int chrId, int ownerId, int fileId, int action);
 
 void MsBtlReadCueManage(void)
 {
@@ -895,13 +895,13 @@ void MsBtlReadCueManage(void)
             break;
         case 2:
             {
-                BtlChr *c2;
+                BtlChr *owner;
                 int mode;
                 if (q->type == 2 && q->fileId != 0) {
                     ChN_ReadSystemMGRP(q->fileId, c->systemMotionType);
                 }
                 mode = q->action;
-                c2 = MsGetChr(q->ownerId);
+                owner = MsGetChr(q->ownerId);
                 switch (mode) {
                 case 1:
                     MsBtlReadPlayerModelProcess(id);
@@ -917,12 +917,12 @@ void MsBtlReadCueManage(void)
                     MsBtlReadMonsterProcess(id, mode);
                     break;
                 case 4:
-                    MsBtlWeaponRegist(q->ownerId, c2->readPending, 0);
-                    c2->readPending = 0;
+                    MsBtlWeaponRegist(q->ownerId, owner->readPending, 0);
+                    owner->readPending = 0;
                     break;
                 case 5:
-                    MsBtlWeaponRegist(q->ownerId, c2->readPending, 1);
-                    c2->readPending = 0;
+                    MsBtlWeaponRegist(q->ownerId, owner->readPending, 1);
+                    owner->readPending = 0;
                     break;
                 case 0:
                 case 9:
@@ -939,15 +939,15 @@ void MsBtlReadCueManage(void)
     } while (cont != 0);
 }
 
-void MsBtlReadCueRegist(int a, int b, int c, int d, int e) {
+void MsBtlReadCueRegist(int type, int chrId, int ownerId, int fileId, int action) {
     if (btl.readCueCount < 0x20) {
         BattleReadCue *q = &btl.readCues[(btl.readCueHead + btl.readCueCount) % 32];
 
-        q->type = a;
-        q->chrId = b;
-        q->ownerId = c;
-        q->fileId = d;
-        q->action = e;
+        q->type = type;
+        q->chrId = chrId;
+        q->ownerId = ownerId;
+        q->fileId = fileId;
+        q->action = action;
         q->state = 0;
         q->w8 = 0;
         btl.readCueCount++;
