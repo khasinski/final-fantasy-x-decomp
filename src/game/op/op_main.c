@@ -170,9 +170,9 @@ void ops_init_work(void)
     opus_chr_handles_clear();
     op_et_chr_reset_all();
     memset(&g_OpSysFlags, 0, 0x40);
-    g_OpSysFlags.b[3] = 1;
-    g_OpSysFlags.b[6] = 1;
-    g_OpSysFlags.b[4] = 1;
+    g_OpSysFlags.b[OP_SYS_ET_TEXTURE_LOAD] = 1;
+    g_OpSysFlags.b[OP_SYS_VDISP_TEXTURE_LOAD] = 1;
+    g_OpSysFlags.b[OP_SYS_FULL_FRAME_TEXTURE] = 1;
     op_et_bind_default_water();
     op_view_screen_set();
     op_oef2_tex_clut_init();
@@ -313,7 +313,7 @@ void op_loop_end_ffx(void)
             func_20694D0();
         }
     }
-    if (g_OpSysFlags.b[0xA] != 0 && TODebugGetPadPrintFlag() != 0) {
+    if (g_OpSysFlags.overlayActive != 0 && TODebugGetPadPrintFlag() != 0) {
         char *p;
 
         p = buf + sprintf(buf, g_OpLoopEndOverlayMsg);
@@ -339,7 +339,7 @@ void op_loop_end_ffx(void)
         if (op_oef2_tex_clut_cue_check(0xFFFF) != 0) {
             p += sprintf(p, g_OpLoopEndTextureWaitMsg);
         }
-        if (g_OpSysFlags.b[1] != 0) {
+        if (g_OpSysFlags.b[OP_SYS_PRAY_WAIT] != 0) {
             sprintf(p, g_OpLoopEndPrayEffectWaitMsg);
         }
         TODapsSetPos(0x10, 0x28);

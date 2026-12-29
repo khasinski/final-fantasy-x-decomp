@@ -230,7 +230,7 @@ void op_mdc_mem_transfer(void)
     MdcTransferCue *cue;
     int i;
 
-    if (g_OpSysFlags.bA == 0) {
+    if (g_OpSysFlags.overlayActive == 0) {
         return;
     }
     cue = g_OpMdcTransferCues;

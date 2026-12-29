@@ -640,20 +640,32 @@ typedef struct HwRegs2008250 {
 } HwRegs2008250;
 
 
-/* g_OpSysFlags. DEBT(NAME): the members named by letter and offset. */
+/* Byte indices in g_OpSysFlags.b, also addressed through individual
+ * symbols such as g_OpEtTexLoadTrigger and g_OpWotTrigger. */
+enum {
+    OP_SYS_PRAY_WAIT = 1,
+    OP_SYS_ET_TEXTURE_LOAD = 3,
+    OP_SYS_FULL_FRAME_TEXTURE = 4,
+    OP_SYS_BIND_DISABLED = 5,
+    OP_SYS_VDISP_TEXTURE_LOAD = 6,
+    OP_SYS_WOT = 7
+};
+
+/* The overlay and battle lifetimes overlap. op_ovl_effect_free leaves
+ * the shared SEP references in place while the battle effect is live. */
 typedef struct SysFlags {
     u8 b[8];
     u8 hasSavedFocus; /* opus_ffxfocus_off, opus_ffxfocus_free */
     u8 savedFocus;
-    u8 bA;
-    u8 padB[1];
+    u8 overlayActive;
+    u8 eventActive;
     u16 hC;
-    u8 bE;
+    u8 conditionFlags;
     u8 hasSavedBackColor;
     int savedBackColor[4];
-    u16 h20;
-    u8 b22;
-    u8 b23;
+    u16 bindDefaultFlags;
+    u8 battleActive;
+    u8 battleStreamOn;
 } SysFlags;
 
 /* Message passed to the attach-style opcode handlers. */

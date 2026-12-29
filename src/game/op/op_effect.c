@@ -818,10 +818,10 @@ void op_ovl_effect_init(void)
     op_oef2_sep_free_all(0xFFFF);
     op_mdc_mem_transfer_cue_free_all();
     EE_PROTO(int (*)(void), opus_clip_off_all_in_battle)();
-    g_OpSysFlags.bA = 1;
+    g_OpSysFlags.overlayActive = 1;
     g_OpSysFlags.hC = 0;
 #ifndef FFX_TARGET_JP
-    g_OpSysFlags.b23 = 0;
+    g_OpSysFlags.battleStreamOn = 0;
 #endif
 }
 
@@ -836,14 +836,14 @@ void op_ovl_effect_free(void)
     op_mdc_mem_transfer_cue_free_all();
     opus_clip_on_all_in_battle();
     TkStopVibrate(7);
-    if (g_OpSysFlags.b22 == 0) {
+    if (g_OpSysFlags.battleActive == 0) {
         op_oef2_sep_free_all(0xFFFF);
     }
-    g_OpSysFlags.bA = 0;
+    g_OpSysFlags.overlayActive = 0;
     g_OpSysFlags.hC = 0;
-    g_OpSysFlags.bE = 0;
+    g_OpSysFlags.conditionFlags = 0;
 #ifndef FFX_TARGET_JP
-    g_OpSysFlags.b23 = 0;
+    g_OpSysFlags.battleStreamOn = 0;
 #endif
 }
 
@@ -1666,8 +1666,8 @@ int op_et_bindeff_draw_off(Chr *chr) {
 void op_et_bindeff_on_all(void) {
     int i;
 
-    if (g_OpSysFlags.b[5] != 0) {
-        g_OpSysFlags.b[5] = 0;
+    if (g_OpSysFlags.b[OP_SYS_BIND_DISABLED] != 0) {
+        g_OpSysFlags.b[OP_SYS_BIND_DISABLED] = 0;
         for (i = 0; i < OP_EXTRA_HANDLES - 1; i++) {
             if (owu_chr_status[i].chr != 0) {
                 op_et_bindeff(owu_chr_status[i].chr);
@@ -1679,7 +1679,7 @@ void op_et_bindeff_on_all(void) {
 void op_et_bindeff_off_all(void) {
     int i;
 
-    g_OpSysFlags.b[5] = 1;
+    g_OpSysFlags.b[OP_SYS_BIND_DISABLED] = 1;
     for (i = 0; i < OP_EXTRA_HANDLES - 1; i++) {
         if (owu_chr_status[i].chr != 0) {
             op_et_bindeff_off(owu_chr_status[i].chr);
@@ -1834,41 +1834,41 @@ void op_et_bindeff2_water_on(Chr *chr) {
 }
 
 int op_et_bind_default_water(void) {
-    g_OpSysFlags.h20 = (g_OpSysFlags.h20 & 0xC3FF) | 0x800;
+    g_OpSysFlags.bindDefaultFlags = (g_OpSysFlags.bindDefaultFlags & 0xC3FF) | 0x800;
     NO_RESULT;
 }
 
 void EtBindDefault_setOnlyBit11(void) {
-    g_OpSysFlags.h20 = (g_OpSysFlags.h20 & 0xC3FF) | 0x800;
+    g_OpSysFlags.bindDefaultFlags = (g_OpSysFlags.bindDefaultFlags & 0xC3FF) | 0x800;
 }
 
 void EtBindDefault_setBits10to13(void) {
-    g_OpSysFlags.h20 |= 0x3C00;
+    g_OpSysFlags.bindDefaultFlags |= 0x3C00;
 }
 
 void op_et_chr_field_mode_update(void) {
-    g_OpSysFlags.h20 &= 0xF7FF;
+    g_OpSysFlags.bindDefaultFlags &= 0xF7FF;
     op_et_chr_field_mode_save();
 }
 
 void EtBindDefault_setBit11(void) {
-    g_OpSysFlags.h20 |= 0x800;
+    g_OpSysFlags.bindDefaultFlags |= 0x800;
 }
 
 void EtBindDefault_clearBit12(void) {
-    g_OpSysFlags.h20 &= 0xEFFF;
+    g_OpSysFlags.bindDefaultFlags &= 0xEFFF;
 }
 
 void EtBindDefault_setBit12(void) {
-    g_OpSysFlags.h20 |= 0x1000;
+    g_OpSysFlags.bindDefaultFlags |= 0x1000;
 }
 
 void EtBindDefault_clearBit13(void) {
-    g_OpSysFlags.h20 &= 0xDFFF;
+    g_OpSysFlags.bindDefaultFlags &= 0xDFFF;
 }
 
 void EtBindDefault_setBit13(void) {
-    g_OpSysFlags.h20 |= 0x2000;
+    g_OpSysFlags.bindDefaultFlags |= 0x2000;
 }
 
 int op_et_bindeff2_ripple_check(Chr *chr)
@@ -2333,19 +2333,19 @@ int op_get_chr_status_stone(Chr *chr) {
 }
 
 void op_et_sword_attribute_origin_off(void *unused) {
-    g_OpSysFlags.bE |= 1;
+    g_OpSysFlags.conditionFlags |= 1;
 }
 
 void op_et_sword_attribute_origin_on(void) {
-    g_OpSysFlags.bE &= 0xFE;
+    g_OpSysFlags.conditionFlags &= 0xFE;
 }
 
 void op_et_notice3_origin_off(void) {
-    g_OpSysFlags.bE |= 2;
+    g_OpSysFlags.conditionFlags |= 2;
 }
 
 void op_et_notice3_origin_on(void) {
-    g_OpSysFlags.bE &= 0xFD;
+    g_OpSysFlags.conditionFlags &= 0xFD;
 }
 
 #ifndef FFX_PARTIAL_EE
