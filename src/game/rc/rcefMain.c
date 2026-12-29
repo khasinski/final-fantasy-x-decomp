@@ -8,12 +8,15 @@
 #include "ffx/dma_channel.h"
 #include "common.h"
 #include "ffx/gs_regs.h"
+#include "ffx/gs_prim.h"
+#include "ffx/gs_values.h"
 #include "ffx/oef2_range.h"
 #include "ffx/gs_env.h"
 #include "ffx/yi_map.h"
 #include "ffx/field_particle.h"
 #include "ffx/yi_snd_req.h"
 #include "ffx/yi_scene_ext.h"
+#include "ffx/yi_image.h"
 #include "ffx/rc_bg_ext.h"
 #include "ffx/battle_party_stats.h"
 #include "ffx/rc_vu0.h"
@@ -47,7 +50,7 @@ void rcefMainInit(RcefMainCtx *o, int effectId, u8 *archive, sptr heapBase, int 
         }
     }
     o->frame = 0;
-    o->color.drawArgs[0] = 0x44;
+    o->color.blend = SCE_GS_SET_ALPHA(0, 1, 0, 1, 0);
     for (i = 0; i < tableCount; i++) {
         FpPdtTbl *d;
 
@@ -299,13 +302,13 @@ void rcefColorUpdate(RcefMainCtx *ctx)
 
         switch (ctx->color.mode) {
         case 1:
-            g_pppPacketPtr = rcefColorDrawBuffered(ctx, g_pppPacketPtr, rgba, ctx->color.drawArgs[0], ctx->color.drawArgs[1]);
+            g_pppPacketPtr = rcefColorDrawBuffered(ctx, g_pppPacketPtr, rgba, ctx->color.blend, ctx->color.fixedAlpha);
             break;
         case 2:
-            g_pppPacketPtr = op_flash_ot(g_pppPacketPtr, rgba, ctx->color.drawArgs[0], ctx->color.drawArgs[1]);
+            g_pppPacketPtr = op_flash_ot(g_pppPacketPtr, rgba, ctx->color.blend, ctx->color.fixedAlpha);
             break;
         case 3:
-            rcefColorDrawImmediate(ctx, rgba, ctx->color.drawArgs[0], ctx->color.drawArgs[1]);
+            rcefColorDrawImmediate(ctx, rgba, ctx->color.blend, ctx->color.fixedAlpha);
             break;
         }
     }
@@ -320,138 +323,96 @@ void rcefColorUpdate(RcefMainCtx *ctx)
     }
 }
 
-typedef struct RcefPktCtx {
-    void *head;
-    Qword *cur;
-    u32 w08;
-    u32 w0C;
-} RcefPktCtx;
+/* The fade covers a 512 by 416 sprite centred on the GS origin. Its two
+ * vertices are PACKED XYZ2, in sixteenths of a pixel. */
+typedef union RcefFadeWord {
+    GifPacketTag gif;
+    GsAdPacket ad;
+    struct { u32 blend, fixedAlpha; u64 reg; } alpha;
+    struct { u32 x, y, z, pad; } xyz2;
+    u_long128 quad;
+} RcefFadeWord;
 
-void rcPacketDataInit(RcefPktCtx *);
-struct R2Pkt;
-void rcPacketDataOpenAdr(struct R2Pkt *b, void *p);
-int rcPacketDataCloseAdr(RcefPktCtx *);
-void rcPacketDataDraw(RcefPktCtx *);
+/* Keep the rectangle in the caller's stack frame. EE GCC emits a separate
+ * address register for the coordinates when this is an inline function. */
+#define RCEF_FADE_PACKET(ctx, color, selectors, fix) { \
+    u32 xy[4] __attribute__((aligned(16))); \
+    RcefFadeWord *p = (RcefFadeWord *)(ctx).cur; \
+    p->gif.tag = SCE_GIF_SET_TAG(4, 0, 0, 0, 0, 1); \
+    p->gif.registers = GIF_REG_AD; \
+    p++; \
+    p->ad.data = 0; \
+    p->ad.reg = GS_REG_TEST_1; \
+    p++; \
+    p->ad.data = SCE_GS_SET_ZBUF(0x108, SCE_GS_PSMZ24, 1); \
+    p->ad.reg = GS_REG_ZBUF_1; \
+    p++; \
+    p->alpha.blend = (selectors); \
+    p->alpha.fixedAlpha = (fix); \
+    p->alpha.reg = GS_REG_ALPHA_1; \
+    p++; \
+    p->ad.data = (color); \
+    p->ad.reg = GS_REG_RGBAQ; \
+    p++; \
+    xy[0] = (2048 - 256) << 4; \
+    xy[1] = (2048 - 208) << 4; \
+    xy[2] = (2048 + 256) << 4; \
+    xy[3] = (2048 + 208) << 4; \
+    p->gif.tag = SCE_GIF_SET_TAG(1, 0, 1, GS_PRIM_SPRITE | GS_PRIM_BLEND, 0, 2); \
+    p->gif.registers = GIF_REGS2(GIF_REG_XYZ2, GIF_REG_XYZ2); \
+    p++; \
+    p->xyz2.x = xy[0]; \
+    p->xyz2.y = xy[1]; \
+    p->xyz2.z = 0; \
+    p->xyz2.pad = 0; \
+    p++; \
+    p->xyz2.x = xy[2]; \
+    p->xyz2.y = xy[3]; \
+    p->xyz2.z = 0; \
+    p->xyz2.pad = 0; \
+    p++; \
+    p->gif.tag = SCE_GIF_SET_TAG(2, 0, 0, 0, 0, 1); \
+    p->gif.registers = GIF_REG_AD; \
+    p++; \
+    p->ad.data = g_GsEnvInitPacket.zbuf.ad.data; \
+    p->ad.reg = g_GsEnvInitPacket.zbuf.ad.reg; \
+    p++; \
+    p->ad.data = g_GsEnvInitPacket.test.ad.data; \
+    p->ad.reg = g_GsEnvInitPacket.test.ad.reg; \
+    p++; \
+    (ctx).cur = (R2Qw *)p; \
+}
+
 void rcefColorSendDma(void *, void *);
 
-void *rcefColorDrawBuffered(void *prio, void *buf, u32 rgba, u8 alpha_lo, u8 alpha_hi)
+void *rcefColorDrawBuffered(void *prio, void *buf, u32 rgba, u8 blend, u8 fixedAlpha)
 {
-    RcefPktCtx ctx;
-    u32 xy[4];
-    Qword *p;
+    R2Pkt ctx;
 
     rcPacketDataInit(&ctx);
-    rcPacketDataOpenAdr((struct R2Pkt *)&ctx, buf);
-    p = ctx.cur;
-    p->ul64[0] = 0x1000000000000004UL;
-    p->ul64[1] = 0xE;
-    p++;
-    p->ul64[0] = 0;
-    p->ul64[1] = GS_REG_TEST_1;
-    p++;
-    p->ul64[0] = 0x0000000131000108UL;
-    p->ul64[1] = GS_REG_ZBUF_1;
-    p++;
-    p->ui32[0] = alpha_lo;
-    p->ui32[1] = alpha_hi;
-    p->ul64[1] = GS_REG_ALPHA_1;
-    p++;
-    p->ul64[0] = rgba;
-    p->ul64[1] = 1;
-    p++;
-    xy[0] = 0x7000;
-    xy[1] = 0x7300;
-    xy[2] = 0x9000;
-    xy[3] = 0x8D00;
-    p->ul64[0] = 0x2023400000000001UL;
-    p->ul64[1] = 0x55;
-    p++;
-    p->ui32[0] = xy[0];
-    p->ui32[1] = xy[1];
-    p->ui32[2] = 0;
-    p->ui32[3] = 0;
-    p++;
-    p->ui32[0] = xy[2];
-    p->ui32[1] = xy[3];
-    p->ui32[2] = 0;
-    p->ui32[3] = 0;
-    p++;
-    p->ul64[0] = 0x1000000000000002UL;
-    p->ul64[1] = 0xE;
-    p++;
-    p->ul64[0] = g_GsEnvInitPacket.zbuf.ad.data;
-    p->ul64[1] = g_GsEnvInitPacket.zbuf.ad.reg;
-    p++;
-    p->ul64[0] = g_GsEnvInitPacket.test.ad.data;
-    p->ul64[1] = g_GsEnvInitPacket.test.ad.reg;
-    p++;
-    ctx.cur = p;
+    rcPacketDataOpenAdr(&ctx, buf);
+    RCEF_FADE_PACKET(ctx, rgba, blend, fixedAlpha);
     rcPacketDataCloseAdr(&ctx);
-    op_func_before_ot_set(rcefColorSendDma, prio, ctx.head, 1);
+    op_func_before_ot_set(rcefColorSendDma, prio, ctx.base, 1);
     return ctx.cur;
 }
 
 void rcefColorSendDma(void *priority, void *packet) {
     DmaChannel *gif;
 
-    gif = sceDmaGetChan(2);
+    gif = sceDmaGetChan(DMA_CHAN_GIF);
     FlushCache(0);
     sceDmaSend(gif, packet);
     sceDmaSync(gif, 0, 0);
 }
 
-void rcefColorDrawImmediate(void *unused, u32 rgba, u8 alpha_lo, u8 alpha_hi)
+void rcefColorDrawImmediate(void *unused, u32 rgba, u8 blend, u8 fixedAlpha)
 {
-    RcefPktCtx ctx;
-    u32 xy[4];
-    Qword *p;
+    R2Pkt ctx;
 
     rcPacketDataInit(&ctx);
-    rcPacketDataOpenAdr((struct R2Pkt *)&ctx, g_SgPacketPtr);
-    p = ctx.cur;
-    p->ul64[0] = 0x1000000000000004UL;
-    p->ul64[1] = 0xE;
-    p++;
-    p->ul64[0] = 0;
-    p->ul64[1] = GS_REG_TEST_1;
-    p++;
-    p->ul64[0] = 0x0000000131000108UL;
-    p->ul64[1] = GS_REG_ZBUF_1;
-    p++;
-    p->ui32[0] = alpha_lo;
-    p->ui32[1] = alpha_hi;
-    p->ul64[1] = GS_REG_ALPHA_1;
-    p++;
-    p->ul64[0] = rgba;
-    p->ul64[1] = 1;
-    p++;
-    xy[0] = 0x7000;
-    xy[1] = 0x7300;
-    xy[2] = 0x9000;
-    xy[3] = 0x8D00;
-    p->ul64[0] = 0x2023400000000001UL;
-    p->ul64[1] = 0x55;
-    p++;
-    p->ui32[0] = xy[0];
-    p->ui32[1] = xy[1];
-    p->ui32[2] = 0;
-    p->ui32[3] = 0;
-    p++;
-    p->ui32[0] = xy[2];
-    p->ui32[1] = xy[3];
-    p->ui32[2] = 0;
-    p->ui32[3] = 0;
-    p++;
-    p->ul64[0] = 0x1000000000000002UL;
-    p->ul64[1] = 0xE;
-    p++;
-    p->ul64[0] = g_GsEnvInitPacket.zbuf.ad.data;
-    p->ul64[1] = g_GsEnvInitPacket.zbuf.ad.reg;
-    p++;
-    p->ul64[0] = g_GsEnvInitPacket.test.ad.data;
-    p->ul64[1] = g_GsEnvInitPacket.test.ad.reg;
-    p++;
-    ctx.cur = p;
+    rcPacketDataOpenAdr(&ctx, g_SgPacketPtr);
+    RCEF_FADE_PACKET(ctx, rgba, blend, fixedAlpha);
     rcPacketDataCloseAdr(&ctx);
     rcPacketDataDraw(&ctx);
 }

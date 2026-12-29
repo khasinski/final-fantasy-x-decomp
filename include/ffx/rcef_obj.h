@@ -69,7 +69,7 @@ typedef struct RcefColorTransition {
     Vec4 end;
     s32 duration;
     s32 elapsed;
-    u8 drawArgs[2];
+    u8 blend, fixedAlpha;    /* ALPHA_1 selectors and FIX */
     u8 pad1FA[2];
     s32 active;
     s32 manual;
