@@ -289,6 +289,24 @@ typedef struct BattleAutoAbility {
     u8 variant;
 } BattleAutoAbility;
 
+/* Bit indices in BattleActionData.flags and .attackFlags. */
+enum BattleActionBit {
+    BTL_ACTION_HALF_DELAY = 13,
+    BTL_ACTION_FULL_DELAY = 14,
+    BTL_ACTION_USE_WEAPON = 18,
+    BTL_ACTION_TRANSFER_OVERDRIVE = 25
+};
+
+enum BattleAttackBit {
+    BTL_ATTACK_CAN_CRIT = 2,
+    BTL_ATTACK_WEAPON_CRIT = 3,
+    BTL_ATTACK_HEALS = 4,
+    BTL_ATTACK_CURES = 5,
+    BTL_ATTACK_CAP_9999 = 6,
+    BTL_ATTACK_CAP_99999 = 7,
+    BTL_ATTACK_STEAL_GIL = 8
+};
+
 /* Low bits shared by command damageFlags and the hit and effect masks. */
 enum {
     BTL_DAMAGE_HP = 1,
@@ -310,6 +328,27 @@ enum BattleHitFlags {
     BTL_HIT_IMMUNE_ZOMBIE = 0x2000,
     BTL_HIT_IMMUNE_STONE = 0x4000,
     BTL_HIT_SHIELD = 0x8000
+};
+
+/* DmgCalc_ResultType supplies the motion selector consumed by MsDamageSetMotion. */
+enum BattleHitReaction {
+    BTL_REACT_NONE,
+    BTL_REACT_EVADE,
+    BTL_REACT_RECOVER,
+    BTL_REACT_MAGIC_GUARD,
+    BTL_REACT_PHYSICAL_GUARD,
+    BTL_REACT_DAMAGE,
+    BTL_REACT_CRITICAL,
+    BTL_REACT_STATUS_RECOVERY,
+    BTL_REACT_STATUS_DAMAGE,
+    BTL_REACT_STATUS_APPLIED,
+    BTL_REACT_STATUS_REMOVED,
+    BTL_REACT_GROUP20_APPLIED,
+    BTL_REACT_GROUP20_REMOVED,
+    BTL_REACT_DAMAGE_POSITIVE,
+    BTL_REACT_DAMAGE_NEGATIVE,
+    BTL_REACT_CRITICAL_POSITIVE,
+    BTL_REACT_CRITICAL_NEGATIVE
 };
 
 /* One hit. MsMergeDamage sums HP, MP and CTB changes across a slot. */
