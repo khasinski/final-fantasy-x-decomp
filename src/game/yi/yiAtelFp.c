@@ -9,67 +9,63 @@
 #include "ffx/yi_snd_req.h"
 #include "ffx/yi_image.h"
 
-s32 Native_8000_SetMapGroupDraw(Actor *arg0, AtelOpState *arg1, ScriptCtx *arg2) {
-    s32 temp_18;
-    s32 temp_2;
+s32 Native_8000_SetMapGroupDraw(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+    s32 enabled = AtelPopStackInteger(a, ctx);
+    s32 group = AtelPopStackInteger(a, ctx);
 
-    temp_18 = AtelPopStackInteger(arg0, arg2);
-    temp_2 = AtelPopStackInteger(arg0, arg2);
-    TkSetMapGroupDrawStatus(temp_2, temp_18);
-    return temp_2;
+    TkSetMapGroupDrawStatus(group, enabled);
+    return group;
 }
 
-s32 Native_8001_RenderBit4OnOff(Actor *arg0, AtelOpState *arg1, ScriptCtx *arg2) {
-    s32 temp_2;
+s32 Native_8001_RenderBit4OnOff(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+    s32 enabled = AtelPopStackInteger(a, ctx);
 
-    temp_2 = AtelPopStackInteger(arg0, arg2);
-    if (temp_2 != 0) {
-        yiRenderEnable(0x10);
+    if (enabled != 0) {
+        yiRenderEnable(YI_RENDER_DOBJ_FIRST_PASS);
     } else {
-        yiRenderDisable(0x10);
+        yiRenderDisable(YI_RENDER_DOBJ_FIRST_PASS);
     }
-    return temp_2;
+    return enabled;
 }
 
-s32 Native_8002_FpRun(Actor *arg0, AtelOpState *arg1, ScriptCtx *arg2) {
-    s32 temp_18;
-    s32 temp_2;
+s32 Native_8002_FpRun(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+    s32 run = AtelPopStackInteger(a, ctx);
+    s32 effectId = AtelPopStackInteger(a, ctx);
 
-    temp_18 = AtelPopStackInteger(arg0, arg2);
-    temp_2 = AtelPopStackInteger(arg0, arg2);
-    if (temp_18 != 0) {
-        pppFpIDon(temp_2 & 0xFFFF);
+    /* Narrow at each call so the ID mask stays in the call delay slot. */
+    if (run != 0) {
+        pppFpIDon((u16)effectId);
     } else {
-        pppFpIDoff(temp_2 & 0xFFFF);
+        pppFpIDoff((u16)effectId);
     }
-    return temp_18;
+    return run;
 }
 
-s32 Native_800d_FpShow(Actor *arg0, AtelOpState *arg1, ScriptCtx *arg2) {
-    s32 temp_18;
-    s32 temp_2;
+s32 Native_800d_FpShow(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+    s32 visible = AtelPopStackInteger(a, ctx);
+    s32 effectId = AtelPopStackInteger(a, ctx);
 
-    temp_18 = AtelPopStackInteger(arg0, arg2);
-    temp_2 = AtelPopStackInteger(arg0, arg2);
-    if (temp_18 != 0) {
-        pppFpIDdispOn(temp_2 & 0xFFFF);
+    if (visible != 0) {
+        pppFpIDdispOn((u16)effectId);
     } else {
-        pppFpIDdispOff(temp_2 & 0xFFFF);
+        pppFpIDdispOff((u16)effectId);
     }
-    return temp_18;
+    return visible;
 }
 
-s32 Native_8003_FpStopAfterStart(Actor *arg0, AtelOpState *arg1, ScriptCtx *arg2) {
-    pppFpIDonThenStop(AtelPopStackInteger(arg0, arg2) & 0xFFFF);
+s32 Native_8003_FpStopAfterStart(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+    u16 effectId = AtelPopStackInteger(a, ctx);
+
+    pppFpIDonThenStop(effectId);
     return 1;
 }
 
 void Native_MapSpriteWaitEnd(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int wait = AtelPopStackInteger(a, ctx);
+    int waitThroughStop = AtelPopStackInteger(a, ctx);
     int effect = AtelPopStackInteger(a, ctx);
 
     op->particle.effect.value = effect;
-    op->particle.wait = wait;
+    op->particle.wait = waitThroughStop;
 }
 
 int Native_8005_MapSpriteWaitEnd_Poll(Actor *a, AtelOpState *op) {
@@ -100,7 +96,9 @@ int Native_8004_MapSpriteWait_Poll(Actor *a, AtelOpState *op) {
 }
 
 void Native_8006_MapJumpToEntrance(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    Atel_JumpToEntrance(AtelPopStackInteger(a, ctx));
+    int entrance = AtelPopStackInteger(a, ctx);
+
+    Atel_JumpToEntrance(entrance);
 }
 
 int Native_8006_MapJumpToEntrance_Poll(Actor *a, AtelOpState *op) {
@@ -118,11 +116,10 @@ int Native_8008_FpFreeAll(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 }
 
 int Native_8009_FpBind(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int n0, n1;
+    int target = AtelPopStackInteger(a, ctx);
+    int effectId = AtelPopStackInteger(a, ctx);
 
-    n1 = AtelPopStackInteger(a, ctx);
-    n0 = AtelPopStackInteger(a, ctx);
-    AtelBindFp(a, n0, n1);
+    AtelBindFp(a, effectId, target);
     return 1;
 }
 
@@ -130,17 +127,19 @@ int Native_800a_mpfpbindpos(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     float z = AtelPopStackFloat(a, ctx);
     float y = AtelPopStackFloat(a, ctx);
     float x = AtelPopStackFloat(a, ctx);
-    int id = AtelPopStackFloat(a, ctx);
+    /* This command reads even the ID as a float, then truncates it. */
+    int effectId = AtelPopStackFloat(a, ctx);
 
-    printf(g_YiFpBindPosDebugFmt, id, x, y, z);
-    AtelBindFpPos(a, id, x, y, z);
+    printf(g_YiFpBindPosDebugFmt, effectId, x, y, z);
+    AtelBindFpPos(a, effectId, x, y, z);
     return 1;
 }
 
 int Native_800b_FpUnbind(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int v = AtelPopStackInteger(a, ctx);
+    int effectId = AtelPopStackInteger(a, ctx);
 
-    AtelBindFpOff(a, v >= 0 ? v : 0);
+    /* ID zero releases all effects bound to this actor. */
+    AtelBindFpOff(a, effectId >= 0 ? effectId : 0);
     return 1;
 }
 
@@ -156,45 +155,52 @@ int Native_800e_MapPartGetCount(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 }
 
 int Native_800f_MapPartShow(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    Yn_PreBgLayerDispOn(AtelPopStackInteger(a, ctx));
+    int layer = AtelPopStackInteger(a, ctx);
+
+    Yn_PreBgLayerDispOn(layer);
     return 1;
 }
 
 int Native_8010_MapPartHide(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    Yn_PreBgLayerDispOff(AtelPopStackInteger(a, ctx));
+    int layer = AtelPopStackInteger(a, ctx);
+
+    Yn_PreBgLayerDispOff(layer);
     return 1;
 }
 
 int Native_8011_MapPartSetOffset(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int n0, n1, n2;
+    int y = AtelPopStackInteger(a, ctx);
+    int x = AtelPopStackInteger(a, ctx);
+    int layer = AtelPopStackInteger(a, ctx);
 
-    n2 = AtelPopStackInteger(a, ctx);
-    n1 = AtelPopStackInteger(a, ctx);
-    n0 = AtelPopStackInteger(a, ctx);
-    Yn_MapPartSetOffset(n0, n1, n2);
+    Yn_MapPartSetOffset(layer, x, y);
     return 1;
 }
 
 int Native_8012_MapPartGetOffsetX(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    return Yn_MapPartGet0C(AtelPopStackInteger(a, ctx));
+    int layer = AtelPopStackInteger(a, ctx);
+
+    return Yn_MapPartGet0C(layer);
 }
 
 int Native_8013_MapPartGetOffsetY(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    return Yn_MapPartGet10(AtelPopStackInteger(a, ctx));
+    int layer = AtelPopStackInteger(a, ctx);
+
+    return Yn_MapPartGet10(layer);
 }
 
 int Native_8014_MapPartSetZ(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int n0;
-    float f0;
+    float depth = AtelPopStackFloat(a, ctx);
+    int layer = AtelPopStackInteger(a, ctx);
 
-    f0 = AtelPopStackFloat(a, ctx);
-    n0 = AtelPopStackInteger(a, ctx);
-    Yn_MapPartSet14(n0, f0);
+    Yn_MapPartSet14(layer, depth);
     return 1;
 }
 
 float Native_8015_MapPartGetZ(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    return Yn_MapPartGet14(AtelPopStackInteger(a, ctx));
+    int layer = AtelPopStackInteger(a, ctx);
+
+    return Yn_MapPartGet14(layer);
 }
 
 #ifndef FFX_PARTIAL_EE

@@ -272,6 +272,10 @@ typedef struct YiMatrixPacket {
     u8 pad_50[0x10];
 } YiMatrixPacket;
 
+/* yiRender_draw sends DObjs of type 1 in an initial pass before sorting
+ * the other objects. Native 8001 enables and disables just that pass. */
+enum { YI_RENDER_DOBJ_FIRST_PASS = 0x10 };
+
 /* The work of the yiRender functions, only one: g_YiRenderWork. Not all members are known. */
 typedef struct YiRenderWork {
     u8 pad_00000[0x10];
