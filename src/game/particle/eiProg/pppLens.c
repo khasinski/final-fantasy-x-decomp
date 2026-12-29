@@ -28,7 +28,7 @@ void pppKeLnsLpDraw(ScriptWork *base, ParticleLensMessage *msg, T6_PrEnt *ctx)
         v.ul128 = 0;
         v.f32[2] = 1.0f;
         v.f32[3] = 1.0f;
-        sceVu0ApplyMatrix(v.f32, base->m10, v.f32);
+        sceVu0ApplyMatrix(v.f32, base->matrix, v.f32);
         KeVu0CopyVecXYZ(&w->direction, v.f32);
     }
     w->position[0] = base->position.vector.x;
@@ -239,7 +239,7 @@ void pppKeLnsLpTDraw(ScriptWork *base, ParticleLensSampleMessage *msg, T6_PrEnt 
     v[1] = 0.0f;
     v[2] = 0.0f;
     v[3] = 1.0f;
-    sceVu0ApplyMatrix(v, base->m50, v);
+    sceVu0ApplyMatrix(v, base->screenMatrix, v);
     sceVu0ScaleVector(w->projected.vector, v, 1.0f / v[3]);
     w->projected.stamped.frame = g_pppOtList.frame;
 }
@@ -881,11 +881,11 @@ void pppKeParMatR(ScriptWork *o)
     float rot[4][4];
     Vec4 pos;
 
-    sceVu0Normalize(rot[0], &p->m10[0]);
-    sceVu0Normalize(rot[1], &p->m10[1]);
-    sceVu0Normalize(rot[2], &p->m10[2]);
-    sceVu0ApplyMatrix(&pos, p->m10, &o->position.vector);
-    sceVu0MulMatrix(o->m10, rot, o->m10);
+    sceVu0Normalize(rot[0], &p->matrix[0]);
+    sceVu0Normalize(rot[1], &p->matrix[1]);
+    sceVu0Normalize(rot[2], &p->matrix[2]);
+    sceVu0ApplyMatrix(&pos, p->matrix, &o->position.vector);
+    sceVu0MulMatrix(o->matrix, rot, o->matrix);
     sceVu0CopyVector(&o->position.vector, &pos);
 }
 

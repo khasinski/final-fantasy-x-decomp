@@ -17,7 +17,7 @@ void effect_env_tri_draw_shape1_rot094(ScriptWork *work, int arg)
     Oef2Texture *texture;
 
     vu0_env_tri_set_rot(0.94f, g_env_tri_rot_y);
-    matrix = work->m50;
+    matrix = work->screenMatrix;
     color = (s16 *)(work->data + 0x70);
     resources = g_PppCurrentHeapMgr->res;
     texture = oef2Texture(&g_ovl_res, 0);
@@ -32,7 +32,7 @@ void effect_env_tri_draw_shape8_rot0(ScriptWork *work, int arg)
     Oef2Texture *texture;
 
     vu0_env_tri_set_rot(0.0f, g_env_tri_rot_y);
-    matrix = work->m50;
+    matrix = work->screenMatrix;
     color = (s16 *)(work->data + 0x90);
     resources = g_PppCurrentHeapMgr->res;
     texture = oef2Texture(&g_ovl_res, 0);

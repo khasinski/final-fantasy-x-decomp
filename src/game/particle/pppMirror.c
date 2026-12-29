@@ -21,7 +21,7 @@ typedef struct ParticleModelFlip {
 void ppp_mdl_rev_matrix(ScriptWork *base, ParticleModelKey *key, T6_PrEnt *ctx)
 {
     float s[4];
-    Vec4 *mat = base->m10;
+    Vec4 *mat = base->matrix;
     ParticleModelFlip *fl = SLOT_WORK(ParticleModelFlip, base, ctx, 5);
     Vec4 *pos = SLOT_WORK(Vec4, base, ctx, 0);
     s32 *rot = SLOT_WORK(s32, base, ctx, 1);
@@ -52,10 +52,10 @@ void ppp_mdl_rev_matrix(ScriptWork *base, ParticleModelKey *key, T6_PrEnt *ctx)
 
     VU0_SCALE_XYZ_BITS_INPLACE(mat, s[0]);
 
-    row1 = &base->m10[1];
+    row1 = &base->matrix[1];
     VU0_SCALE_XYZ_BITS_INPLACE(row1, s[1]);
 
-    row2 = &base->m10[2];
+    row2 = &base->matrix[2];
     VU0_SCALE_XYZ_BITS_INPLACE(row2, s[2]);
 
     {
@@ -63,7 +63,7 @@ void ppp_mdl_rev_matrix(ScriptWork *base, ParticleModelKey *key, T6_PrEnt *ctx)
     }
     base->position.vector.y = pos->y;
     base->position.vector.z = pos->z;
-    sceVu0MulMatrix(base->m50, g_pppWorldScreenMatrix, mat);
+    sceVu0MulMatrix(base->screenMatrix, g_pppWorldScreenMatrix, mat);
 }
 
 void ppp_mdl_rev_random_flags(ParticleModelKey *k, ParticleModelFlip *w)
@@ -137,7 +137,7 @@ void pppDrawMdlRevDraw(ScriptWork *base, ParticleModelKey *k, T6_PrEnt *ctx)
     if (k->options.useMatrix != 0) {
         draw.flags |= 0x2000;
         draw.viewMatrix = mat;
-        sceVu0MulMatrix(mat, g_pppWorldViewMatrix, base->m10);
+        sceVu0MulMatrix(mat, g_pppWorldViewMatrix, base->matrix);
     }
     if (k->options.useExtraWork != 0) {
         draw.secondMatrix = SLOT_WORK(ParticleModelMatrix, base, ctx, 4);
@@ -150,10 +150,10 @@ void pppDrawMdlRevDraw(ScriptWork *base, ParticleModelKey *k, T6_PrEnt *ctx)
     draw.geometry.points = base->pts;
     draw.geometry.normals = base->normals;
     draw.workBuffer = g_SgPacketPtr;
-    draw.matrix = base->m50;
+    draw.matrix = base->screenMatrix;
     draw.lightColors = g_pppLightColors.vectors;
     draw.lightPositions = g_pppLightPositions.vectors;
-    draw.localMatrix = base->m10;
+    draw.localMatrix = base->matrix;
     draw.packet = g_pppPacketPtr;
     draw.textureOffsets.packed = 0;
     draw.uv.packed = 0;
@@ -175,7 +175,7 @@ void pppShapeRevMatrix(ScriptWork *frame, ParticleShapeKey *key, T6_PrEnt *ctx)
     T6_ColMgr *manager;
     float scaleX;
     float scaleY;
-    Vec4 *matrix = frame->m10;
+    Vec4 *matrix = frame->matrix;
     ParticleShapeWork *w = SLOT_WORK(ParticleShapeWork, frame, ctx, 0);
     Vec4 *position = SLOT_WORK(Vec4, frame, ctx, 1);
     Vec4 *scale = SLOT_WORK(Vec4, frame, ctx, 2);
@@ -186,21 +186,21 @@ void pppShapeRevMatrix(ScriptWork *frame, ParticleShapeKey *key, T6_PrEnt *ctx)
     if (w->flip & SHAPE_FLIP_X) {
         scaleX = -scaleX;
     }
-    frame->m10[0].x = scaleX;
+    frame->matrix[0].x = scaleX;
     scaleY = scale->y;
     if (w->flip & SHAPE_FLIP_Y) {
         scaleY = -scaleY;
     }
-    frame->m10[1].y = scaleY;
-    frame->m10[2].z = scale->z;
+    frame->matrix[1].y = scaleY;
+    frame->matrix[2].z = scale->z;
     frame->position.vector.x = position->x;
     frame->position.vector.y = position->y;
     frame->position.vector.z = position->z;
-    sceVu0ScaleVector(frame->m50[0], matrix, manager->pose.scale[0]);
-    sceVu0ScaleVector(frame->m50[1], &frame->m10[1], manager->pose.scale[1]);
-    sceVu0ScaleVector(frame->m50[2], &frame->m10[2], manager->pose.scale[2]);
-    sceVu0ApplyMatrix(frame->m50[3], g_pppWorldViewMatrix, &frame->position.vector);
-    sceVu0MulMatrix(frame->m50, g_pppScreenMatrix, frame->m50);
+    sceVu0ScaleVector(frame->screenMatrix[0], matrix, manager->pose.scale[0]);
+    sceVu0ScaleVector(frame->screenMatrix[1], &frame->matrix[1], manager->pose.scale[1]);
+    sceVu0ScaleVector(frame->screenMatrix[2], &frame->matrix[2], manager->pose.scale[2]);
+    sceVu0ApplyMatrix(frame->screenMatrix[3], g_pppWorldViewMatrix, &frame->position.vector);
+    sceVu0MulMatrix(frame->screenMatrix, g_pppScreenMatrix, frame->screenMatrix);
 }
 
 void pppShapeRandFlip(ParticleShapeKey *k, ParticleShapeWork *w)
@@ -258,7 +258,7 @@ void pppDrawShapeRevDraw(ScriptWork *base, ParticleShapeKey *k, T6_PrEnt *ctx)
     } else {
         shapeWork.draw.secondMatrix = 0;
     }
-    shapeWork.draw.matrix = base->m50;
+    shapeWork.draw.matrix = base->screenMatrix;
     __builtin_memset(&shapeWork.draw.params, 0, sizeof(ShapeParams));
     shapeWork.draw.field18 = 0;
     MMI_MUL_COLOR(SHAPE_RGBA(shapeWork.draw), col_src, ppvMng->scale);

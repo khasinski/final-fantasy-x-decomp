@@ -720,7 +720,7 @@ void pppDrawMdlSeaDraw(ScriptWork *base, YanagiWaveKey *k, T6_PrEnt *ctx)
     if (k->useLocalMatrix != 0) {
         draw.flags = (draw.flags & ~0x10) | 0x2000;
         draw.viewMatrix = mat;
-        sceVu0MulMatrix(mat, g_pppWorldViewMatrix, base->m10);
+        sceVu0MulMatrix(mat, g_pppWorldViewMatrix, base->matrix);
     } else {
         draw.viewMatrix = 0;
     }
@@ -736,11 +736,11 @@ void pppDrawMdlSeaDraw(ScriptWork *base, YanagiWaveKey *k, T6_PrEnt *ctx)
     } else {
         draw.drawId = k->drawId;
     }
-    draw.matrix = base->m50;
+    draw.matrix = base->screenMatrix;
     draw.lightColors = g_pppLightColors.vectors;
     draw.lightPositions = g_pppLightPositions.vectors;
     draw.uv.offset.u = (s32)(w->u.offset * 65536.0f);
-    draw.localMatrix = base->m10;
+    draw.localMatrix = base->matrix;
     draw.uv.offset.v = (s32)(w->v.offset * 65536.0f);
     draw.packet = g_pppPacketPtr;
     draw.geometry.points = base->pts;
@@ -1078,9 +1078,9 @@ void pppDrawMdlInfDraw(ScriptWork *base, YanagiGridKey *k, T6_PrEnt *ctx)
     angles.z = w->rotation.z * 651.89862060546875f;
     angles.w = 0.0f;
     VU0_STORE_UNIT_W(&trans);
-    scale.x = vecLength(&base->m10[0]);
-    scale.y = vecLength(&base->m10[1]);
-    scale.z = vecLength(&base->m10[2]);
+    scale.x = vecLength(&base->matrix[0]);
+    scale.y = vecLength(&base->matrix[1]);
+    scale.z = vecLength(&base->matrix[2]);
     /* Bug of the original: the y and z lengths are computed, but not used. gcc keeps the x length for all three,
        because the block does not say that it writes memory (see VU0_LENGTH_XYZ_TO_V0). */
     HOST_ONLY(scale.y = scale.x; scale.z = scale.x;)
@@ -1138,7 +1138,7 @@ void pppDrawMdlInfDraw(ScriptWork *base, YanagiGridKey *k, T6_PrEnt *ctx)
         draw.specular = 0;
         draw.matrix = screen;
         draw.secondMatrix = 0;
-        draw.localMatrix = base->m10;
+        draw.localMatrix = base->matrix;
         draw.viewMatrix = model;
         draw.x40 = 0;
         pos.y = pos.w = 0.0f;
@@ -1161,7 +1161,7 @@ void pppDrawMdlInfDraw(ScriptWork *base, YanagiGridKey *k, T6_PrEnt *ctx)
                             offset[3].y = w->translation.y;
                             offset[3].z = w->translation.z + camera.z + pos.z;
                             op_rt_m_yxz(w->matrix, offset, &angles, &trans);
-                            sceVu0MulMatrix(model, w->matrix, base->m10);
+                            sceVu0MulMatrix(model, w->matrix, base->matrix);
                         } else {
                             Vec4 local[4] __attribute__((aligned(16)));
                             sceVu0UnitMatrix(offset);
@@ -1169,7 +1169,7 @@ void pppDrawMdlInfDraw(ScriptWork *base, YanagiGridKey *k, T6_PrEnt *ctx)
                             offset[3].z = camera.z + pos.z;
                             sceVu0CopyMatrix(local, w->matrix);
                             sceVu0MulMatrix(local, local, offset);
-                            sceVu0MulMatrix(model, local, base->m10);
+                            sceVu0MulMatrix(model, local, base->matrix);
                         }
                         sceVu0MulMatrix(model, g_pppCameraMatrix, model);
                         sceVu0MulMatrix(screen, g_pppScreenMatrix, model);
@@ -1237,7 +1237,7 @@ s32 pppDrawMdlPSimInit(ScriptWork *base, SimulationEvent *key, YanagiSimulationW
     }
     sim = rcbgPSimNew();
     w->simulation = sim;
-    VU0_LENGTH_XYZ_TO_V0(v0, base->m10);
+    VU0_LENGTH_XYZ_TO_V0(v0, base->matrix);
     rcbgPSimCreateFromOMD(sim, (sptr)mdl, v0[0]);
     n = key->anchorCount;
     if (n >= 5) {
@@ -1408,7 +1408,7 @@ void pppDrawMdlPSimDraw(ScriptWork *base, SimulationEvent *k, T6_PrEnt *ctx)
     }
     if (k->useMatrix != 0) {
         draw->viewMatrix = mat;
-        sceVu0MulMatrix(mat, g_pppWorldViewMatrix, base->m10);
+        sceVu0MulMatrix(mat, g_pppWorldViewMatrix, base->matrix);
     } else {
         draw->viewMatrix = 0;
     }
@@ -1419,11 +1419,11 @@ void pppDrawMdlPSimDraw(ScriptWork *base, SimulationEvent *k, T6_PrEnt *ctx)
     draw->packet = (u8 *)packetAddress;
     draw->geometry.points = points;
     draw->geometry.normals = normals;
-    draw->localMatrix = base->m10;
+    draw->localMatrix = base->matrix;
     sim = ((SimulationHandle *)w)->simulation;
     draw->secondMatrix = 0;
     draw->x40 = 0;
-    draw->matrix = base->m50;
+    draw->matrix = base->screenMatrix;
     draw->lightColors = g_pppLightColors.vectors;
     draw->lightPositions = g_pppLightPositions.vectors;
     rcbgPSimProc(sim);
@@ -1818,9 +1818,9 @@ void pppDrawMdlCameraDraw(ScriptWork *base, YanagiMotionKey *k, T6_PrEnt *ctx)
     angles.w = 0.0f;
     VU0_STORE_UNIT_W(&trans);
     /* scale is not read. (In the original y and z get the x length, see pppDrawMdlInfDraw.) */
-    scale.x = vecLength(&base->m10[0]);
-    scale.y = vecLength(&base->m10[1]);
-    scale.z = vecLength(&base->m10[2]);
+    scale.x = vecLength(&base->matrix[0]);
+    scale.y = vecLength(&base->matrix[1]);
+    scale.z = vecLength(&base->matrix[2]);
     scale.w = 1.0f;
     sceVu0UnitMatrix(offset);
     MMI_MUL_COLOR(draw.color.channel, SLOT_WORK(ParticleColor16, base, ctx, 0), ppvMng->scale);
@@ -1867,7 +1867,7 @@ void pppDrawMdlCameraDraw(ScriptWork *base, YanagiMotionKey *k, T6_PrEnt *ctx)
         draw.lightColors = g_pppLightColors.vectors;
         draw.lightPositions = g_pppLightPositions.vectors;
         draw.secondMatrix = 0;
-        draw.localMatrix = base->m10;
+        draw.localMatrix = base->matrix;
         draw.geometry.points = base->pts;
         draw.geometry.normals = base->normals;
         draw.viewMatrix = model;
@@ -1877,7 +1877,7 @@ void pppDrawMdlCameraDraw(ScriptWork *base, YanagiMotionKey *k, T6_PrEnt *ctx)
         offset[3].y = inv[3].y + w->translation.y;
         offset[3].z = inv[3].z + w->translation.z;
         op_rt_m_yxz(w->matrix, offset, &angles, &trans);
-        sceVu0MulMatrix(model, w->matrix, base->m10);
+        sceVu0MulMatrix(model, w->matrix, base->matrix);
         sceVu0MulMatrix(model, g_pppCameraMatrix, model);
         sceVu0MulMatrix(screen, g_pppScreenMatrix, model);
         draw.packet = g_pppPacketPtr;

@@ -21,10 +21,10 @@ void pppMatrixScl(ScriptWork *base, int a, T6_PrEnt *ctx)
     R6Vec3 *trans = SLOT_WORK(R6Vec3, base, ctx, 0);
     R6Vec3 *scale = SLOT_WORK(R6Vec3, base, ctx, 1);
 
-    sceVu0UnitMatrix(base->m10);
-    base->m10[0].x = scale->x;
-    base->m10[1].y = scale->y;
-    base->m10[2].z = scale->z;
+    sceVu0UnitMatrix(base->matrix);
+    base->matrix[0].x = scale->x;
+    base->matrix[1].y = scale->y;
+    base->matrix[2].z = scale->z;
     base->position.vector.x = trans->x;
     base->position.vector.y = trans->y;
     base->position.vector.z = trans->z;
@@ -41,7 +41,7 @@ void pppMatrixParentLoc(ScriptWork *base, ParentTransformKey *key) {
 
     if (key->classIndex != SCRIPT_CLASS_NONE) {
         v = &base->position.vector;
-        m = base->user->m10;
+        m = base->user->matrix;
         VU0_ABM_APPLY_POINT(v, m, v);
     }
 }
@@ -49,7 +49,7 @@ void pppMatrixParentLoc(ScriptWork *base, ParentTransformKey *key) {
 void pppMatrixLoc(ScriptWork *o, PropertyEvent *unused, T6_PrEnt *ctx) {
     R6Vec3 *w = SLOT_WORK(R6Vec3, o, ctx, 0);
 
-    sceVu0UnitMatrix(o->m10);
+    sceVu0UnitMatrix(o->matrix);
     o->position.vector.x = w->x;
     o->position.vector.y = w->y;
     o->position.vector.z = w->z;
@@ -74,7 +74,7 @@ void pppChrSclXYZMatrix(ScriptWork *o, ParticleScaleKey *k)
     if (k->limit < m[1][1]) {
         m[1][1] = k->limit;
     }
-    sceVu0MulMatrix(o->m10, m, o->m10);
+    sceVu0MulMatrix(o->matrix, m, o->matrix);
 }
 
 void pppChrSclXZMatrix(ScriptWork *o, ParticleScaleKey *k)
@@ -87,7 +87,7 @@ void pppChrSclXZMatrix(ScriptWork *o, ParticleScaleKey *k)
         m[0][0] = k->limit;
     }
     m[2][2] = m[0][0];
-    sceVu0MulMatrix(o->m10, m, o->m10);
+    sceVu0MulMatrix(o->matrix, m, o->matrix);
 }
 
 extern float g_pppChrScaleY;
@@ -101,7 +101,7 @@ void pppChrSclYMatrix(ScriptWork *o, ParticleScaleKey *k)
     if (k->limit < m[1][1]) {
         m[1][1] = k->limit;
     }
-    sceVu0MulMatrix(o->m10, m, o->m10);
+    sceVu0MulMatrix(o->matrix, m, o->matrix);
 }
 
 void pppChrYSclXYZMatrix(ScriptWork *o, ParticleScaleKey *k)
@@ -114,7 +114,7 @@ void pppChrYSclXYZMatrix(ScriptWork *o, ParticleScaleKey *k)
         m[1][1] = k->limit;
     }
     m[0][0] = m[1][1] = m[2][2];
-    sceVu0MulMatrix(o->m10, m, o->m10);
+    sceVu0MulMatrix(o->matrix, m, o->matrix);
 }
 
 void pppChrXSclXYZMatrix(ScriptWork *o, ParticleScaleKey *k)
@@ -127,22 +127,22 @@ void pppChrXSclXYZMatrix(ScriptWork *o, ParticleScaleKey *k)
         m[0][0] = k->limit;
     }
     m[1][1] = m[2][2] = m[0][0];
-    sceVu0MulMatrix(o->m10, m, o->m10);
+    sceVu0MulMatrix(o->matrix, m, o->matrix);
 }
 
 void pppDrawMatrix(ScriptWork *p) {
-    sceVu0MulMatrix(p->m50, &g_pppWorldScreenMatrix, p->m10);
+    sceVu0MulMatrix(p->screenMatrix, &g_pppWorldScreenMatrix, p->matrix);
 }
 
 void pppDrawMatrixFront(ScriptWork *o)
 {
     T6_ColMgr *mgr = ppvMng;
 
-    sceVu0ScaleVector(o->m50[0], &o->m10[0], mgr->pose.scale[0]);
-    sceVu0ScaleVector(o->m50[1], &o->m10[1], mgr->pose.scale[1]);
-    sceVu0ScaleVector(o->m50[2], &o->m10[2], mgr->pose.scale[2]);
-    sceVu0ApplyMatrix(o->m50[3], g_pppWorldViewMatrix, &o->position.vector);
-    sceVu0MulMatrix(o->m50, g_pppScreenMatrix, o->m50);
+    sceVu0ScaleVector(o->screenMatrix[0], &o->matrix[0], mgr->pose.scale[0]);
+    sceVu0ScaleVector(o->screenMatrix[1], &o->matrix[1], mgr->pose.scale[1]);
+    sceVu0ScaleVector(o->screenMatrix[2], &o->matrix[2], mgr->pose.scale[2]);
+    sceVu0ApplyMatrix(o->screenMatrix[3], g_pppWorldViewMatrix, &o->position.vector);
+    sceVu0MulMatrix(o->screenMatrix, g_pppScreenMatrix, o->screenMatrix);
 }
 
 extern void sceVu0MulVector(void *dst, void *a, void *b);
@@ -151,14 +151,14 @@ void pppDrawMatrixNoRot(ScriptWork *o)
 {
     T6_ColMgr *mgr = ppvMng;
 
-    sceVu0ScaleVector(o->m50[0], &o->m10[0], mgr->pose.scale[0]);
-    sceVu0ScaleVector(o->m50[1], &o->m10[1], mgr->pose.scale[1]);
-    sceVu0ScaleVector(o->m50[2], &o->m10[2], mgr->pose.scale[2]);
-    sceVu0MulVector(o->m50[3], &o->position.vector, mgr->pose.scale);
-    o->m50[3][0] += g_pppWorldViewMatrix[3].x;
-    o->m50[3][1] += g_pppWorldViewMatrix[3].y;
-    o->m50[3][2] += g_pppWorldViewMatrix[3].z;
-    sceVu0MulMatrix(o->m50, g_pppScreenMatrix, o->m50);
+    sceVu0ScaleVector(o->screenMatrix[0], &o->matrix[0], mgr->pose.scale[0]);
+    sceVu0ScaleVector(o->screenMatrix[1], &o->matrix[1], mgr->pose.scale[1]);
+    sceVu0ScaleVector(o->screenMatrix[2], &o->matrix[2], mgr->pose.scale[2]);
+    sceVu0MulVector(o->screenMatrix[3], &o->position.vector, mgr->pose.scale);
+    o->screenMatrix[3][0] += g_pppWorldViewMatrix[3].x;
+    o->screenMatrix[3][1] += g_pppWorldViewMatrix[3].y;
+    o->screenMatrix[3][2] += g_pppWorldViewMatrix[3].z;
+    sceVu0MulMatrix(o->screenMatrix, g_pppScreenMatrix, o->screenMatrix);
 }
 
 extern char g_pppWoodViewMatrixRow1[];
@@ -202,15 +202,15 @@ void pppDrawMatrixWood(ScriptWorkRows *storage)
 {
     ScriptWork *work = &storage->script;
     T6_ColMgr *manager = ppvMng;
-    float (*output)[4] = work->m50;
+    float (*output)[4] = work->screenMatrix;
 
-    sceVu0ScaleVector(output, &work->m10[0], manager->pose.scale[0]);
-    sceVu0ScaleVector(work->m50[1], &work->m10[1], manager->pose.scale[1]);
-    sceVu0ScaleVector(work->m50[2], &work->m10[2], manager->pose.scale[2]);
-    storage->rows[offsetof(ScriptWork, m50[3]) / sizeof(u_long128)] =
+    sceVu0ScaleVector(output, &work->matrix[0], manager->pose.scale[0]);
+    sceVu0ScaleVector(work->screenMatrix[1], &work->matrix[1], manager->pose.scale[1]);
+    sceVu0ScaleVector(work->screenMatrix[2], &work->matrix[2], manager->pose.scale[2]);
+    storage->rows[offsetof(ScriptWork, screenMatrix[3]) / sizeof(u_long128)] =
         storage->rows[offsetof(ScriptWork, position) / sizeof(u_long128)];
     sceVu0MulMatrix(output, g_pppWoodScreenMatrix, output);
-    sceVu0ApplyMatrix(work->m50[3], g_pppWorldScreenMatrix, &work->position.vector);
+    sceVu0ApplyMatrix(work->screenMatrix[3], g_pppWorldScreenMatrix, &work->position.vector);
 }
 
 void pppDrawMdlDraw(ScriptWork *base, ParticleModelKey *param, T6_PrEnt *ctx)
@@ -240,10 +240,10 @@ void pppDrawMdlDraw(ScriptWork *base, ParticleModelKey *param, T6_PrEnt *ctx)
     draw.geometry.points = base->pts;
     draw.geometry.normals = base->normals;
     draw.workBuffer = g_SgPacketPtr;
-    draw.matrix = base->m50;
+    draw.matrix = base->screenMatrix;
     draw.lightColors = g_pppLightColors.vectors;
     draw.lightPositions = g_pppLightPositions.vectors;
-    draw.localMatrix = base->m10;
+    draw.localMatrix = base->matrix;
     draw.packet = g_pppPacketPtr;
     draw.textureOffsets.packed = 0;
     draw.uv.packed = 0;
@@ -278,10 +278,10 @@ void pppDrawMdlSemiDraw(ScriptWork *base, ParticleDrawIdKey *param, T6_PrEnt *ct
     draw.textureOffsets.packed = 0;
     draw.uv.packed = 0;
     draw.x40 = 0;
-    draw.secondMatrix = draw.matrix = base->m50;
+    draw.secondMatrix = draw.matrix = base->screenMatrix;
     draw.lightColors = g_pppLightColors.vectors;
     draw.lightPositions = g_pppLightPositions.vectors;
-    draw.localMatrix = base->m10;
+    draw.localMatrix = base->matrix;
     draw.packet = g_pppPacketPtr;
     g_pppPacketPtr = op1_md_draw(mdl, &draw);
 }
@@ -324,10 +324,10 @@ void pppDrawMdlTsDraw(ScriptWork *base, const ParticleModelUv *param, T6_PrEnt *
     draw.geometry.points = base->pts;
     draw.geometry.normals = base->normals;
     draw.workBuffer = g_SgPacketPtr;
-    draw.matrix = base->m50;
+    draw.matrix = base->screenMatrix;
     draw.lightColors = g_pppLightColors.vectors;
     draw.lightPositions = g_pppLightPositions.vectors;
-    draw.localMatrix = base->m10;
+    draw.localMatrix = base->matrix;
     draw.packet = g_pppPacketPtr;
     draw.textureOffsets.packed = 0;
     draw.uv.offset.u = (s32)(w->u * 65536.0f);
@@ -359,8 +359,8 @@ void pppDrawShape0(ScriptWork *base, ParticleShapeKey *key, T6_PrEnt *ctx)
         return;
     }
     entry = g_PppCurrentHeapMgr->tbl + key->animation;
-    shapeWork.draw.secondMatrix = base->m50;
-    shapeWork.draw.matrix = base->m50;
+    shapeWork.draw.secondMatrix = base->screenMatrix;
+    shapeWork.draw.matrix = base->screenMatrix;
     shapeWork.draw.flags = 0x80;
     __builtin_memset(&shapeWork.draw.params, 0, sizeof(ShapeParams));
     shapeWork.draw.field18 = 0;

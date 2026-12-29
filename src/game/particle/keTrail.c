@@ -1191,7 +1191,7 @@ void KeMdl_Draw(ScriptWork *base, s32 shape, ParticleColor16 *rgba, s32 paletteO
     if (options & 0x10) {
         draw.flags |= 0x2000;
         draw.viewMatrix = mat;
-        sceVu0MulMatrix(mat, g_pppWorldViewMatrix, base->m10);
+        sceVu0MulMatrix(mat, g_pppWorldViewMatrix, base->matrix);
     }
     if (options & 0x20) {
         draw.secondMatrix = secondMatrix;
@@ -1206,10 +1206,10 @@ void KeMdl_Draw(ScriptWork *base, s32 shape, ParticleColor16 *rgba, s32 paletteO
     draw.textureOffsets.base.palette = paletteOffset;
     draw.uv.offset.u = u << 16;
     draw.uv.offset.v = v << 16;
-    draw.matrix = base->m50;
+    draw.matrix = base->screenMatrix;
     draw.lightColors = g_pppLightColors.vectors;
     draw.lightPositions = g_pppLightPositions.vectors;
-    draw.localMatrix = base->m10;
+    draw.localMatrix = base->matrix;
     draw.packet = g_pppPacketPtr;
     draw.textureOffsets.base.texture = 0;
     draw.x40 = 0;
@@ -1348,7 +1348,7 @@ void pppKeTh(ScriptWork *base, KeThEv *key, T6_PrEnt *ctx)
     if (g_pppUpdatePaused != 0) {
         return;
     }
-    sceVu0CopyMatrix(mat, base->m10);
+    sceVu0CopyMatrix(mat, base->matrix);
     *(u_long128 *)&mat[3] = 0;
     mat[3].w = 1.0f;
     sceVu0ApplyMatrix(&dir, mat, direction);
@@ -1866,7 +1866,7 @@ void KeBornPtPaired_Step(ScriptWork *base, const ParticlePairedPointKey *ev, T6_
     if (positionPoints == 0) {
         positionPoints = DISC_PTR(T6_LtPt, res->res[positionGroup->res].pts);
     }
-    transform = base->m10;
+    transform = base->matrix;
     randomOrder = ev->burst.randomOrder;
     v.w = 1.0f;
     sceVu0CopyMatrix(mat, transform);
@@ -1946,7 +1946,7 @@ static inline void spawnPointDirection(ScriptWork *base, const ParticleDirection
     v.w = 1.0f;
     at = SCRIPT_WORK_FIELD(*out, &ev->position);
     dir = SCRIPT_WORK_FIELD(*out, &ev->direction);
-    sceVu0ApplyMatrix(&v, base->m10, &v);
+    sceVu0ApplyMatrix(&v, base->matrix, &v);
     KeVu0CopyVecXYZ(at, &v);
     sceVu0SubVector(&v, &v, &base->position.vector);
     sceVu0Normalize(&v, &v);
@@ -2002,7 +2002,7 @@ void KeBornPtOri_Spawn(ScriptWork *base, const ParticlePointEvent *event, const 
     v.w = 1.0f;
     at = SCRIPT_WORK_FIELD(*out, &ev->position);
     dir = SCRIPT_WORK_FIELD(*out, &ev->orientation);
-    sceVu0ApplyMatrix(&v, base->m10, &v);
+    sceVu0ApplyMatrix(&v, base->matrix, &v);
     KeVu0CopyVecXYZ(at, &v);
     sceVu0SubVector(&v, &v, &base->position.vector);
     sceVu0Normalize(&v, &v);
@@ -2054,7 +2054,7 @@ void KeBornPtNrm_Spawn(ScriptWork *base, const ParticlePointEvent *event, const 
     at = SCRIPT_WORK_FIELD(*out, &ev->position);
     dir = SCRIPT_WORK_FIELD(*out, &ev->direction);
     norm = SCRIPT_WORK_FIELD(*out, &ev->normal);
-    sceVu0ApplyMatrix(&v, base->m10, &v);
+    sceVu0ApplyMatrix(&v, base->matrix, &v);
     KeVu0CopyVecXYZ(at, &v);
     sceVu0SubVector(&v, &v, &base->position.vector);
     sceVu0Normalize(&v, &v);
@@ -2142,7 +2142,7 @@ void KeBornPtNrm_Step(ScriptWork *base, const ParticlePointEvent *event, T6_PrEn
             v.y = vp->y;
             v.z = vp->z;
             v.w = 1.0f;
-            sceVu0ApplyMatrix(&v, base->m10, &v);
+            sceVu0ApplyMatrix(&v, base->matrix, &v);
             KeVu0CopyVecXYZ(at, &v);
             sceVu0SubVector(&v, &v, &base->position.vector);
             sceVu0Normalize(&v, &v);

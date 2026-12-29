@@ -79,7 +79,7 @@ void pppDrawMdlLoopDraw(ScriptWork *base, const ParticleScrollKey *k, T6_PrEnt *
     if (k->useMatrix != 0) {
         draw.flags = (draw.flags & ~0x10) | 0x2000;
         draw.viewMatrix = mat;
-        sceVu0MulMatrix(mat, g_pppWorldViewMatrix, base->m10);
+        sceVu0MulMatrix(mat, g_pppWorldViewMatrix, base->matrix);
     } else {
         draw.viewMatrix = 0;
     }
@@ -89,11 +89,11 @@ void pppDrawMdlLoopDraw(ScriptWork *base, const ParticleScrollKey *k, T6_PrEnt *
     } else {
         draw.drawId = k->drawId.value;
     }
-    draw.matrix = base->m50;
+    draw.matrix = base->screenMatrix;
     draw.lightColors = g_pppLightColors.vectors;
     draw.lightPositions = g_pppLightPositions.vectors;
     draw.uv.offset.u = (s32)(w->uv.u * 65536.0f);
-    draw.localMatrix = base->m10;
+    draw.localMatrix = base->matrix;
     draw.uv.offset.v = (s32)(w->uv.v * 65536.0f);
     draw.packet = g_pppPacketPtr;
     draw.geometry.points = base->pts;
@@ -214,7 +214,7 @@ void pppScaleLoop(ScriptWork *base, ParticleFloatVectorKey *k, T6_PrEnt *ctx)
 }
 
 void pppDrawMatrixLoop(ScriptWork *p) {
-    sceVu0MulMatrix(p->m50, &g_pppWorldScreenMatrix, p->m10);
+    sceVu0MulMatrix(p->screenMatrix, &g_pppWorldScreenMatrix, p->matrix);
 }
 
 void pppMoveLoopCon(ScriptWork *base, T6_PrEnt *ctx) {
@@ -400,12 +400,12 @@ void pppDrawMdlCameraLoopDraw(ScriptWork *base, const TextureMotionKey *k, T6_Pr
         sceVu0InversMatrix(mat0, g_pppCameraMatrix);
         sceVu0CopyMatrix(mat1, g_pppWorldMatrix);
         sceVu0CopyVectorXYZ(&mat1[12], &mat0[12]);
-        sceVu0MulMatrix(mat3, mat1, base->m10);
+        sceVu0MulMatrix(mat3, mat1, base->matrix);
         sceVu0MulMatrix(mat2, g_pppCameraMatrix, mat3);
         sceVu0MulMatrix(mat2, g_pppScreenMatrix, mat2);
     } else {
-        sceVu0CopyMatrix(mat2, base->m50);
-        sceVu0CopyMatrix(mat3, base->m10);
+        sceVu0CopyMatrix(mat2, base->screenMatrix);
+        sceVu0CopyMatrix(mat3, base->matrix);
     }
     draw.flags = 0;
     if (k->mode & 2) {
@@ -428,7 +428,7 @@ void pppDrawMdlCameraLoopDraw(ScriptWork *base, const TextureMotionKey *k, T6_Pr
     if (k->flag2000 != 0) {
         draw.flags = (draw.flags & ~0x10) | 0x2000;
         draw.viewMatrix = mat4;
-        sceVu0MulMatrix(mat4, g_pppWorldViewMatrix, base->m10);
+        sceVu0MulMatrix(mat4, g_pppWorldViewMatrix, base->matrix);
     } else {
         draw.viewMatrix = 0;
     }
@@ -484,7 +484,7 @@ void pppBornVertexRel(ScriptWork *base, EvPointSpawn *ev, T6_LtPt *pt)
         v.y = pt->y;
         v.z = pt->z;
         v.w = 1.0f;
-        sceVu0ApplyMatrix(&v, base->m10, &v);
+        sceVu0ApplyMatrix(&v, base->matrix, &v);
         dst = SCRIPT_WORK_FIELD(m, &ev->destination);
         dst->x = v.x - g_pppWorldMatrix->x;
         dst->y = v.y - g_pppWorldMatrix->y;

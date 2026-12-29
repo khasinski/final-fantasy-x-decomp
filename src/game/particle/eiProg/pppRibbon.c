@@ -64,7 +64,7 @@ void KeShpRibbon_Draw(ScriptWork *base, TailKey *ev, T6_PrEnt *ctx)
         TAIL_COPY_MATRIX(buf->proj, g_pppScreenMatrix);
         buf->out[0].w = 0.0f;
         buf->out[1].w = 0.0f;
-        VU0_TAIL_SETUP(buf, base->m10, mng->pose.scale);
+        VU0_TAIL_SETUP(buf, base->matrix, mng->pose.scale);
     }
 
     if (g_pppUpdatePaused != 0) {
@@ -99,7 +99,7 @@ void KeShpRibbon_Draw(ScriptWork *base, TailKey *ev, T6_PrEnt *ctx)
     wk.shape.draw.params.p1 = 0;
     wk.shape.draw.params.p0 = 0;
     wk.shape.draw.secondMatrix = 0;
-    sceVu0CopyMatrix(wk.basis, base->m10);
+    sceVu0CopyMatrix(wk.basis, base->matrix);
     sceVu0UnitMatrix(wk.projected);
     t = ev->startScale;
     step = ev->spacing;
@@ -381,7 +381,7 @@ void pppKeShpTailPhtDraw(ScriptWork *base, TailHazeKey *ev, T6_PrEnt *ctx)
     shapeWork.draw.params.p0 = 0;
     shapeWork.draw.matrix = projected;
     shapeWork.draw.secondMatrix = 0;
-    sceVu0CopyMatrix(basis, base->m10);
+    sceVu0CopyMatrix(basis, base->matrix);
     sceVu0UnitMatrix(projected);
     haze.mtx = g_pppScreenMatrix;
     haze.tbl = g_pppScreenMatrix;

@@ -229,7 +229,7 @@ void KeShpTrail_Draw(ScriptWork *base, ParticleTrailKey *ev, T6_PrEnt *ctx)
     shapeWork.draw.params.otIndex = 0;
     shapeWork.draw.params.depthBias = 0;
     shape = shapePacketAt(anm, ent->offset);
-    sceVu0CopyMatrix(basis, base->m10);
+    sceVu0CopyMatrix(basis, base->matrix);
     VU0_KE_SCALE_XYZ(&basis[0], &basis[0], mng->pose.scale[0]);
     VU0_KE_SCALE_XYZ(&basis[1], &basis[1], mng->pose.scale[1]);
     t = 1.0f;
@@ -373,7 +373,7 @@ void KeShpTrailGrad_Draw(ScriptWork *base, ParticleGradientKey *ev, T6_PrEnt *ct
     shapeWork.draw.params.p0 = 0;
     shapeWork.draw.secondMatrix = 0;
     shape = shapePacketAt(anm, ent->offset);
-    sceVu0CopyMatrix(basis, base->m10);
+    sceVu0CopyMatrix(basis, base->matrix);
     VU0_KE_SCALE_XYZ(&basis[0], &basis[0], mng->pose.scale[0]);
     VU0_KE_SCALE_XYZ(&basis[1], &basis[1], mng->pose.scale[1]);
     sceVu0UnitMatrix(projected);

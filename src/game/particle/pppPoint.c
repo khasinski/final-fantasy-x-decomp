@@ -38,7 +38,7 @@ void pppPointGroupPickWorld(ScriptWork *base, P26B218Key *k, T6_PrEnt *ctx)
         v.y = pt->y;
         v.z = pt->z;
         v.w = 1.0f;
-        sceVu0ApplyMatrix(&v, base->user->m10, &v);
+        sceVu0ApplyMatrix(&v, base->user->matrix, &v);
         dst->x = v.x;
         dst->y = v.y;
         dst->z = v.z;
@@ -73,7 +73,7 @@ void pppPointSpawnWorldOne(ScriptWork *base, EvPointSpawn *ev, T6_LtPt *pt)
         v.y = pt->y;
         v.z = pt->z;
         v.w = 1.0f;
-        sceVu0ApplyMatrix(&v, base->m10, &v);
+        sceVu0ApplyMatrix(&v, base->matrix, &v);
         dst = SCRIPT_WORK_FIELD(m, &ev->destination);
         dst->x = v.x;
         dst->y = v.y;

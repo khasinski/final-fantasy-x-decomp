@@ -1017,9 +1017,9 @@ struct ScriptWork {
     struct ScriptWork *user;    /* script that spawned this object */
     struct T6_PrCls *cls;
     s32 frameTime;              /* advances by 0x1000 per unpaused frame */
-    Vec4 m10[3];                /* basis vectors of the local transform */
+    Vec4 matrix[3];             /* basis vectors of the local transform */
     ScriptPosition position;    /* 0x40: translation of the local transform */
-    float m50[4][4];
+    float screenMatrix[4][4];   /* matrix times the view and screen matrices */
     T6_LtPt *pts;               /* 0x90: optional point table override */
     void *normals;              /* 0x94: optional normal table override */
     u8 pad98[8];

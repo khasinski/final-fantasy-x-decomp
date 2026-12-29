@@ -772,10 +772,10 @@ void pppKeMdlBmpBuild(ScriptWork *base, KeBumpEvent *event, T6_PrEnt *ctx)
         col[3] = (s16)rgba[3] >> 7;
     }
     sceVu0ScaleVector(col, col, 1.0f / 128.0f);
-    sceVu0MulMatrix(world, g_pppWorldMatrix, base->m10);
+    sceVu0MulMatrix(world, g_pppWorldMatrix, base->matrix);
     sceVu0SubVector((Vec4 *)direction, (Vec4 *)world[3], (Vec4 *)light);
     sceVu0Normalize(direction, direction);
-    req.proj = base->m50;
+    req.proj = base->screenMatrix;
     req.mdl = DISC_PTR(OmdH, g_PppCurrentHeapMgr->res[event->shape].shape);
     req.mdl2 = DISC_PTR(OmdH, g_PppCurrentHeapMgr->res[event->faceShape].shape);
     req.mtx = world;

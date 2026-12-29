@@ -189,10 +189,10 @@ void rcbgModelLoad(S2Vt *o, RcdtParse *r) {
     o->data = _rcAlloc(n, g_RcbgLoadSrcFileName, 0x12B);
     rcdtParseGetBin(r, o->data, n);
     rcdtParseGetBin(r, o->drawState.bytes, 0x70);
-    rcdtParseGetBin(r, &o->v90, 0x20);
+    rcdtParseGetBin(r, &o->bounds, 0x20);
     rcdtParseGetBin(r, &o->fB0, 0x10);
-    rcdtParseGetBin(r, o->matC0, 0x40);
-    rcdtParseGetBin(r, o->mat100, 0x40);
+    rcdtParseGetBin(r, o->localMatrix, 0x40);
+    rcdtParseGetBin(r, o->worldMatrix, 0x40);
 }
 
 void rcbgTrxLoad(RcbgTrx *o, RcdtParse *r) {

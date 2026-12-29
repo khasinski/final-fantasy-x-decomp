@@ -186,7 +186,7 @@ void pppKeOfsMatXYZ(ScriptWork *base, PropertyEvent *event, T6_PrEnt *ctx)
 {
     Vec4 pivot;
     Vec4 transformed;
-    Vec4 *matrix = base->m10;
+    Vec4 *matrix = base->matrix;
     s32 *slots = PROPERTY_SLOTS(ctx);
     s32 *angle;
     Vec4 *scale;
@@ -410,10 +410,10 @@ void pppNeiDrawMdlPointLightDraw(ScriptWork *base, const ModelEvent *param, T6_P
         pppNeiMdlLightSetup(&g_pppLightPositions.rows[3], &g_pppLightColors.rows[3], &param->lights.light[3]);
     }
     draw.workBuffer = g_SgPacketPtr;
-    draw.matrix = base->m50;
+    draw.matrix = base->screenMatrix;
     draw.lightColors = g_pppLightColors.vectors;
     draw.lightPositions = g_pppLightPositions.vectors;
-    draw.localMatrix = base->m10;
+    draw.localMatrix = base->matrix;
     draw.packet = g_pppPacketPtr;
     draw.textureOffsets.packed = 0;
     draw.uv.packed = 0;
@@ -464,11 +464,11 @@ void pppNeiDrawMdlSemiPointLightDraw(ScriptWork *base, const ModelDrawEvent *par
     draw.uv.packed = 0;
     draw.x40 = 0;
     draw.workBuffer = g_SgPacketPtr;
-    draw.matrix = base->m50;
-    draw.secondMatrix = base->m50;
+    draw.matrix = base->screenMatrix;
+    draw.secondMatrix = base->screenMatrix;
     draw.lightColors = g_pppLightColors.vectors;
     draw.lightPositions = g_pppLightPositions.vectors;
-    draw.localMatrix = base->m10;
+    draw.localMatrix = base->matrix;
     draw.packet = g_pppPacketPtr;
     g_pppPacketPtr = op1_md_draw((OmdH *)mdl, &draw);
 }
@@ -528,12 +528,12 @@ void pppNeiDrawMdlTsPointLightDraw(ScriptWork *base, const ModelScrollEvent *par
         pppNeiMdlTsLightSetup(&g_pppLightPositions.rows[3], &g_pppLightColors.rows[3], &param->lights.light[3]);
     }
     draw.workBuffer = g_SgPacketPtr;
-    draw.matrix = base->m50;
+    draw.matrix = base->screenMatrix;
     draw.lightColors = g_pppLightColors.vectors;
     draw.uv.offset.u = (s32)(work->u * 65536.0f);
     draw.lightPositions = g_pppLightPositions.vectors;
     draw.uv.offset.v = (s32)(work->v * 65536.0f);
-    draw.localMatrix = base->m10;
+    draw.localMatrix = base->matrix;
     draw.packet = g_pppPacketPtr;
     draw.textureOffsets.packed = 0;
     draw.x40 = 0;
@@ -645,8 +645,8 @@ void pppNeiDrawShapePointLightDraw(ScriptWork *base, const ShapeLightEvent *para
     }
     entry = &g_PppCurrentHeapMgr->tbl[param->shape];
     *(u64 *)&work.draw.params = 0; /* DEBT(CAST): clear all four parameters with one doubleword store. */
-    work.draw.secondMatrix = base->m50;
-    work.draw.matrix = base->m50;
+    work.draw.secondMatrix = base->screenMatrix;
+    work.draw.matrix = base->screenMatrix;
     work.draw.flags = 0x80;
     work.draw.field18 = 0;
     anim = DISC_PTR(ShapeAnimation, *entry);

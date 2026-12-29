@@ -87,11 +87,11 @@ void rcbgModelCreateMesh(S2Vt *o, s32 n, float size)
         }
     }
 
-    bbox = o->v90.min;
+    bbox = o->bounds.min;
     bbox[0] = bbox[2] = -half;
     bbox[4] = bbox[6] = half;
     bbox[1] = bbox[5] = 0.0f;
-    sc = rcBBoxGetShortConvertScale(&o->v90);
+    sc = rcBBoxGetShortConvertScale(&o->bounds);
 
     inv = 1.0f / sc;
     omd = o->data;
@@ -120,13 +120,13 @@ void rcbgModelSetScale(void *p, float v) {
     S2Vt *o = p;
 
     v = v * 10.0f;
-    rcMat4fSetScale(o->matC0, v, v, v);
+    rcMat4fSetScale(o->localMatrix, v, v, v);
 }
 
 float rcbgModelGetScale(void *p) {
     S2Vt *o = p;
 
-    return o->matC0[0] / 10.0f;
+    return o->localMatrix[0] / 10.0f;
 }
 
 void rcbgModelResetTex0(void *p, u64 v) {
@@ -172,12 +172,12 @@ void rcbgModelDraw(S2Vt *o)
     int ki;
 
     if ((o->flags & 4) == 0) {
-        sceVu0MulMatrix(m, o->mat100, o->matC0);
+        sceVu0MulMatrix(m, o->worldMatrix, o->localMatrix);
         rcbgSetWorldMatrix(m);
         rcbgUpdateMatrix();
     }
     if (o->flags & 1) {
-        float *p90 = o->v90.min;
+        float *p90 = o->bounds.min;
         int ki;
         float *v0p;
         float *v1p;
@@ -187,7 +187,7 @@ void rcbgModelDraw(S2Vt *o)
         inv = 1.0f / sc;
         RC_VEC3_SCALE_F(v0p, p90, inv, ki);
         v1p = v[1];
-        pA0 = o->v90.max;
+        pA0 = o->bounds.max;
         VU0_SCALE_XYZ_VF31(v1p, pA0, ki);
         v[2][0] = v[0][0];
         v[2][1] = v[0][1];
@@ -377,9 +377,9 @@ void rcbgGuideMakeModelFromId(struct RcbgGuide *g) {
             v[i].y = 0.0f;
             v[i].z = DISC_PTR(GuideVtx, src->vtx)[i].z * inv;
         }
-        rcBBoxSet(&m->v90, v, nv);
+        rcBBoxSet(&m->bounds, v, nv);
         data = (u8 *)m->data + m->data->verticesOffset;
-        f = rcBBoxGetShortConvertScale(&m->v90);
+        f = rcBBoxGetShortConvertScale(&m->bounds);
         rcbgModelFToS0(data, v, nv, f);
         rcbgModelSetScale(m, f);
         q = (GuidePoly *)rcbgModelGetPrim(m, 0);
@@ -412,7 +412,7 @@ void rcBBoxGetCenter(float *a, float *out);
 void rcbgGuideSetWalkFog(struct RcbgGuide *g);
 void rcbgGuideSetModelSub(struct RcbgGuide *g) {
     S2Vt *model = Guide_MeshObject(g);
-    float *bounds = model->v90.min;
+    float *bounds = model->bounds.min;
     float width, depth, extent;
 
     model->drawState.request.matrix = g->matrix;
@@ -704,12 +704,12 @@ void rcbgGuideUpdateEx(struct RcbgGuide *sub, int a)
     }
     alpha = (float)g_RcbgGuideFadeAlpha * (1.0f / 128.0f);
     setup = &m->drawState.setup;
-    setup->b08 = 0x48;
-    setup->c18[0] = 0x20;
-    setup->c18[1] = 0x20;
-    setup->c18[2] = 0x40;
-    setup->c18[3] = (g_RcbgGuideFadeAlpha * 0x60) / 128;
-    m->drawState.request.flags &= ~8;
+    setup->drawId = 0x48;
+    setup->color[0] = 0x20;
+    setup->color[1] = 0x20;
+    setup->color[2] = 0x40;
+    setup->color[3] = (g_RcbgGuideFadeAlpha * 0x60) / 128;
+    m->drawState.request.flags &= ~MODEL_REQ_MODEL_ZBUF;
     pool = RCBG_SCENE();
     zoom = pool->worldScale;
     rot = AtelGetGuideMapAngEx(pool->curItem);
@@ -747,12 +747,12 @@ void rcbgGuideUpdateEx(struct RcbgGuide *sub, int a)
     rcMat4fSetTranslateVec3f(ms, sv);
     sceVu0UnitMatrix(mr);
     MsRotMatrixY(mr, mr, rot);
-    sceVu0MulMatrix(m->mat100, mr, mt);
-    sceVu0MulMatrix(m->mat100, ms, m->mat100);
-    sceVu0MulMatrix(sub->matrix, m->mat100, m->matC0);
+    sceVu0MulMatrix(m->worldMatrix, mr, mt);
+    sceVu0MulMatrix(m->worldMatrix, ms, m->worldMatrix);
+    sceVu0MulMatrix(sub->matrix, m->worldMatrix, m->localMatrix);
     sceVu0MulMatrix(sub->matrix, view, sub->matrix);
     sceVu0MulMatrix(sub->matrix, proj, sub->matrix);
-    sceVu0MulMatrix(mvp, view, m->mat100);
+    sceVu0MulMatrix(mvp, view, m->worldMatrix);
     sceVu0MulMatrix(mvp, proj, mvp);
     gs0[0] = 0x30000;
     gs0[2] = 0x131000108;
@@ -961,9 +961,9 @@ void rcbgGuideUpdateWalk(struct RcbgGuide *guide, void *mtx, float *pos)
     float step = 40.0f;
 
     m = Guide_MeshObject(guide);
-    va[0] = (m->v90.min[0] - 2.0f) * 10.0f;
+    va[0] = (m->bounds.min[0] - 2.0f) * 10.0f;
     va[1] = 0.0f;
-    va[2] = (m->v90.max[2] + 2.0f) * 10.0f;
+    va[2] = (m->bounds.max[2] + 2.0f) * 10.0f;
     va[3] = 1.0f;
     rcPacketDataInit(&pkt);
     rcPacketDataOpenAdr(&pkt, g_SgPacketPtr);
@@ -1076,9 +1076,9 @@ void Guide_RevealFog(struct RcbgGuide *guide, float fx, float fz) {
     S2Vt *m = Guide_MeshObject(guide);
     int gx, gz, i;
 
-    v[0] = m->v90.min[0] * 10.0f;
+    v[0] = m->bounds.min[0] * 10.0f;
     v[1] = 0.0f;
-    v[2] = m->v90.max[2] * 10.0f;
+    v[2] = m->bounds.max[2] * 10.0f;
     v[3] = 1.0f;
     gx = (int)((fx - v[0]) / 40.0f);
     gz = (int)((v[2] - fz) / 40.0f);

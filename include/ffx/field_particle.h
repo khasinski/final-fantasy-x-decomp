@@ -147,25 +147,22 @@ typedef struct RcQuad {
     s16 uv[4][2];
 } RcQuad;
 
-/* The model constructor writes draw ID and color components byte by byte. */
+/* The layout of OpMdDrawReq. The model constructor writes draw ID and color components byte by byte. */
 typedef struct RcDrawSetup {
-    s32 w00;
-    sptr p04;
-    u8 b08;
-    u8 b09;
-    u8 b0A;
-    u8 b0B;
-    s16 h0C;
-    s16 h0E;
-    s32 w10;
-    s32 w14;
-    u8 c18[4];
-    u8 c1C[4];
-    void *p20;
+    s32 flags; /* MODEL_REQ_* */
+    sptr workBuffer;
+    u8 drawId, drawIdHigh;
+    u8 x0A;
+    u8 pad0B;
+    s16 textureOffset, paletteOffset;
+    s32 u, v;
+    u8 color[4];
+    u8 specular[4];
+    void *matrix;
     u8 pad24[0xC];
-    void *p30;
+    void *viewMatrix;
     u8 pad34[0x10];
-    s32 w44;
+    s32 secondMatrix;
     u8 pad48[0x28];
 } RcDrawSetup;
 
@@ -182,10 +179,10 @@ typedef struct S2Vt {
         RcDrawSetup setup;
         u8 bytes[0x70];       /* complete block read by rcbgModelLoad */
     } drawState;
-    RcBBox v90;
+    RcBBox bounds;
     float fB0, fB4, fB8, fBC;
-    float matC0[16];
-    float mat100[16];
+    float localMatrix[16];
+    float worldMatrix[16];
 } S2Vt;
 extern void rcbgModelDelete(void *p);
 void rcbgModelCreate(S2Vt *o, RcModelDesc *desc);

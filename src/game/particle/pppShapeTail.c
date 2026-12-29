@@ -85,7 +85,7 @@ void pppKeShpTail3XDraw(ScriptWork *base, TailMatrixKey *ev, T6_PrEnt *ctx)
         TAIL_COPY_MATRIX(buf->proj, g_pppScreenMatrix);
         buf->out[0].w = 0.0f;
         buf->out[1].w = 0.0f;
-        VU0_TAIL_SETUP(buf, base->m10, mng->pose.scale);
+        VU0_TAIL_SETUP(buf, base->matrix, mng->pose.scale);
     }
 
     if (ev->tail.animation == 0xFFFF) {
@@ -126,7 +126,7 @@ void pppKeShpTail3XDraw(ScriptWork *base, TailMatrixKey *ev, T6_PrEnt *ctx)
         wk.shape.draw.secondMatrix = 0;
     }
     anm = DISC_PTR(ShapeAnimation, *ref);
-    sceVu0CopyMatrix(wk.basis, base->m10);
+    sceVu0CopyMatrix(wk.basis, base->matrix);
     sceVu0UnitMatrix(wk.projected);
     t = ev->tail.startScale;
     step = ev->tail.spacing;

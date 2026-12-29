@@ -10,11 +10,11 @@
 #include "ffx/field_particle.h"
 #include "ffx/yi_snd_req.h"
 
-sptr Yn_PSimGetHandle_Inner(int a)
+sptr Yn_PSimGetHandle_Inner(int index)
 {
-    YnSeaWork *obj = rcbgFpGetWork(a + 0x5B, 6, 2);
+    YnSeaWork *obj = rcbgFpGetWork(index + 0x5B, 6, 2);
 
-    return obj->w00;
+    return obj->handle;
 }
 
 int func_0019D068(void)
@@ -22,15 +22,15 @@ int func_0019D068(void)
     return 1;
 }
 
-sptr Yn_PSimGetHandle(int a)
+sptr Yn_PSimGetHandle(int index)
 {
-    return Yn_PSimGetHandle_Inner(a);
+    return Yn_PSimGetHandle_Inner(index);
 }
 
-void Yn_PSimSetPos(void *p, int a, float *v)
+void Yn_PSimSetPos(void *sim, int end, float *pos)
 {
-    if (p != 0 && a < 2) {
-        rcbgPSimSetPos(p, a, v);
+    if (sim != 0 && end < 2) {
+        rcbgPSimSetPos(sim, end, pos);
     }
 }
 
@@ -45,13 +45,13 @@ YnSeaWork *Yn_SeaGetWork(void)
     return rcbgFpGetWork(0x5A, 6, 2);
 }
 
-void Yn_SeaSetAng(float *a)
+void Yn_SeaSetAng(float *angles)
 {
     YnSeaWork *obj;
 
     obj = Yn_SeaGetWork();
     if (obj != 0) {
-        sceVu0CopyVectorXYZ(obj->angles, a);
+        sceVu0CopyVectorXYZ(obj->angles, angles);
     }
 }
 
@@ -66,13 +66,13 @@ float *Yn_SeaGetAng(void)
     return 0;
 }
 
-void Yn_SeaSetPos(float *a)
+void Yn_SeaSetPos(float *pos)
 {
     YnSeaWork *obj;
 
     obj = Yn_SeaGetWork();
     if (obj != 0) {
-        sceVu0CopyVectorXYZ(obj->position, a);
+        sceVu0CopyVectorXYZ(obj->position, pos);
     }
 }
 
@@ -87,9 +87,9 @@ float *Yn_SeaGetPos(void)
     return 0;
 }
 
-void Yn_SeaSetMatrix(void *a)
+void Yn_SeaSetMatrix(void *matrix)
 {
-    sceVu0CopyMatrix(&g_YnSeaMatrix, a);
+    sceVu0CopyMatrix(&g_YnSeaMatrix, matrix);
 }
 
 void Yn_SeaResetMatrix(void)
@@ -108,9 +108,9 @@ void Yn_SeaSetUvSpd(float x, float y)
 
     obj = Yn_SeaGetWork();
     if (obj != 0) {
-        obj->f60 = x;
-        obj->f64 = y;
-        obj->enableE4 = 1;
+        obj->uvSpeed[0] = x;
+        obj->uvSpeed[1] = y;
+        obj->uvSpeedSet = 1;
     }
 }
 
@@ -120,7 +120,7 @@ float *Yn_SeaGetUvSpd(void)
 
     obj = Yn_SeaGetWork();
     if (obj != 0) {
-        return &obj->f60;
+        return obj->uvSpeed;
     }
     return 0;
 }
@@ -131,7 +131,7 @@ void Yn_SeaWaveOn(void)
 
     obj = Yn_SeaGetWork();
     if (obj != 0) {
-        obj->flagsE3 &= ~4;
+        obj->flags &= ~SEA_NO_WAVES;
     }
 }
 
@@ -141,7 +141,7 @@ void Yn_SeaWaveOff(void)
 
     obj = Yn_SeaGetWork();
     if (obj != 0) {
-        obj->flagsE3 |= 4;
+        obj->flags |= SEA_NO_WAVES;
     }
 }
 

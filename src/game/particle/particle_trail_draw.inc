@@ -100,7 +100,7 @@
     shapeWork.draw.params.depthBias = 0;
 #endif
     shape = shapePacketAt(anm, ent->offset);
-    sceVu0CopyMatrix(basis, base->m10);
+    sceVu0CopyMatrix(basis, base->matrix);
     if (!extended) {
         VU0_KE_SCALE_XYZ(&basis[0], &basis[0], mng->pose.scale[0]);
         VU0_KE_SCALE_XYZ(&basis[1], &basis[1], mng->pose.scale[1]);

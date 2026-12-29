@@ -180,16 +180,17 @@ typedef struct RcPaletteAnimation {
     RcbgTrx *img;
 } RcPaletteAnimation;
 
+enum { SEA_NO_WAVES = 4 };
+
 typedef struct YnSeaWork { /* returned by Yn_SeaGetWork; 0xE8+ bytes */
-    int w00;
+    int handle; /* first word, returned by Yn_PSimGetHandle */
     u8 pad04[0x3C];
     float position[4];
     float angles[4];
-    float f60;
-    float f64;
+    float uvSpeed[2];
     u8 pad68[0x7B];
-    u8 flagsE3;
-    u8 enableE4;
+    u8 flags; /* SEA_NO_WAVES */
+    u8 uvSpeedSet;
 } YnSeaWork;
 
 typedef struct R2AnimFrame {

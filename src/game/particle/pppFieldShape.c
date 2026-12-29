@@ -79,7 +79,7 @@ void pppDrawMdlLoopZDraw(ScriptWork *base, const ParticleScrollKey *k, T6_PrEnt 
     if (k->useMatrix != 0) {
         draw.flags = (draw.flags & ~0x10) | 0x2000;
         draw.viewMatrix = mat;
-        sceVu0MulMatrix(mat, g_pppWorldViewMatrix, base->m10);
+        sceVu0MulMatrix(mat, g_pppWorldViewMatrix, base->matrix);
     } else {
         draw.viewMatrix = 0;
     }
@@ -98,10 +98,10 @@ void pppDrawMdlLoopZDraw(ScriptWork *base, const ParticleScrollKey *k, T6_PrEnt 
     } else {
         draw.secondMatrix = 0;
     }
-    draw.matrix = base->m50;
+    draw.matrix = base->screenMatrix;
     draw.lightColors = g_pppLightColors.vectors;
     draw.lightPositions = g_pppLightPositions.vectors;
-    draw.localMatrix = base->m10;
+    draw.localMatrix = base->matrix;
     draw.packet = g_pppPacketPtr;
     draw.geometry.points = base->pts;
     draw.geometry.normals = base->normals;
@@ -161,7 +161,7 @@ void pppDrawMdlLoopDisPosDraw(ScriptWork *base, const ParticleScrollKey *k, T6_P
     mat2[12] = -mat2[12];
     mat2[13] = -mat2[13];
     mat2[14] = -mat2[14];
-    sceVu0MulMatrix(mat0, mat2, base->m10);
+    sceVu0MulMatrix(mat0, mat2, base->matrix);
     sceVu0MulMatrix(mat1, g_pppWorldScreenMatrix, mat0);
     draw.flags = 0;
     if (k->flags & 2) {
@@ -620,9 +620,9 @@ void pppDrawMatrixSclLoc(ScriptWork *o, ParticleTransformKey *k, T6_PrEnt *ctx)
     void *dst = SLOT_WORK(void, o, ctx, 0);
     float *cam;
 
-    sceVu0ScaleVector(m[0], &o->m10[0], k->local.scale.x);
-    sceVu0ScaleVector(m[1], &o->m10[1], k->local.scale.y);
-    sceVu0ScaleVector(m[2], &o->m10[2], k->local.scale.z);
+    sceVu0ScaleVector(m[0], &o->matrix[0], k->local.scale.x);
+    sceVu0ScaleVector(m[1], &o->matrix[1], k->local.scale.y);
+    sceVu0ScaleVector(m[2], &o->matrix[2], k->local.scale.z);
     cam = (float *)g_pppWorldMatrix;
     m[3][0] = o->position.vector.x - cam[12];
     m[3][1] = o->position.vector.y - cam[13];

@@ -150,7 +150,7 @@ static inline void applyScriptTransform(ScriptWork *o, T6_PrEnt *ctx, void (*rot
     int *slots;
     s32 *angles;
 
-    basis = o->m10;
+    basis = o->matrix;
     slots = PROPERTY_SLOTS(ctx);
     position = (ScriptTranslation *)((char *)(o + 1) + slots[0]);
     angles = (s32 *)((char *)(o + 1) + slots[1]);
@@ -223,7 +223,7 @@ void pppMatrixFrontXYZ(ScriptWork *o, PropertyEvent *event, T6_PrEnt *ctx)
     }
     local[0].xy = position->xy;
     VU0_ABM_APPLY_POINT(translation, view, translation);
-    result = o->m50;
+    result = o->screenMatrix;
     projection = g_pppScreenMatrix;
     VU0_ABM_MUL_MATRIX(result, projection, local);
 }

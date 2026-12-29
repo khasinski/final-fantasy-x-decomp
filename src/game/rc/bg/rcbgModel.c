@@ -33,10 +33,10 @@ void rcbgModelInit(void *p) {
     o->flags = 0;
     o->data = 0;
     memset(o->drawState.bytes, 0, 0x70);
-    rcBBoxInit(&o->v90);
+    rcBBoxInit(&o->bounds);
     o->fB0 = o->fB4 = o->fB8 = o->fBC = 0.0f;
-    sceVu0UnitMatrix(o->matC0);
-    sceVu0UnitMatrix(o->mat100);
+    sceVu0UnitMatrix(o->localMatrix);
+    sceVu0UnitMatrix(o->worldMatrix);
 }
 
 void rcbgModelFini(void *p) {
@@ -112,20 +112,20 @@ void rcbgModelCreate(S2Vt *o, RcModelDesc *desc) {
     part->b00 = part->type = -1;
     o->data = hdr;
     ds = &o->drawState.setup;
-    ds->w00 = 28;
-    ds->p04 = (sptr)g_SgPacketPtr;
-    ds->b08 = 68;
-    ds->b09 = 0;
-    ds->b0A = 0;
-    ds->h0C = 0;
-    ds->h0E = 0;
-    ds->w10 = 0;
-    ds->w14 = 0;
-    ds->c18[0] = ds->c18[1] = ds->c18[2] = ds->c18[3] = 0x80;
-    ds->c1C[0] = ds->c1C[1] = ds->c1C[2] = ds->c1C[3] = 0;
-    ds->w44 = 0;
-    ds->p20 = g_RcbgScreenWorldMatrix;
-    ds->p30 = g_RcbgViewWorldMatrix;
+    ds->flags = MODEL_REQ_PATH3 | MODEL_REQ_MODEL_ZBUF | MODEL_REQ_CULL_BACK;
+    ds->workBuffer = (sptr)g_SgPacketPtr;
+    ds->drawId = 68;
+    ds->drawIdHigh = 0;
+    ds->x0A = 0;
+    ds->textureOffset = 0;
+    ds->paletteOffset = 0;
+    ds->u = 0;
+    ds->v = 0;
+    ds->color[0] = ds->color[1] = ds->color[2] = ds->color[3] = 0x80;
+    ds->specular[0] = ds->specular[1] = ds->specular[2] = ds->specular[3] = 0;
+    ds->secondMatrix = 0;
+    ds->matrix = g_RcbgScreenWorldMatrix;
+    ds->viewMatrix = g_RcbgViewWorldMatrix;
 }
 
 #ifndef FFX_PARTIAL_EE
