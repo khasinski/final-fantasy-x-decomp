@@ -55,7 +55,7 @@ extern u8 g_caster_sound_cmds[];
 extern P8Motion g_caster_motion_seq;
 extern const P8MotCmd g_caster_motion_cmds[];
 extern OverlayDraw g_shell_draw_req;
-extern P8PObj D_01B05CB0[3];
+extern P8PObj g_muzzle_flash_particles[3];
 extern P8PObj g_caster_ground_particle;
 extern s8 g_hit_target_indices[];
 extern HitSequence g_hit_spawner;
@@ -155,7 +155,7 @@ void gatling_gun_fire_start_task(P8Task *task)
     }
     particles = &g_particle_mgr;
     yaw = effect_target_get_yaw(-1);
-    flash = D_01B05CB0;
+    flash = g_muzzle_flash_particles;
     particle_mgr_start(particles, flash, 3, 0.12f, 0, 0, 0);
     effect_target_get_pos(-1, flash->trans.f, 0);
     flash->rot.v.y = yaw;

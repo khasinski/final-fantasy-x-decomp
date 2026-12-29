@@ -390,7 +390,7 @@
       "g_reaper_fade_done": "0x01B00AB4",
       "g_reaper_motion_seq": "0x01B00BC8",
       "doom_build_reaper_mtx": "0x01B01228",
-      "func_01B03780": "0x01B03780",
+      "effect_debug_draw_point": "0x01B03780",
       "effect_sys_motion_seq_update": "0x01B03A38",
       "doom_chr_update": "0x01B01D98"
     },

@@ -329,7 +329,7 @@
       "g_death_inflicted": "0x01B008BC",
       "g_hit_pos": "0x01B008C0",
       "mtx_make_scale_uniform": "0x01B01760",
-      "func_01B02A18": "0x01B02A18"
+      "effect_debug_draw_matrix_axes": "0x01B02A18"
     },
     "text_start": "0x01B00DB0",
     "text_end": "0x01B00EEC"
@@ -357,7 +357,7 @@
       "g_caster_chr": "0x01B008A8",
       "g_caster_motion_variant": "0x01B008B4",
       "mtx_make_scale_uniform": "0x01B01760",
-      "func_01B02A18": "0x01B02A18"
+      "effect_debug_draw_matrix_axes": "0x01B02A18"
     },
     "text_start": "0x01B00FE0",
     "text_end": "0x01B01178",
@@ -376,7 +376,7 @@
           "g_caster_chr": "0x01B008A8",
           "g_caster_motion_variant": "0x01B008B4",
           "mtx_make_scale_uniform": "0x01B01760",
-          "func_01B02A18": "0x01B02A18"
+          "effect_debug_draw_matrix_axes": "0x01B02A18"
         }
       },
       {
@@ -393,7 +393,7 @@
           "g_caster_chr": "0x01B00918",
           "g_caster_motion_variant": "0x01B00924",
           "mtx_make_scale_uniform": "0x01B017C0",
-          "func_01B02A18": "0x01B02A78"
+          "effect_debug_draw_matrix_axes": "0x01B02A78"
         }
       }
     ]

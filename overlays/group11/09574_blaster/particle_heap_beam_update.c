@@ -16,7 +16,7 @@ extern int g_caster_motion_variant;
 
 
 extern void mtx_make_scale_uniform(void *, float);
-extern void func_01B02A18(void *, float);
+extern void effect_debug_draw_matrix_axes(void *, float);
 
 int blaster_beam_part_update(Slot80 *part)
 {
@@ -28,7 +28,7 @@ int blaster_beam_part_update(Slot80 *part)
     Ch_GetRootGlobalMatrix(g_caster_chr, m0);
     mtx_make_scale_uniform(m1, 1000.0f);
     sceVu0MulMatrix(m0, m0, m1);
-    func_01B02A18(m0, 50.0f);
+    effect_debug_draw_matrix_axes(m0, 50.0f);
     if (g_caster_motion_variant == 0) {
         beam_offset[0] = 0.0f;
         beam_offset[1] = g_motion_177_beam_offset_y;
@@ -45,7 +45,7 @@ int blaster_beam_part_update(Slot80 *part)
     mtx_make_scale_uniform(m1, g_beam_scale);
     sceVu0MulMatrix(m0, m0, m1);
     sceVu0CopyMatrix(g_pppWorldMatrix, m0);
-    func_01B02A18(g_pppWorldMatrix, 20.0f);
+    effect_debug_draw_matrix_axes(g_pppWorldMatrix, 20.0f);
     part->pose.scale[0] = g_beam_scale;
     part->pose.scale[1] = g_beam_scale;
     part->pose.scale[2] = g_beam_scale;

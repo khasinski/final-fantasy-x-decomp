@@ -266,7 +266,7 @@
       "g_msg_s1_path_init": "0x01B04990",
       "effect_debug_log": "0x01B027D8",
       "func_01B033E8": "0x01B033E8",
-      "func_01B04678": "0x01B04678",
+      "effect_debug_draw_point": "0x01B04678",
       "dpcmp": "0x002EC198"
     }
   },
@@ -291,7 +291,7 @@
       "g_msg_s1_path2_init": "0x01B049B8",
       "effect_debug_log": "0x01B027D8",
       "func_01B033E8": "0x01B033E8",
-      "func_01B04678": "0x01B04678",
+      "effect_debug_draw_point": "0x01B04678",
       "dpcmp": "0x002EC198"
     }
   },

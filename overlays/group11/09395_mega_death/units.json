@@ -472,10 +472,10 @@
       "g_reaper_chr": "0x01B00788",
       "g_reaper_motion_seq": "0x01B01308",
       "g_reaper_fade_done": "0x01B01004",
-      "func_01B04890": "0x01B04890",
-      "func_01B05450": "0x01B05450",
+      "effect_debug_pad_transform_ctrl": "0x01B04890",
+      "effect_debug_draw_matrix_axes": "0x01B05450",
       "effect_sys_motion_seq_update": "0x01B057D8",
-      "func_01B05458": "0x01B05458",
+      "effect_debug_draw_point": "0x01B05458",
       "mega_death_chr_update": "0x01B02808"
     },
     "cflags": [

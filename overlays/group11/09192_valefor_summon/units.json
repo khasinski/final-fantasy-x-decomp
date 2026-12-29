@@ -38,7 +38,7 @@
       "MsGetEff2Chr": "0x001CE048",
       "MsGetChrBtlDir": "0x001B6EA8",
       "MsSetChrDirF": "0x001B6F58",
-      "func_0206C3B8": "0x0206C3B8"
+      "opd_heap_display_set": "0x0206C3B8"
     },
     "cflags": [
       "-O2"

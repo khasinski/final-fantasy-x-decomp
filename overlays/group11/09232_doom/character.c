@@ -13,7 +13,7 @@ extern u8 g_reaper_motion_seq[];
 extern void effect_sys_motion_seq_init(void *, void *, void *);
 extern void doom_build_reaper_mtx(void *);
 extern void effect_sys_motion_seq_update(void *);
-extern void func_01B035D0(void *, float);
+extern void effect_debug_draw_point(void *, float);
 
 s32 doom_chr_init(void) {
     g_reaper_fade_done = 0;
@@ -47,7 +47,7 @@ s32 doom_chr_update(void) {
     doom_build_reaper_mtx(g_reaper_org_mtx);
     Ch_SetOrgMatrix(g_reaper_chr, g_reaper_org_mtx);
     effect_sys_motion_seq_update(g_reaper_motion_seq);
-    func_01B035D0(g_target_root_pos, 5.0f);
-    func_01B035D0(g_target_optpos16, 5.0f);
+    effect_debug_draw_point(g_target_root_pos, 5.0f);
+    effect_debug_draw_point(g_target_optpos16, 5.0f);
     return g_reaper_fade_done == 0;
 }

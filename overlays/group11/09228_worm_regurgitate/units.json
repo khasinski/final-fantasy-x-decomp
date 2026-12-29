@@ -179,7 +179,7 @@
     "discovered_code_bytes": 384,
     "syms": {
       "g_debris_particles": "0x01D01BC0",
-      "D_01D0C360": "0x01D0C360"
+      "g_debris_shape_anim": "0x01D0C360"
     },
     "cflags": [
       "-O2",

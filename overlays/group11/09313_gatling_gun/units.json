@@ -27,7 +27,7 @@
       "g_caster_motion_seq": "0x01B05C88",
       "g_caster_motion_cmds": "0x01B00350",
       "g_shell_draw_req": "0x01B061D0",
-      "D_01B05CB0": "0x01B05CB0",
+      "g_muzzle_flash_particles": "0x01B05CB0",
       "g_caster_ground_particle": "0x01B06040",
       "g_hit_target_indices": "0x01B06320",
       "g_hit_spawner": "0x01B06170",

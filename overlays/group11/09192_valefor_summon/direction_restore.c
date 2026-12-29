@@ -6,7 +6,7 @@ extern void *g_OpusOverlayPool;
 extern int MsGetEff2Chr(int);
 extern float MsGetChrBtlDir(int);
 extern int MsSetChrDirF(int, float);
-extern void func_0206C3B8(int);
+extern void opd_heap_display_set(int);
 
 void opus_ovl_shutdown_restore_chr_dir(void)
 {
@@ -20,8 +20,8 @@ void opus_ovl_shutdown_restore_chr_dir(void)
     p = &g_OpRuntimeState;
     p->b11 = 0;
     if (p->mirror != 0) {
-        func_0206C3B8(1);
-        func_0206C3B8(2);
-        func_0206C3B8(0x8003);
+        opd_heap_display_set(1);
+        opd_heap_display_set(2);
+        opd_heap_display_set(0x8003);
     }
 }

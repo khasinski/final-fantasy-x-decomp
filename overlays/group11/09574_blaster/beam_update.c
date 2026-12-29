@@ -12,7 +12,7 @@ extern int g_stone_inflicted;
 
 
 extern void mtx_make_scale_uniform(void *, float);
-extern void func_01B02A78(void *, float);
+extern void effect_debug_draw_matrix_axes(void *, float);
 
 int blaster_beam_part_update(Slot80 *arg)
 {
@@ -32,7 +32,7 @@ int blaster_beam_part_update(Slot80 *arg)
     sceVu0MulMatrix(m0, m0, m1);
     Ch_OptposGet(g_target_chr, 0x10, v);
     sceVu0CopyVector(m0[3], v);
-    func_01B02A78(m0, 10.0f);
+    effect_debug_draw_matrix_axes(m0, 10.0f);
     mtx_make_scale_uniform(m1, g_hit_part_scale);
     sceVu0MulMatrix(m0, m0, m1);
     sceVu0CopyMatrix(g_pppWorldMatrix, m0);

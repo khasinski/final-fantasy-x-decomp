@@ -13,7 +13,7 @@ extern float g_hit_pos[4];
 
 
 extern void mtx_make_scale_uniform(void *, float);
-extern void func_01B02A18(void *, float);
+extern void effect_debug_draw_matrix_axes(void *, float);
 
 int blaster_hit_part_update(Slot80 *arg)
 {
@@ -32,7 +32,7 @@ int blaster_hit_part_update(Slot80 *arg)
     mtx_make_scale_uniform(m1, 1000.0f);
     sceVu0MulMatrix(m0, m0, m1);
     sceVu0CopyVector(m0[3], g_hit_pos);
-    func_01B02A18(m0, 10.0f);
+    effect_debug_draw_matrix_axes(m0, 10.0f);
     mtx_make_scale_uniform(m1, g_hit_part_scale);
     sceVu0MulMatrix(m0, m0, m1);
     sceVu0CopyMatrix(g_pppWorldMatrix, m0);

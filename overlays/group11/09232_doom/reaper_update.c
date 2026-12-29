@@ -10,7 +10,7 @@ extern int g_reaper_fade_done;
 
 extern void doom_build_reaper_mtx(void *);
 struct Chr;
-extern void func_01B03780(void *, float);
+extern void effect_debug_draw_point(void *, float);
 
 int doom_chr_update(void)
 {
@@ -25,7 +25,7 @@ int doom_chr_update(void)
     doom_build_reaper_mtx(g_reaper_org_mtx);
     Ch_SetOrgMatrix(g_reaper_chr, g_reaper_org_mtx);
     effect_sys_motion_seq_update(g_reaper_motion_seq);
-    func_01B03780(g_target_root_pos, 5.0f);
-    func_01B03780(g_target_optpos16, 5.0f);
+    effect_debug_draw_point(g_target_root_pos, 5.0f);
+    effect_debug_draw_point(g_target_optpos16, 5.0f);
     return g_reaper_fade_done == 0;
 }

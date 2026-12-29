@@ -160,7 +160,7 @@
       "g_msg_s1_flash_close": "0x01B02300",
       "effect_debug_log": "0x01B010B8",
       "func_01B01F98": "0x01B01F98",
-      "func_01B01FA0": "0x01B01FA0"
+      "effect_debug_draw_point": "0x01B01FA0"
     },
     "text_end": "0x01B01FA8",
     "text_start": "0x01B01F98",
@@ -179,7 +179,7 @@
           "g_msg_s1_flash_close": "0x01B02300",
           "effect_debug_log": "0x01B010B8",
           "func_01B01F98": "0x01B01F98",
-          "func_01B01FA0": "0x01B01FA0"
+          "effect_debug_draw_point": "0x01B01FA0"
         }
       },
       {
@@ -232,7 +232,7 @@
       "g_msg_s1_flash_init": "0x01B022E8",
       "effect_debug_log": "0x01B010B8",
       "effect_debug_pad_transform_ctrl": "0x01B01438",
-      "func_01B01FA0": "0x01B01FA0"
+      "effect_debug_draw_point": "0x01B01FA0"
     }
   },
   {

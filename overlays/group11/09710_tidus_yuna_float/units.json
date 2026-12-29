@@ -517,7 +517,7 @@
       "mtx_make_scale_uniform": "0x01B03608",
       "mtx_look_dir": "0x01B03698",
       "effect_debug_log": "0x01B03970",
-      "func_01B04860": "0x01B04860"
+      "effect_debug_draw_matrix_axes": "0x01B04860"
     }
   },
   {
@@ -541,7 +541,7 @@
       "mtx_make_scale_uniform": "0x01B03608",
       "mtx_look_dir": "0x01B03698",
       "effect_debug_log": "0x01B03970",
-      "func_01B04860": "0x01B04860"
+      "effect_debug_draw_matrix_axes": "0x01B04860"
     }
   },
   {
@@ -643,7 +643,7 @@
       "mtx_make_scale_uniform": "0x01B03608",
       "mtx_look_dir": "0x01B03698",
       "effect_debug_log": "0x01B03970",
-      "func_01B04860": "0x01B04860"
+      "effect_debug_draw_matrix_axes": "0x01B04860"
     }
   },
   {

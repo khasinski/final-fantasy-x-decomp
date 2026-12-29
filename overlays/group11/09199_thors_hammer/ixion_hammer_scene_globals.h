@@ -3,10 +3,7 @@
 
 /* Shared extern declarations for overlay container 09199. */
 extern unsigned char g_root_pos[];
-extern unsigned char D_01B00CF0[];
-extern unsigned char D_01B00D30[];
 extern unsigned char g_scene_rots[];
-extern void *D_01B1C15C;
 extern void EgoVec_init(void *);
 extern void EgoListItm_unlink(void *);
 extern void EgoChr_restore_thunk(void *);

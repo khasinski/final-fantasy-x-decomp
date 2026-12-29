@@ -117,7 +117,7 @@
       "g_target_chr": "0x01B00920",
       "g_stone_inflicted": "0x01B00928",
       "mtx_make_scale_uniform": "0x01B017C0",
-      "func_01B02A78": "0x01B02A78"
+      "effect_debug_draw_matrix_axes": "0x01B02A78"
     },
     "text_start": "0x01B00DF0",
     "text_end": "0x01B00F50"

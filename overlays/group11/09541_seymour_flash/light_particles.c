@@ -12,7 +12,7 @@ extern char g_msg_s1_flash_init[];
 
 extern int effect_debug_log(char *, ...);
 extern void effect_debug_pad_transform_ctrl(float *pos, s32 *rot, float *scale);
-extern void func_01B01FA0(float *, float);
+extern void effect_debug_draw_point(float *, float);
 extern void Sg_PLightAllocate(int);
 extern void Sg_PLightDefine(int light, float x, float y, float z, float radius, int r, int g, int b, int chr_light);
 
@@ -42,7 +42,7 @@ int bevelle_transform_lights_update(void)
     for (i = 0; i < 3; i++) {
         Sg_PLightDefine(i, g_light_pos[0], g_light_pos[1], g_light_pos[2], g_light_radius, 0xFF, 0xFF, 0xFF, i);
     }
-    func_01B01FA0(g_light_pos, g_light_radius);
+    effect_debug_draw_point(g_light_pos, g_light_radius);
     return 1;
 }
 

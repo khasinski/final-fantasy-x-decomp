@@ -7,7 +7,7 @@ extern char g_msg_s3_move_init[];
 
 extern void mtx_make_scale_uniform(void *, float);
 extern int effect_debug_log(char *, ...);
-extern void func_01B04860(void *, float);
+extern void effect_debug_draw_matrix_axes(void *, float);
 
 int macalania_spring3_s3_move_init(Slot80 *p)
 {

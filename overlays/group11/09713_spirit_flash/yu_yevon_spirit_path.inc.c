@@ -5,7 +5,7 @@ int SHARED_FN(void)
 
     g_path_point_index = ((double)g_path_point_index < 0.0) ? 0.0f : (((double)g_path_point_index > 9.0) ? 9.0f : g_path_point_index);
     for (i = 0; i < 10; i++) {
-        func_01B04678(g_path_points[i], 20.0f);
+        effect_debug_draw_point(g_path_points[i], 20.0f);
     }
     func_01B033E8(g_path_points[(int)g_path_point_index], 0, 0, 1.0f, 0, 0.0f);
     op_spline_xyz(&g_spirit_path_pos, g_path_t, g_path_points, &g_path_spline_table, 3);
