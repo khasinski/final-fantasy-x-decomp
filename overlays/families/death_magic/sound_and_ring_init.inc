@@ -2,22 +2,22 @@
 #include "shared/particle/particle_resource_bindings.h"
 #include "ffx/oef2.h"
 
-extern u8 arena_base[], effect_set_data[];
-extern u8 *arena_start;
-extern u8 *arena_second;
-extern u8 *arena_third;
-extern u8 *arena_fourth;
-extern void *effect_set;
-extern int effect_id;
-extern void *sound_resource_0, *sound_resource_1;
-extern T6_PrOps particle_data_header[];
-extern HeapCfg *particle_data;
-extern HeapMgr particle_environment;
-extern int character_id, target_count;
+extern u8 g_work_mem[], g_effect_oef2_data[];
+extern u8 *g_particle_heap_buf;
+extern u8 *g_ppp_packet_buf;
+extern u8 *g_model_draw_work_buf;
+extern u8 *g_unused_work_buf;
+extern void *g_effect_oef2;
+extern int g_effect_id;
+extern void *g_reaper_sound_cue, *g_hit_sound_cue;
+extern T6_PrOps g_particle_prop_ops[];
+extern HeapCfg *g_particle_cfg;
+extern HeapMgr g_particle_heap_mgr;
+extern int g_caster_id, g_target_count;
 struct Chr;
-extern struct Chr *character_handle;
-extern void *targets;
-extern u8 effect_transform[], effect_group[], effect_group_data[];
+extern struct Chr *g_caster_chr;
+extern void *g_target_ids;
+extern u8 g_reaper_anchor_mtx[], g_tt_scene[], g_effect_timeline[];
 extern void op_oef2_set2(char *);
 extern int op_oef2_tex_clut_cue_multi(void *, u16, u16, int);
 struct Oef2Hdr;
@@ -28,7 +28,7 @@ extern void ChN_ReadSystemMGRPstart(int, int);
 extern int MsGetEff2Chr(int);
 extern struct Chr *MsGetChrHandle(int);
 extern void *MsGetTargetRandomList(int, int *, int);
-extern void init_transform(void *, void *);
+extern void reaper_compute_anchor_mtx(void *, void *);
 extern void timed_effect_ring_init_quiet(void *, void *, int);
 
 static __inline__ void get_targets(void **out, int id, int *count)
@@ -47,7 +47,7 @@ static __inline__ void init_resources(u8 **work, int id, u8 **middle, u8 *arena,
     *middle = arena + 0x80000;
     *end = arena + 0x100000;
     *last = arena + 0x180000;
-    *set = effect_set_data;
+    *set = g_effect_oef2_data;
     *id_slot = id;
 }
 
@@ -55,41 +55,41 @@ int EFFECT_SETUP(int id)
 {
     int n;
 #ifdef FFX_EFFECT_JP
-    effect_id = id;
-    arena_start = arena_base;
-    arena_second = arena_start + 0x80000;
-    arena_third = arena_second + 0x80000;
-    arena_fourth = arena_third + 0x80000;
-    effect_set = effect_set_data;
+    g_effect_id = id;
+    g_particle_heap_buf = g_work_mem;
+    g_ppp_packet_buf = g_particle_heap_buf + 0x80000;
+    g_model_draw_work_buf = g_ppp_packet_buf + 0x80000;
+    g_unused_work_buf = g_model_draw_work_buf + 0x80000;
+    g_effect_oef2 = g_effect_oef2_data;
 #else
-    init_resources(&arena_start, id, &arena_second, arena_base, &effect_set, &effect_id, &arena_third, &arena_fourth);
+    init_resources(&g_particle_heap_buf, id, &g_ppp_packet_buf, g_work_mem, &g_effect_oef2, &g_effect_id, &g_model_draw_work_buf, &g_unused_work_buf);
 #endif
-    op_oef2_set2((char *)effect_set_data);
-    op_oef2_tex_clut_cue_multi(effect_set, 0, 1000, 0x2000);
-    op_oef2_sound_cue_multi(effect_set, 0, 1000, 0x2000);
-    load_se(&sound_resource_0, effect_set, 0);
-    load_se(&sound_resource_1, effect_set, 1);
-    particle_data = op_oef2_a_get(effect_set, OEF2_TABLE_PARTICLES, 0);
-    _pppInitData(particle_data, particle_data_header);
-    pppInitEnv(&particle_environment, particle_data, arena_start, 0x80000);
-    BindParticleResources(&particle_environment, particle_data);
+    op_oef2_set2((char *)g_effect_oef2_data);
+    op_oef2_tex_clut_cue_multi(g_effect_oef2, 0, 1000, 0x2000);
+    op_oef2_sound_cue_multi(g_effect_oef2, 0, 1000, 0x2000);
+    load_se(&g_reaper_sound_cue, g_effect_oef2, 0);
+    load_se(&g_hit_sound_cue, g_effect_oef2, 1);
+    g_particle_cfg = op_oef2_a_get(g_effect_oef2, OEF2_TABLE_PARTICLES, 0);
+    _pppInitData(g_particle_cfg, g_particle_prop_ops);
+    pppInitEnv(&g_particle_heap_mgr, g_particle_cfg, g_particle_heap_buf, 0x80000);
+    BindParticleResources(&g_particle_heap_mgr, g_particle_cfg);
     Ch_DataRead(0x3015);
     ChN_ReadSystemMGRPstart(0x3015, 1);
-    character_id = MsGetEff2Chr(effect_id);
-    character_handle = MsGetChrHandle(character_id);
-    get_targets(&targets, effect_id, &target_count);
+    g_caster_id = MsGetEff2Chr(g_effect_id);
+    g_caster_chr = MsGetChrHandle(g_caster_id);
+    get_targets(&g_target_ids, g_effect_id, &g_target_count);
 #ifdef FFX_EFFECT_JP
-    for (n = 0; n < target_count; n++) {
+    for (n = 0; n < g_target_count; n++) {
     }
 #else
-    n = target_count;
+    n = g_target_count;
     if (n > 0) {
         do {
             n--;
         } while (n != 0);
     }
 #endif
-    init_transform(effect_transform, character_handle);
-    timed_effect_ring_init_quiet(effect_group, effect_group_data, EFFECT_COUNT);
+    reaper_compute_anchor_mtx(g_reaper_anchor_mtx, g_caster_chr);
+    timed_effect_ring_init_quiet(g_tt_scene, g_effect_timeline, EFFECT_COUNT);
     return 1;
 }

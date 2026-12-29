@@ -1,6 +1,6 @@
 #include "shared/camera/scene_camera.h"
 
-extern char D_01B0ADF0[];
+extern char g_msg_camera_bad_mode[];
 extern char g_kacam_file_name[];
 extern char g_msg_field_len[];
 extern int g_effect_camera_id;
@@ -26,7 +26,7 @@ void op_num(const char *, ...);
 #define SHARED_S2 effect_camera_roll_step_checked
 #define SHARED_S3 effect_camera_depth_step_checked
 #define SHARED_S4 effect_camera_shake_apply
-#define SHARED_S5 D_01B0ADF0
+#define SHARED_S5 g_msg_camera_bad_mode
 #define SHARED_S6 effect_debug_error_screen
 #define SHARED_S7 g_kacam_file_name
 #define SHARED_S8 g_effect_camera_id

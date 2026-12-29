@@ -9,8 +9,8 @@
     "discovered_code_bytes": 2364,
     "functions": 21,
     "syms": {
-      "D_01B005D0": "0x01B005D0",
-      "D_01B005D4": "0x01B005D4",
+      "g_cue_done": "0x01B005D0",
+      "g_ready_sent": "0x01B005D4",
       "g_motion_ready": "0x01B005D8",
       "g_particle_heap_buf": "0x01B005E8",
       "g_ppp_packet_buf": "0x01B005EC",

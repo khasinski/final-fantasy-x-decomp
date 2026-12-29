@@ -847,8 +847,8 @@
     "functions": 2,
     "discovered_code_bytes": 400,
     "syms": {
-      "D_01B00534": "0x01B00534",
-      "D_01B00538": "0x01B00538",
+      "g_cue_done": "0x01B00534",
+      "g_ready_sent": "0x01B00538",
       "g_motion_ready": "0x01B0053C",
       "g_ppp_packet_buf": "0x01B00544",
       "g_anim_particle_packet_buf": "0x01B00548",

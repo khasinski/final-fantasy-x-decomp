@@ -344,7 +344,7 @@
       "g_ppp_packet_buf": "0x01B007E4",
       "g_tt_scene": "0x01B00AB8",
       "g_effect_id": "0x01B007F0",
-      "D_01B009C0": "0x01B009C0",
+      "g_timeline_frame": "0x01B009C0",
       "timed_effect_ring_update": "0x01B02B00",
       "timed_effect_pause_ring_update": "0x01B023C8"
     }

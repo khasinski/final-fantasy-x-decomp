@@ -14,8 +14,8 @@ extern int g_effect_id;
 extern HeapMgr g_particle_heap_mgr;
 extern int g_effect_frame;
 extern TtRing g_tt_scene;
-extern char D_01B01448[];
-extern char D_01B01458[];
+extern char g_msg_s0_time[];
+extern char g_msg_effect_terminate_time[];
 
 extern u8 g_pppCameraMatrix[];
 extern u8 g_pppScreenMatrix[];
@@ -50,12 +50,12 @@ int effect_callback08_stub(void)
 #define SHARED_S3 g_ppp_packet_buf
 #define SHARED_S4 effect_debug_screen_locate
 #define SHARED_S5 effect_debug_screen_print
-#define SHARED_S6 D_01B01448
+#define SHARED_S6 g_msg_s0_time
 #define SHARED_S7 g_tt_scene
 #define SHARED_S8 timed_effect_ring_update
 #define SHARED_S9 timed_effect_ring_end
 #define SHARED_S10 effect_debug_log
-#define SHARED_S11 D_01B01458
+#define SHARED_S11 g_msg_effect_terminate_time
 #define SHARED_S12 g_effect_frame
 #define SHARED_S13 g_effect_id
 #include "shared/task/timed/atel_timed_effect_update.inc.c"

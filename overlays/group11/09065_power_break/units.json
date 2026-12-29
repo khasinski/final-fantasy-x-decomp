@@ -128,15 +128,15 @@
       "g_overlay_header": "0x01B00000",
       "g_particle_prop_ops_tbl": "0x01B00648",
       "g_part_pointers": "0x01B006A0",
-      "D_01B0A578": "0x01B0A578",
-      "D_01B0A5A8": "0x01B0A5A8",
+      "g_msg_opus_packet_overflow": "0x01B0A578",
+      "g_msg_opus_no_particle_slot": "0x01B0A5A8",
       "g_particle_cfgs": "0x01B0A5C0",
       "g_saved_particle_cfgs": "0x01B0A6C0",
       "g_particle_slot_keys": "0x01B0A7C0",
       "g_particle_slots": "0x01B0A8C0",
       "g_particle_heap_mgr": "0x01B0C8C0",
-      "D_01B0F8D0": "0x01B0F8D0",
-      "D_01B78720": "0x01B78720"
+      "g_effect_oef2": "0x01B0F8D0",
+      "g_work_mem": "0x01B78720"
     },
     "container_layouts": [
       {
@@ -147,15 +147,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B00648",
           "g_part_pointers": "0x01B006A0",
-          "D_01B0A578": "0x01B0A578",
-          "D_01B0A5A8": "0x01B0A5A8",
+          "g_msg_opus_packet_overflow": "0x01B0A578",
+          "g_msg_opus_no_particle_slot": "0x01B0A5A8",
           "g_particle_cfgs": "0x01B0A5C0",
           "g_saved_particle_cfgs": "0x01B0A6C0",
           "g_particle_slot_keys": "0x01B0A7C0",
           "g_particle_slots": "0x01B0A8C0",
           "g_particle_heap_mgr": "0x01B0C8C0",
-          "D_01B0F8D0": "0x01B0F8D0",
-          "D_01B78720": "0x01B78720"
+          "g_effect_oef2": "0x01B0F8D0",
+          "g_work_mem": "0x01B78720"
         }
       },
       {
@@ -166,15 +166,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B00580",
           "g_part_pointers": "0x01B005D0",
-          "D_01B0A578": "0x01B0A4A8",
-          "D_01B0A5A8": "0x01B0A4D8",
+          "g_msg_opus_packet_overflow": "0x01B0A4A8",
+          "g_msg_opus_no_particle_slot": "0x01B0A4D8",
           "g_particle_cfgs": "0x01B0A4F0",
           "g_saved_particle_cfgs": "0x01B0A5F0",
           "g_particle_slot_keys": "0x01B0A6F0",
           "g_particle_slots": "0x01B0A7F0",
           "g_particle_heap_mgr": "0x01B0C7F0",
-          "D_01B0F8D0": "0x01B0F800",
-          "D_01B78720": "0x01B74800"
+          "g_effect_oef2": "0x01B0F800",
+          "g_work_mem": "0x01B74800"
         }
       },
       {
@@ -185,15 +185,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B00580",
           "g_part_pointers": "0x01B005D0",
-          "D_01B0A578": "0x01B0A4A8",
-          "D_01B0A5A8": "0x01B0A4D8",
+          "g_msg_opus_packet_overflow": "0x01B0A4A8",
+          "g_msg_opus_no_particle_slot": "0x01B0A4D8",
           "g_particle_cfgs": "0x01B0A4F0",
           "g_saved_particle_cfgs": "0x01B0A5F0",
           "g_particle_slot_keys": "0x01B0A6F0",
           "g_particle_slots": "0x01B0A7F0",
           "g_particle_heap_mgr": "0x01B0C7F0",
-          "D_01B0F8D0": "0x01B0F800",
-          "D_01B78720": "0x01B74B40"
+          "g_effect_oef2": "0x01B0F800",
+          "g_work_mem": "0x01B74B40"
         }
       },
       {
@@ -204,15 +204,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B004B8",
           "g_part_pointers": "0x01B00510",
-          "D_01B0A578": "0x01B0A3E8",
-          "D_01B0A5A8": "0x01B0A418",
+          "g_msg_opus_packet_overflow": "0x01B0A3E8",
+          "g_msg_opus_no_particle_slot": "0x01B0A418",
           "g_particle_cfgs": "0x01B0A430",
           "g_saved_particle_cfgs": "0x01B0A530",
           "g_particle_slot_keys": "0x01B0A630",
           "g_particle_slots": "0x01B0A730",
           "g_particle_heap_mgr": "0x01B0C730",
-          "D_01B0F8D0": "0x01B0F740",
-          "D_01B78720": "0x01B75F90"
+          "g_effect_oef2": "0x01B0F740",
+          "g_work_mem": "0x01B75F90"
         }
       },
       {
@@ -223,15 +223,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B005A8",
           "g_part_pointers": "0x01B00600",
-          "D_01B0A578": "0x01B0A4D8",
-          "D_01B0A5A8": "0x01B0A508",
+          "g_msg_opus_packet_overflow": "0x01B0A4D8",
+          "g_msg_opus_no_particle_slot": "0x01B0A508",
           "g_particle_cfgs": "0x01B0A520",
           "g_saved_particle_cfgs": "0x01B0A620",
           "g_particle_slot_keys": "0x01B0A720",
           "g_particle_slots": "0x01B0A820",
           "g_particle_heap_mgr": "0x01B0C820",
-          "D_01B0F8D0": "0x01B0F630",
-          "D_01B78720": "0x01B7A9B0"
+          "g_effect_oef2": "0x01B0F630",
+          "g_work_mem": "0x01B7A9B0"
         }
       },
       {
@@ -242,15 +242,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B00508",
           "g_part_pointers": "0x01B00560",
-          "D_01B0A578": "0x01B0A438",
-          "D_01B0A5A8": "0x01B0A468",
+          "g_msg_opus_packet_overflow": "0x01B0A438",
+          "g_msg_opus_no_particle_slot": "0x01B0A468",
           "g_particle_cfgs": "0x01B0A480",
           "g_saved_particle_cfgs": "0x01B0A580",
           "g_particle_slot_keys": "0x01B0A680",
           "g_particle_slots": "0x01B0A780",
           "g_particle_heap_mgr": "0x01B0C780",
-          "D_01B0F8D0": "0x01B0F790",
-          "D_01B78720": "0x01B4DEF0"
+          "g_effect_oef2": "0x01B0F790",
+          "g_work_mem": "0x01B4DEF0"
         }
       },
       {
@@ -261,15 +261,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B00508",
           "g_part_pointers": "0x01B00560",
-          "D_01B0A578": "0x01B0A438",
-          "D_01B0A5A8": "0x01B0A468",
+          "g_msg_opus_packet_overflow": "0x01B0A438",
+          "g_msg_opus_no_particle_slot": "0x01B0A468",
           "g_particle_cfgs": "0x01B0A480",
           "g_saved_particle_cfgs": "0x01B0A580",
           "g_particle_slot_keys": "0x01B0A680",
           "g_particle_slots": "0x01B0A780",
           "g_particle_heap_mgr": "0x01B0C780",
-          "D_01B0F8D0": "0x01B0F590",
-          "D_01B78720": "0x01B52550"
+          "g_effect_oef2": "0x01B0F590",
+          "g_work_mem": "0x01B52550"
         }
       },
       {
@@ -280,15 +280,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B00530",
           "g_part_pointers": "0x01B00580",
-          "D_01B0A578": "0x01B0A458",
-          "D_01B0A5A8": "0x01B0A488",
+          "g_msg_opus_packet_overflow": "0x01B0A458",
+          "g_msg_opus_no_particle_slot": "0x01B0A488",
           "g_particle_cfgs": "0x01B0A4A0",
           "g_saved_particle_cfgs": "0x01B0A5A0",
           "g_particle_slot_keys": "0x01B0A6A0",
           "g_particle_slots": "0x01B0A7A0",
           "g_particle_heap_mgr": "0x01B0C7A0",
-          "D_01B0F8D0": "0x01B0F7B0",
-          "D_01B78720": "0x01B57820"
+          "g_effect_oef2": "0x01B0F7B0",
+          "g_work_mem": "0x01B57820"
         }
       },
       {
@@ -299,15 +299,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B00530",
           "g_part_pointers": "0x01B00580",
-          "D_01B0A578": "0x01B0A458",
-          "D_01B0A5A8": "0x01B0A488",
+          "g_msg_opus_packet_overflow": "0x01B0A458",
+          "g_msg_opus_no_particle_slot": "0x01B0A488",
           "g_particle_cfgs": "0x01B0A4A0",
           "g_saved_particle_cfgs": "0x01B0A5A0",
           "g_particle_slot_keys": "0x01B0A6A0",
           "g_particle_slots": "0x01B0A7A0",
           "g_particle_heap_mgr": "0x01B0C7A0",
-          "D_01B0F8D0": "0x01B0F5B0",
-          "D_01B78720": "0x01B5C1B0"
+          "g_effect_oef2": "0x01B0F5B0",
+          "g_work_mem": "0x01B5C1B0"
         }
       },
       {
@@ -318,15 +318,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B00558",
           "g_part_pointers": "0x01B005B0",
-          "D_01B0A578": "0x01B0A488",
-          "D_01B0A5A8": "0x01B0A4B8",
+          "g_msg_opus_packet_overflow": "0x01B0A488",
+          "g_msg_opus_no_particle_slot": "0x01B0A4B8",
           "g_particle_cfgs": "0x01B0A4D0",
           "g_saved_particle_cfgs": "0x01B0A5D0",
           "g_particle_slot_keys": "0x01B0A6D0",
           "g_particle_slots": "0x01B0A7D0",
           "g_particle_heap_mgr": "0x01B0C7D0",
-          "D_01B0F8D0": "0x01B0F7E0",
-          "D_01B78720": "0x01B5EE20"
+          "g_effect_oef2": "0x01B0F7E0",
+          "g_work_mem": "0x01B5EE20"
         }
       },
       {
@@ -337,15 +337,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B00580",
           "g_part_pointers": "0x01B005D0",
-          "D_01B0A578": "0x01B0A4A8",
-          "D_01B0A5A8": "0x01B0A4D8",
+          "g_msg_opus_packet_overflow": "0x01B0A4A8",
+          "g_msg_opus_no_particle_slot": "0x01B0A4D8",
           "g_particle_cfgs": "0x01B0A4F0",
           "g_saved_particle_cfgs": "0x01B0A5F0",
           "g_particle_slot_keys": "0x01B0A6F0",
           "g_particle_slots": "0x01B0A7F0",
           "g_particle_heap_mgr": "0x01B0C7F0",
-          "D_01B0F8D0": "0x01B0F600",
-          "D_01B78720": "0x01B63620"
+          "g_effect_oef2": "0x01B0F600",
+          "g_work_mem": "0x01B63620"
         }
       },
       {
@@ -356,15 +356,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B00580",
           "g_part_pointers": "0x01B005D0",
-          "D_01B0A578": "0x01B0A4A8",
-          "D_01B0A5A8": "0x01B0A4D8",
+          "g_msg_opus_packet_overflow": "0x01B0A4A8",
+          "g_msg_opus_no_particle_slot": "0x01B0A4D8",
           "g_particle_cfgs": "0x01B0A4F0",
           "g_saved_particle_cfgs": "0x01B0A5F0",
           "g_particle_slot_keys": "0x01B0A6F0",
           "g_particle_slots": "0x01B0A7F0",
           "g_particle_heap_mgr": "0x01B0C7F0",
-          "D_01B0F8D0": "0x01B0F800",
-          "D_01B78720": "0x01B95A70"
+          "g_effect_oef2": "0x01B0F800",
+          "g_work_mem": "0x01B95A70"
         }
       },
       {
@@ -375,15 +375,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B00580",
           "g_part_pointers": "0x01B005D0",
-          "D_01B0A578": "0x01B0A4A8",
-          "D_01B0A5A8": "0x01B0A4D8",
+          "g_msg_opus_packet_overflow": "0x01B0A4A8",
+          "g_msg_opus_no_particle_slot": "0x01B0A4D8",
           "g_particle_cfgs": "0x01B0A4F0",
           "g_saved_particle_cfgs": "0x01B0A5F0",
           "g_particle_slot_keys": "0x01B0A6F0",
           "g_particle_slots": "0x01B0A7F0",
           "g_particle_heap_mgr": "0x01B0C7F0",
-          "D_01B0F8D0": "0x01B0F600",
-          "D_01B78720": "0x01B95D70"
+          "g_effect_oef2": "0x01B0F600",
+          "g_work_mem": "0x01B95D70"
         }
       },
       {
@@ -394,15 +394,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B00490",
           "g_part_pointers": "0x01B004E0",
-          "D_01B0A578": "0x01B0A3B8",
-          "D_01B0A5A8": "0x01B0A3E8",
+          "g_msg_opus_packet_overflow": "0x01B0A3B8",
+          "g_msg_opus_no_particle_slot": "0x01B0A3E8",
           "g_particle_cfgs": "0x01B0A400",
           "g_saved_particle_cfgs": "0x01B0A500",
           "g_particle_slot_keys": "0x01B0A600",
           "g_particle_slots": "0x01B0A700",
           "g_particle_heap_mgr": "0x01B0C700",
-          "D_01B0F8D0": "0x01B0F710",
-          "D_01B78720": "0x01B97120"
+          "g_effect_oef2": "0x01B0F710",
+          "g_work_mem": "0x01B97120"
         }
       },
       {
@@ -413,15 +413,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B004E0",
           "g_part_pointers": "0x01B00530",
-          "D_01B0A578": "0x01B0A408",
-          "D_01B0A5A8": "0x01B0A438",
+          "g_msg_opus_packet_overflow": "0x01B0A408",
+          "g_msg_opus_no_particle_slot": "0x01B0A438",
           "g_particle_cfgs": "0x01B0A450",
           "g_saved_particle_cfgs": "0x01B0A550",
           "g_particle_slot_keys": "0x01B0A650",
           "g_particle_slots": "0x01B0A750",
           "g_particle_heap_mgr": "0x01B0C750",
-          "D_01B0F8D0": "0x01B0F560",
-          "D_01B78720": "0x01B9B990"
+          "g_effect_oef2": "0x01B0F560",
+          "g_work_mem": "0x01B9B990"
         }
       },
       {
@@ -432,15 +432,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B00508",
           "g_part_pointers": "0x01B00560",
-          "D_01B0A578": "0x01B0A438",
-          "D_01B0A5A8": "0x01B0A468",
+          "g_msg_opus_packet_overflow": "0x01B0A438",
+          "g_msg_opus_no_particle_slot": "0x01B0A468",
           "g_particle_cfgs": "0x01B0A480",
           "g_saved_particle_cfgs": "0x01B0A580",
           "g_particle_slot_keys": "0x01B0A680",
           "g_particle_slots": "0x01B0A780",
           "g_particle_heap_mgr": "0x01B0C780",
-          "D_01B0F8D0": "0x01B0F790",
-          "D_01B78720": "0x01B6F200"
+          "g_effect_oef2": "0x01B0F790",
+          "g_work_mem": "0x01B6F200"
         }
       },
       {
@@ -451,15 +451,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B00508",
           "g_part_pointers": "0x01B00560",
-          "D_01B0A578": "0x01B0A438",
-          "D_01B0A5A8": "0x01B0A468",
+          "g_msg_opus_packet_overflow": "0x01B0A438",
+          "g_msg_opus_no_particle_slot": "0x01B0A468",
           "g_particle_cfgs": "0x01B0A480",
           "g_saved_particle_cfgs": "0x01B0A580",
           "g_particle_slot_keys": "0x01B0A680",
           "g_particle_slots": "0x01B0A780",
           "g_particle_heap_mgr": "0x01B0C780",
-          "D_01B0F8D0": "0x01B0F590",
-          "D_01B78720": "0x01B73990"
+          "g_effect_oef2": "0x01B0F590",
+          "g_work_mem": "0x01B73990"
         }
       },
       {
@@ -470,15 +470,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B00918",
           "g_part_pointers": "0x01B00970",
-          "D_01B0A578": "0x01B0A848",
-          "D_01B0A5A8": "0x01B0A878",
+          "g_msg_opus_packet_overflow": "0x01B0A848",
+          "g_msg_opus_no_particle_slot": "0x01B0A878",
           "g_particle_cfgs": "0x01B0A890",
           "g_saved_particle_cfgs": "0x01B0A990",
           "g_particle_slot_keys": "0x01B0AA90",
           "g_particle_slots": "0x01B0AB90",
           "g_particle_heap_mgr": "0x01B0CB90",
-          "D_01B0F8D0": "0x01B0D580",
-          "D_01B78720": "0x01B725D0"
+          "g_effect_oef2": "0x01B0D580",
+          "g_work_mem": "0x01B725D0"
         }
       },
       {
@@ -489,15 +489,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B005F8",
           "g_part_pointers": "0x01B00650",
-          "D_01B0A578": "0x01B0A528",
-          "D_01B0A5A8": "0x01B0A558",
+          "g_msg_opus_packet_overflow": "0x01B0A528",
+          "g_msg_opus_no_particle_slot": "0x01B0A558",
           "g_particle_cfgs": "0x01B0A570",
           "g_saved_particle_cfgs": "0x01B0A670",
           "g_particle_slot_keys": "0x01B0A770",
           "g_particle_slots": "0x01B0A870",
           "g_particle_heap_mgr": "0x01B0C870",
-          "D_01B0F8D0": "0x01B0F880",
-          "D_01B78720": "0x01BB08A0"
+          "g_effect_oef2": "0x01B0F880",
+          "g_work_mem": "0x01BB08A0"
         }
       },
       {
@@ -508,15 +508,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B005F8",
           "g_part_pointers": "0x01B00650",
-          "D_01B0A578": "0x01B0A528",
-          "D_01B0A5A8": "0x01B0A558",
+          "g_msg_opus_packet_overflow": "0x01B0A528",
+          "g_msg_opus_no_particle_slot": "0x01B0A558",
           "g_particle_cfgs": "0x01B0A570",
           "g_saved_particle_cfgs": "0x01B0A670",
           "g_particle_slot_keys": "0x01B0A770",
           "g_particle_slots": "0x01B0A870",
           "g_particle_heap_mgr": "0x01B0C870",
-          "D_01B0F8D0": "0x01B0F680",
-          "D_01B78720": "0x01BB06D0"
+          "g_effect_oef2": "0x01B0F680",
+          "g_work_mem": "0x01BB06D0"
         }
       },
       {
@@ -527,15 +527,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B005D0",
           "g_part_pointers": "0x01B00620",
-          "D_01B0A578": "0x01B0A4F8",
-          "D_01B0A5A8": "0x01B0A528",
+          "g_msg_opus_packet_overflow": "0x01B0A4F8",
+          "g_msg_opus_no_particle_slot": "0x01B0A528",
           "g_particle_cfgs": "0x01B0A540",
           "g_saved_particle_cfgs": "0x01B0A640",
           "g_particle_slot_keys": "0x01B0A740",
           "g_particle_slots": "0x01B0A840",
           "g_particle_heap_mgr": "0x01B0C840",
-          "D_01B0F8D0": "0x01B0CCE0",
-          "D_01B78720": "0x01B92650"
+          "g_effect_oef2": "0x01B0CCE0",
+          "g_work_mem": "0x01B92650"
         }
       },
       {
@@ -546,15 +546,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B008A0",
           "g_part_pointers": "0x01B008F0",
-          "D_01B0A578": "0x01B0A7C8",
-          "D_01B0A5A8": "0x01B0A7F8",
+          "g_msg_opus_packet_overflow": "0x01B0A7C8",
+          "g_msg_opus_no_particle_slot": "0x01B0A7F8",
           "g_particle_cfgs": "0x01B0A810",
           "g_saved_particle_cfgs": "0x01B0A910",
           "g_particle_slot_keys": "0x01B0AA10",
           "g_particle_slots": "0x01B0AB10",
           "g_particle_heap_mgr": "0x01B0CB10",
-          "D_01B0F8D0": "0x01B0F990",
-          "D_01B78720": "0x01B5D050"
+          "g_effect_oef2": "0x01B0F990",
+          "g_work_mem": "0x01B5D050"
         }
       },
       {
@@ -565,15 +565,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B00440",
           "g_part_pointers": "0x01B00490",
-          "D_01B0A578": "0x01B0A368",
-          "D_01B0A5A8": "0x01B0A398",
+          "g_msg_opus_packet_overflow": "0x01B0A368",
+          "g_msg_opus_no_particle_slot": "0x01B0A398",
           "g_particle_cfgs": "0x01B0A3B0",
           "g_saved_particle_cfgs": "0x01B0A4B0",
           "g_particle_slot_keys": "0x01B0A5B0",
           "g_particle_slots": "0x01B0A6B0",
           "g_particle_heap_mgr": "0x01B0C6B0",
-          "D_01B0F8D0": "0x01B0F530",
-          "D_01B78720": "0x01B59830"
+          "g_effect_oef2": "0x01B0F530",
+          "g_work_mem": "0x01B59830"
         }
       },
       {
@@ -584,15 +584,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B00490",
           "g_part_pointers": "0x01B004E0",
-          "D_01B0A578": "0x01B0A3B8",
-          "D_01B0A5A8": "0x01B0A3E8",
+          "g_msg_opus_packet_overflow": "0x01B0A3B8",
+          "g_msg_opus_no_particle_slot": "0x01B0A3E8",
           "g_particle_cfgs": "0x01B0A400",
           "g_saved_particle_cfgs": "0x01B0A500",
           "g_particle_slot_keys": "0x01B0A600",
           "g_particle_slots": "0x01B0A700",
           "g_particle_heap_mgr": "0x01B0C700",
-          "D_01B0F8D0": "0x01B0F580",
-          "D_01B78720": "0x01B3B380"
+          "g_effect_oef2": "0x01B0F580",
+          "g_work_mem": "0x01B3B380"
         }
       },
       {
@@ -603,15 +603,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B00490",
           "g_part_pointers": "0x01B004E0",
-          "D_01B0A578": "0x01B0A3B8",
-          "D_01B0A5A8": "0x01B0A3E8",
+          "g_msg_opus_packet_overflow": "0x01B0A3B8",
+          "g_msg_opus_no_particle_slot": "0x01B0A3E8",
           "g_particle_cfgs": "0x01B0A400",
           "g_saved_particle_cfgs": "0x01B0A500",
           "g_particle_slot_keys": "0x01B0A600",
           "g_particle_slots": "0x01B0A700",
           "g_particle_heap_mgr": "0x01B0C700",
-          "D_01B0F8D0": "0x01B0F580",
-          "D_01B78720": "0x01B3B380"
+          "g_effect_oef2": "0x01B0F580",
+          "g_work_mem": "0x01B3B380"
         }
       },
       {
@@ -622,15 +622,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B00580",
           "g_part_pointers": "0x01B005D0",
-          "D_01B0A578": "0x01B0A4A8",
-          "D_01B0A5A8": "0x01B0A4D8",
+          "g_msg_opus_packet_overflow": "0x01B0A4A8",
+          "g_msg_opus_no_particle_slot": "0x01B0A4D8",
           "g_particle_cfgs": "0x01B0A4F0",
           "g_saved_particle_cfgs": "0x01B0A5F0",
           "g_particle_slot_keys": "0x01B0A6F0",
           "g_particle_slots": "0x01B0A7F0",
           "g_particle_heap_mgr": "0x01B0C7F0",
-          "D_01B0F8D0": "0x01B0F670",
-          "D_01B78720": "0x01B836B0"
+          "g_effect_oef2": "0x01B0F670",
+          "g_work_mem": "0x01B836B0"
         }
       },
       {
@@ -641,15 +641,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B00580",
           "g_part_pointers": "0x01B005D0",
-          "D_01B0A578": "0x01B0A4A8",
-          "D_01B0A5A8": "0x01B0A4D8",
+          "g_msg_opus_packet_overflow": "0x01B0A4A8",
+          "g_msg_opus_no_particle_slot": "0x01B0A4D8",
           "g_particle_cfgs": "0x01B0A4F0",
           "g_saved_particle_cfgs": "0x01B0A5F0",
           "g_particle_slot_keys": "0x01B0A6F0",
           "g_particle_slots": "0x01B0A7F0",
           "g_particle_heap_mgr": "0x01B0C7F0",
-          "D_01B0F8D0": "0x01B0F670",
-          "D_01B78720": "0x01B836B0"
+          "g_effect_oef2": "0x01B0F670",
+          "g_work_mem": "0x01B836B0"
         }
       },
       {
@@ -660,15 +660,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B00508",
           "g_part_pointers": "0x01B00560",
-          "D_01B0A578": "0x01B0A438",
-          "D_01B0A5A8": "0x01B0A468",
+          "g_msg_opus_packet_overflow": "0x01B0A438",
+          "g_msg_opus_no_particle_slot": "0x01B0A468",
           "g_particle_cfgs": "0x01B0A480",
           "g_saved_particle_cfgs": "0x01B0A580",
           "g_particle_slot_keys": "0x01B0A680",
           "g_particle_slots": "0x01B0A780",
           "g_particle_heap_mgr": "0x01B0C780",
-          "D_01B0F8D0": "0x01B0F600",
-          "D_01B78720": "0x01B87F20"
+          "g_effect_oef2": "0x01B0F600",
+          "g_work_mem": "0x01B87F20"
         }
       },
       {
@@ -679,15 +679,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B00508",
           "g_part_pointers": "0x01B00560",
-          "D_01B0A578": "0x01B0A438",
-          "D_01B0A5A8": "0x01B0A468",
+          "g_msg_opus_packet_overflow": "0x01B0A438",
+          "g_msg_opus_no_particle_slot": "0x01B0A468",
           "g_particle_cfgs": "0x01B0A480",
           "g_saved_particle_cfgs": "0x01B0A580",
           "g_particle_slot_keys": "0x01B0A680",
           "g_particle_slots": "0x01B0A780",
           "g_particle_heap_mgr": "0x01B0C780",
-          "D_01B0F8D0": "0x01B0F600",
-          "D_01B78720": "0x01B87F20"
+          "g_effect_oef2": "0x01B0F600",
+          "g_work_mem": "0x01B87F20"
         }
       },
       {
@@ -698,15 +698,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B00558",
           "g_part_pointers": "0x01B005B0",
-          "D_01B0A578": "0x01B0A488",
-          "D_01B0A5A8": "0x01B0A4B8",
+          "g_msg_opus_packet_overflow": "0x01B0A488",
+          "g_msg_opus_no_particle_slot": "0x01B0A4B8",
           "g_particle_cfgs": "0x01B0A4D0",
           "g_saved_particle_cfgs": "0x01B0A5D0",
           "g_particle_slot_keys": "0x01B0A6D0",
           "g_particle_slots": "0x01B0A7D0",
           "g_particle_heap_mgr": "0x01B0C7D0",
-          "D_01B0F8D0": "0x01B0F650",
-          "D_01B78720": "0x01B87A90"
+          "g_effect_oef2": "0x01B0F650",
+          "g_work_mem": "0x01B87A90"
         }
       },
       {
@@ -717,15 +717,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B00558",
           "g_part_pointers": "0x01B005B0",
-          "D_01B0A578": "0x01B0A488",
-          "D_01B0A5A8": "0x01B0A4B8",
+          "g_msg_opus_packet_overflow": "0x01B0A488",
+          "g_msg_opus_no_particle_slot": "0x01B0A4B8",
           "g_particle_cfgs": "0x01B0A4D0",
           "g_saved_particle_cfgs": "0x01B0A5D0",
           "g_particle_slot_keys": "0x01B0A6D0",
           "g_particle_slots": "0x01B0A7D0",
           "g_particle_heap_mgr": "0x01B0C7D0",
-          "D_01B0F8D0": "0x01B0F650",
-          "D_01B78720": "0x01B87A90"
+          "g_effect_oef2": "0x01B0F650",
+          "g_work_mem": "0x01B87A90"
         }
       },
       {
@@ -736,15 +736,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B004E0",
           "g_part_pointers": "0x01B00530",
-          "D_01B0A578": "0x01B0A408",
-          "D_01B0A5A8": "0x01B0A438",
+          "g_msg_opus_packet_overflow": "0x01B0A408",
+          "g_msg_opus_no_particle_slot": "0x01B0A438",
           "g_particle_cfgs": "0x01B0A450",
           "g_saved_particle_cfgs": "0x01B0A550",
           "g_particle_slot_keys": "0x01B0A650",
           "g_particle_slots": "0x01B0A750",
           "g_particle_heap_mgr": "0x01B0C750",
-          "D_01B0F8D0": "0x01B0F5D0",
-          "D_01B78720": "0x01B88930"
+          "g_effect_oef2": "0x01B0F5D0",
+          "g_work_mem": "0x01B88930"
         }
       },
       {
@@ -755,15 +755,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B004E0",
           "g_part_pointers": "0x01B00530",
-          "D_01B0A578": "0x01B0A408",
-          "D_01B0A5A8": "0x01B0A438",
+          "g_msg_opus_packet_overflow": "0x01B0A408",
+          "g_msg_opus_no_particle_slot": "0x01B0A438",
           "g_particle_cfgs": "0x01B0A450",
           "g_saved_particle_cfgs": "0x01B0A550",
           "g_particle_slot_keys": "0x01B0A650",
           "g_particle_slots": "0x01B0A750",
           "g_particle_heap_mgr": "0x01B0C750",
-          "D_01B0F8D0": "0x01B0F5D0",
-          "D_01B78720": "0x01B88930"
+          "g_effect_oef2": "0x01B0F5D0",
+          "g_work_mem": "0x01B88930"
         }
       },
       {
@@ -774,15 +774,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B00670",
           "g_part_pointers": "0x01B006C0",
-          "D_01B0A578": "0x01B0A598",
-          "D_01B0A5A8": "0x01B0A5C8",
+          "g_msg_opus_packet_overflow": "0x01B0A598",
+          "g_msg_opus_no_particle_slot": "0x01B0A5C8",
           "g_particle_cfgs": "0x01B0A5E0",
           "g_saved_particle_cfgs": "0x01B0A6E0",
           "g_particle_slot_keys": "0x01B0A7E0",
           "g_particle_slots": "0x01B0A8E0",
           "g_particle_heap_mgr": "0x01B0C8E0",
-          "D_01B0F8D0": "0x01B0D780",
-          "D_01B78720": "0x01BBD000"
+          "g_effect_oef2": "0x01B0D780",
+          "g_work_mem": "0x01BBD000"
         }
       },
       {
@@ -793,15 +793,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B005F8",
           "g_part_pointers": "0x01B00650",
-          "D_01B0A578": "0x01B0A528",
-          "D_01B0A5A8": "0x01B0A558",
+          "g_msg_opus_packet_overflow": "0x01B0A528",
+          "g_msg_opus_no_particle_slot": "0x01B0A558",
           "g_particle_cfgs": "0x01B0A570",
           "g_saved_particle_cfgs": "0x01B0A670",
           "g_particle_slot_keys": "0x01B0A770",
           "g_particle_slots": "0x01B0A870",
           "g_particle_heap_mgr": "0x01B0C870",
-          "D_01B0F8D0": "0x01B0F880",
-          "D_01B78720": "0x01BB08A0"
+          "g_effect_oef2": "0x01B0F880",
+          "g_work_mem": "0x01BB08A0"
         }
       },
       {
@@ -812,15 +812,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B005F8",
           "g_part_pointers": "0x01B00650",
-          "D_01B0A578": "0x01B0A528",
-          "D_01B0A5A8": "0x01B0A558",
+          "g_msg_opus_packet_overflow": "0x01B0A528",
+          "g_msg_opus_no_particle_slot": "0x01B0A558",
           "g_particle_cfgs": "0x01B0A570",
           "g_saved_particle_cfgs": "0x01B0A670",
           "g_particle_slot_keys": "0x01B0A770",
           "g_particle_slots": "0x01B0A870",
           "g_particle_heap_mgr": "0x01B0C870",
-          "D_01B0F8D0": "0x01B0F880",
-          "D_01B78720": "0x01BB08A0"
+          "g_effect_oef2": "0x01B0F880",
+          "g_work_mem": "0x01BB08A0"
         }
       },
       {
@@ -831,15 +831,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B004E0",
           "g_part_pointers": "0x01B00530",
-          "D_01B0A578": "0x01B0A408",
-          "D_01B0A5A8": "0x01B0A438",
+          "g_msg_opus_packet_overflow": "0x01B0A408",
+          "g_msg_opus_no_particle_slot": "0x01B0A438",
           "g_particle_cfgs": "0x01B0A450",
           "g_saved_particle_cfgs": "0x01B0A550",
           "g_particle_slot_keys": "0x01B0A650",
           "g_particle_slots": "0x01B0A750",
           "g_particle_heap_mgr": "0x01B0C750",
-          "D_01B0F8D0": "0x01B0CEB0",
-          "D_01B78720": "0x01B799B0"
+          "g_effect_oef2": "0x01B0CEB0",
+          "g_work_mem": "0x01B799B0"
         }
       },
       {
@@ -850,15 +850,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B004E0",
           "g_part_pointers": "0x01B00530",
-          "D_01B0A578": "0x01B0A408",
-          "D_01B0A5A8": "0x01B0A438",
+          "g_msg_opus_packet_overflow": "0x01B0A408",
+          "g_msg_opus_no_particle_slot": "0x01B0A438",
           "g_particle_cfgs": "0x01B0A450",
           "g_saved_particle_cfgs": "0x01B0A550",
           "g_particle_slot_keys": "0x01B0A650",
           "g_particle_slots": "0x01B0A750",
           "g_particle_heap_mgr": "0x01B0C750",
-          "D_01B0F8D0": "0x01B0CF80",
-          "D_01B78720": "0x01B79EC0"
+          "g_effect_oef2": "0x01B0CF80",
+          "g_work_mem": "0x01B79EC0"
         }
       },
       {
@@ -869,15 +869,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B004E0",
           "g_part_pointers": "0x01B00530",
-          "D_01B0A578": "0x01B0A408",
-          "D_01B0A5A8": "0x01B0A438",
+          "g_msg_opus_packet_overflow": "0x01B0A408",
+          "g_msg_opus_no_particle_slot": "0x01B0A438",
           "g_particle_cfgs": "0x01B0A450",
           "g_saved_particle_cfgs": "0x01B0A550",
           "g_particle_slot_keys": "0x01B0A650",
           "g_particle_slots": "0x01B0A750",
           "g_particle_heap_mgr": "0x01B0C750",
-          "D_01B0F8D0": "0x01B0CF30",
-          "D_01B78720": "0x01B79960"
+          "g_effect_oef2": "0x01B0CF30",
+          "g_work_mem": "0x01B79960"
         }
       },
       {
@@ -888,15 +888,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B00710",
           "g_part_pointers": "0x01B00760",
-          "D_01B0A578": "0x01B0A638",
-          "D_01B0A5A8": "0x01B0A668",
+          "g_msg_opus_packet_overflow": "0x01B0A638",
+          "g_msg_opus_no_particle_slot": "0x01B0A668",
           "g_particle_cfgs": "0x01B0A680",
           "g_saved_particle_cfgs": "0x01B0A780",
           "g_particle_slot_keys": "0x01B0A880",
           "g_particle_slots": "0x01B0A980",
           "g_particle_heap_mgr": "0x01B0C980",
-          "D_01B0F8D0": "0x01B0D800",
-          "D_01B78720": "0x01B99FE0"
+          "g_effect_oef2": "0x01B0D800",
+          "g_work_mem": "0x01B99FE0"
         }
       },
       {
@@ -907,15 +907,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B00490",
           "g_part_pointers": "0x01B004E0",
-          "D_01B0A578": "0x01B0A3B8",
-          "D_01B0A5A8": "0x01B0A3E8",
+          "g_msg_opus_packet_overflow": "0x01B0A3B8",
+          "g_msg_opus_no_particle_slot": "0x01B0A3E8",
           "g_particle_cfgs": "0x01B0A400",
           "g_saved_particle_cfgs": "0x01B0A500",
           "g_particle_slot_keys": "0x01B0A600",
           "g_particle_slots": "0x01B0A700",
           "g_particle_heap_mgr": "0x01B0C700",
-          "D_01B0F8D0": "0x01B0F580",
-          "D_01B78720": "0x01B746D0"
+          "g_effect_oef2": "0x01B0F580",
+          "g_work_mem": "0x01B746D0"
         }
       },
       {
@@ -926,15 +926,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B00508",
           "g_part_pointers": "0x01B00560",
-          "D_01B0A578": "0x01B0A438",
-          "D_01B0A5A8": "0x01B0A468",
+          "g_msg_opus_packet_overflow": "0x01B0A438",
+          "g_msg_opus_no_particle_slot": "0x01B0A468",
           "g_particle_cfgs": "0x01B0A480",
           "g_saved_particle_cfgs": "0x01B0A580",
           "g_particle_slot_keys": "0x01B0A680",
           "g_particle_slots": "0x01B0A780",
           "g_particle_heap_mgr": "0x01B0C780",
-          "D_01B0F8D0": "0x01B0D0B0",
-          "D_01B78720": "0x01B84F00"
+          "g_effect_oef2": "0x01B0D0B0",
+          "g_work_mem": "0x01B84F00"
         }
       },
       {
@@ -945,15 +945,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B00AD0",
           "g_part_pointers": "0x01B00B20",
-          "D_01B0A578": "0x01B0A9F8",
-          "D_01B0A5A8": "0x01B0AA28",
+          "g_msg_opus_packet_overflow": "0x01B0A9F8",
+          "g_msg_opus_no_particle_slot": "0x01B0AA28",
           "g_particle_cfgs": "0x01B0AA40",
           "g_saved_particle_cfgs": "0x01B0AB40",
           "g_particle_slot_keys": "0x01B0AC40",
           "g_particle_slots": "0x01B0AD40",
           "g_particle_heap_mgr": "0x01B0CD40",
-          "D_01B0F8D0": "0x01B0CD80",
-          "D_01B78720": "0x01BD9FF0"
+          "g_effect_oef2": "0x01B0CD80",
+          "g_work_mem": "0x01BD9FF0"
         }
       },
       {
@@ -964,15 +964,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B003A0",
           "g_part_pointers": "0x01B003F0",
-          "D_01B0A578": "0x01B0A2C8",
-          "D_01B0A5A8": "0x01B0A2F8",
+          "g_msg_opus_packet_overflow": "0x01B0A2C8",
+          "g_msg_opus_no_particle_slot": "0x01B0A2F8",
           "g_particle_cfgs": "0x01B0A310",
           "g_saved_particle_cfgs": "0x01B0A410",
           "g_particle_slot_keys": "0x01B0A510",
           "g_particle_slots": "0x01B0A610",
           "g_particle_heap_mgr": "0x01B0C610",
-          "D_01B0F8D0": "0x01B0F490",
-          "D_01B78720": "0x01B54FB0"
+          "g_effect_oef2": "0x01B0F490",
+          "g_work_mem": "0x01B54FB0"
         }
       },
       {
@@ -983,15 +983,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B003A0",
           "g_part_pointers": "0x01B003F0",
-          "D_01B0A578": "0x01B0A2C8",
-          "D_01B0A5A8": "0x01B0A2F8",
+          "g_msg_opus_packet_overflow": "0x01B0A2C8",
+          "g_msg_opus_no_particle_slot": "0x01B0A2F8",
           "g_particle_cfgs": "0x01B0A310",
           "g_saved_particle_cfgs": "0x01B0A410",
           "g_particle_slot_keys": "0x01B0A510",
           "g_particle_slots": "0x01B0A610",
           "g_particle_heap_mgr": "0x01B0C610",
-          "D_01B0F8D0": "0x01B0F490",
-          "D_01B78720": "0x01B54FB0"
+          "g_effect_oef2": "0x01B0F490",
+          "g_work_mem": "0x01B54FB0"
         }
       },
       {
@@ -1002,15 +1002,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B00530",
           "g_part_pointers": "0x01B00580",
-          "D_01B0A578": "0x01B0A458",
-          "D_01B0A5A8": "0x01B0A488",
+          "g_msg_opus_packet_overflow": "0x01B0A458",
+          "g_msg_opus_no_particle_slot": "0x01B0A488",
           "g_particle_cfgs": "0x01B0A4A0",
           "g_saved_particle_cfgs": "0x01B0A5A0",
           "g_particle_slot_keys": "0x01B0A6A0",
           "g_particle_slots": "0x01B0A7A0",
           "g_particle_heap_mgr": "0x01B0C7A0",
-          "D_01B0F8D0": "0x01B0F620",
-          "D_01B78720": "0x01B58AC0"
+          "g_effect_oef2": "0x01B0F620",
+          "g_work_mem": "0x01B58AC0"
         }
       },
       {
@@ -1021,15 +1021,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B00530",
           "g_part_pointers": "0x01B00580",
-          "D_01B0A578": "0x01B0A458",
-          "D_01B0A5A8": "0x01B0A488",
+          "g_msg_opus_packet_overflow": "0x01B0A458",
+          "g_msg_opus_no_particle_slot": "0x01B0A488",
           "g_particle_cfgs": "0x01B0A4A0",
           "g_saved_particle_cfgs": "0x01B0A5A0",
           "g_particle_slot_keys": "0x01B0A6A0",
           "g_particle_slots": "0x01B0A7A0",
           "g_particle_heap_mgr": "0x01B0C7A0",
-          "D_01B0F8D0": "0x01B0F620",
-          "D_01B78720": "0x01B58AC0"
+          "g_effect_oef2": "0x01B0F620",
+          "g_work_mem": "0x01B58AC0"
         }
       },
       {
@@ -1040,15 +1040,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B004E0",
           "g_part_pointers": "0x01B00530",
-          "D_01B0A578": "0x01B0A408",
-          "D_01B0A5A8": "0x01B0A438",
+          "g_msg_opus_packet_overflow": "0x01B0A408",
+          "g_msg_opus_no_particle_slot": "0x01B0A438",
           "g_particle_cfgs": "0x01B0A450",
           "g_saved_particle_cfgs": "0x01B0A550",
           "g_particle_slot_keys": "0x01B0A650",
           "g_particle_slots": "0x01B0A750",
           "g_particle_heap_mgr": "0x01B0C750",
-          "D_01B0F8D0": "0x01B0CFB0",
-          "D_01B78720": "0x01B86500"
+          "g_effect_oef2": "0x01B0CFB0",
+          "g_work_mem": "0x01B86500"
         }
       },
       {
@@ -1059,15 +1059,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B00508",
           "g_part_pointers": "0x01B00560",
-          "D_01B0A578": "0x01B0A438",
-          "D_01B0A5A8": "0x01B0A468",
+          "g_msg_opus_packet_overflow": "0x01B0A438",
+          "g_msg_opus_no_particle_slot": "0x01B0A468",
           "g_particle_cfgs": "0x01B0A480",
           "g_saved_particle_cfgs": "0x01B0A580",
           "g_particle_slot_keys": "0x01B0A680",
           "g_particle_slots": "0x01B0A780",
           "g_particle_heap_mgr": "0x01B0C780",
-          "D_01B0F8D0": "0x01B0CDC0",
-          "D_01B78720": "0x01BAB780"
+          "g_effect_oef2": "0x01B0CDC0",
+          "g_work_mem": "0x01BAB780"
         }
       },
       {
@@ -1078,15 +1078,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B00508",
           "g_part_pointers": "0x01B00560",
-          "D_01B0A578": "0x01B0A438",
-          "D_01B0A5A8": "0x01B0A468",
+          "g_msg_opus_packet_overflow": "0x01B0A438",
+          "g_msg_opus_no_particle_slot": "0x01B0A468",
           "g_particle_cfgs": "0x01B0A480",
           "g_saved_particle_cfgs": "0x01B0A580",
           "g_particle_slot_keys": "0x01B0A680",
           "g_particle_slots": "0x01B0A780",
           "g_particle_heap_mgr": "0x01B0C780",
-          "D_01B0F8D0": "0x01B0CE10",
-          "D_01B78720": "0x01BAB850"
+          "g_effect_oef2": "0x01B0CE10",
+          "g_work_mem": "0x01BAB850"
         }
       },
       {
@@ -1097,15 +1097,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B005F8",
           "g_part_pointers": "0x01B00650",
-          "D_01B0A578": "0x01B0A528",
-          "D_01B0A5A8": "0x01B0A558",
+          "g_msg_opus_packet_overflow": "0x01B0A528",
+          "g_msg_opus_no_particle_slot": "0x01B0A558",
           "g_particle_cfgs": "0x01B0A570",
           "g_saved_particle_cfgs": "0x01B0A670",
           "g_particle_slot_keys": "0x01B0A770",
           "g_particle_slots": "0x01B0A870",
           "g_particle_heap_mgr": "0x01B0C870",
-          "D_01B0F8D0": "0x01B0CF00",
-          "D_01B78720": "0x01BBD410"
+          "g_effect_oef2": "0x01B0CF00",
+          "g_work_mem": "0x01BBD410"
         }
       },
       {
@@ -1116,15 +1116,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B005D0",
           "g_part_pointers": "0x01B00620",
-          "D_01B0A578": "0x01B0A4F8",
-          "D_01B0A5A8": "0x01B0A528",
+          "g_msg_opus_packet_overflow": "0x01B0A4F8",
+          "g_msg_opus_no_particle_slot": "0x01B0A528",
           "g_particle_cfgs": "0x01B0A540",
           "g_saved_particle_cfgs": "0x01B0A640",
           "g_particle_slot_keys": "0x01B0A740",
           "g_particle_slots": "0x01B0A840",
           "g_particle_heap_mgr": "0x01B0C840",
-          "D_01B0F8D0": "0x01B0D240",
-          "D_01B78720": "0x01BA4120"
+          "g_effect_oef2": "0x01B0D240",
+          "g_work_mem": "0x01BA4120"
         }
       },
       {
@@ -1135,15 +1135,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B005D0",
           "g_part_pointers": "0x01B00620",
-          "D_01B0A578": "0x01B0A4F8",
-          "D_01B0A5A8": "0x01B0A528",
+          "g_msg_opus_packet_overflow": "0x01B0A4F8",
+          "g_msg_opus_no_particle_slot": "0x01B0A528",
           "g_particle_cfgs": "0x01B0A540",
           "g_saved_particle_cfgs": "0x01B0A640",
           "g_particle_slot_keys": "0x01B0A740",
           "g_particle_slots": "0x01B0A840",
           "g_particle_heap_mgr": "0x01B0C840",
-          "D_01B0F8D0": "0x01B0D7E0",
-          "D_01B78720": "0x01BAD5B0"
+          "g_effect_oef2": "0x01B0D7E0",
+          "g_work_mem": "0x01BAD5B0"
         }
       },
       {
@@ -1154,15 +1154,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B005A8",
           "g_part_pointers": "0x01B00600",
-          "D_01B0A578": "0x01B0A4D8",
-          "D_01B0A5A8": "0x01B0A508",
+          "g_msg_opus_packet_overflow": "0x01B0A4D8",
+          "g_msg_opus_no_particle_slot": "0x01B0A508",
           "g_particle_cfgs": "0x01B0A520",
           "g_saved_particle_cfgs": "0x01B0A620",
           "g_particle_slot_keys": "0x01B0A720",
           "g_particle_slots": "0x01B0A820",
           "g_particle_heap_mgr": "0x01B0C820",
-          "D_01B0F8D0": "0x01B0D050",
-          "D_01B78720": "0x01B84B10"
+          "g_effect_oef2": "0x01B0D050",
+          "g_work_mem": "0x01B84B10"
         }
       },
       {
@@ -1173,15 +1173,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B004E0",
           "g_part_pointers": "0x01B00530",
-          "D_01B0A578": "0x01B0A408",
-          "D_01B0A5A8": "0x01B0A438",
+          "g_msg_opus_packet_overflow": "0x01B0A408",
+          "g_msg_opus_no_particle_slot": "0x01B0A438",
           "g_particle_cfgs": "0x01B0A450",
           "g_saved_particle_cfgs": "0x01B0A550",
           "g_particle_slot_keys": "0x01B0A650",
           "g_particle_slots": "0x01B0A750",
           "g_particle_heap_mgr": "0x01B0C750",
-          "D_01B0F8D0": "0x01B0D110",
-          "D_01B78720": "0x01B79D00"
+          "g_effect_oef2": "0x01B0D110",
+          "g_work_mem": "0x01B79D00"
         }
       },
       {
@@ -1192,15 +1192,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B005A8",
           "g_part_pointers": "0x01B00600",
-          "D_01B0A578": "0x01B0A4D8",
-          "D_01B0A5A8": "0x01B0A508",
+          "g_msg_opus_packet_overflow": "0x01B0A4D8",
+          "g_msg_opus_no_particle_slot": "0x01B0A508",
           "g_particle_cfgs": "0x01B0A520",
           "g_saved_particle_cfgs": "0x01B0A620",
           "g_particle_slot_keys": "0x01B0A720",
           "g_particle_slots": "0x01B0A820",
           "g_particle_heap_mgr": "0x01B0C820",
-          "D_01B0F8D0": "0x01B0D260",
-          "D_01B78720": "0x01BBA200"
+          "g_effect_oef2": "0x01B0D260",
+          "g_work_mem": "0x01BBA200"
         }
       },
       {
@@ -1211,15 +1211,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B00828",
           "g_part_pointers": "0x01B00880",
-          "D_01B0A578": "0x01B0A758",
-          "D_01B0A5A8": "0x01B0A788",
+          "g_msg_opus_packet_overflow": "0x01B0A758",
+          "g_msg_opus_no_particle_slot": "0x01B0A788",
           "g_particle_cfgs": "0x01B0A7A0",
           "g_saved_particle_cfgs": "0x01B0A8A0",
           "g_particle_slot_keys": "0x01B0A9A0",
           "g_particle_slots": "0x01B0AAA0",
           "g_particle_heap_mgr": "0x01B0CAA0",
-          "D_01B0F8D0": "0x01B0D6B0",
-          "D_01B78720": "0x01BCC1E0"
+          "g_effect_oef2": "0x01B0D6B0",
+          "g_work_mem": "0x01BCC1E0"
         }
       },
       {
@@ -1230,15 +1230,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B00670",
           "g_part_pointers": "0x01B006C0",
-          "D_01B0A578": "0x01B0A598",
-          "D_01B0A5A8": "0x01B0A5C8",
+          "g_msg_opus_packet_overflow": "0x01B0A598",
+          "g_msg_opus_no_particle_slot": "0x01B0A5C8",
           "g_particle_cfgs": "0x01B0A5E0",
           "g_saved_particle_cfgs": "0x01B0A6E0",
           "g_particle_slot_keys": "0x01B0A7E0",
           "g_particle_slots": "0x01B0A8E0",
           "g_particle_heap_mgr": "0x01B0C8E0",
-          "D_01B0F8D0": "0x01B0D760",
-          "D_01B78720": "0x01B89BA0"
+          "g_effect_oef2": "0x01B0D760",
+          "g_work_mem": "0x01B89BA0"
         }
       },
       {
@@ -1249,15 +1249,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B00648",
           "g_part_pointers": "0x01B006A0",
-          "D_01B0A578": "0x01B0A578",
-          "D_01B0A5A8": "0x01B0A5A8",
+          "g_msg_opus_packet_overflow": "0x01B0A578",
+          "g_msg_opus_no_particle_slot": "0x01B0A5A8",
           "g_particle_cfgs": "0x01B0A5C0",
           "g_saved_particle_cfgs": "0x01B0A6C0",
           "g_particle_slot_keys": "0x01B0A7C0",
           "g_particle_slots": "0x01B0A8C0",
           "g_particle_heap_mgr": "0x01B0C8C0",
-          "D_01B0F8D0": "0x01B0D1B0",
-          "D_01B78720": "0x01BA7C00"
+          "g_effect_oef2": "0x01B0D1B0",
+          "g_work_mem": "0x01BA7C00"
         }
       },
       {
@@ -1268,15 +1268,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B00620",
           "g_part_pointers": "0x01B00670",
-          "D_01B0A578": "0x01B0A548",
-          "D_01B0A5A8": "0x01B0A578",
+          "g_msg_opus_packet_overflow": "0x01B0A548",
+          "g_msg_opus_no_particle_slot": "0x01B0A578",
           "g_particle_cfgs": "0x01B0A590",
           "g_saved_particle_cfgs": "0x01B0A690",
           "g_particle_slot_keys": "0x01B0A790",
           "g_particle_slots": "0x01B0A890",
           "g_particle_heap_mgr": "0x01B0C890",
-          "D_01B0F8D0": "0x01B0D2C0",
-          "D_01B78720": "0x01BA65B0"
+          "g_effect_oef2": "0x01B0D2C0",
+          "g_work_mem": "0x01BA65B0"
         }
       },
       {
@@ -1287,15 +1287,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B005D0",
           "g_part_pointers": "0x01B00620",
-          "D_01B0A578": "0x01B0A4F8",
-          "D_01B0A5A8": "0x01B0A528",
+          "g_msg_opus_packet_overflow": "0x01B0A4F8",
+          "g_msg_opus_no_particle_slot": "0x01B0A528",
           "g_particle_cfgs": "0x01B0A540",
           "g_saved_particle_cfgs": "0x01B0A640",
           "g_particle_slot_keys": "0x01B0A740",
           "g_particle_slots": "0x01B0A840",
           "g_particle_heap_mgr": "0x01B0C840",
-          "D_01B0F8D0": "0x01B0CED0",
-          "D_01B78720": "0x01BBC3C0"
+          "g_effect_oef2": "0x01B0CED0",
+          "g_work_mem": "0x01BBC3C0"
         }
       },
       {
@@ -1306,15 +1306,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B005D0",
           "g_part_pointers": "0x01B00620",
-          "D_01B0A578": "0x01B0A4F8",
-          "D_01B0A5A8": "0x01B0A528",
+          "g_msg_opus_packet_overflow": "0x01B0A4F8",
+          "g_msg_opus_no_particle_slot": "0x01B0A528",
           "g_particle_cfgs": "0x01B0A540",
           "g_saved_particle_cfgs": "0x01B0A640",
           "g_particle_slot_keys": "0x01B0A740",
           "g_particle_slots": "0x01B0A840",
           "g_particle_heap_mgr": "0x01B0C840",
-          "D_01B0F8D0": "0x01B0D0F0",
-          "D_01B78720": "0x01BA3FD0"
+          "g_effect_oef2": "0x01B0D0F0",
+          "g_work_mem": "0x01BA3FD0"
         }
       },
       {
@@ -1325,15 +1325,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B004E0",
           "g_part_pointers": "0x01B00530",
-          "D_01B0A578": "0x01B0A408",
-          "D_01B0A5A8": "0x01B0A438",
+          "g_msg_opus_packet_overflow": "0x01B0A408",
+          "g_msg_opus_no_particle_slot": "0x01B0A438",
           "g_particle_cfgs": "0x01B0A450",
           "g_saved_particle_cfgs": "0x01B0A550",
           "g_particle_slot_keys": "0x01B0A650",
           "g_particle_slots": "0x01B0A750",
           "g_particle_heap_mgr": "0x01B0C750",
-          "D_01B0F8D0": "0x01B0CF20",
-          "D_01B78720": "0x01B79B80"
+          "g_effect_oef2": "0x01B0CF20",
+          "g_work_mem": "0x01B79B80"
         }
       },
       {
@@ -1344,15 +1344,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B00670",
           "g_part_pointers": "0x01B006C0",
-          "D_01B0A578": "0x01B0A598",
-          "D_01B0A5A8": "0x01B0A5C8",
+          "g_msg_opus_packet_overflow": "0x01B0A598",
+          "g_msg_opus_no_particle_slot": "0x01B0A5C8",
           "g_particle_cfgs": "0x01B0A5E0",
           "g_saved_particle_cfgs": "0x01B0A6E0",
           "g_particle_slot_keys": "0x01B0A7E0",
           "g_particle_slots": "0x01B0A8E0",
           "g_particle_heap_mgr": "0x01B0C8E0",
-          "D_01B0F8D0": "0x01B0CF40",
-          "D_01B78720": "0x01BBC7C0"
+          "g_effect_oef2": "0x01B0CF40",
+          "g_work_mem": "0x01BBC7C0"
         }
       },
       {
@@ -1363,15 +1363,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B00468",
           "g_part_pointers": "0x01B004C0",
-          "D_01B0A578": "0x01B0A398",
-          "D_01B0A5A8": "0x01B0A3C8",
+          "g_msg_opus_packet_overflow": "0x01B0A398",
+          "g_msg_opus_no_particle_slot": "0x01B0A3C8",
           "g_particle_cfgs": "0x01B0A3E0",
           "g_saved_particle_cfgs": "0x01B0A4E0",
           "g_particle_slot_keys": "0x01B0A5E0",
           "g_particle_slots": "0x01B0A6E0",
           "g_particle_heap_mgr": "0x01B0C6E0",
-          "D_01B0F8D0": "0x01B0CF10",
-          "D_01B78720": "0x01B11FE0"
+          "g_effect_oef2": "0x01B0CF10",
+          "g_work_mem": "0x01B11FE0"
         }
       },
       {
@@ -1382,15 +1382,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B005F8",
           "g_part_pointers": "0x01B00650",
-          "D_01B0A578": "0x01B0A528",
-          "D_01B0A5A8": "0x01B0A558",
+          "g_msg_opus_packet_overflow": "0x01B0A528",
+          "g_msg_opus_no_particle_slot": "0x01B0A558",
           "g_particle_cfgs": "0x01B0A570",
           "g_saved_particle_cfgs": "0x01B0A670",
           "g_particle_slot_keys": "0x01B0A770",
           "g_particle_slots": "0x01B0A870",
           "g_particle_heap_mgr": "0x01B0C870",
-          "D_01B0F8D0": "0x01B0D360",
-          "D_01B78720": "0x01BBD800"
+          "g_effect_oef2": "0x01B0D360",
+          "g_work_mem": "0x01BBD800"
         }
       },
       {
@@ -1401,15 +1401,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B00648",
           "g_part_pointers": "0x01B006A0",
-          "D_01B0A578": "0x01B0A578",
-          "D_01B0A5A8": "0x01B0A5A8",
+          "g_msg_opus_packet_overflow": "0x01B0A578",
+          "g_msg_opus_no_particle_slot": "0x01B0A5A8",
           "g_particle_cfgs": "0x01B0A5C0",
           "g_saved_particle_cfgs": "0x01B0A6C0",
           "g_particle_slot_keys": "0x01B0A7C0",
           "g_particle_slots": "0x01B0A8C0",
           "g_particle_heap_mgr": "0x01B0C8C0",
-          "D_01B0F8D0": "0x01B0F8D0",
-          "D_01B78720": "0x01B78820"
+          "g_effect_oef2": "0x01B0F8D0",
+          "g_work_mem": "0x01B78820"
         }
       },
       {
@@ -1420,15 +1420,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B005F8",
           "g_part_pointers": "0x01B00650",
-          "D_01B0A578": "0x01B0A528",
-          "D_01B0A5A8": "0x01B0A558",
+          "g_msg_opus_packet_overflow": "0x01B0A528",
+          "g_msg_opus_no_particle_slot": "0x01B0A558",
           "g_particle_cfgs": "0x01B0A570",
           "g_saved_particle_cfgs": "0x01B0A670",
           "g_particle_slot_keys": "0x01B0A770",
           "g_particle_slots": "0x01B0A870",
           "g_particle_heap_mgr": "0x01B0C870",
-          "D_01B0F8D0": "0x01B0F880",
-          "D_01B78720": "0x01B6C730"
+          "g_effect_oef2": "0x01B0F880",
+          "g_work_mem": "0x01B6C730"
         }
       },
       {
@@ -1439,15 +1439,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B006C0",
           "g_part_pointers": "0x01B00710",
-          "D_01B0A578": "0x01B0A5E8",
-          "D_01B0A5A8": "0x01B0A618",
+          "g_msg_opus_packet_overflow": "0x01B0A5E8",
+          "g_msg_opus_no_particle_slot": "0x01B0A618",
           "g_particle_cfgs": "0x01B0A630",
           "g_saved_particle_cfgs": "0x01B0A730",
           "g_particle_slot_keys": "0x01B0A830",
           "g_particle_slots": "0x01B0A930",
           "g_particle_heap_mgr": "0x01B0C930",
-          "D_01B0F8D0": "0x01B0F940",
-          "D_01B78720": "0x01B6C4D0"
+          "g_effect_oef2": "0x01B0F940",
+          "g_work_mem": "0x01B6C4D0"
         }
       },
       {
@@ -1458,15 +1458,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B00468",
           "g_part_pointers": "0x01B004C0",
-          "D_01B0A578": "0x01B0A398",
-          "D_01B0A5A8": "0x01B0A3C8",
+          "g_msg_opus_packet_overflow": "0x01B0A398",
+          "g_msg_opus_no_particle_slot": "0x01B0A3C8",
           "g_particle_cfgs": "0x01B0A3E0",
           "g_saved_particle_cfgs": "0x01B0A4E0",
           "g_particle_slot_keys": "0x01B0A5E0",
           "g_particle_slots": "0x01B0A6E0",
           "g_particle_heap_mgr": "0x01B0C6E0",
-          "D_01B0F8D0": "0x01B0CDF0",
-          "D_01B78720": "0x01B11FB0"
+          "g_effect_oef2": "0x01B0CDF0",
+          "g_work_mem": "0x01B11FB0"
         }
       },
       {
@@ -1477,15 +1477,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B004E0",
           "g_part_pointers": "0x01B00530",
-          "D_01B0A578": "0x01B0A408",
-          "D_01B0A5A8": "0x01B0A438",
+          "g_msg_opus_packet_overflow": "0x01B0A408",
+          "g_msg_opus_no_particle_slot": "0x01B0A438",
           "g_particle_cfgs": "0x01B0A450",
           "g_saved_particle_cfgs": "0x01B0A550",
           "g_particle_slot_keys": "0x01B0A650",
           "g_particle_slots": "0x01B0A750",
           "g_particle_heap_mgr": "0x01B0C750",
-          "D_01B0F8D0": "0x01B0D040",
-          "D_01B78720": "0x01B79A20"
+          "g_effect_oef2": "0x01B0D040",
+          "g_work_mem": "0x01B79A20"
         }
       },
       {
@@ -1496,15 +1496,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B00648",
           "g_part_pointers": "0x01B006A0",
-          "D_01B0A578": "0x01B0A578",
-          "D_01B0A5A8": "0x01B0A5A8",
+          "g_msg_opus_packet_overflow": "0x01B0A578",
+          "g_msg_opus_no_particle_slot": "0x01B0A5A8",
           "g_particle_cfgs": "0x01B0A5C0",
           "g_saved_particle_cfgs": "0x01B0A6C0",
           "g_particle_slot_keys": "0x01B0A7C0",
           "g_particle_slots": "0x01B0A8C0",
           "g_particle_heap_mgr": "0x01B0C8C0",
-          "D_01B0F8D0": "0x01B0F8D0",
-          "D_01B78720": "0x01B78720"
+          "g_effect_oef2": "0x01B0F8D0",
+          "g_work_mem": "0x01B78720"
         }
       },
       {
@@ -1515,15 +1515,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B00648",
           "g_part_pointers": "0x01B006A0",
-          "D_01B0A578": "0x01B0A578",
-          "D_01B0A5A8": "0x01B0A5A8",
+          "g_msg_opus_packet_overflow": "0x01B0A578",
+          "g_msg_opus_no_particle_slot": "0x01B0A5A8",
           "g_particle_cfgs": "0x01B0A5C0",
           "g_saved_particle_cfgs": "0x01B0A6C0",
           "g_particle_slot_keys": "0x01B0A7C0",
           "g_particle_slots": "0x01B0A8C0",
           "g_particle_heap_mgr": "0x01B0C8C0",
-          "D_01B0F8D0": "0x01B0F8D0",
-          "D_01B78720": "0x01B78820"
+          "g_effect_oef2": "0x01B0F8D0",
+          "g_work_mem": "0x01B78820"
         }
       },
       {
@@ -1534,15 +1534,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B005F8",
           "g_part_pointers": "0x01B00650",
-          "D_01B0A578": "0x01B0A528",
-          "D_01B0A5A8": "0x01B0A558",
+          "g_msg_opus_packet_overflow": "0x01B0A528",
+          "g_msg_opus_no_particle_slot": "0x01B0A558",
           "g_particle_cfgs": "0x01B0A570",
           "g_saved_particle_cfgs": "0x01B0A670",
           "g_particle_slot_keys": "0x01B0A770",
           "g_particle_slots": "0x01B0A870",
           "g_particle_heap_mgr": "0x01B0C870",
-          "D_01B0F8D0": "0x01B0F880",
-          "D_01B78720": "0x01B6C730"
+          "g_effect_oef2": "0x01B0F880",
+          "g_work_mem": "0x01B6C730"
         }
       },
       {
@@ -1553,15 +1553,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B006C0",
           "g_part_pointers": "0x01B00710",
-          "D_01B0A578": "0x01B0A5E8",
-          "D_01B0A5A8": "0x01B0A618",
+          "g_msg_opus_packet_overflow": "0x01B0A5E8",
+          "g_msg_opus_no_particle_slot": "0x01B0A618",
           "g_particle_cfgs": "0x01B0A630",
           "g_saved_particle_cfgs": "0x01B0A730",
           "g_particle_slot_keys": "0x01B0A830",
           "g_particle_slots": "0x01B0A930",
           "g_particle_heap_mgr": "0x01B0C930",
-          "D_01B0F8D0": "0x01B0F940",
-          "D_01B78720": "0x01B6C4D0"
+          "g_effect_oef2": "0x01B0F940",
+          "g_work_mem": "0x01B6C4D0"
         }
       },
       {
@@ -1572,15 +1572,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B005F8",
           "g_part_pointers": "0x01B00650",
-          "D_01B0A578": "0x01B0A528",
-          "D_01B0A5A8": "0x01B0A558",
+          "g_msg_opus_packet_overflow": "0x01B0A528",
+          "g_msg_opus_no_particle_slot": "0x01B0A558",
           "g_particle_cfgs": "0x01B0A570",
           "g_saved_particle_cfgs": "0x01B0A670",
           "g_particle_slot_keys": "0x01B0A770",
           "g_particle_slots": "0x01B0A870",
           "g_particle_heap_mgr": "0x01B0C870",
-          "D_01B0F8D0": "0x01B0CE30",
-          "D_01B78720": "0x01B88110"
+          "g_effect_oef2": "0x01B0CE30",
+          "g_work_mem": "0x01B88110"
         }
       },
       {
@@ -1591,15 +1591,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B00760",
           "g_part_pointers": "0x01B007B0",
-          "D_01B0A578": "0x01B0A688",
-          "D_01B0A5A8": "0x01B0A6B8",
+          "g_msg_opus_packet_overflow": "0x01B0A688",
+          "g_msg_opus_no_particle_slot": "0x01B0A6B8",
           "g_particle_cfgs": "0x01B0A6D0",
           "g_saved_particle_cfgs": "0x01B0A7D0",
           "g_particle_slot_keys": "0x01B0A8D0",
           "g_particle_slots": "0x01B0A9D0",
           "g_particle_heap_mgr": "0x01B0C9D0",
-          "D_01B0F8D0": "0x01B0D010",
-          "D_01B78720": "0x01BBEE30"
+          "g_effect_oef2": "0x01B0D010",
+          "g_work_mem": "0x01BBEE30"
         }
       },
       {
@@ -1610,15 +1610,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B005F8",
           "g_part_pointers": "0x01B00650",
-          "D_01B0A578": "0x01B0A528",
-          "D_01B0A5A8": "0x01B0A558",
+          "g_msg_opus_packet_overflow": "0x01B0A528",
+          "g_msg_opus_no_particle_slot": "0x01B0A558",
           "g_particle_cfgs": "0x01B0A570",
           "g_saved_particle_cfgs": "0x01B0A670",
           "g_particle_slot_keys": "0x01B0A770",
           "g_particle_slots": "0x01B0A870",
           "g_particle_heap_mgr": "0x01B0C870",
-          "D_01B0F8D0": "0x01B0D360",
-          "D_01B78720": "0x01BBD800"
+          "g_effect_oef2": "0x01B0D360",
+          "g_work_mem": "0x01BBD800"
         }
       },
       {
@@ -1629,15 +1629,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B00580",
           "g_part_pointers": "0x01B005D0",
-          "D_01B0A578": "0x01B0A4A8",
-          "D_01B0A5A8": "0x01B0A4D8",
+          "g_msg_opus_packet_overflow": "0x01B0A4A8",
+          "g_msg_opus_no_particle_slot": "0x01B0A4D8",
           "g_particle_cfgs": "0x01B0A4F0",
           "g_saved_particle_cfgs": "0x01B0A5F0",
           "g_particle_slot_keys": "0x01B0A6F0",
           "g_particle_slots": "0x01B0A7F0",
           "g_particle_heap_mgr": "0x01B0C7F0",
-          "D_01B0F8D0": "0x01B0CE80",
-          "D_01B78720": "0x01B7A280"
+          "g_effect_oef2": "0x01B0CE80",
+          "g_work_mem": "0x01B7A280"
         }
       },
       {
@@ -1648,15 +1648,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B005D0",
           "g_part_pointers": "0x01B00620",
-          "D_01B0A578": "0x01B0A4F8",
-          "D_01B0A5A8": "0x01B0A528",
+          "g_msg_opus_packet_overflow": "0x01B0A4F8",
+          "g_msg_opus_no_particle_slot": "0x01B0A528",
           "g_particle_cfgs": "0x01B0A540",
           "g_saved_particle_cfgs": "0x01B0A640",
           "g_particle_slot_keys": "0x01B0A740",
           "g_particle_slots": "0x01B0A840",
           "g_particle_heap_mgr": "0x01B0C840",
-          "D_01B0F8D0": "0x01B0CED0",
-          "D_01B78720": "0x01B950E0"
+          "g_effect_oef2": "0x01B0CED0",
+          "g_work_mem": "0x01B950E0"
         }
       },
       {
@@ -1667,15 +1667,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B005D0",
           "g_part_pointers": "0x01B00620",
-          "D_01B0A578": "0x01B0A4F8",
-          "D_01B0A5A8": "0x01B0A528",
+          "g_msg_opus_packet_overflow": "0x01B0A4F8",
+          "g_msg_opus_no_particle_slot": "0x01B0A528",
           "g_particle_cfgs": "0x01B0A540",
           "g_saved_particle_cfgs": "0x01B0A640",
           "g_particle_slot_keys": "0x01B0A740",
           "g_particle_slots": "0x01B0A840",
           "g_particle_heap_mgr": "0x01B0C840",
-          "D_01B0F8D0": "0x01B0D170",
-          "D_01B78720": "0x01B95560"
+          "g_effect_oef2": "0x01B0D170",
+          "g_work_mem": "0x01B95560"
         }
       },
       {
@@ -1686,15 +1686,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B007B0",
           "g_part_pointers": "0x01B00800",
-          "D_01B0A578": "0x01B0A6D8",
-          "D_01B0A5A8": "0x01B0A708",
+          "g_msg_opus_packet_overflow": "0x01B0A6D8",
+          "g_msg_opus_no_particle_slot": "0x01B0A708",
           "g_particle_cfgs": "0x01B0A720",
           "g_saved_particle_cfgs": "0x01B0A820",
           "g_particle_slot_keys": "0x01B0A920",
           "g_particle_slots": "0x01B0AA20",
           "g_particle_heap_mgr": "0x01B0CA20",
-          "D_01B0F8D0": "0x01B0D310",
-          "D_01B78720": "0x01BD7940"
+          "g_effect_oef2": "0x01B0D310",
+          "g_work_mem": "0x01BD7940"
         }
       },
       {
@@ -1705,15 +1705,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B00490",
           "g_part_pointers": "0x01B004E0",
-          "D_01B0A578": "0x01B0A3B8",
-          "D_01B0A5A8": "0x01B0A3E8",
+          "g_msg_opus_packet_overflow": "0x01B0A3B8",
+          "g_msg_opus_no_particle_slot": "0x01B0A3E8",
           "g_particle_cfgs": "0x01B0A400",
           "g_saved_particle_cfgs": "0x01B0A500",
           "g_particle_slot_keys": "0x01B0A600",
           "g_particle_slots": "0x01B0A700",
           "g_particle_heap_mgr": "0x01B0C700",
-          "D_01B0F8D0": "0x01B0F580",
-          "D_01B78720": "0x01B746D0"
+          "g_effect_oef2": "0x01B0F580",
+          "g_work_mem": "0x01B746D0"
         }
       },
       {
@@ -1724,15 +1724,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B004E0",
           "g_part_pointers": "0x01B00530",
-          "D_01B0A578": "0x01B0A408",
-          "D_01B0A5A8": "0x01B0A438",
+          "g_msg_opus_packet_overflow": "0x01B0A408",
+          "g_msg_opus_no_particle_slot": "0x01B0A438",
           "g_particle_cfgs": "0x01B0A450",
           "g_saved_particle_cfgs": "0x01B0A550",
           "g_particle_slot_keys": "0x01B0A650",
           "g_particle_slots": "0x01B0A750",
           "g_particle_heap_mgr": "0x01B0C750",
-          "D_01B0F8D0": "0x01B0CEB0",
-          "D_01B78720": "0x01B79930"
+          "g_effect_oef2": "0x01B0CEB0",
+          "g_work_mem": "0x01B79930"
         }
       },
       {
@@ -1743,15 +1743,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B006C0",
           "g_part_pointers": "0x01B00710",
-          "D_01B0A578": "0x01B0A5E8",
-          "D_01B0A5A8": "0x01B0A618",
+          "g_msg_opus_packet_overflow": "0x01B0A5E8",
+          "g_msg_opus_no_particle_slot": "0x01B0A618",
           "g_particle_cfgs": "0x01B0A630",
           "g_saved_particle_cfgs": "0x01B0A730",
           "g_particle_slot_keys": "0x01B0A830",
           "g_particle_slots": "0x01B0A930",
           "g_particle_heap_mgr": "0x01B0C930",
-          "D_01B0F8D0": "0x01B0D180",
-          "D_01B78720": "0x01BA8600"
+          "g_effect_oef2": "0x01B0D180",
+          "g_work_mem": "0x01BA8600"
         }
       },
       {
@@ -1762,15 +1762,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B006C0",
           "g_part_pointers": "0x01B00710",
-          "D_01B0A578": "0x01B0A5E8",
-          "D_01B0A5A8": "0x01B0A618",
+          "g_msg_opus_packet_overflow": "0x01B0A5E8",
+          "g_msg_opus_no_particle_slot": "0x01B0A618",
           "g_particle_cfgs": "0x01B0A630",
           "g_saved_particle_cfgs": "0x01B0A730",
           "g_particle_slot_keys": "0x01B0A830",
           "g_particle_slots": "0x01B0A930",
           "g_particle_heap_mgr": "0x01B0C930",
-          "D_01B0F8D0": "0x01B0D180",
-          "D_01B78720": "0x01BA7520"
+          "g_effect_oef2": "0x01B0D180",
+          "g_work_mem": "0x01BA7520"
         }
       },
       {
@@ -1781,15 +1781,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B00508",
           "g_part_pointers": "0x01B00560",
-          "D_01B0A578": "0x01B0A438",
-          "D_01B0A5A8": "0x01B0A468",
+          "g_msg_opus_packet_overflow": "0x01B0A438",
+          "g_msg_opus_no_particle_slot": "0x01B0A468",
           "g_particle_cfgs": "0x01B0A480",
           "g_saved_particle_cfgs": "0x01B0A580",
           "g_particle_slot_keys": "0x01B0A680",
           "g_particle_slots": "0x01B0A780",
           "g_particle_heap_mgr": "0x01B0C780",
-          "D_01B0F8D0": "0x01B0CE10",
-          "D_01B78720": "0x01B351B0"
+          "g_effect_oef2": "0x01B0CE10",
+          "g_work_mem": "0x01B351B0"
         }
       },
       {
@@ -1800,15 +1800,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B004E0",
           "g_part_pointers": "0x01B00530",
-          "D_01B0A578": "0x01B0A408",
-          "D_01B0A5A8": "0x01B0A438",
+          "g_msg_opus_packet_overflow": "0x01B0A408",
+          "g_msg_opus_no_particle_slot": "0x01B0A438",
           "g_particle_cfgs": "0x01B0A450",
           "g_saved_particle_cfgs": "0x01B0A550",
           "g_particle_slot_keys": "0x01B0A650",
           "g_particle_slots": "0x01B0A750",
           "g_particle_heap_mgr": "0x01B0C750",
-          "D_01B0F8D0": "0x01B0CEA0",
-          "D_01B78720": "0x01B79C10"
+          "g_effect_oef2": "0x01B0CEA0",
+          "g_work_mem": "0x01B79C10"
         }
       },
       {
@@ -1819,15 +1819,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B005F8",
           "g_part_pointers": "0x01B00650",
-          "D_01B0A578": "0x01B0A528",
-          "D_01B0A5A8": "0x01B0A558",
+          "g_msg_opus_packet_overflow": "0x01B0A528",
+          "g_msg_opus_no_particle_slot": "0x01B0A558",
           "g_particle_cfgs": "0x01B0A570",
           "g_saved_particle_cfgs": "0x01B0A670",
           "g_particle_slot_keys": "0x01B0A770",
           "g_particle_slots": "0x01B0A870",
           "g_particle_heap_mgr": "0x01B0C870",
-          "D_01B0F8D0": "0x01B0CEC0",
-          "D_01B78720": "0x01B64FF0"
+          "g_effect_oef2": "0x01B0CEC0",
+          "g_work_mem": "0x01B64FF0"
         }
       },
       {
@@ -1838,15 +1838,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B00710",
           "g_part_pointers": "0x01B00760",
-          "D_01B0A578": "0x01B0A638",
-          "D_01B0A5A8": "0x01B0A668",
+          "g_msg_opus_packet_overflow": "0x01B0A638",
+          "g_msg_opus_no_particle_slot": "0x01B0A668",
           "g_particle_cfgs": "0x01B0A680",
           "g_saved_particle_cfgs": "0x01B0A780",
           "g_particle_slot_keys": "0x01B0A880",
           "g_particle_slots": "0x01B0A980",
           "g_particle_heap_mgr": "0x01B0C980",
-          "D_01B0F8D0": "0x01B0CFD0",
-          "D_01B78720": "0x01B8EE50"
+          "g_effect_oef2": "0x01B0CFD0",
+          "g_work_mem": "0x01B8EE50"
         }
       },
       {
@@ -1857,15 +1857,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B00738",
           "g_part_pointers": "0x01B00790",
-          "D_01B0A578": "0x01B0A668",
-          "D_01B0A5A8": "0x01B0A698",
+          "g_msg_opus_packet_overflow": "0x01B0A668",
+          "g_msg_opus_no_particle_slot": "0x01B0A698",
           "g_particle_cfgs": "0x01B0A6B0",
           "g_saved_particle_cfgs": "0x01B0A7B0",
           "g_particle_slot_keys": "0x01B0A8B0",
           "g_particle_slots": "0x01B0A9B0",
           "g_particle_heap_mgr": "0x01B0C9B0",
-          "D_01B0F8D0": "0x01B0D010",
-          "D_01B78720": "0x01BC5B70"
+          "g_effect_oef2": "0x01B0D010",
+          "g_work_mem": "0x01BC5B70"
         }
       },
       {
@@ -1876,15 +1876,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B00508",
           "g_part_pointers": "0x01B00560",
-          "D_01B0A578": "0x01B0A438",
-          "D_01B0A5A8": "0x01B0A468",
+          "g_msg_opus_packet_overflow": "0x01B0A438",
+          "g_msg_opus_no_particle_slot": "0x01B0A468",
           "g_particle_cfgs": "0x01B0A480",
           "g_saved_particle_cfgs": "0x01B0A580",
           "g_particle_slot_keys": "0x01B0A680",
           "g_particle_slots": "0x01B0A780",
           "g_particle_heap_mgr": "0x01B0C780",
-          "D_01B0F8D0": "0x01B0CDC0",
-          "D_01B78720": "0x01B35170"
+          "g_effect_oef2": "0x01B0CDC0",
+          "g_work_mem": "0x01B35170"
         }
       },
       {
@@ -1895,15 +1895,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B00670",
           "g_part_pointers": "0x01B006C0",
-          "D_01B0A578": "0x01B0A598",
-          "D_01B0A5A8": "0x01B0A5C8",
+          "g_msg_opus_packet_overflow": "0x01B0A598",
+          "g_msg_opus_no_particle_slot": "0x01B0A5C8",
           "g_particle_cfgs": "0x01B0A5E0",
           "g_saved_particle_cfgs": "0x01B0A6E0",
           "g_particle_slot_keys": "0x01B0A7E0",
           "g_particle_slots": "0x01B0A8E0",
           "g_particle_heap_mgr": "0x01B0C8E0",
-          "D_01B0F8D0": "0x01B0CF40",
-          "D_01B78720": "0x01BBC7C0"
+          "g_effect_oef2": "0x01B0CF40",
+          "g_work_mem": "0x01BBC7C0"
         }
       },
       {
@@ -1914,15 +1914,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B006E8",
           "g_part_pointers": "0x01B00740",
-          "D_01B0A578": "0x01B0A618",
-          "D_01B0A5A8": "0x01B0A648",
+          "g_msg_opus_packet_overflow": "0x01B0A618",
+          "g_msg_opus_no_particle_slot": "0x01B0A648",
           "g_particle_cfgs": "0x01B0A660",
           "g_saved_particle_cfgs": "0x01B0A760",
           "g_particle_slot_keys": "0x01B0A860",
           "g_particle_slots": "0x01B0A960",
           "g_particle_heap_mgr": "0x01B0C960",
-          "D_01B0F8D0": "0x01B0CFB0",
-          "D_01B78720": "0x01C09390"
+          "g_effect_oef2": "0x01B0CFB0",
+          "g_work_mem": "0x01C09390"
         }
       },
       {
@@ -1933,15 +1933,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B00670",
           "g_part_pointers": "0x01B006C0",
-          "D_01B0A578": "0x01B0A598",
-          "D_01B0A5A8": "0x01B0A5C8",
+          "g_msg_opus_packet_overflow": "0x01B0A598",
+          "g_msg_opus_no_particle_slot": "0x01B0A5C8",
           "g_particle_cfgs": "0x01B0A5E0",
           "g_saved_particle_cfgs": "0x01B0A6E0",
           "g_particle_slot_keys": "0x01B0A7E0",
           "g_particle_slots": "0x01B0A8E0",
           "g_particle_heap_mgr": "0x01B0C8E0",
-          "D_01B0F8D0": "0x01B0CF40",
-          "D_01B78720": "0x01BBC7C0"
+          "g_effect_oef2": "0x01B0CF40",
+          "g_work_mem": "0x01BBC7C0"
         }
       },
       {
@@ -1952,15 +1952,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B00670",
           "g_part_pointers": "0x01B006C0",
-          "D_01B0A578": "0x01B0A598",
-          "D_01B0A5A8": "0x01B0A5C8",
+          "g_msg_opus_packet_overflow": "0x01B0A598",
+          "g_msg_opus_no_particle_slot": "0x01B0A5C8",
           "g_particle_cfgs": "0x01B0A5E0",
           "g_saved_particle_cfgs": "0x01B0A6E0",
           "g_particle_slot_keys": "0x01B0A7E0",
           "g_particle_slots": "0x01B0A8E0",
           "g_particle_heap_mgr": "0x01B0C8E0",
-          "D_01B0F8D0": "0x01B0CF40",
-          "D_01B78720": "0x01BBC7C0"
+          "g_effect_oef2": "0x01B0CF40",
+          "g_work_mem": "0x01BBC7C0"
         }
       },
       {
@@ -1971,15 +1971,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B00710",
           "g_part_pointers": "0x01B00760",
-          "D_01B0A578": "0x01B0A638",
-          "D_01B0A5A8": "0x01B0A668",
+          "g_msg_opus_packet_overflow": "0x01B0A638",
+          "g_msg_opus_no_particle_slot": "0x01B0A668",
           "g_particle_cfgs": "0x01B0A680",
           "g_saved_particle_cfgs": "0x01B0A780",
           "g_particle_slot_keys": "0x01B0A880",
           "g_particle_slots": "0x01B0A980",
           "g_particle_heap_mgr": "0x01B0C980",
-          "D_01B0F8D0": "0x01B0CFD0",
-          "D_01B78720": "0x01B8F320"
+          "g_effect_oef2": "0x01B0CFD0",
+          "g_work_mem": "0x01B8F320"
         }
       },
       {
@@ -1990,15 +1990,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B00710",
           "g_part_pointers": "0x01B00760",
-          "D_01B0A578": "0x01B0A638",
-          "D_01B0A5A8": "0x01B0A668",
+          "g_msg_opus_packet_overflow": "0x01B0A638",
+          "g_msg_opus_no_particle_slot": "0x01B0A668",
           "g_particle_cfgs": "0x01B0A680",
           "g_saved_particle_cfgs": "0x01B0A780",
           "g_particle_slot_keys": "0x01B0A880",
           "g_particle_slots": "0x01B0A980",
           "g_particle_heap_mgr": "0x01B0C980",
-          "D_01B0F8D0": "0x01B0CFD0",
-          "D_01B78720": "0x01B8F700"
+          "g_effect_oef2": "0x01B0CFD0",
+          "g_work_mem": "0x01B8F700"
         }
       },
       {
@@ -2009,15 +2009,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B00710",
           "g_part_pointers": "0x01B00760",
-          "D_01B0A578": "0x01B0A638",
-          "D_01B0A5A8": "0x01B0A668",
+          "g_msg_opus_packet_overflow": "0x01B0A638",
+          "g_msg_opus_no_particle_slot": "0x01B0A668",
           "g_particle_cfgs": "0x01B0A680",
           "g_saved_particle_cfgs": "0x01B0A780",
           "g_particle_slot_keys": "0x01B0A880",
           "g_particle_slots": "0x01B0A980",
           "g_particle_heap_mgr": "0x01B0C980",
-          "D_01B0F8D0": "0x01B0CFD0",
-          "D_01B78720": "0x01B8F240"
+          "g_effect_oef2": "0x01B0CFD0",
+          "g_work_mem": "0x01B8F240"
         }
       },
       {
@@ -2028,15 +2028,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B00710",
           "g_part_pointers": "0x01B00760",
-          "D_01B0A578": "0x01B0A638",
-          "D_01B0A5A8": "0x01B0A668",
+          "g_msg_opus_packet_overflow": "0x01B0A638",
+          "g_msg_opus_no_particle_slot": "0x01B0A668",
           "g_particle_cfgs": "0x01B0A680",
           "g_saved_particle_cfgs": "0x01B0A780",
           "g_particle_slot_keys": "0x01B0A880",
           "g_particle_slots": "0x01B0A980",
           "g_particle_heap_mgr": "0x01B0C980",
-          "D_01B0F8D0": "0x01B0CFD0",
-          "D_01B78720": "0x01B8F1E0"
+          "g_effect_oef2": "0x01B0CFD0",
+          "g_work_mem": "0x01B8F1E0"
         }
       },
       {
@@ -2047,15 +2047,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B00710",
           "g_part_pointers": "0x01B00760",
-          "D_01B0A578": "0x01B0A638",
-          "D_01B0A5A8": "0x01B0A668",
+          "g_msg_opus_packet_overflow": "0x01B0A638",
+          "g_msg_opus_no_particle_slot": "0x01B0A668",
           "g_particle_cfgs": "0x01B0A680",
           "g_saved_particle_cfgs": "0x01B0A780",
           "g_particle_slot_keys": "0x01B0A880",
           "g_particle_slots": "0x01B0A980",
           "g_particle_heap_mgr": "0x01B0C980",
-          "D_01B0F8D0": "0x01B0CFD0",
-          "D_01B78720": "0x01B8F2B0"
+          "g_effect_oef2": "0x01B0CFD0",
+          "g_work_mem": "0x01B8F2B0"
         }
       },
       {
@@ -2066,15 +2066,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B00710",
           "g_part_pointers": "0x01B00760",
-          "D_01B0A578": "0x01B0A638",
-          "D_01B0A5A8": "0x01B0A668",
+          "g_msg_opus_packet_overflow": "0x01B0A638",
+          "g_msg_opus_no_particle_slot": "0x01B0A668",
           "g_particle_cfgs": "0x01B0A680",
           "g_saved_particle_cfgs": "0x01B0A780",
           "g_particle_slot_keys": "0x01B0A880",
           "g_particle_slots": "0x01B0A980",
           "g_particle_heap_mgr": "0x01B0C980",
-          "D_01B0F8D0": "0x01B0CFD0",
-          "D_01B78720": "0x01B8F1D0"
+          "g_effect_oef2": "0x01B0CFD0",
+          "g_work_mem": "0x01B8F1D0"
         }
       },
       {
@@ -2085,15 +2085,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B00710",
           "g_part_pointers": "0x01B00760",
-          "D_01B0A578": "0x01B0A638",
-          "D_01B0A5A8": "0x01B0A668",
+          "g_msg_opus_packet_overflow": "0x01B0A638",
+          "g_msg_opus_no_particle_slot": "0x01B0A668",
           "g_particle_cfgs": "0x01B0A680",
           "g_saved_particle_cfgs": "0x01B0A780",
           "g_particle_slot_keys": "0x01B0A880",
           "g_particle_slots": "0x01B0A980",
           "g_particle_heap_mgr": "0x01B0C980",
-          "D_01B0F8D0": "0x01B0CFD0",
-          "D_01B78720": "0x01B8F3C0"
+          "g_effect_oef2": "0x01B0CFD0",
+          "g_work_mem": "0x01B8F3C0"
         }
       },
       {
@@ -2104,15 +2104,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B00710",
           "g_part_pointers": "0x01B00760",
-          "D_01B0A578": "0x01B0A638",
-          "D_01B0A5A8": "0x01B0A668",
+          "g_msg_opus_packet_overflow": "0x01B0A638",
+          "g_msg_opus_no_particle_slot": "0x01B0A668",
           "g_particle_cfgs": "0x01B0A680",
           "g_saved_particle_cfgs": "0x01B0A780",
           "g_particle_slot_keys": "0x01B0A880",
           "g_particle_slots": "0x01B0A980",
           "g_particle_heap_mgr": "0x01B0C980",
-          "D_01B0F8D0": "0x01B0CFD0",
-          "D_01B78720": "0x01B8F450"
+          "g_effect_oef2": "0x01B0CFD0",
+          "g_work_mem": "0x01B8F450"
         }
       },
       {
@@ -2123,15 +2123,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B00710",
           "g_part_pointers": "0x01B00760",
-          "D_01B0A578": "0x01B0A638",
-          "D_01B0A5A8": "0x01B0A668",
+          "g_msg_opus_packet_overflow": "0x01B0A638",
+          "g_msg_opus_no_particle_slot": "0x01B0A668",
           "g_particle_cfgs": "0x01B0A680",
           "g_saved_particle_cfgs": "0x01B0A780",
           "g_particle_slot_keys": "0x01B0A880",
           "g_particle_slots": "0x01B0A980",
           "g_particle_heap_mgr": "0x01B0C980",
-          "D_01B0F8D0": "0x01B0D110",
-          "D_01B78720": "0x01BB3180"
+          "g_effect_oef2": "0x01B0D110",
+          "g_work_mem": "0x01BB3180"
         }
       },
       {
@@ -2142,15 +2142,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B00710",
           "g_part_pointers": "0x01B00760",
-          "D_01B0A578": "0x01B0A638",
-          "D_01B0A5A8": "0x01B0A668",
+          "g_msg_opus_packet_overflow": "0x01B0A638",
+          "g_msg_opus_no_particle_slot": "0x01B0A668",
           "g_particle_cfgs": "0x01B0A680",
           "g_saved_particle_cfgs": "0x01B0A780",
           "g_particle_slot_keys": "0x01B0A880",
           "g_particle_slots": "0x01B0A980",
           "g_particle_heap_mgr": "0x01B0C980",
-          "D_01B0F8D0": "0x01B0D190",
-          "D_01B78720": "0x01BB2210"
+          "g_effect_oef2": "0x01B0D190",
+          "g_work_mem": "0x01BB2210"
         }
       },
       {
@@ -2161,15 +2161,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B00710",
           "g_part_pointers": "0x01B00760",
-          "D_01B0A578": "0x01B0A638",
-          "D_01B0A5A8": "0x01B0A668",
+          "g_msg_opus_packet_overflow": "0x01B0A638",
+          "g_msg_opus_no_particle_slot": "0x01B0A668",
           "g_particle_cfgs": "0x01B0A680",
           "g_saved_particle_cfgs": "0x01B0A780",
           "g_particle_slot_keys": "0x01B0A880",
           "g_particle_slots": "0x01B0A980",
           "g_particle_heap_mgr": "0x01B0C980",
-          "D_01B0F8D0": "0x01B0D0D0",
-          "D_01B78720": "0x01BB1120"
+          "g_effect_oef2": "0x01B0D0D0",
+          "g_work_mem": "0x01BB1120"
         }
       },
       {
@@ -2180,15 +2180,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B00710",
           "g_part_pointers": "0x01B00760",
-          "D_01B0A578": "0x01B0A638",
-          "D_01B0A5A8": "0x01B0A668",
+          "g_msg_opus_packet_overflow": "0x01B0A638",
+          "g_msg_opus_no_particle_slot": "0x01B0A668",
           "g_particle_cfgs": "0x01B0A680",
           "g_saved_particle_cfgs": "0x01B0A780",
           "g_particle_slot_keys": "0x01B0A880",
           "g_particle_slots": "0x01B0A980",
           "g_particle_heap_mgr": "0x01B0C980",
-          "D_01B0F8D0": "0x01B0D190",
-          "D_01B78720": "0x01BB3200"
+          "g_effect_oef2": "0x01B0D190",
+          "g_work_mem": "0x01BB3200"
         }
       },
       {
@@ -2199,15 +2199,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B00710",
           "g_part_pointers": "0x01B00760",
-          "D_01B0A578": "0x01B0A638",
-          "D_01B0A5A8": "0x01B0A668",
+          "g_msg_opus_packet_overflow": "0x01B0A638",
+          "g_msg_opus_no_particle_slot": "0x01B0A668",
           "g_particle_cfgs": "0x01B0A680",
           "g_saved_particle_cfgs": "0x01B0A780",
           "g_particle_slot_keys": "0x01B0A880",
           "g_particle_slots": "0x01B0A980",
           "g_particle_heap_mgr": "0x01B0C980",
-          "D_01B0F8D0": "0x01B0D1D0",
-          "D_01B78720": "0x01BC3250"
+          "g_effect_oef2": "0x01B0D1D0",
+          "g_work_mem": "0x01BC3250"
         }
       },
       {
@@ -2218,15 +2218,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B00710",
           "g_part_pointers": "0x01B00760",
-          "D_01B0A578": "0x01B0A638",
-          "D_01B0A5A8": "0x01B0A668",
+          "g_msg_opus_packet_overflow": "0x01B0A638",
+          "g_msg_opus_no_particle_slot": "0x01B0A668",
           "g_particle_cfgs": "0x01B0A680",
           "g_saved_particle_cfgs": "0x01B0A780",
           "g_particle_slot_keys": "0x01B0A880",
           "g_particle_slots": "0x01B0A980",
           "g_particle_heap_mgr": "0x01B0C980",
-          "D_01B0F8D0": "0x01B0D190",
-          "D_01B78720": "0x01BBC270"
+          "g_effect_oef2": "0x01B0D190",
+          "g_work_mem": "0x01BBC270"
         }
       },
       {
@@ -2237,15 +2237,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B00710",
           "g_part_pointers": "0x01B00760",
-          "D_01B0A578": "0x01B0A638",
-          "D_01B0A5A8": "0x01B0A668",
+          "g_msg_opus_packet_overflow": "0x01B0A638",
+          "g_msg_opus_no_particle_slot": "0x01B0A668",
           "g_particle_cfgs": "0x01B0A680",
           "g_saved_particle_cfgs": "0x01B0A780",
           "g_particle_slot_keys": "0x01B0A880",
           "g_particle_slots": "0x01B0A980",
           "g_particle_heap_mgr": "0x01B0C980",
-          "D_01B0F8D0": "0x01B0D110",
-          "D_01B78720": "0x01BC3180"
+          "g_effect_oef2": "0x01B0D110",
+          "g_work_mem": "0x01BC3180"
         }
       },
       {
@@ -2256,15 +2256,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B00710",
           "g_part_pointers": "0x01B00760",
-          "D_01B0A578": "0x01B0A638",
-          "D_01B0A5A8": "0x01B0A668",
+          "g_msg_opus_packet_overflow": "0x01B0A638",
+          "g_msg_opus_no_particle_slot": "0x01B0A668",
           "g_particle_cfgs": "0x01B0A680",
           "g_saved_particle_cfgs": "0x01B0A780",
           "g_particle_slot_keys": "0x01B0A880",
           "g_particle_slots": "0x01B0A980",
           "g_particle_heap_mgr": "0x01B0C980",
-          "D_01B0F8D0": "0x01B0D190",
-          "D_01B78720": "0x01BC25C0"
+          "g_effect_oef2": "0x01B0D190",
+          "g_work_mem": "0x01BC25C0"
         }
       },
       {
@@ -2275,15 +2275,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B00DA0",
           "g_part_pointers": "0x01B00DF0",
-          "D_01B0A578": "0x01B0ACC8",
-          "D_01B0A5A8": "0x01B0ACF8",
+          "g_msg_opus_packet_overflow": "0x01B0ACC8",
+          "g_msg_opus_no_particle_slot": "0x01B0ACF8",
           "g_particle_cfgs": "0x01B0AD10",
           "g_saved_particle_cfgs": "0x01B0AE10",
           "g_particle_slot_keys": "0x01B0AF10",
           "g_particle_slots": "0x01B0B010",
           "g_particle_heap_mgr": "0x01B0D010",
-          "D_01B0F8D0": "0x01B0D660",
-          "D_01B78720": "0x01BF4B70"
+          "g_effect_oef2": "0x01B0D660",
+          "g_work_mem": "0x01BF4B70"
         }
       },
       {
@@ -2294,15 +2294,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B00350",
           "g_part_pointers": "0x01B003A0",
-          "D_01B0A578": "0x01B0A278",
-          "D_01B0A5A8": "0x01B0A2A8",
+          "g_msg_opus_packet_overflow": "0x01B0A278",
+          "g_msg_opus_no_particle_slot": "0x01B0A2A8",
           "g_particle_cfgs": "0x01B0A2C0",
           "g_saved_particle_cfgs": "0x01B0A3C0",
           "g_particle_slot_keys": "0x01B0A4C0",
           "g_particle_slots": "0x01B0A5C0",
           "g_particle_heap_mgr": "0x01B0C5C0",
-          "D_01B0F8D0": "0x01B0CC20",
-          "D_01B78720": "0x01B52B80"
+          "g_effect_oef2": "0x01B0CC20",
+          "g_work_mem": "0x01B52B80"
         }
       },
       {
@@ -2313,15 +2313,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B00648",
           "g_part_pointers": "0x01B006A0",
-          "D_01B0A578": "0x01B0A578",
-          "D_01B0A5A8": "0x01B0A5A8",
+          "g_msg_opus_packet_overflow": "0x01B0A578",
+          "g_msg_opus_no_particle_slot": "0x01B0A5A8",
           "g_particle_cfgs": "0x01B0A5C0",
           "g_saved_particle_cfgs": "0x01B0A6C0",
           "g_particle_slot_keys": "0x01B0A7C0",
           "g_particle_slots": "0x01B0A8C0",
           "g_particle_heap_mgr": "0x01B0C8C0",
-          "D_01B0F8D0": "0x01B0F8D0",
-          "D_01B78720": "0x01B73310"
+          "g_effect_oef2": "0x01B0F8D0",
+          "g_work_mem": "0x01B73310"
         }
       },
       {
@@ -2332,15 +2332,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B00080",
           "g_part_pointers": "0x01B000D0",
-          "D_01B0A578": "0x01B09FA8",
-          "D_01B0A5A8": "0x01B09FD8",
+          "g_msg_opus_packet_overflow": "0x01B09FA8",
+          "g_msg_opus_no_particle_slot": "0x01B09FD8",
           "g_particle_cfgs": "0x01B09FF0",
           "g_saved_particle_cfgs": "0x01B0A0F0",
           "g_particle_slot_keys": "0x01B0A1F0",
           "g_particle_slots": "0x01B0A2F0",
           "g_particle_heap_mgr": "0x01B0C2F0",
-          "D_01B0F8D0": "0x01B0C9A0",
-          "D_01B78720": "0x01B1E1A0"
+          "g_effect_oef2": "0x01B0C9A0",
+          "g_work_mem": "0x01B1E1A0"
         }
       },
       {
@@ -2351,15 +2351,15 @@
           "g_overlay_header": "0x01B00000",
           "g_particle_prop_ops_tbl": "0x01B00350",
           "g_part_pointers": "0x01B003A0",
-          "D_01B0A578": "0x01B0A278",
-          "D_01B0A5A8": "0x01B0A2A8",
+          "g_msg_opus_packet_overflow": "0x01B0A278",
+          "g_msg_opus_no_particle_slot": "0x01B0A2A8",
           "g_particle_cfgs": "0x01B0A2C0",
           "g_saved_particle_cfgs": "0x01B0A3C0",
           "g_particle_slot_keys": "0x01B0A4C0",
           "g_particle_slots": "0x01B0A5C0",
           "g_particle_heap_mgr": "0x01B0C5C0",
-          "D_01B0F8D0": "0x01B0CC20",
-          "D_01B78720": "0x01B59F00"
+          "g_effect_oef2": "0x01B0CC20",
+          "g_work_mem": "0x01B59F00"
         }
       }
     ]

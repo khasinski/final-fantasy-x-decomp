@@ -10,15 +10,15 @@
 extern u8 g_overlay_header[];
 extern T6_PrOps *g_particle_prop_ops_tbl[];
 extern PartPointers g_part_pointers;
-extern char D_01B0A578[];
-extern char D_01B0A5A8[];
+extern char g_msg_opus_packet_overflow[];
+extern char g_msg_opus_no_particle_slot[];
 extern HeapCfg *g_particle_cfgs[64];
 extern HeapCfg *g_saved_particle_cfgs[64];
 extern int g_particle_slot_keys[64];
 extern Slot80 g_particle_slots[64];
 extern HeapMgr g_particle_heap_mgr;
-extern Oef2Hdr D_01B0F8D0;
-extern u8 D_01B78720[];
+extern Oef2Hdr g_effect_oef2;
+extern u8 g_work_mem[];
 
 OvlR6Obj *opu_init(int a, void *b, Oef2Hdr *c, void *d, int e, int f, int g);
 
@@ -55,7 +55,7 @@ void effect_callback08_stub(void)
 
 #define SHARED_FN opus_ovl_run_before
 #define SHARED_S1 OpDebugPrintf
-#define SHARED_S2 D_01B0A578
+#define SHARED_S2 g_msg_opus_packet_overflow
 #include "before_run.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
@@ -89,7 +89,7 @@ void opus_ovl_run_post(void)
 #define SHARED_S1 g_particle_heap_mgr
 #define SHARED_S2 g_particle_slot_keys
 #define SHARED_S3 OpDebugPrintf
-#define SHARED_S4 D_01B0A5A8
+#define SHARED_S4 g_msg_opus_no_particle_slot
 #define SHARED_S5 g_particle_slots
 #include "particle_start.inc.c"
 #undef SHARED_FN
@@ -217,8 +217,8 @@ int opus_ovl_part_find_cfg(void *target)
 }
 
 #define SHARED_FN opus_ovl_boot
-#define SHARED_S1 D_01B78720
-#define SHARED_S2 D_01B0F8D0
+#define SHARED_S1 g_work_mem
+#define SHARED_S2 g_effect_oef2
 #define SHARED_S3 opus_ovl_init
 #include "script_start.inc.c"
 #undef SHARED_FN

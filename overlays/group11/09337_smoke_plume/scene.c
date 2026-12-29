@@ -13,26 +13,26 @@
 #include "shared/particle/looping_particle.h"
 
 #include "shared/math/vector_normalization.h"
-extern int D_01B00418;
-extern int D_01B0041C;
-extern int D_01B00420;
-extern u8 *D_01B00424;
-extern u8 *D_01B00428;
-extern int D_01B0042C;
-extern Oef2Hdr *D_01B00430;
+extern int g_cue_done;
+extern int g_ready_sent;
+extern int g_motion_ready;
+extern u8 *g_particle_heap_buf;
+extern u8 *g_ppp_packet_buf;
+extern int g_effect_id;
+extern Oef2Hdr *g_effect_oef2;
 extern HeapCfg *g_particle_cfg;
 extern HeapMgr g_particle_heap_mgr;
 extern Slot80 g_smoke_part;
 extern int g_effect_frame;
-extern TtRing D_01B004F8;
-extern TtEnt D_01B00400[];
+extern TtRing g_tt_scene;
+extern TtEnt g_effect_timeline[];
 extern T6_PrOps g_particle_prop_ops[];
-extern u8 D_01B00F40[];
-extern u8 D_01B3A2F0[];
+extern u8 g_effect_oef2_data[];
+extern u8 g_work_mem[];
 extern char g_msg_smoke_close[];
-extern char D_01B00ED8[];
-extern char D_01B00EE8[];
-extern char D_01B00EF0[];
+extern char g_msg_effect_init[];
+extern char g_msg_s0_time[];
+extern char g_msg_effect_terminate_time[];
 
 extern void *g_pppPacketPtr;
 
@@ -70,18 +70,18 @@ int landing_part0_end(void)
 
 #define SHARED_FN timed_effect_single_ring_init
 #define SHARED_S1 effect_debug_log
-#define SHARED_S2 D_01B00ED8
-#define SHARED_S3 D_01B3A2F0
-#define SHARED_S4 D_01B00424
-#define SHARED_S5 D_01B00428
-#define SHARED_S6 D_01B0042C
-#define SHARED_S7 D_01B00430
-#define SHARED_S8 D_01B00F40
+#define SHARED_S2 g_msg_effect_init
+#define SHARED_S3 g_work_mem
+#define SHARED_S4 g_particle_heap_buf
+#define SHARED_S5 g_ppp_packet_buf
+#define SHARED_S6 g_effect_id
+#define SHARED_S7 g_effect_oef2
+#define SHARED_S8 g_effect_oef2_data
 #define SHARED_S9 g_particle_cfg
 #define SHARED_S10 g_particle_heap_mgr
 #define SHARED_S11 timed_effect_ring_init
-#define SHARED_S12 D_01B004F8
-#define SHARED_S13 D_01B00400
+#define SHARED_S12 g_tt_scene
+#define SHARED_S13 g_effect_timeline
 #include "shared/task/timed/timed_effect_single_ring_init.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
@@ -109,10 +109,10 @@ int effect_callback08_stub(void)
 }
 
 #define SHARED_FN timed_effect_ready_poll
-#define SHARED_S1 D_01B00418
-#define SHARED_S2 D_01B0041C
-#define SHARED_S3 D_01B0042C
-#define SHARED_S4 D_01B00420
+#define SHARED_S1 g_cue_done
+#define SHARED_S2 g_ready_sent
+#define SHARED_S3 g_effect_id
+#define SHARED_S4 g_motion_ready
 #include "shared/task/timed/timed_effect_ready_poll.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
@@ -121,19 +121,19 @@ int effect_callback08_stub(void)
 #undef SHARED_S4
 
 #define SHARED_FN timed_effect_atel_main_update
-#define SHARED_S1 D_01B00420
+#define SHARED_S1 g_motion_ready
 #define SHARED_S2 g_particle_heap_mgr
-#define SHARED_S3 D_01B00428
+#define SHARED_S3 g_ppp_packet_buf
 #define SHARED_S4 effect_debug_screen_locate
 #define SHARED_S5 effect_debug_screen_print
-#define SHARED_S6 D_01B00EE8
-#define SHARED_S7 D_01B004F8
+#define SHARED_S6 g_msg_s0_time
+#define SHARED_S7 g_tt_scene
 #define SHARED_S8 timed_effect_ring_update
 #define SHARED_S9 timed_effect_ring_end_quiet
 #define SHARED_S10 effect_debug_log
-#define SHARED_S11 D_01B00EF0
+#define SHARED_S11 g_msg_effect_terminate_time
 #define SHARED_S12 g_effect_frame
-#define SHARED_S13 D_01B0042C
+#define SHARED_S13 g_effect_id
 #include "shared/task/timed/atel_timed_effect_update.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1

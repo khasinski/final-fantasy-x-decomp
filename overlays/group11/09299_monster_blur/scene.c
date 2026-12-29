@@ -6,9 +6,9 @@
 #include "shared/task/timed/timed_effect.h"
 #include "shared/particle/particle_scene_setup.h"
 #include "shared/battle/effect_api.h"
-extern int D_01B00728;
-extern int D_01B0072C;
-extern int D_01B00730;
+extern int g_cue_done;
+extern int g_ready_sent;
+extern int g_motion_ready;
 extern void *g_monster4_chr;
 extern char g_msg_monster4[];
 void *AtelGetCharHandleFromBindPC2(int);
@@ -16,7 +16,7 @@ extern int g_effect_frame;
 extern TtRing g_tt_scene;
 extern TtEnt g_effect_timeline[];
 extern char g_msg_op_effect_init[];
-extern char D_01B01B18[];
+extern char g_msg_effect_terminate_time[];
 
 extern u8 g_pppCameraMatrix[];
 extern u8 g_pppScreenMatrix[];
@@ -48,10 +48,10 @@ int effect_callback08_stub(void)
 }
 
 #define SHARED_FN timed_effect_ready_poll
-#define SHARED_S1 D_01B00728
-#define SHARED_S2 D_01B0072C
+#define SHARED_S1 g_cue_done
+#define SHARED_S2 g_ready_sent
 #define SHARED_S3 g_effect_id
-#define SHARED_S4 D_01B00730
+#define SHARED_S4 g_motion_ready
 #include "shared/task/timed/timed_effect_ready_poll.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
@@ -60,14 +60,14 @@ int effect_callback08_stub(void)
 #undef SHARED_S4
 
 #define SHARED_FN timed_effect_flag_update
-#define SHARED_S1 D_01B00730
+#define SHARED_S1 g_motion_ready
 #define SHARED_S2 g_particle_heap_mgr
 #define SHARED_S3 g_ppp_packet_buf
 #define SHARED_S4 timed_effect_ring_update
 #define SHARED_S5 g_tt_scene
 #define SHARED_S6 timed_effect_ring_end
 #define SHARED_S7 effect_debug_log
-#define SHARED_S8 D_01B01B18
+#define SHARED_S8 g_msg_effect_terminate_time
 #define SHARED_S9 g_effect_frame
 #define SHARED_S10 g_effect_id
 #include "shared/task/timed/atel_ring_flags.inc.c"

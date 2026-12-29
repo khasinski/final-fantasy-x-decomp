@@ -24049,7 +24049,7 @@
     "discovered_code_bytes": 172,
     "functions": 1,
     "syms": {
-      "D_01B09B68": "0x01B09B68"
+      "g_msg_opus_packet_overflow": "0x01B09B68"
     }
   },
   {
@@ -24062,7 +24062,7 @@
     "discovered_code_bytes": 664,
     "functions": 3,
     "syms": {
-      "D_01B09B98": "0x01B09B98",
+      "g_msg_opus_no_particle_slot": "0x01B09B98",
       "g_particle_slot_keys": "0x01B09DB0",
       "g_particle_slots": "0x01B09EB0",
       "g_particle_heap_mgr": "0x01B0BEB0"
@@ -24132,8 +24132,8 @@
       "g_particle_prop_ops_tbl": "0x01B00210",
       "g_particle_cfgs": "0x01B09BB0",
       "g_particle_heap_mgr": "0x01B0BEB0",
-      "D_01B0C520": "0x01B0C520",
-      "D_01B0CBC0": "0x01B0CBC0",
+      "g_effect_oef2": "0x01B0C520",
+      "g_work_mem": "0x01B0CBC0",
       "opus_ovl_init_debug_direct": "0x01B00438",
       "opus_ovl_part_find_cfg": "0x01B00DE0"
     }

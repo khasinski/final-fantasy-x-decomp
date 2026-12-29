@@ -74,9 +74,9 @@
     "functions": 1,
     "discovered_code_bytes": 212,
     "syms": {
-      "D_01C39C50": "0x01C39C50",
-      "D_01B0D960": "0x01B0D960",
-      "D_01B78F10": "0x01B78F10",
+      "g_work_mem": "0x01C39C50",
+      "g_effect_oef2": "0x01B0D960",
+      "g_tex_data_oef2": "0x01B78F10",
       "opus_ovl_init": "0x01B00B48"
     }
   }
