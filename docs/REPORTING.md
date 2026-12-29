@@ -182,6 +182,9 @@ the byte comparisons, which use the actual relocated instructions.
 
 ## Source quality
 
+The [readability pilot](READABILITY.md) shows how the counts changed in
+nine resident files and which compiler constraints still affect matching.
+
 `quality.directories` groups tracked C, header and .inc files in `src`,
 `include`, `overlays` and `iop/iopsound` by immediate parent directory.
 Each occurrence counts, including declarations, unused headers and inactive
