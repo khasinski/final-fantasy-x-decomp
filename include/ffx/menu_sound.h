@@ -10,7 +10,10 @@
 #define MENU_SE_GIL 0x8000000E /* bought or sold */
 #define MENU_SE_EQUIP 0x80000038
 #define MENU_SE_HEAL 0x80000062 /* an item or command gives HP or MP back */
+#define MENU_SE_CUSTOMIZE 0x80000063 /* added an ability to a weapon or armor */
 #define MENU_SE_OVERDRIVE_MODE 0x80000064 /* another mode is set */
+#define MENU_SE_SUMMON_LEARN 0x80000066 /* an aeon learns a command */
+#define MENU_SE_SUMMON_GROW 0x80000067 /* an aeon's stat increases */
 
 #define PLAY_SE(h) EE_PROTO(int (*)(int), SndSepPlaySimple)(h)
 

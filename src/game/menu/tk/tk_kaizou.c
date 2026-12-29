@@ -11,7 +11,41 @@
 #include "ffx/tk_sprite.h"
 #include "ffx/menu_tk_ext.h"
 #include "ffx/menu_popup.h"
+#include "ffx/menu_screens.h"
+#include "ffx/menu_sound.h"
+#include "ffx/battle_ids.h"
 
+/* The equipment window drives the ability list and both confirmation
+ * dialogs. Steps shared with the next frame live in g_MenuKaizouState. */
+enum CustomizeStep {
+    CUSTOMIZE_START,
+    CUSTOMIZE_RESTART_GEAR,
+    CUSTOMIZE_SELECT_GEAR,
+    CUSTOMIZE_SHOW_GEAR_ERROR,
+    CUSTOMIZE_WAIT_GEAR_ERROR,
+    CUSTOMIZE_OPEN_ABILITIES,
+    CUSTOMIZE_REFRESH_ABILITIES,
+    CUSTOMIZE_SELECT_ABILITY,
+    CUSTOMIZE_CLOSE_ABILITIES,
+    CUSTOMIZE_SHOW_ABILITY_ERROR,
+    CUSTOMIZE_WAIT_NOTICE,
+    CUSTOMIZE_CONFIRM,
+    CUSTOMIZE_WAIT_CHOICE,
+    CUSTOMIZE_APPLY
+};
+
+enum CustomizeMessage {
+    CUSTOMIZE_TOO_FEW_ITEMS = 6,
+    CUSTOMIZE_YES = 11,
+    CUSTOMIZE_NO = 12,
+    CUSTOMIZE_LOCKED = 26,
+    CUSTOMIZE_NO_SLOT = 27,
+    CUSTOMIZE_ALREADY_PRESENT = 28,
+    CUSTOMIZE_CONFLICT = 29,
+    CUSTOMIZE_SUCCESS = 30,
+    CUSTOMIZE_RENAMED = 31,
+    CUSTOMIZE_ASK = 33
+};
 
 void TkMenuKaizouLoadLayout(void)
 {
@@ -38,7 +72,7 @@ void MenuKaizou_AddAbility(SaveEquipment *equipment, int id) {
     for (i = 0; i < equipment->slots; i++) {
         u16 ability = equipment->abilities[i];
 
-        if (ability == 0 || ability == 0xFF) {
+        if (ability == 0 || ability == BTL_EMPTY_SLOT) {
             equipment->abilities[i] = id;
             break;
         }
@@ -50,7 +84,7 @@ void MenuKaizou_BuildItemList(int index)
 {
     u8 *name;
 
-    TkMn2BuildItemList_thunk(5, (sptr)MsGetSaveWeapon(g_MenuKaizouWeaponList[index], &name));
+    TkMn2BuildItemList_thunk(TK_LIST_KAIZOU, (sptr)MsGetSaveWeapon(g_MenuKaizouWeaponList[index], &name));
 }
 
 int MenuEquip_IsSelectable(int id, int viewOnly)
@@ -92,69 +126,69 @@ static inline void MenuKaizou_Step(Task *window, s32 *state, int step)
     u8 *name;
 
     switch (step) {
-    case 0:
-        *state = 2;
-        MenuKaizou_Step(window, state, 2);
+    case CUSTOMIZE_START:
+        *state = CUSTOMIZE_SELECT_GEAR;
+        MenuKaizou_Step(window, state, CUSTOMIZE_SELECT_GEAR);
         return;
-    case 1:
-        TkMenuSetHelpMessage(TkMenuMainHelp(7));
+    case CUSTOMIZE_RESTART_GEAR:
+        TkMenuSetHelpMessage(TkMenuMainHelp(TK_OPTION_KAIZOU));
         TkMenuRestartSelFileWindow(window);
-        TMn2SetStatusBGDiff(-0x155);
-        *state = 2;
-        MenuKaizou_Step(window, state, 2);
+        TMn2SetStatusBGDiff(-TK_STATUS_BG_STEP);
+        *state = CUSTOMIZE_SELECT_GEAR;
+        MenuKaizou_Step(window, state, CUSTOMIZE_SELECT_GEAR);
         return;
-    case 2:
+    case CUSTOMIZE_SELECT_GEAR:
         /* EE_PROTO in this file: the original probably had no prototype here: the code keeps $v0 free for an int result. */
         EE_PROTO(int (*)(Task *), TkMenuCtrlSelFileWindow)(window);
         if (window->selectionStep > 0) {
             u8 *message;
 
             if (MenuEquip_IsSelectable(g_MenuKaizouWeaponList[window->selection], 0) != 0) {
-                PLAY_SE(0x80000001);
-                MenuKaizou_Step(window, state, 5);
+                PLAY_SE(MENU_SE_CURSOR);
+                MenuKaizou_Step(window, state, CUSTOMIZE_OPEN_ABILITIES);
                 return;
             } else {
                 SaveEquipment *equipment;
 
-                PLAY_SE(0x80000003);
+                PLAY_SE(MENU_SE_ERROR);
                 equipment = MsGetSaveWeapon(g_MenuKaizouWeaponList[window->selection], &message);
                 if (((equipment->flags >> 2) & 1) || ((equipment->flags >> 3) & 1)) {
-                    message = TOMenuGetSummonMes(0x1A);
+                    message = TOMenuGetSummonMes(CUSTOMIZE_LOCKED);
                 } else {
-                    message = TOMenuGetSummonMes(0x1B);
+                    message = TOMenuGetSummonMes(CUSTOMIZE_NO_SLOT);
                 }
                 TkMenuOpenSubCmdWindow(message, 0, 0);
                 TOMenuGetYesNoWindow()->layer = 4;
-                MenuKaizou_Step(window, state, 3);
+                MenuKaizou_Step(window, state, CUSTOMIZE_SHOW_GEAR_ERROR);
                 return;
             }
         }
         return;
-    case 3:
-        *state = 4;
+    case CUSTOMIZE_SHOW_GEAR_ERROR:
+        *state = CUSTOMIZE_WAIT_GEAR_ERROR;
         return;
-    case 4: {
+    case CUSTOMIZE_WAIT_GEAR_ERROR: {
         Task *yesNo = TOMenuGetYesNoWindow();
 
         if (yesNo != 0 && yesNo->selectionStep != 0) {
             EE_PROTO(int (*)(void), TOMenuCloseYesNoWindow)();
-            *state = 1;
+            *state = CUSTOMIZE_RESTART_GEAR;
         }
         return;
     }
-    case 5:
-        TMn2SetStatusBGDiff(0x155);
+    case CUSTOMIZE_OPEN_ABILITIES:
+        TMn2SetStatusBGDiff(TK_STATUS_BG_STEP);
         MenuKaizou_OpenListWindow(window->selection);
-        *state = 7;
+        *state = CUSTOMIZE_SELECT_ABILITY;
         return;
-    case 6:
+    case CUSTOMIZE_REFRESH_ABILITIES:
         MenuKaizou_RestartItemList();
         MenuKaizou_BuildItemList(window->selection);
-        *state = 7;
+        *state = CUSTOMIZE_SELECT_ABILITY;
         return;
-    case 7:
+    case CUSTOMIZE_SELECT_ABILITY:
         if (g_MenuKaizouItemWindow->selectionStep < 0) {
-            *state = 8;
+            *state = CUSTOMIZE_CLOSE_ABILITIES;
             return;
         }
         if (g_MenuKaizouItemWindow->selectionStep != 0) {
@@ -164,71 +198,70 @@ static inline void MenuKaizou_Step(Task *window, s32 *state, int step)
             row += g_MenuKaizouItemWindow->selection;
             TkMn2SetMacroParam(1, 0x35, row->id);
             switch (row->b2) {
-            case 0xB:
-                PLAY_SE(0x80000001);
-                MenuKaizou_Step(window, state, 0xB);
+            case TK_ROW_KAIZOU:
+                PLAY_SE(MENU_SE_CURSOR);
+                MenuKaizou_Step(window, state, CUSTOMIZE_CONFIRM);
                 return;
-            case 0xE:
-                message = TOMenuGetSummonMes(6);
+            case TK_ROW_KAIZOU_TOO_FEW:
+                message = TOMenuGetSummonMes(CUSTOMIZE_TOO_FEW_ITEMS);
                 break;
-            case 0xF:
-                message = TOMenuGetSummonMes(0x1D);
+            case TK_ROW_KAIZOU_WEAKER:
+                message = TOMenuGetSummonMes(CUSTOMIZE_CONFLICT);
                 break;
-            case 0x10:
-                message = TOMenuGetSummonMes(0x1B);
+            case TK_ROW_KAIZOU_NO_SLOT:
+                message = TOMenuGetSummonMes(CUSTOMIZE_NO_SLOT);
                 break;
-            case 0xC:
-            case 0xD:
+            case TK_ROW_KAIZOU_PRESENT:
             default:
-                message = TOMenuGetSummonMes(0x1C);
+                message = TOMenuGetSummonMes(CUSTOMIZE_ALREADY_PRESENT);
                 break;
             }
-            PLAY_SE(0x80000003);
+            PLAY_SE(MENU_SE_ERROR);
             TkMenuOpenSubCmdWindow(message, 0, 0);
             TOMenuGetYesNoWindow()->layer = 4;
-            MenuKaizou_Step(window, state, 9);
+            MenuKaizou_Step(window, state, CUSTOMIZE_SHOW_ABILITY_ERROR);
             return;
         }
         return;
-    case 8:
+    case CUSTOMIZE_CLOSE_ABILITIES:
         TkMn2SeqStopScene(g_TkMenuKaizouSeqScene23);
         TkMenuKaizouCloseWindow2();
         TkMn2InitStatusBG();
-        *state = 1;
+        *state = CUSTOMIZE_RESTART_GEAR;
         return;
-    case 9:
-        *state = 0xA;
+    case CUSTOMIZE_SHOW_ABILITY_ERROR:
+        *state = CUSTOMIZE_WAIT_NOTICE;
         return;
-    case 0xA: {
+    case CUSTOMIZE_WAIT_NOTICE: {
         Task *yesNo = TOMenuGetYesNoWindow();
 
         if (yesNo != 0 && yesNo->selectionStep != 0) {
             EE_PROTO(int (*)(void), TOMenuCloseYesNoWindow)();
-            *state = 6;
+            *state = CUSTOMIZE_REFRESH_ABILITIES;
         }
         return;
     }
-    case 0xB: {
-        u8 *message = TOMenuGetSummonMes(0x21);
-        u8 *yes = TOMenuGetSummonMes(0xB);
-        u8 *no = TOMenuGetSummonMes(0xC);
+    case CUSTOMIZE_CONFIRM: {
+        u8 *message = TOMenuGetSummonMes(CUSTOMIZE_ASK);
+        u8 *yes = TOMenuGetSummonMes(CUSTOMIZE_YES);
+        u8 *no = TOMenuGetSummonMes(CUSTOMIZE_NO);
         Task *yesNo;
 
         TkMenuOpenSubCmdWindow(message, yes, no);
         yesNo = TOMenuGetYesNoWindow();
         yesNo->layer = 4;
         yesNo->playSound = 0;
-        *state = 0xC;
+        *state = CUSTOMIZE_WAIT_CHOICE;
         return;
     }
-    case 0xC: {
+    case CUSTOMIZE_WAIT_CHOICE: {
         Task *yesNo = TOMenuGetYesNoWindow();
 
         if (yesNo->selectionStep < 0) {
             printf(g_TkMenuKaizouCloseMsg);
             printf(g_TkMenuKaizouSelCounterFmt, yesNo->selectionStep);
             EE_PROTO(int (*)(void), TOMenuCloseYesNoWindow)();
-            *state = 6;
+            *state = CUSTOMIZE_REFRESH_ABILITIES;
         } else if (yesNo->selectionStep != 0) {
             int selection;
 
@@ -236,16 +269,16 @@ static inline void MenuKaizou_Step(Task *window, s32 *state, int step)
             selection = yesNo->selection;
             TOMenuCloseYesNoWindow();
             if (selection == 0) {
-                MenuKaizou_Step(window, state, 0xD);
+                MenuKaizou_Step(window, state, CUSTOMIZE_APPLY);
                 return;
             }
-            PLAY_SE(0x80000001);
+            PLAY_SE(MENU_SE_CURSOR);
             printf(g_TkMenuKaizouOkCancelMsg);
-            *state = 6;
+            *state = CUSTOMIZE_REFRESH_ABILITIES;
         }
         return;
     }
-    case 0xD: {
+    case CUSTOMIZE_APPLY: {
         MenuListRow *row = SYS_TBL;
         BattleUpgrade *upgrade;
         SaveEquipment *equipment;
@@ -259,19 +292,19 @@ static inline void MenuKaizou_Step(Task *window, s32 *state, int step)
         MsSetWeaponName(equipment);
         MsSaveItemUse(upgrade->materialId, -upgrade->amount);
         printf(g_TkMenuKaizouSndMsg);
-        SndSepPlaySimple(0x80000063);
+        SndSepPlaySimple(MENU_SE_CUSTOMIZE);
         MsGetSaveWeapon(g_MenuKaizouWeaponList[g_MenuKaizouWeaponWindow->selection], &name);
         strcpy(g_TkMenuKaizouNameBufB, (char *)name);
         if (strcmp(g_TkMenuKaizouNameBufB, g_TkMenuKaizouNameBufA) == 0) {
-            message = TOMenuGetSummonMes(0x1E);
+            message = TOMenuGetSummonMes(CUSTOMIZE_SUCCESS);
         } else {
-            message = TOMenuGetSummonMes(0x1F);
+            message = TOMenuGetSummonMes(CUSTOMIZE_RENAMED);
         }
         TkMn2SetMacroParam(0, 0, (sptr)g_TkMenuKaizouNameBufA);
         TkMn2SetMacroParam(2, 0, (sptr)g_TkMenuKaizouNameBufB);
         TkMenuOpenSubCmdWindow(message, 0, 0);
         TOMenuGetYesNoWindow()->layer = 4;
-        *state = 0xA;
+        *state = CUSTOMIZE_WAIT_NOTICE;
         return;
     }
     default:
@@ -411,7 +444,7 @@ void MenuKaizou_Draw(Task *window)
 int MenuKaizou_WindowCanClose(Task *window) { return 1; }
 
 void MenuKaizou_ResetState(Task *window) {
-    g_MenuKaizouState = 0;
+    g_MenuKaizouState = CUSTOMIZE_START;
 }
 
 int MenuKaizou_IsSelectable(Task *window, int index, int action) {
