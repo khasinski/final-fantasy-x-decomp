@@ -45,7 +45,7 @@ void *TOAdpMenuIconWeaponName2(void *list, SaveEquipment *it, int x, int y, int 
     list = TOAddPktMenuIcon(list, x + 0xC, y + 1, it->kind + it->owner * 2 + 1);
     list = TOAddPktBaseMesFont(list, text, x + 0x1D, y + 1, clut);
     if (it->owner == it->equippedBy) {
-        list = TOAddPktMenuIcon(list, x + 0xC, y + 1, 0x31);
+        list = TOAddPktMenuIcon(list, x + 0xC, y + 1, MENU_ICON_EQUIPPED);
     }
     return list;
 }
@@ -60,7 +60,7 @@ void *TOAdpMenuIconWeaponName(void *list, int id, int x, int y, int clut)
     list = TOAddPktMenuIcon(list, x + 0xC, rowY, (it->kind + it->owner * 2 + 1) & 0xFF);
     list = TOAddPktBaseMesFont(list, text, x + 0x1D, rowY, clut);
     if (it->owner == it->equippedBy) {
-        list = TOAddPktMenuIcon(list, x + 0xC, rowY, 0x31);
+        list = TOAddPktMenuIcon(list, x + 0xC, rowY, MENU_ICON_EQUIPPED);
     }
     return list;
 }
@@ -92,7 +92,7 @@ void *TOAdpMenuIconChrName(void *list, int id, int x, int y, int clut)
     u8 *text = TOGetSaveChrName(id);
 
     y++;
-    list = TOAddPktMenuIcon(list, x + 0xC, y, 0x13);
+    list = TOAddPktMenuIcon(list, x + 0xC, y, MENU_ICON_CHARACTER_NAME);
     return TOAddPktBaseMesFont(list, text, x + 0x1D, y, clut);
 }
 
@@ -187,11 +187,13 @@ void *TOAdpStrFontMCode(void *list, u8 *text, int x, int y, int clut, int r, int
     return list;
 }
 
-/* One character of the font for ASCII: a shadow one pixel further, then the character. Uses u0, v0, the CLUT numbers csa0 and csa1, r, g, b and alpha of the function. */
+/* Each texel holds two glyphs. The low bit of each palette index selects
+ * one glyph. Draw its shadow (csa1) one pixel down and right, then its face. */
+#define GLYPH_REGS TO_REGS_SETUP(2, TO_REGS_SPRITE)
 #define ASCII_FONT_SPRITE(p, x, y, w, h) \
     { \
         p->ul64[0] = SCE_GIF_SET_TAG(1, 1, 1, MENU_PRIM_SPRITE, 0, 14); \
-        p->ul64[1] = 0x43431EE43431EEUL; \
+        p->ul64[1] = GLYPH_REGS | (GLYPH_REGS << 28); \
         p++; \
         p = (Qword *)TOAdpTEX0((GsAdPacket *)p, TO_VRAM_ASCII_FONT, 2, SCE_GS_PSMT8, 7, 8, 1, 0, TO_CLUT_FONT_2, SCE_GS_PSMCT32, 0, 0, 1); \
         p = (Qword *)TOAdpTEX0((GsAdPacket *)p, TO_VRAM_ASCII_FONT, 2, SCE_GS_PSMT4, 7, 8, 1, 0, TO_CLUT_FONT_2, SCE_GS_PSMCT32, 0, csa1, 0); \
@@ -476,7 +478,7 @@ void *TOAdpWindowFrameSheet3E00(void *list, int x0, int y0, int x1, int y1)
 
     g_TOPktCursor = list;
     GIF_CUR()->ul64[0] = SCE_GIF_SET_TAG(6, 0, 0, 0, 0, 1);
-    GIF_CUR()->ul64[1] = 0xE;
+    GIF_CUR()->ul64[1] = GIF_REG_AD;
     GIF_NEXT();
     TOGsTEXFLUSH();
     GIF_AD(SCE_GS_SET_SCISSOR(0, MENU_SCREEN_W - 1, 0, MENU_SCREEN_H - 1), GS_REG_SCISSOR_1);
@@ -485,10 +487,11 @@ void *TOAdpWindowFrameSheet3E00(void *list, int x0, int y0, int x1, int y1)
     GIF_AD(SCE_GS_SET_TEST(1, 7, 0, 0, 0, 0, 0, 0), GS_REG_TEST_1);
     GIF_AD(SCE_GS_SET_TEX0(TO_VRAM_MENU, 4, SCE_GS_PSMT8, 8, 8, 1, 0, TO_CLUT_MENU, SCE_GS_PSMCT32, 0, 0, 2), GS_REG_TEX0_1);
     GIF_CUR()->ul64[0] = SCE_GIF_SET_TAG(9, 1, 1, MENU_PRIM_SPRITE, 0, 5);
-    GIF_CUR()->ul64[1] = 0x43431;
+    GIF_CUR()->ul64[1] = TO_REGS_SPRITE;
     GIF_NEXT();
-    middleW = (x1 - x0) - 0x22;
-    middleH = (y1 - y0) - 0x14;
+    /* Keep both 17 by 10 corners at their original size. */
+    middleW = (x1 - x0) - 2 * 17;
+    middleH = (y1 - y0) - 2 * 10;
 
     FRAME_CELL(x0, y0, x0 + 0x11, y0 + 0xA, 0x88, 0, 0x99, 0xA);
     FRAME_CELL(x0 + 0x11, y0, x0 + 0x11 + middleW, y0 + 0xA, 0x99, 0, 0x9C, 0xA);
@@ -509,7 +512,7 @@ void *TOAdpWindowFrameSheet3F00(void *list, int x0, int y0, int x1, int y1)
 
     g_TOPktCursor = list;
     GIF_CUR()->ul64[0] = SCE_GIF_SET_TAG(6, 0, 0, 0, 0, 1);
-    GIF_CUR()->ul64[1] = 0xE;
+    GIF_CUR()->ul64[1] = GIF_REG_AD;
     GIF_NEXT();
     TOGsTEXFLUSH();
     GIF_AD(SCE_GS_SET_SCISSOR(0, MENU_SCREEN_W - 1, 0, MENU_SCREEN_H - 1), GS_REG_SCISSOR_1);
@@ -518,10 +521,11 @@ void *TOAdpWindowFrameSheet3F00(void *list, int x0, int y0, int x1, int y1)
     GIF_AD(SCE_GS_SET_TEST(1, 7, 0, 0, 0, 0, 0, 0), GS_REG_TEST_1);
     GIF_AD(SCE_GS_SET_TEX0(TO_VRAM_BTL_MENU, 4, SCE_GS_PSMT8, 8, 8, 1, 0, TO_CLUT_BTL_MENU, SCE_GS_PSMCT32, 0, 0, 2), GS_REG_TEX0_1);
     GIF_CUR()->ul64[0] = SCE_GIF_SET_TAG(9, 1, 1, MENU_PRIM_SPRITE, 0, 5);
-    GIF_CUR()->ul64[1] = 0x43431;
+    GIF_CUR()->ul64[1] = TO_REGS_SPRITE;
     GIF_NEXT();
-    middleW = (x1 - x0) - 0x11;
-    middleH = (y1 - y0) - 0x11;
+    /* The battle sheet has an extra pixel on the right and bottom. */
+    middleW = (x1 - x0) - (8 + 9);
+    middleH = (y1 - y0) - (8 + 9);
 
     FRAME_CELL(x0, y0, x0 + 8, y0 + 8, 0x93, 0x98, 0x9B, 0xA0);
     FRAME_CELL(x0 + 8, y0, x0 + 8 + middleW, y0 + 8, 0x9B, 0x98, 0xA0, 0xA0);
@@ -541,9 +545,10 @@ void *TOAddPktMesFontLChar(void *list, u8 *text, int x, int y)
     TextItem *it;
 
     memset(glyph, 0, sizeof(TOGlyphInfo));
-    memset(&g_TOTextItem, 0, 0x14);
+    memset(&g_TOTextItem, 0, sizeof(TextItem));
     g_TOPktCursor = list;
     it = &g_TOTextItem;
+    /* messageItemInit swaps the last two stores at the TOGetFontInfo call. */
     it->box.x0 = x;
     it->box.y0 = y;
     it->col.c[0] = 0x80;
@@ -551,7 +556,7 @@ void *TOAddPktMesFontLChar(void *list, u8 *text, int x, int y)
     it->col.c[2] = 0x80;
     it->col.c[3] = 0x80;
     it->clut = 0;
-    it->fontMode = 0;
+    it->fontMode = TO_FONT_SHADOW;
     TOGetFontInfo(text, glyph);
     messageAddChar(it, glyph);
     return g_TOPktCursor;
@@ -579,9 +584,9 @@ void *TOAddPktMesFontLRGBA(void *list, u8 *text, int x, int y, int clut, int r, 
     TextItem *it = &g_TOTextItem;
 
     memset(glyph, 0, sizeof(TOGlyphInfo));
-    memset(it, 0, 0x14);
+    memset(it, 0, sizeof(*it));
     g_TOPktCursor = list;
-    messageItemInit(it, rx, y, r, g, b, a, 0, clut);
+    messageItemInit(it, rx, y, r, g, b, a, TO_FONT_SHADOW, clut);
     while (*text != 0) {
         switch (TOGetGroup(*text)) {
         case MESSAGE_GROUP_CHARACTER:
@@ -631,9 +636,9 @@ void *TOAddPktMesFontLKeyRGBA(void *list, int id, u8 *text, int x, int y, int cl
     TOGlyphInfo *glyph = &g_TOGlyphInfo;
 
     memset(glyph, 0, sizeof(TOGlyphInfo));
-    memset(it, 0, 0x14);
+    memset(it, 0, sizeof(*it));
     g_TOPktCursor = list;
-    messageItemInit(it, x, y, r, g, b, a, 0, clut);
+    messageItemInit(it, x, y, r, g, b, a, TO_FONT_SHADOW, clut);
     while (*text != 0) {
         switch (TOGetGroup(*text)) {
         case MESSAGE_GROUP_CHARACTER:
@@ -649,7 +654,7 @@ void *TOAddPktMesFontLKeyRGBA(void *list, int id, u8 *text, int x, int y, int cl
             it->box.y0 += 0x14;
             break;
         case MESSAGE_GROUP_CONTROL:
-            if (*text == MESSAGE_INPUT && (u32)(text[1] - 0x50) < 8) {
+            if (*text == MESSAGE_INPUT && (u32)(text[1] - MESSAGE_INPUT_ONE_DIGIT) < MESSAGE_INPUT_DIGITS) {
                 TOAddPktChangeMacro(id, text, it);
                 break;
             }
@@ -685,12 +690,12 @@ void *TOAddPktChangeMacro(int id, u8 *text, TextItem *it)
                 it->box.x0 += (text[1] + 0xFF20);
             }
             text = TOSkipCode(text);
-        } else if ((u32)(code - MESSAGE_MACRO_COMMAND) < 0x11) {
+        } else if ((u32)(code - MESSAGE_MACRO_COMMAND) < MESSAGE_MACRO_KEY_ITEM - MESSAGE_MACRO_COMMAND) {
             TOAddPktChangeMacro(id, text, it);
             text = TOSkipCode(text);
         } else {
             text = TOGetFontInfo(text, glyph);
-            if (it->fontMode == 1) {
+            if (it->fontMode == TO_FONT_EDGE) {
                 messageAddEdgedChar(it, glyph);
             } else {
                 messageAddChar(it, glyph);
@@ -706,9 +711,9 @@ void *TOAdpStrFontS(void *list, u8 *text, int x, int y, int clut)
     TOGlyphInfo *glyph = &g_TOGlyphInfo;
 
     memset(glyph, 0, sizeof(TOGlyphInfo));
-    memset(it, 0, 20);
+    memset(it, 0, sizeof(*it));
     g_TOPktCursor = list;
-    messageItemInit(it, x, y, 0x80, 0x80, 0x80, 0x80, 0, clut);
+    messageItemInit(it, x, y, 0x80, 0x80, 0x80, 0x80, TO_FONT_SHADOW, clut);
     for (; *text; text = TOSkipCode(text)) {
         TOFontGlyphSprite(text, glyph);
         TOGlyphAdvance(it, glyph);
@@ -731,10 +736,10 @@ void *TOAdpValueFontS(void *list, int value, int x, int y, int clut)
     TextItem *it = &g_TOTextItem;
     TOGlyphInfo *glyph = &g_TOGlyphInfo;
     memset(glyph, 0, sizeof(TOGlyphInfo));
-    memset(it, 0, 20);
+    memset(it, 0, sizeof(*it));
     g_TOPktCursor = list;
     sprintf(buf, g_TOFmtDecimal, value);
-    messageItemInit(it, x, y, 0x80, 0x80, 0x80, 0x80, 0, clut);
+    messageItemInit(it, x, y, 0x80, 0x80, 0x80, 0x80, TO_FONT_SHADOW, clut);
     for (digit = (u8 *)buf; *digit; digit = TOSkipCode(digit)) {
         TOFontGlyphSprite(digit, glyph);
         TOGlyphAdvance(it, glyph);
@@ -749,11 +754,11 @@ void *TOAdpValueFontSRight(void *list, int value, int x, int y, int clut)
     TextItem *it = &g_TOTextItem;
     TOGlyphInfo *glyph = &g_TOGlyphInfo;
     memset(glyph, 0, sizeof(TOGlyphInfo));
-    memset(it, 0, 20);
+    memset(it, 0, sizeof(*it));
     g_TOPktCursor = list;
     sprintf(buf, g_TOFmtDecimal, value);
     x -= strlen(buf) * 11;
-    messageItemInit(it, x, y, 0x80, 0x80, 0x80, 0x80, 0, clut);
+    messageItemInit(it, x, y, 0x80, 0x80, 0x80, 0x80, TO_FONT_SHADOW, clut);
     for (digit = (u8 *)buf; *digit; digit = TOSkipCode(digit)) {
         TOFontGlyphSprite(digit, glyph);
         TOGlyphAdvance(it, glyph);

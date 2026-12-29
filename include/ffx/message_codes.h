@@ -20,6 +20,10 @@ enum {
     MESSAGE_MACRO_KEY_ITEM = 0x23
 };
 
+/* MESSAGE_INPUT encodes one to eight digits starting here. Width measurement
+ * also accepts 0x58 through 0x5F, which the drawing code skips. */
+enum { MESSAGE_INPUT_ONE_DIGIT = 0x50, MESSAGE_INPUT_DIGITS = 8 };
+
 /* Second byte of MESSAGE_POSITION. From 0x40 on: four times the rest is the new x; 0xE1 to 0xEF: 1 to 15 further. */
 enum {
     MESSAGE_POSITION_CENTER = 0x31, MESSAGE_POSITION_RIGHT = 0x32, MESSAGE_POSITION_CENTER_FIRST = 0x38

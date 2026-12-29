@@ -23,8 +23,7 @@ enum {
     GIL_DIGITS = 9,
     GIL_DIGIT_WIDTH_JP = 12,
     GIL_DIGIT_WIDTH_WESTERN = 9,
-    SUMMON_PLATE_TOP = 180,
-    EQUIPPED_ICON = 0x31
+    SUMMON_PLATE_TOP = 180
 };
 
 void TOBtlInitAnm(void)
@@ -823,7 +822,7 @@ int TOBtlDrawCommandWindow(BattleMenuWindow *window)
                 weapon = MsGetSaveWeapon(window->items[i], &base.bytes);
                 TOMkpMenuIcon(x, y, weapon->owner * 2 + weapon->kind + 1);
                 if (weapon->owner == weapon->equippedBy) {
-                    TOMkpMenuIcon(x, y, EQUIPPED_ICON);
+                    TOMkpMenuIcon(x, y, MENU_ICON_EQUIPPED);
                 }
                 x += BTL_MENU_ICON_WIDTH;
                 break;

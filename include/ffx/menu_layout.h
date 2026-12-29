@@ -1,6 +1,8 @@
 #ifndef FFX_V4_H
 #define FFX_V4_H
-/* declarations added by worker v4 (chunks c_1EC020..c_221418) */
+
+/* TOAddPktMenuIcon indices. The equipped marker overlays the equipment icon. */
+enum { MENU_ICON_CHARACTER_NAME = 0x13, MENU_ICON_EQUIPPED = 0x31 };
 
 #include "common.h"
 #include "ffx/types.h"

@@ -16,8 +16,6 @@
 #include "ffx/menu_screens.h"
 
 enum {
-    ICON_CHARACTER_NAME = 0x13,
-    ICON_EQUIPPED = 0x31,
     ICON_WIDTH = 15,
     ICON_HEIGHT = 18,
     BUTTON_TRIANGLE = 0x30,
@@ -239,7 +237,7 @@ void *TOAddPktMenuWeaponNameIcon(void *list, int id, int x, int y, int clut)
     g_TOPktCursor = TOAddPktMenuIcon(list, x + 3, y + 1, weapon->kind + weapon->owner * 2 + 1);
     g_TOPktCursor = TOAddPktBaseMesFont(g_TOPktCursor, text, x + 0x16, y, clut);
     if (weapon->owner == weapon->equippedBy) {
-        g_TOPktCursor = TOAddPktMenuIcon(g_TOPktCursor, x + 3, y + 1, ICON_EQUIPPED);
+        g_TOPktCursor = TOAddPktMenuIcon(g_TOPktCursor, x + 3, y + 1, MENU_ICON_EQUIPPED);
     }
     return g_TOPktCursor;
 }
@@ -273,7 +271,7 @@ void *TOAddPktChrNameIcon(void *list, int id, int x, int y, int clut)
     u8 *name = TOGetSaveChrName(id);
 
     g_TOPktCursor = list;
-    g_TOPktCursor = TOAddPktMenuIcon(list, x + 3, y + 1, ICON_CHARACTER_NAME);
+    g_TOPktCursor = TOAddPktMenuIcon(list, x + 3, y + 1, MENU_ICON_CHARACTER_NAME);
     g_TOPktCursor = TOAddPktMesFontLStyle(g_TOPktCursor, name, x + 0x16, y, clut);
     return g_TOPktCursor;
 }
