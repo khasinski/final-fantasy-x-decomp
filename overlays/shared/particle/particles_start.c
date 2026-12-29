@@ -4,16 +4,16 @@
 
 extern void particle_obj_init(P8PObj *, int, int, P8PObjFn);
 
-P8PObj *particle_mgr_start(P8PppMgr *mgr, P8PObj *o, int idx, float scale, int delay, int trigger, P8PObjFn on_frame)
+P8PObj *particle_mgr_start(P8PppMgr *mgr, P8PObj *particle, int idx, float scale, int delay, int trigger, P8PObjFn on_frame)
 {
     /* EE GCC changes store scheduling with indexed union members. */
-    *o->position.f = *(o->position.f + 1) = *(o->position.f + 2) = 0.0f;
-    *(o->position.f + 3) = 1.0f;
-    o->rotation[0] = o->rotation[1] = o->rotation[2] = o->rotation[3] = 0;
-    *o->scale.f = *(o->scale.f + 1) = *(o->scale.f + 2) = *(o->scale.f + 3) = scale;
+    *particle->position.f = *(particle->position.f + 1) = *(particle->position.f + 2) = 0.0f;
+    *(particle->position.f + 3) = 1.0f;
+    particle->rotation[0] = particle->rotation[1] = particle->rotation[2] = particle->rotation[3] = 0;
+    *particle->scale.f = *(particle->scale.f + 1) = *(particle->scale.f + 2) = *(particle->scale.f + 3) = scale;
     g_PppCurrentHeapMgr = mgr;
-    _pppStartPart(o, 0x1000, PARTICLE_PART(mgr->cfg->parts, idx), 1);
-    particle_obj_init(o, delay, trigger, on_frame);
-    effect_list_push_back(&mgr->list, o);
-    return o;
+    _pppStartPart(particle, 0x1000, PARTICLE_PART(mgr->cfg->parts, idx), 1);
+    particle_obj_init(particle, delay, trigger, on_frame);
+    effect_list_push_back(&mgr->list, particle);
+    return particle;
 }

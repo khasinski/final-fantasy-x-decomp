@@ -24,112 +24,113 @@ typedef char RefDrawLayout[
     offsetof(ReflectionDraw, localMatrix) == offsetof(OpMdDrawReq, localMatrix) ? 1 : -1];
 #endif
 
-ScriptSub *opus_no_get(void *a0, ScriptSub *a1, s32 a2);
-MdcHdr *opps_mdc_init(ReflectionDraw *a0, ScriptThread *a1, void *a2, ScriptSub *a3, s32 a4);
-void opps_mdc_point4_init(ReflectionDraw *a0, ScriptThread *a1, void *a2, ScriptSub *a3, s16 *a4);
-void *opus_local_get(ScriptThread *a0, ScriptSub *a1);
-void op_mul_m(void *dst, void *a1, void *a2);
-void opus_rt_m_chara(void *dst, u32 a1, float f0, float *a2, float *a3, s32 t0);
+ScriptSub *opus_no_get(void *pool, ScriptSub *sub, s32 id);
+MdcHdr *opps_mdc_init(ReflectionDraw *req, ScriptThread *thread, void *pool, ScriptSub *sub, s32 index);
+void opps_mdc_point4_init(ReflectionDraw *req, ScriptThread *thread, void *pool, ScriptSub *sub, s16 *args);
+void *opus_local_get(ScriptThread *thread, ScriptSub *sub);
+void op_mul_m(void *dst, void *a, void *b);
+void opus_rt_m_chara(void *dst, u32 id, float scale, float *angles, float *position, s32 inBattle);
 void op_oef2_tex0_get_thunk(void *res, s16 id, void *out);
-void opus_md_draw_ref_fog(void *a0, ReflectionDraw *a1, ScriptSub *a2, ScriptSub *a3, void *t0);
-int op1_mdc_ref_nolight(MdcHdr *mdc, ReflectionDraw *req, void *m2, void *m3, void *m4, void *a5, float scale, void *m6);
+void opus_md_draw_ref_fog(void *omd, ReflectionDraw *req, ScriptSub *sub, ScriptSub *unusedNode, void *envTex);
+int op1_mdc_ref_nolight(MdcHdr *mdc, ReflectionDraw *req, void *rootMatrix, void *cameraMatrix, void *screenMatrix, void *envTex,
+                       float scale, void *envRootMatrix);
 
 s16 *opus_cmd_md_ref(ScriptThread *ctx, s16 *cmd)
 {
-    u8 sp00[0x20];
-    float mtx20[4][4];
-    float mtx60[4][4];
-    float mtxA0[4][4];
-    OpusPool *s1 = &ctx->pool;
-    ScriptSub *s5 = ctx->sub;
-    float f20 = 256.0f;
-    void *mtxC0;
-    void *mtx80;
+    u8 envTex[0x20];
+    float partMatrix[4][4];
+    float viewMatrix[4][4];
+    float rootMatrix[4][4];
+    OpusPool *pool = &ctx->pool;
+    ScriptSub *sub = ctx->sub;
+    float scale = 256.0f;
+    void *drawMatrix;
+    void *envRootMatrix;
     MdcHdr *res;
-    void *p236;
-    ScriptSub *s6;
+    void *archive;
+    ScriptSub *node;
     u16 flags;
-    ReflectionDraw *s4;
+    ReflectionDraw *req;
     s32 alpha;
 
-    p236 = s1->resources[s5->resourceIndex].effect;
-    s6 = opus_no_get(s1, s5, cmd[1]);
+    archive = pool->resources[sub->resourceIndex].effect;
+    node = opus_no_get(pool, sub, cmd[1]);
     flags = ctx->flags;
     if (flags & 0x800) {
-        f20 = s6->params[0].w;
+        scale = node->params[0].w;
     }
 
     switch (flags & 0xF000) {
     case 0x1000: {
-        float *s0 = &s5->pos[0];
+        float *position = &sub->pos[0];
         MdcModelEntry *ent;
         void *block = ctx->scratch.bytes;
 
-        s4 = block;
-        res = opps_mdc_init(s4, ctx, s1, s5, cmd[3]);
-        opps_mdc_point4_init(s4, ctx, s1, s5, &cmd[3]);
-        mtx80 = ctx->modelMatrix;
+        req = block;
+        res = opps_mdc_init(req, ctx, pool, sub, cmd[3]);
+        opps_mdc_point4_init(req, ctx, pool, sub, &cmd[3]);
+        envRootMatrix = ctx->modelMatrix;
         {
-            void *tmp = opus_local_get(ctx, s5);
+            void *tmp = opus_local_get(ctx, sub);
             ent = res->entries;
-            op_mul_m(mtx60, ctx->screenMatrix, tmp);
+            op_mul_m(viewMatrix, ctx->screenMatrix, tmp);
         }
-        mtxC0 = ctx->drawMatrix;
-        s4->u = (s32)s6->pos[0] << 16;
-        s4->v = (s32)s6->pos[1] << 16;
-        alpha = (s32)s6->params[1].w;
+        drawMatrix = ctx->drawMatrix;
+        req->u = (s32)node->pos[0] << 16;
+        req->v = (s32)node->pos[1] << 16;
+        alpha = (s32)node->params[1].w;
         if (alpha >= 255) {
             alpha = 255;
         }
         if (alpha < 0) {
             alpha = 0;
         }
-        s4->color = s6->data.draw.color.word;
-        ((u8 *)&s4->color)[3] = alpha;
-        opus_rt_m_chara(mtxA0, s5->characterId, f20, s5->params[0].xyz, s0, ctx->inBattle);
-        opus_rt_m_chara(mtx80, s5->characterId, f20, s6->params[0].xyz, s0, ctx->inBattle);
-        op_oef2_tex0_get_thunk(p236, cmd[2], sp00);
-        s4->localMatrix = mtx20;
+        req->color = node->data.draw.color.word;
+        ((u8 *)&req->color)[3] = alpha;
+        opus_rt_m_chara(rootMatrix, sub->characterId, scale, sub->params[0].xyz, position, ctx->inBattle);
+        opus_rt_m_chara(envRootMatrix, sub->characterId, scale, node->params[0].xyz, position, ctx->inBattle);
+        op_oef2_tex0_get_thunk(archive, cmd[2], envTex);
+        req->localMatrix = partMatrix;
         alpha = res->count;
         while (alpha > 0) {
             alpha--;
-            op_mul_m(mtx20, mtxA0, ent->mat);
-            op_mul_m(mtxC0, mtx60, mtx20);
-            op_mul_m(mtx20, mtx80, ent->mat);
-            opus_md_draw_ref_fog(ent->pkt, s4, s5, s6, sp00);
+            op_mul_m(partMatrix, rootMatrix, ent->mat);
+            op_mul_m(drawMatrix, viewMatrix, partMatrix);
+            op_mul_m(partMatrix, envRootMatrix, ent->mat);
+            opus_md_draw_ref_fog(ent->pkt, req, sub, node, envTex);
             ent++;
         }
         cmd += 8;
         break;
     }
     case 0x2000: {
-        float *s1p = &s5->pos[0];
+        float *position = &sub->pos[0];
         void *block = ctx->scratch.bytes;
 
-        s4 = block;
-        res = opps_mdc_init(s4, ctx, s1, s5, cmd[3]);
-        mtx80 = ctx->modelMatrix;
+        req = block;
+        res = opps_mdc_init(req, ctx, pool, sub, cmd[3]);
+        envRootMatrix = ctx->modelMatrix;
         {
-            void *tmp = opus_local_get(ctx, s5);
-            op_mul_m(mtx60, ctx->screenMatrix, tmp);
+            void *tmp = opus_local_get(ctx, sub);
+            op_mul_m(viewMatrix, ctx->screenMatrix, tmp);
         }
-        s4->u = (s32)s6->pos[0] << 16;
-        s4->v = (s32)s6->pos[1] << 16;
-        s4->color = s6->data.draw.color.word;
-        s4->specular = s5->data.draw.color.word;
-        alpha = (s32)s6->params[1].w;
+        req->u = (s32)node->pos[0] << 16;
+        req->v = (s32)node->pos[1] << 16;
+        req->color = node->data.draw.color.word;
+        req->specular = sub->data.draw.color.word;
+        alpha = (s32)node->params[1].w;
         if (alpha >= 255) {
             alpha = 255;
         }
         if (alpha < 0) {
             alpha = 0;
         }
-        ((u8 *)&s4->color)[3] = alpha;
-        opus_rt_m_chara(mtxA0, s5->characterId, f20, s5->params[0].xyz, s1p, ctx->inBattle);
-        opus_rt_m_chara(mtx80, s5->characterId, f20, s6->params[0].xyz, s1p, ctx->inBattle);
-        op_oef2_tex0_get_thunk(p236, cmd[2], sp00);
+        ((u8 *)&req->color)[3] = alpha;
+        opus_rt_m_chara(rootMatrix, sub->characterId, scale, sub->params[0].xyz, position, ctx->inBattle);
+        opus_rt_m_chara(envRootMatrix, sub->characterId, scale, node->params[0].xyz, position, ctx->inBattle);
+        op_oef2_tex0_get_thunk(archive, cmd[2], envTex);
         cmd += 4;
-        op1_mdc_ref_nolight(res, s4, mtxA0, 0, 0, sp00, s5->params[0].w * 16.0f, mtx80);
+        op1_mdc_ref_nolight(res, req, rootMatrix, 0, 0, envTex, sub->params[0].w * 16.0f, envRootMatrix);
         break;
     }
     }

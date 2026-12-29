@@ -1,22 +1,22 @@
 #include "effect_particle_api.h"
 
-void particle_obj_init(P8PObj *o, int delay, int trigger, P8PObjFn on_frame)
+void particle_obj_init(P8PObj *particle, int delay, int trigger, P8PObjFn on_frame)
 {
-    o->delay = delay;
-    o->trigger = trigger;
-    o->on_frame = on_frame;
-    o->flags = 0x8000;
-    o->on_tick = 0;
-    o->slotCallbacks = 0;
-    o->partCallbacks = 0;
-    o->attachment = 0;
-    o->frame = 0;
-    o->param.chr = 0;
-    o->mode = 0;
-    o->rot.v.x = o->rot.v.y = o->rot.v.z = o->rot.v.w = 0.0f;
-    o->trans.v.x = o->trans.v.y = o->trans.v.z = 0.0f;
-    o->trans.v.w = 1.0f;
-    o->offset.v.x = o->offset.v.y = o->offset.v.z = 0.0f;
-    o->offset.v.w = 1.0f;
-    o->color.v.x = o->color.v.y = o->color.v.z = o->color.v.w = 1.0f;
+    particle->delay = delay;
+    particle->trigger = trigger;
+    particle->on_frame = on_frame;
+    particle->flags = 0x8000;
+    particle->on_tick = 0;
+    particle->slotCallbacks = 0;
+    particle->partCallbacks = 0;
+    particle->attachment = 0;
+    particle->frame = 0;
+    particle->param.chr = 0;
+    particle->mode = 0;
+    particle->rot.v.x = particle->rot.v.y = particle->rot.v.z = particle->rot.v.w = 0.0f;
+    particle->trans.v.x = particle->trans.v.y = particle->trans.v.z = 0.0f;
+    particle->trans.v.w = 1.0f;
+    particle->offset.v.x = particle->offset.v.y = particle->offset.v.z = 0.0f;
+    particle->offset.v.w = 1.0f;
+    particle->color.v.x = particle->color.v.y = particle->color.v.z = particle->color.v.w = 1.0f;
 }

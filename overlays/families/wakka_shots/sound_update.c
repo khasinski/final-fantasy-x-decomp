@@ -27,7 +27,7 @@ s32 effect_sound_seq_update_gated(P8SoundSequence *sequence) {
     list = &sequence->list;
     list->links.iter.cur = list->links.iter.head;
     while ((node = effect_list_iter_get(list)) != 0) {
-        if (effect_se_3d_move(sequence->resource, node->arg1, sequence, node->arg3) == 1) {
+        if (effect_se_3d_move(sequence->resource, node->value, sequence, node->volumeScale) == 1) {
             effect_list_remove(list, node);
         }
         if (node == effect_list_iter_get(list)) {
@@ -41,15 +41,15 @@ s32 effect_sound_seq_update_gated(P8SoundSequence *sequence) {
             node = &sequence->commands[sequence->pc++];
             switch (node->type) {
             case 0:
-                effect_se_play(sequence->resource, node->arg1, node->arg2, node->arg3);
+                effect_se_play(sequence->resource, node->value, node->pan, node->volumeScale);
                 break;
             case 2:
                 effect_list_push_back(list, node);
             case 1:
-                effect_se_3d_play(sequence->resource, node->arg1, sequence, node->arg3);
+                effect_se_3d_play(sequence->resource, node->value, sequence, node->volumeScale);
                 break;
             case 3:
-                sequence->wait = node->arg1;
+                sequence->wait = node->value;
                 loop = 0;
                 break;
             case 5:

@@ -1,8 +1,8 @@
 /* One function shared by containers 09044, 09065, 09168, 09169, 09192, 09198, 09214, 09327, 09335, 09466, 09613, 09651, 09652, 09750, 09754; the includer declares the types and externs. */
-int opus_ovl_part_run(ScriptSub *o)
+int opus_ovl_part_run(ScriptSub *sub)
 {
-    Slot80 *s = o->work.particle;
-    HeapCfg *c = o->data.particle.config;
+    Slot80 *s = sub->work.particle;
+    HeapCfg *c = sub->data.particle.config;
     HeapMgr *m = &g_particle_heap_mgr;
     int r;
 

@@ -7,23 +7,23 @@
 extern P8PObj g_ground_impact_particles[];
 
 
-void shape_projectile_ground_impact_cb(Flight *s2)
+void shape_projectile_ground_impact_cb(Flight *ball)
 {
-    if (s2->pos.x > -55.0f && s2->pos.x < 55.0f && s2->pos.z > -91.0f && s2->pos.y >= 0.0f) {
-        P8PObj *obj;
+    if (ball->pos.x > -55.0f && ball->pos.x < 55.0f && ball->pos.z > -91.0f && ball->pos.y >= 0.0f) {
+        P8PObj *impact;
 
-        s2->flags |= 2;
-        if (s2->vel.y != 0.0f) {
-            float t = 1.0f - (-(s2->pos.y - s2->vel.y) / s2->vel.y);
-            s2->pos.x -= s2->vel.x * t;
-            s2->pos.z -= s2->vel.z * t;
+        ball->flags |= 2;
+        if (ball->vel.y != 0.0f) {
+            float t = 1.0f - (-(ball->pos.y - ball->vel.y) / ball->vel.y);
+            ball->pos.x -= ball->vel.x * t;
+            ball->pos.z -= ball->vel.z * t;
         }
-        s2->pos.y = 0.0f;
-        MMI_COPY_VEC_A3(&s2->target, &s2->pos);
-        obj = &g_ground_impact_particles[s2->index];
-        particle_mgr_start(g_particle_mgr, obj, 2, 0.1f, 0, 0, 0);
-        MMI_COPY_VEC_A3(&obj->trans, &s2->target);
-        s2->cbMove = 0;
-        shape_projectile_spawn_bounce_debris(s2);
+        ball->pos.y = 0.0f;
+        MMI_COPY_VEC_A3(&ball->target, &ball->pos);
+        impact = &g_ground_impact_particles[ball->index];
+        particle_mgr_start(g_particle_mgr, impact, 2, 0.1f, 0, 0, 0);
+        MMI_COPY_VEC_A3(&impact->trans, &ball->target);
+        ball->cbMove = 0;
+        shape_projectile_spawn_bounce_debris(ball);
     }
 }

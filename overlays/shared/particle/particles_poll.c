@@ -10,12 +10,12 @@ extern int effect_seq_or_script_update(EffectScript *);
 extern int particle_mgr_update(void *, void *);
 extern void effect_task_terminate_after_delay(P8Task *);
 
-void effect_script_particles_poll(P8Task *t)
+void effect_script_particles_poll(P8Task *task)
 {
     int a = effect_seq_or_script_update(&g_motion_seq_or_script);
     int b = particle_mgr_update(g_ovl_dat_b, g_ovl_cnt);
     if (b == 1 && a == 1) {
-        t->arg.value = 3;
-        t->top->fn = effect_task_terminate_after_delay;
+        task->arg.value = 3;
+        task->top->fn = effect_task_terminate_after_delay;
     }
 }

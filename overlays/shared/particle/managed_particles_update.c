@@ -9,7 +9,7 @@ extern void effect_copy_screen_camera_mtx(P8Mtx *, P8Mtx *);
 extern void effect_sound_seq_update(void *);
 extern void effect_vec_copy(void *, P8Vec *);
 
-int particle_mgr_update(P8PppMgr *manager, void *arg1)
+int particle_mgr_update(P8PppMgr *manager, void *packet)
 {
     P8Mtx m;
     P8Mtx unit;
@@ -21,8 +21,8 @@ int particle_mgr_update(P8PppMgr *manager, void *arg1)
     count = 0;
     list->links.iter.cur = manager->list.links.iter.head;
     g_PppCurrentHeapMgr = manager;
-    if (arg1 != 0) {
-        g_pppPacketPtr = arg1;
+    if (packet != 0) {
+        g_pppPacketPtr = packet;
     }
     effect_copy_screen_camera_mtx(&g_pppScreenMatrix, &g_pppCameraMatrix);
     sceVu0UnitMatrix(&unit);
@@ -32,7 +32,7 @@ int particle_mgr_update(P8PppMgr *manager, void *arg1)
             if (!(node->flags & 1)) {
                 if (node->delay == 0) {
                     Slot80 *slot = (Slot80 *)node;
-                    int ret;
+                    int finished;
                     if (node->on_tick != 0) {
                         node->on_tick(node);
                     }
@@ -72,12 +72,12 @@ int particle_mgr_update(P8PppMgr *manager, void *arg1)
                     sceVu0MulMatrix(&g_pppWorldScreenMatrix, &g_pppScreenMatrix, &g_pppWorldViewMatrix);
                     if (!(node->flags & 0x4000)) {
                         g_PppCurrentHeapMgr = manager;
-                        ret = _pppRunPart(slot, PARTICLE_STEP_CALLBACKS);
+                        finished = _pppRunPart(slot, PARTICLE_STEP_CALLBACKS);
                     } else {
                         node->flags &= 0xBFFF;
-                        ret = 1;
+                        finished = 1;
                     }
-                    if (ret == 1) {
+                    if (finished == 1) {
                         g_PppCurrentHeapMgr = manager;
                         _pppAllFreePObject(slot);
                         node->flags &= 0x7FFF;

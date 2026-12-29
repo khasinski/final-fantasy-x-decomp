@@ -12,7 +12,7 @@ extern void HEIGHT_FADE_DRAW_SUBFUNC(void *omd, void *req, void *spr);
 extern u32 g_OpTexSizeTable[];
 extern P1MdEnv g_OpMdGsEnvPacket[];
 
-void HEIGHT_FADE_DRAW_FUNC(P1MdOmd *omd, u8 *req_in, void *arg2, ScriptSub *sub, P1MdBounds *bounds)
+void HEIGHT_FADE_DRAW_FUNC(P1MdOmd *omd, u8 *req_in, void *unusedSub, ScriptSub *sub, P1MdBounds *bounds)
 {
     u8 stack_pad[0xA0];
     P1MdSpr *spr;
@@ -24,7 +24,7 @@ void HEIGHT_FADE_DRAW_FUNC(P1MdOmd *omd, u8 *req_in, void *arg2, ScriptSub *sub,
     s32 fog;
     P1MdEnv *env;
 
-    (void)arg2;
+    (void)unusedSub;
     __asm__(""); /* DEBT(ORDER): place sd ra after move s0, a1 and before sd s6..s4 */
 
     spr = op_spr_alloc(0x1800);

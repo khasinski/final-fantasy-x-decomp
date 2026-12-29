@@ -10,7 +10,7 @@ extern void op_md_vertex_point4_plus_ffx_fog(void *omd, void *req, void *spr);
 
 extern u32 g_OpTexSizeTable[];
 
-s32 DISSOLVE_DRAW_FUNC(P1MdOmd *omd, P1MdReq *req, void *arg2, void *arg3, P1MdBreakState *state, s32 face)
+s32 DISSOLVE_DRAW_FUNC(P1MdOmd *omd, P1MdReq *req, void *unusedSub, void *unusedNode, P1MdBreakState *state, s32 face)
 {
     P1MdSprExt *spr;
     void *nrm_buf;
@@ -19,8 +19,8 @@ s32 DISSOLVE_DRAW_FUNC(P1MdOmd *omd, P1MdReq *req, void *arg2, void *arg3, P1MdB
     void *vtx_buf;
     s32 fog;
 
-    (void)arg2;
-    (void)arg3;
+    (void)unusedSub;
+    (void)unusedNode;
     __asm__(""); /* DEBT(ORDER): place sd ra after move s0, a0 and before sd s6..s3 */
 
     spr = op_spr_alloc(0x1800);

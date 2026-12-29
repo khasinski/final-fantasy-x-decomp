@@ -1,14 +1,14 @@
 #include "ffx/types.h"
 #include "effect_particle_api.h"
 
-int particle_mgr_free(P8PppMgr *mgr, P8PObj *o)
+int particle_mgr_free(P8PppMgr *mgr, P8PObj *particle)
 {
-    if (effect_list_remove(&mgr->list, o) == 0) {
+    if (effect_list_remove(&mgr->list, particle) == 0) {
         return 0;
     }
     g_PppCurrentHeapMgr = mgr;
-    _pppAllFreePObject((Slot80 *)o);
-    o->flags &= 0x7FFF;
+    _pppAllFreePObject((Slot80 *)particle);
+    particle->flags &= 0x7FFF;
     return 1;
 }
 

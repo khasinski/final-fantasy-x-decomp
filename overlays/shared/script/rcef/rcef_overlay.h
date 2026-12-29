@@ -10,7 +10,7 @@
 extern RcefMainCtx g_RcefMainCtx;
 extern s32 g_RcefMainFirstTarget;
 
-void rcefMainInit(struct RcefMainCtx *o, int a1, u8 *a2, sptr a3, int t0, u8 *t1, int t2, int *t3, struct HeapMgr *env);
+void rcefMainInit(struct RcefMainCtx *o, int effect_id, u8 *archive, sptr heap_base, int heap_size, u8 *draw_buffer, int table_count, int *programs, struct HeapMgr *env);
 void rcefMainSetEnv(RcefMainCtx *ctx);
 void rcefMainSetEnv2(RcefMainCtx *ctx);
 void rcefMainProcRunAfter(RcefMainCtx *ctx);
@@ -30,10 +30,10 @@ void rcefResetCasterMotion(void);
 void rcefSetMotion(int chr_id, int motion_id);
 void rcefColorSet(unsigned char r, unsigned char g, unsigned char b, unsigned char a, int frames);
 void rcefColorSwap(void);
-void rcefSetDamage(int chr_id, int a1);
+void rcefSetDamage(int target_selector, int flags);
 void rcefPlaySe(int se_id);
-void rcefPlayStream(int a0, int a1);
-void rcefPlaySeIfCueIdle(int a0);
+void rcefPlayStream(int id, int cue);
+void rcefPlaySeIfCueIdle(int id);
 
 void rcefTaskSetSeq(W3Task *t, W3TaskFn fn);
 void rcefTaskSetSeqCont(W3Task *t, W3TaskFn fn);
@@ -48,13 +48,13 @@ void rcefTaskWaitColorSeq(W3Task *t);
 
 /* position/motion helpers from rcefBattle.c used by effect overlays */
 void rcefGetChrMatrixOpt(int chr_id, int id, float *out);
-float rcefGetChrEyeHeight(int a);   /* (optpos0.y - optpos2.y) * 9.0f */
+float rcefGetChrEyeHeight(int chr_id);   /* (optpos0.y - optpos2.y) * 9.0f */
 float rcefGetChrWidth(int chr_id);  /* Ch_GetThickness(handle) * 9.0f */
 float Ch_GetThickness(Chr *chr);
 int rand(void);          /* rng */
 void sceVu0ApplyMatrix(void *dst, const void *matrix, const void *src);
 void sceVu0ScaleVectorXYZ(float out[4], const float v[4], float scale);
-void MsDamageSetMotion(int chr_id, int a1, int a2);
+void MsDamageSetMotion(int chr_id, int kind, int motion_flags);
 void rcefObjAnimeStart(RcefMainCtx *ctx, RcefObj *o, int idx);
 void rcefGetChrPos(int chr_id, int idx, void *out);
 void rcefObjSetupDraw(RcefMainCtx *ctx, RcefObj *o, int idx);

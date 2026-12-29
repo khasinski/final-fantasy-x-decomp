@@ -6,11 +6,11 @@ extern void *op_spr_alloc(s32 size);
 extern void op_spr_free(s32 size);
 extern void *op_md_spr_init(void *omd, void *req, void *spr);
 extern s32 op_ffxambient_to_omdambient(void);
-extern void op_matrix_light4_vector(void *dst, void *a1, void *a2);
+extern void op_matrix_light4_vector(void *dst, void *input, void *axes);
 extern void op_md_normal_light4_plus_ffx(void *omd, void *req, void *spr);
 
 
-u16 BAND_DRAW_FUNC(P1MdOmd *omd, P1MdReq *req, void *arg2, ScriptSub *sub)
+u16 BAND_DRAW_FUNC(P1MdOmd *omd, P1MdReq *req, void *unusedSub, ScriptSub *sub)
 {
     P1MdSpr *spr;
     void *nrm_buf;
@@ -18,7 +18,7 @@ u16 BAND_DRAW_FUNC(P1MdOmd *omd, P1MdReq *req, void *arg2, ScriptSub *sub)
     void *vtx_buf;
     s32 fog;
 
-    (void)arg2;
+    (void)unusedSub;
     __asm__(""); /* DEBT(ORDER): place sd ra after move s0, a0 and before sd s5..s3 */
 
     spr = op_spr_alloc(0x1800);

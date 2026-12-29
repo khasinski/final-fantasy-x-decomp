@@ -11,13 +11,13 @@ typedef struct OpusSubdivTriangle {
     s8 fading;
     u8 pad0A[6];
     u8 uv0[0x0C];
-    s8 a0;
+    s8 alpha0;
     u8 pad1D[3];
     u8 uv1[0x0C];
-    s8 a1;
+    s8 alpha1;
     u8 pad2D[3];
     u8 uv2[0x0C];
-    s8 a2;
+    s8 alpha2;
     u8 pad3D[3];
     u_long128 v0;
     u_long128 v1;

@@ -18,7 +18,7 @@ extern void *g_pppPacketPtr;
 struct PppMngFull;
 void _pppAllFreePObject(struct PppMngFull *o);
 struct PppPdt;
-void _pppStartPart(P8PObj *o, int a1, struct PppPdt *pdt, int a3);
+void _pppStartPart(P8PObj *o, int step, struct PppPdt *pdt, int run_now);
 void _pppInitData(P8PppCfg *cfg, void *data);
 void pppInitEnv(P8PppMgr *mgr, P8PppCfg *cfg, void *buf, int size);
 int _pppRunPart(struct PppMngFull *slot, int flags);

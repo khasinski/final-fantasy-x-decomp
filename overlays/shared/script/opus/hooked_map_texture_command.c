@@ -34,7 +34,7 @@ s16 *opus_cmd_map_tex(MapTextureThread *th, s16 *pc)
     s16 opcode;
 
     OpImageTransfer up;
-    float v10[4];
+    float mapCenter[4];
     float vmin[4];
     float vmax[4];
     float m40[4][4];
@@ -69,9 +69,9 @@ s16 *opus_cmd_map_tex(MapTextureThread *th, s16 *pc)
         tw = 1 << (int)((tex0 >> 26) & 0xF);
         th_ = 1 << (int)((tex0 >> 30) & 0xF);
         op_unit_m_scale(m40, prm->params[0].w * (1.0f / 256.0f) / 10.0f);
-        MsGetMapCenter(v10);
-        op_xyz_scale(v10, v10, 0.1f);
-        op_trans_m(m40, m40, v10);
+        MsGetMapCenter(mapCenter);
+        op_xyz_scale(mapCenter, mapCenter, 0.1f);
+        op_trans_m(m40, m40, mapCenter);
         VU0_STORE_VF0(vmin);
         VU0_STORE_VF0(vmax);
         pc += 2;

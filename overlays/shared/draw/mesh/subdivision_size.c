@@ -2,13 +2,13 @@
 #include "ffx/model_draw.h"
 #include "subdivided_faces.h"
 
-int opus_subdiv_mesh_size(MdcHdr *m)
+int opus_subdiv_mesh_size(MdcHdr *model)
 {
     int size = 0;
     int i;
-    MdcModelEntry *ref = m->entries;
+    MdcModelEntry *ref = model->entries;
 
-    for (i = 0; i < m->count; ref++, i++) {
+    for (i = 0; i < model->count; ref++, i++) {
         MdcTriangleGroup *h = mdcTriangleGroups(mdcModel(ref));
         while (h->type != -1) {
             size += h->count * 6 * sizeof(OpusSubdivTriangle);

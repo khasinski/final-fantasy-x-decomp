@@ -39,7 +39,7 @@ OpusPool *opu_init(int poolKind, u16 *entryPc, Oef2Hdr *effect, OpusPool *pool, 
 void opus_ovl_part_reset_all(int a);
 
 #ifndef OPUS_RUNTIME_KEEPS_VRAM
-void opus_ovl_init(OpusPool *o)
+void opus_ovl_init(OpusPool *pool)
 {
     Slot80 *s;
     int i;
@@ -56,7 +56,7 @@ void opus_ovl_init(OpusPool *o)
             hw->resourceMask = saved;
         }
     }
-    o->callbacks = &g_overlay_header;
+    pool->callbacks = &g_overlay_header;
     s = g_particle_slots;
     for (i = 0; i < 64; i++) {
         memset(s, 0, sizeof(Slot80));
@@ -68,7 +68,7 @@ void opus_ovl_init(OpusPool *o)
         g_particle_cfgs[i] = 0;
     }
     memset(&g_particle_heap_mgr, 0, sizeof(HeapMgr));
-    o->slots.memory = (u8 *)o + 0x21200;
+    pool->slots.memory = (u8 *)pool + 0x21200;
 }
 #else
 void opus_ovl_init_no_vram_clear(OpusPool *o);
@@ -159,16 +159,16 @@ void opus_ovl_run_post(void)
     }
 }
 
-void opus_ovl_part_start(ScriptSub *o)
+void opus_ovl_part_start(ScriptSub *sub)
 {
     HeapCfg *c;
     s16 i;
     int key;
 
-    c = o->data.particle.config;
+    c = sub->data.particle.config;
     BindParticleResources(&g_particle_heap_mgr, c);
     g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-    key = (o->resourceIndex << 16) + o->serial;
+    key = (sub->resourceIndex << 16) + sub->serial;
     for (i = 0; i < 64; i++) {
         if (g_particle_slot_keys[i] == key) {
             goto found; /* goto: search hit: skip free-slot scan and error path */
@@ -188,16 +188,16 @@ alloc:
     g_PppCurrentHeapMgr = &g_particle_heap_mgr;
     g_particle_slot_keys[i] = key;
     {
-        Slot80 **particle = &o->work.particle;
+        Slot80 **particle = &sub->work.particle;
         *particle = &g_particle_slots[i];
     }
-    _pppStartPart(&g_particle_slots[i], 0x1000, PARTICLE_PART(o->data.particle.config->parts, o->data.particle.partIndex), 1);
+    _pppStartPart(&g_particle_slots[i], 0x1000, PARTICLE_PART(sub->data.particle.config->parts, sub->data.particle.partIndex), 1);
 }
 
-int opus_ovl_part_run(ScriptSub *o)
+int opus_ovl_part_run(ScriptSub *sub)
 {
-    Slot80 *s = o->work.particle;
-    HeapCfg *c = o->data.particle.config;
+    Slot80 *s = sub->work.particle;
+    HeapCfg *c = sub->data.particle.config;
     HeapMgr *m = &g_particle_heap_mgr;
     int r;
 
@@ -249,10 +249,10 @@ void opus_ovl_part_reset_all(int a)
     }
 }
 
-int opus_ovl_part_free(ScriptSub *o)
+int opus_ovl_part_free(ScriptSub *sub)
 {
-    if (o->drawSelector == OPUS_PARTICLE_DRAW) {
-        Slot80 **particle = &o->work.particle;
+    if (sub->drawSelector == OPUS_PARTICLE_DRAW) {
+        Slot80 **particle = &sub->work.particle;
         Slot80 *s = *particle;
         if (s != 0) {
             HeapMgr *m = &g_particle_heap_mgr;
@@ -261,7 +261,7 @@ int opus_ovl_part_free(ScriptSub *o)
             _pppAllFreePObject(s);
             g_particle_slot_keys[s->slotIndex] = 0;
             *particle = 0;
-            o->drawSelector = 0;
+            sub->drawSelector = 0;
         }
     }
     NO_RESULT;
@@ -285,12 +285,12 @@ void opus_ovl_part_unload_oef2(Oef2Hdr *res)
     }
 }
 
-void opus_ovl_part_init_heap(OpusPool *o)
+void opus_ovl_part_init_heap(OpusPool *pool)
 {
     HeapMgr *m = &g_particle_heap_mgr;
 
     if (m->res == 0) {
-        pppInitEnv(m, 0, o->buffer, o->bufferSize);
+        pppInitEnv(m, 0, pool->buffer, pool->bufferSize);
         if (g_OpDebugMode != 0) {
             op_heap_display_set_heap(m, 0x8003);
         }
@@ -348,20 +348,20 @@ void opus_ovl_boot(int effectKey)
 #ifdef OPUS_RUNTIME_BOOTS
 /* Counterpart of op_part_fp_init for the particles of an overlay. Called through the pool callbacks, which return int;
  * the value is left open after the first test (compare OpusPoolCallbacks in ffx/types_op.h). */
-int opus_ovl_part_init_slot(ScriptSub *o)
+int opus_ovl_part_init_slot(ScriptSub *sub)
 {
-    HeapCfg *c = o->data.particle.config;
+    HeapCfg *c = sub->data.particle.config;
     int slot;
 
     BindParticleResources(&g_particle_heap_mgr, c);
     g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-    slot = opus_ovl_part_find_cfg(o->data.particle.config);
+    slot = opus_ovl_part_find_cfg(sub->data.particle.config);
     if (slot < 0) {
         return slot;
     }
     if (g_particle_cfgs[slot] == 0) {
-        g_particle_cfgs[slot] = o->data.particle.config;
-        _pppInitData(o->data.particle.config, g_particle_prop_ops_tbl[slot]);
+        g_particle_cfgs[slot] = sub->data.particle.config;
+        _pppInitData(sub->data.particle.config, g_particle_prop_ops_tbl[slot]);
     }
 }
 #endif

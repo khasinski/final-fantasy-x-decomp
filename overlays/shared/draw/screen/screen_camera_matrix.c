@@ -2,8 +2,8 @@
 
 /* F3 TU rank 161. */
 
-void effect_copy_screen_camera_mtx(void *a0, void *a1)
+void effect_copy_screen_camera_mtx(void *screen, void *camera)
 {
-    MsCopyScreenMatrix(a0);
-    MsCopyCameraMatrix(a1);
+    MsCopyScreenMatrix(screen);
+    MsCopyCameraMatrix(camera);
 }

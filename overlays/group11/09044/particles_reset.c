@@ -5,7 +5,7 @@ extern int g_particle_slot_keys[64];
 extern Slot80 g_particle_slots[64];
 extern HeapMgr g_particle_heap_mgr;
 
-void opus_ovl_part_reset_all(int a)
+void opus_ovl_part_reset_all(int unused)
 {
     int i;
     int j;

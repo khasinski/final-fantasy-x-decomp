@@ -2,7 +2,7 @@
 
 extern HeapCfg *g_particle_cfgs[64];
 extern HeapCfg *g_saved_particle_cfgs[64];
-void opus_ovl_part_reset_all(int a0);
+void opus_ovl_part_reset_all(int unused);
 
 /* 0x01B009F8: save the id table to the backup copy, then free all */
 void opus_ovl_part_push_cfgs(void)

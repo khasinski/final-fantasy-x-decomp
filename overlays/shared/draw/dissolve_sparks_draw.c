@@ -162,23 +162,23 @@ static inline void sendRingBank(PacketWord *bank, int n)
     OVL_GIF_DMA_KICK(bank);
 }
 
-static inline void drawRingLoop(DissolveSpark *p, int count, PacketWord *work, const void *matrix)
+static inline void drawRingLoop(DissolveSpark *spark, int count, PacketWord *work, const void *matrix)
 {
     PacketWord *bank = work, *out = bank + 2;
     int n = 0, batch = 0;
 
     OVL_LOAD_ROWS4(16, 17, 18, 19, matrix);
-    for (; count > 0; count--, p++) {
-        int frame = p->velocity.frame;
+    for (; count > 0; count--, spark++) {
+        int frame = spark->velocity.frame;
         Vu0Vec v;
 
         if (frame >= 32) {
             continue;
         }
-        v = vu0m_addv(vu0m_load(&p->position), vu0m_load(&p->velocity), 3);
-        p->velocity.frame = frame + 1;
-        vu0m_store(&p->position, v);
-        ovl_put_rgb_alpha(out, p->position.color.word, (frame < 16 ? frame : 32 - frame) * 8);
+        v = vu0m_addv(vu0m_load(&spark->position), vu0m_load(&spark->velocity), 3);
+        spark->velocity.frame = frame + 1;
+        vu0m_store(&spark->position, v);
+        ovl_put_rgb_alpha(out, spark->position.color.word, (frame < 16 ? frame : 32 - frame) * 8);
         ovl_put_screen_point(out + 1, ovl_screen_point(vu0m_scalev(v, 1.0f / 16.0f, 3)));
         out += 2;
         if (++n == 16) {

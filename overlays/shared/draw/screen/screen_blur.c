@@ -7,21 +7,21 @@ extern u8 *g_ego_packet_ptr;
 void *Sg_GetDBuffDC(s32 *p);
 void op_packet_add_ot_model(void *pkt, u32 qwc, s32 pri, s32 flag);
 
-void EgdBlur_visit(EgoShortVisit *arg0) {
+void EgdBlur_visit(EgoShortVisit *visit) {
     BlurPktParams p;
     s32 dbIdx;
-    EgdBlur *cur;
+    EgdBlur *blur;
     u8 *dbuf;
     u8 *base;
 
-    EgoVisitShortChildren(arg0);
+    EgoVisitShortChildren(visit);
 
-    cur = (EgdBlur *)arg0->cur;
-    if (cur->alpha != 0) {
+    blur = (EgdBlur *)visit->cur;
+    if (blur->alpha != 0) {
         dbuf = (u8 *)Sg_GetDBuffDC(&dbIdx);
-        cur = (EgdBlur *)arg0->cur;
+        blur = (EgdBlur *)visit->cur;
         base = g_ego_packet_ptr;
-        p.frame = *(unsigned long *)(dbuf + ((dbIdx + cur->bufferOffset) & 1) * 40 + 16);
+        p.frame = *(unsigned long *)(dbuf + ((dbIdx + blur->bufferOffset) & 1) * 40 + 16);
         p.pkt = base + 16;
         p.xyoff = *(unsigned long *)(dbuf + 128);
         p.ctx = 0;
@@ -31,8 +31,8 @@ void EgdBlur_visit(EgoShortVisit *arg0) {
         p.col[0] = 128;
         p.col[1] = 128;
         p.col[2] = 128;
-        p.col[3] = cur->alpha;
-        p.zoom = cur->zoom;
+        p.col[3] = blur->alpha;
+        p.zoom = blur->zoom;
         build_blur_pkt(&p);
         op_packet_add_ot_model(base, (u32)(p.pkt - base) >> 4, 4096, 0);
         g_ego_packet_ptr = p.pkt;

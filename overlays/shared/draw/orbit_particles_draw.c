@@ -15,9 +15,9 @@ extern u_long128 g_GsEnvInitPacket[];
 extern u32 g_OpDrawStats[];
 
 void *op_spr_alloc(s32 size);
-u32 sceGsSyncPath(s32 a0, s32 a1);
-float op_random(float a0);
-float op_deg_get(float *a0, float f0, float f1, float f2, float f3);
+u32 sceGsSyncPath(s32 mode, s32 timeout);
+float op_random(float range);
+float op_deg_get(float *dist, float x0, float y0, float x1, float y1);
 void op_gs1_transfer(void);
 void op_spr_free(s32 size);
 

@@ -11,26 +11,26 @@ extern u8 g_ovl_mgr[];
 
 extern void sceVu0InterVectorXYZ(void *, void *, void *, float);
 
-void thrown_item_arc_spark_task(P8Task *arg0)
+void thrown_item_arc_spark_task(P8Task *task)
 {
-    ThrownItemArc *st = &g_thrown_item_arc;
+    ThrownItemArc *arc = &g_thrown_item_arc;
     P8PObj *ctx;
     int i;
 
-    if (st->delay > 0) {
-        if (--st->delay > 0) {
+    if (arc->delay > 0) {
+        if (--arc->delay > 0) {
             return;
         }
-        effect_get_caster_bone_pos_indexed(st->casterId, st->startPos.f);
+        effect_get_caster_bone_pos_indexed(arc->casterId, arc->startPos.f);
     }
 
     ctx = &g_particles;
-    sceVu0InterVectorXYZ(&ctx->trans.v.x, st->targetPos.f, st->startPos.f, st->progress);
-    ctx->trans.v.y -= bezier_eval_quad(0.0f, 30.0f, 0.0f, st->progress);
-    st->progress += 0.05f;
-    if (st->progress >= 1.0f) {
+    sceVu0InterVectorXYZ(&ctx->trans.v.x, arc->targetPos.f, arc->startPos.f, arc->progress);
+    ctx->trans.v.y -= bezier_eval_quad(0.0f, 30.0f, 0.0f, arc->progress);
+    arc->progress += 0.05f;
+    if (arc->progress >= 1.0f) {
         particle_mgr_free(g_ovl_mgr, ctx);
-        effect_task_free(arg0);
+        effect_task_free(task);
     } else {
         i = 0;
         do {

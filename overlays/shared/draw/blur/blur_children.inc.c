@@ -35,7 +35,7 @@ extern float BLUR_CAMERA[4][4];
 extern void *Sg_GetDBuffDC(s32 *p);
 extern void op_packet_add_ot_after_ppp(void *pkt, u32 qwc, s32 pri, s32 flag);
 
-void BLUR_DRAW(EgoIter *arg0) {
+void BLUR_DRAW(EgoIter *visit) {
     EgoIter children[2];
     float mat[4][4];            /* 0x20 */
     BlurParams3D p;             /* 0x60 */
@@ -43,36 +43,36 @@ void BLUR_DRAW(EgoIter *arg0) {
     s32 xyoff_i[4];             /* 0xC0 */
     s32 col[4];                 /* 0xD0 */
     s32 dbIdx;                  /* 0xE0 */
-    BlurNode *s2;
+    BlurNode *blur;
     {
-        EgoNode *parent = arg0->cur;
-        if (parent->mark == arg0->mark) {
-            arg0->done = 0;
+        EgoNode *parent = visit->cur;
+        if (parent->mark == visit->mark) {
+            visit->done = 0;
         } else {
-            EgoNode *s0 = parent->last;
-            while (s0 != parent) {
-                arg0->cur = s0;
-                s0 = s0->prev;
-                arg0->cur->klass->methods[EGO_NODE_VISIT].visit(arg0);
+            EgoNode *child = parent->last;
+            while (child != parent) {
+                visit->cur = child;
+                child = child->prev;
+                visit->cur->klass->methods[EGO_NODE_VISIT].visit(visit);
             }
-            arg0->cur = parent;
-            parent->mark = arg0->mark;
-            arg0->done = 1;
+            visit->cur = parent;
+            parent->mark = visit->mark;
+            visit->done = 1;
         }
     }
 
-    if (!(arg0->done & 1)) {
+    if (!(visit->done & 1)) {
         return;
     }
 
-    s2 = (BlurNode *)arg0->cur;
-    children[0].cur = &s2->position->node;
-    children[0].mark = arg0->mark;
+    blur = (BlurNode *)visit->cur;
+    children[0].cur = &blur->position->node;
+    children[0].mark = visit->mark;
     children[0].cur->klass->methods[EGO_NODE_VISIT].visit(&children[0]);
-    children[1].cur = (EgoNode *)s2->transform;
-    children[1].mark = arg0->mark;
+    children[1].cur = (EgoNode *)blur->transform;
+    children[1].mark = visit->mark;
     children[1].cur->klass->methods[EGO_NODE_VISIT].visit(&children[1]);
-    if (BLUR_VISIBLE(s2)) {
+    if (BLUR_VISIBLE(blur)) {
         u8 *dbuf;
         u8 *base;
         GsDword *t2;
@@ -80,7 +80,7 @@ void BLUR_DRAW(EgoIter *arg0) {
         unsigned long xyoff;
         unsigned long f;
         s32 ox, oy;
-        float *v20;
+        float *color;
         float inv1024;
         float s0_u, t0_v, s1_u, t1_v;
         float *pos3d;
@@ -91,27 +91,27 @@ void BLUR_DRAW(EgoIter *arg0) {
         float (*camera)[4] = BLUR_CAMERA;
         __asm__("" : "+r"(transform) : "r"(camera));
         {
-            float (*local)[4] = s2->transform->matrix;
+            float (*local)[4] = blur->transform->matrix;
             __asm__("" : "+r"(local));
             sceVu0MulMatrix(transform, camera, local);
         }
-        v20 = s2->fade.currentColor;
+        color = blur->fade.currentColor;
         dbuf = (u8 *)Sg_GetDBuffDC(&dbIdx);
 
         pproj = proj;
-        p.frame = *(unsigned long *)(dbuf + ((dbIdx + ((BlurNode *)arg0->cur)->bufferOffset) & 1) * 40 + 16);
+        p.frame = *(unsigned long *)(dbuf + ((dbIdx + ((BlurNode *)visit->cur)->bufferOffset) & 1) * 40 + 16);
         base = g_ego_packet_ptr;
-        pos3d = &s2->position->v.x;
+        pos3d = &blur->position->v.x;
         p.pos3d = pos3d;
         p.pkt = base + 0x10;
-        p.col_f = v20;
+        p.col_f = color;
         xyoff = *(unsigned long *)(dbuf + 128);
         p.ctx = 0;
         ox = (s32)((xyoff & 0xFFFF) - 8);
         oy = (s32)(((xyoff >> 32) & 0xFFFF) - 8);
         p.alpha = 0x44;
         p.mat = mat;
-        p.zoom = s2->fade.currentScalar;
+        p.zoom = blur->fade.currentScalar;
         p.b41 = 1;
         xyoff_i[0] = ox;
         xyoff_i[1] = oy;
@@ -121,10 +121,10 @@ void BLUR_DRAW(EgoIter *arg0) {
 
         OVL_SCREEN_OFFSET(pproj, mat, pos3d, pxy);
 
-        col[0] = (s32)s2->fade.currentColor[0];
-        col[1] = (s32)v20[1];
-        col[2] = (s32)v20[2];
-        col[3] = (s32)v20[3];
+        col[0] = (s32)blur->fade.currentColor[0];
+        col[1] = (s32)color[1];
+        col[2] = (s32)color[2];
+        col[3] = (s32)color[3];
 
         t2 = (GsDword *)(base + 0x10);
         t1 = (GsDword *)(base + 0x70);
@@ -186,32 +186,32 @@ void BLUR_DRAW(EgoIter *arg0) {
         g_ego_packet_ptr = p.pkt;
     }
 
-    if (BLUR_INTERPOLATE(s2)) {
-        float f60;
-        float f64;
-        OVL_APPROACH(s2->fade.currentColor, s2->fade.targetColor, &s2->fade.colorRate);
-        f60 = s2->fade.currentScalar;
-        f64 = s2->fade.targetScalar;
-        s2->fade.currentScalar = f60 + (f64 - f60) * s2->fade.scalarRate;
+    if (BLUR_INTERPOLATE(blur)) {
+        float scalar;
+        float targetScalar;
+        OVL_APPROACH(blur->fade.currentColor, blur->fade.targetColor, &blur->fade.colorRate);
+        scalar = blur->fade.currentScalar;
+        targetScalar = blur->fade.targetScalar;
+        blur->fade.currentScalar = scalar + (targetScalar - scalar) * blur->fade.scalarRate;
     } else {
-        float t = s2->fade.colorPhase;
+        float t = blur->fade.colorPhase;
         if (t >= 1.0f) {
-        set_v30:
-            VU0_COPY_VEC_VF31(s2->fade.currentColor, s2->fade.targetColor);
+        color_done:
+            VU0_COPY_VEC_VF31(blur->fade.currentColor, blur->fade.targetColor);
         } else {
-            OVL_STEP(s2->fade.currentColor, s2->fade.colorDelta, &s2->fade.colorRate);
+            OVL_STEP(blur->fade.currentColor, blur->fade.colorDelta, &blur->fade.colorRate);
             if (t >= 1.0f) {
-                goto set_v30; /* goto: shared color clamp path with already-finished branch */
+                goto color_done; /* goto: shared color clamp path with already-finished branch */
             }
         }
-        if (s2->fade.scalarPhase >= 1.0f) {
-        set_f64:
-            s2->fade.currentScalar = s2->fade.targetScalar;
+        if (blur->fade.scalarPhase >= 1.0f) {
+        scalar_done:
+            blur->fade.currentScalar = blur->fade.targetScalar;
         } else {
-            s2->fade.scalarPhase += s2->fade.scalarRate;
-            s2->fade.currentScalar += s2->fade.scalarDelta * s2->fade.scalarRate;
+            blur->fade.scalarPhase += blur->fade.scalarRate;
+            blur->fade.currentScalar += blur->fade.scalarDelta * blur->fade.scalarRate;
             if (t >= 1.0f) {
-                goto set_f64; /* goto: shared scalar clamp path with already-finished branch */
+                goto scalar_done; /* goto: shared scalar clamp path with already-finished branch */
             }
         }
     }

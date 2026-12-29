@@ -10,7 +10,7 @@ extern void *opus_ring_wave_mesh_build(const P2Wave *, const P2Ring *, const P2T
 extern void op_m_copy(void *dst, void *src);
 
 void opus_ring_wave_draw(OpusPool *pool, P2Wave *wave, const P2Ring *ring, const P2Texture *texture, const s16 *lights,
-                   Vec4 *a5, Vec4 *a6, Vec4 *a7)
+                   Vec4 *model, Vec4 *local, Vec4 *screen)
 {
     ScriptThread *thread;
     P2Mesh *mesh;
@@ -19,7 +19,7 @@ void opus_ring_wave_draw(OpusPool *pool, P2Wave *wave, const P2Ring *ring, const
 
     thread = op_spr_alloc(0x400);
     mesh = pool->slots.workBuffer;
-    opus_ring_wave_mesh_build(wave, ring, texture, mesh, a5, a6, a7);
+    opus_ring_wave_mesh_build(wave, ring, texture, mesh, model, local, screen);
 
     ctx = &thread->scratch.draw;
     opps_md_init_notc(ctx, thread, pool, (ScriptSub *)wave, -1);
@@ -43,9 +43,9 @@ void opus_ring_wave_draw(OpusPool *pool, P2Wave *wave, const P2Ring *ring, const
         mesh->flags = (mesh->flags | 0x10) & ~4;
     }
 
-    op_m_copy(thread->modelMatrix, a5);
-    op_mul_m(thread->drawMatrix, a6, thread->modelMatrix);
-    op_mul_m(thread->drawMatrix, a7, thread->drawMatrix);
+    op_m_copy(thread->modelMatrix, model);
+    op_mul_m(thread->drawMatrix, local, thread->modelMatrix);
+    op_mul_m(thread->drawMatrix, screen, thread->drawMatrix);
     op1_md_draw((OmdH *)mesh, ctx);
     op_spr_free(0x400);
 }

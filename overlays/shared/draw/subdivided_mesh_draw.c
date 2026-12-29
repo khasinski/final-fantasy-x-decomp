@@ -21,7 +21,7 @@ extern u_long128 g_OpMdGsEnvPacket[];
 extern u32 g_OpDrawStats[];
 
 void *op_spr_alloc(s32 size);
-u32 sceGsSyncPath(s32 a0, s32 a1);
+u32 sceGsSyncPath(s32 mode, s32 timeout);
 void op_mul_m(void *dst, void *a, void *b);
 void op_gs1_transfer(void);
 void op_spr_free(s32 size);
@@ -127,7 +127,7 @@ void opus_subdiv_mesh_draw(OpusSubdivMesh *tris, ScriptSub *sub_arg, ScriptSub *
                     tr->fading = 1;
                     d0 *= scale;
                 }
-                tr->a0 = (s8)(s32)d0;
+                tr->alpha0 = (s8)(s32)d0;
                 d1 = buf->d1[0];
                 if (d1 >= end) {
                     d1 = 0.0f;
@@ -138,7 +138,7 @@ void opus_subdiv_mesh_draw(OpusSubdivMesh *tris, ScriptSub *sub_arg, ScriptSub *
                     tr->fading = 1;
                     d1 *= scale;
                 }
-                tr->a1 = (s8)(s32)d1;
+                tr->alpha1 = (s8)(s32)d1;
                 d2 = buf->d2[0];
                 if (d2 >= end) {
                     d2 = 0.0f;
@@ -150,7 +150,7 @@ void opus_subdiv_mesh_draw(OpusSubdivMesh *tris, ScriptSub *sub_arg, ScriptSub *
                     d2 *= scale;
                 }
                 n = (s32)d2;
-                tr->a2 = n;
+                tr->alpha2 = n;
             }
 
             OVL_PUT_FADED_TRIANGLE(pkt, tr, buf);

@@ -37,96 +37,96 @@ extern void shape_projectile_ground_impact_cb(Flight *);
 
 s32 doze_ball_scene_init(void)
 {
-    Vec4 v00;
-    Vec4 v10;
-    Vec4 v20;
+    Vec4 position;
+    Vec4 rotation;
+    Vec4 offset;
     u8 *mem = g_work_mem;
     u8 *res;
-    float f20;
-    P8PObj *s4;
+    float yaw;
+    P8PObj *launch;
     s32 i;
-    s32 s5;
-    P8Task *n;
-    P8PppMgr *ctx;
+    s32 delay;
+    P8Task *task;
+    P8PppMgr *manager;
 
     g_ppp_packet_buf = mem + 0x40000;
     g_shape_packet_buf = mem + 0x140000;
     res = g_effect_oef2_data;
     g_particle_heap_buf = mem;
-    ctx = &g_particle_mgr;
-    ctx->cfg = P8ParticleConfig(res, 0);
-    particle_mgr_init(ctx, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
+    manager = &g_particle_mgr;
+    manager->cfg = P8ParticleConfig(res, 0);
+    particle_mgr_init(manager, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
 
-    f20 = effect_target_get_yaw(-1);
-    v10.x = 0.0f;
-    v10.y = f20;
-    v10.z = 0.0f;
-    v10.w = 0.0f;
-    v20.x = 0.0f;
-    v20.y = 0.0f;
-    v20.z = -13.0f;
-    v20.w = 1.0f;
-    effect_target_get_pos(-1, &v00, 0);
-    v00.y -= 40.0f;
-    vec3_add_rotated_offset(&v10, &v00, &v20);
+    yaw = effect_target_get_yaw(-1);
+    rotation.x = 0.0f;
+    rotation.y = yaw;
+    rotation.z = 0.0f;
+    rotation.w = 0.0f;
+    offset.x = 0.0f;
+    offset.y = 0.0f;
+    offset.z = -13.0f;
+    offset.w = 1.0f;
+    effect_target_get_pos(-1, &position, 0);
+    position.y -= 40.0f;
+    vec3_add_rotated_offset(&rotation, &position, &offset);
 
-    s4 = g_launch_particles;
-    particle_mgr_start(ctx, s4, ARG_A2, 0.12f, 4, ARG_T0, 0);
-    MMI_COPY_VEC_A3(&s4->trans, &v00);
+    launch = g_launch_particles;
+    particle_mgr_start(manager, launch, ARG_A2, 0.12f, 4, ARG_T0, 0);
+    MMI_COPY_VEC_A3(&launch->trans, &position);
     {
         s32 r = rand() % 5;
-        s4->rot.v.y = f20;
-        s4->trans.v.y += g_launch_y_offsets[r];
+        launch->rot.v.y = yaw;
+        launch->trans.v.y += g_launch_y_offsets[r];
     }
     mem += 0x160000;
     effect_sound_seq_init(mem, res, g_caster_sound_cmds);
-    s4->attachment = mem;
+    launch->attachment = mem;
 
     {
-        Flight *s1 = g_projectiles;
-        MMI_COPY_VEC_A3(&s1->pos, &s4->trans);
-        effect_target_get_pos(0, &s1->target, 1);
-        s4++;
-        s1->delay = 4;
-        s1->cbHit = doze_ball_impact_cb;
-        s1->cbMove = 0;
-        s1->index = 0;
-        s5 = 6;
-        shape_projectile_launch_trail(s1);
-        s1++;
-        for (i = 0; i < 2; i++, s5 += 2, s1++) {
-            particle_mgr_start(ctx, s4, ARG_A2, 0.12f, s5, ARG_T0, 0);
-            MMI_COPY_VEC_A3(&s4->trans, &v00);
-            s4->rot.v.y = f20;
-            s4->trans.v.y += g_launch_y_offsets[rand() % 5];
+        Flight *ball = g_projectiles;
+        MMI_COPY_VEC_A3(&ball->pos, &launch->trans);
+        effect_target_get_pos(0, &ball->target, 1);
+        launch++;
+        ball->delay = 4;
+        ball->cbHit = doze_ball_impact_cb;
+        ball->cbMove = 0;
+        ball->index = 0;
+        delay = 6;
+        shape_projectile_launch_trail(ball);
+        ball++;
+        for (i = 0; i < 2; i++, delay += 2, ball++) {
+            particle_mgr_start(manager, launch, ARG_A2, 0.12f, delay, ARG_T0, 0);
+            MMI_COPY_VEC_A3(&launch->trans, &position);
+            launch->rot.v.y = yaw;
+            launch->trans.v.y += g_launch_y_offsets[rand() % 5];
             {
-                void *p = &s1->pos;
-                MMI_COPY_VEC_A3(p, &s4->trans);
+                void *p = &ball->pos;
+                MMI_COPY_VEC_A3(p, &launch->trans);
             }
-            effect_target_get_pos(0, &s1->target, 3);
-            s4++;
-            v20.x = op_random(15.0f);
-            v20.y = 10.0f;
-            v20.z = 5.0f - op_random_p(40.0f);
-            vec3_add_rotated_offset(&v10, &s1->target, &v20);
+            effect_target_get_pos(0, &ball->target, 3);
+            launch++;
+            offset.x = op_random(15.0f);
+            offset.y = 10.0f;
+            offset.z = 5.0f - op_random_p(40.0f);
+            vec3_add_rotated_offset(&rotation, &ball->target, &offset);
             {
                 void (*fn)(Flight *) = shape_projectile_ground_impact_cb;
-                s1->delay = s5;
-                s1->index = i;
-                s1->cbMove = fn;
-                s1->cbHit = 0;
+                ball->delay = delay;
+                ball->index = i;
+                ball->cbMove = fn;
+                ball->cbHit = 0;
             }
-            shape_projectile_launch_trail(s1);
+            shape_projectile_launch_trail(ball);
         }
     }
 
     effect_motion_seq_init(-1, &g_caster_motion_seq, g_caster_motion_cmds);
-    n = effect_task_alloc(shape_draw_work_reset_packet);
-    n->group = 1;
-    effect_task_enqueue(n);
+    task = effect_task_alloc(shape_draw_work_reset_packet);
+    task->group = 1;
+    effect_task_enqueue(task);
     bounce_particle_pool_init(g_bounce_particles, 3);
-    n = effect_task_alloc(effect_script_particles_poll);
-    n->group = 2;
-    effect_task_enqueue(n);
+    task = effect_task_alloc(effect_script_particles_poll);
+    task->group = 2;
+    effect_task_enqueue(task);
     return 0;
 }

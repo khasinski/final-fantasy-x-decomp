@@ -53,13 +53,13 @@ void opus_screen_edge_draw(ScriptThread *th, ScriptSub *sub, OpusEdgeLines *line
     depth = 0xFFFFFF;
     {
         /* DEBT(REG): Convert the second vertex alpha from f0 before loading the first alpha. */
-        register float f4c __asm__("$f0") = sub->params[1].w;
-        float f48;
-        borderAlpha = (int)f4c;
+        register float border __asm__("$f0") = sub->params[1].w;
+        float alpha;
+        borderAlpha = (int)border;
         pkt->alphaSelectors = sub->data.draw.mode.alpha.low;
         gray = 0x80;
-        f48 = sub->params[1].xyz[2];
-        centerAlpha = (int)f48;
+        alpha = sub->params[1].xyz[2];
+        centerAlpha = (int)alpha;
     }
     px = pos[0];
     py = pos[1];

@@ -9,11 +9,11 @@ extern u8 g_particle_mgr[];
 extern u8 *g_ppp_packet_buf;
 
 
-void effect_motion_particles_done_task(P8Task *a0)
+void effect_motion_particles_done_task(P8Task *task)
 {
-    int r = effect_motion_seq_update(&g_caster_motion_seq);
-    if (particle_mgr_update(g_particle_mgr, g_ppp_packet_buf) == 1 && r == 1 && g_finish_allowed == 1) {
-        a0->arg.value = 3;
-        a0->top->fn = effect_task_terminate_after_delay;
+    int motionDone = effect_motion_seq_update(&g_caster_motion_seq);
+    if (particle_mgr_update(g_particle_mgr, g_ppp_packet_buf) == 1 && motionDone == 1 && g_finish_allowed == 1) {
+        task->arg.value = 3;
+        task->top->fn = effect_task_terminate_after_delay;
     }
 }

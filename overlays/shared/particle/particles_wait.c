@@ -7,10 +7,10 @@ extern u8 g_particle_mgr[];
 extern void *g_ppp_packet_buf;
 int particle_mgr_update(void *a, void *b);
 
-void effect_poll_particles_and_terminate(P8Task *t)
+void effect_poll_particles_and_terminate(P8Task *task)
 {
     if (particle_mgr_update(g_particle_mgr, g_ppp_packet_buf) == 1) {
-        t->arg.value = 3;
-        t->top->fn = effect_task_terminate_after_delay;
+        task->arg.value = 3;
+        task->top->fn = effect_task_terminate_after_delay;
     }
 }

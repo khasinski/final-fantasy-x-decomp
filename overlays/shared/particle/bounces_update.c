@@ -7,7 +7,7 @@ extern BounceParticle *g_bounce_particle_pool;
 extern s32 g_bounce_particle_pool_size;
 extern ShapeDrawParams g_shape_draw_work;
 
-extern void *op_shape_draw(void *a0, ShapeDrawParams *a1);
+extern void *op_shape_draw(void *shape, ShapeDrawParams *draw);
 
 static inline double my_fabs(double x)
 {

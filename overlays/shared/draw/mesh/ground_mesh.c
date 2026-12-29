@@ -19,7 +19,7 @@ typedef struct {
     EgoStdMat mat;
 } GroundOmd_09316;
 
-void ego_build_ground_omd_256(GroundOmd_09316 *a0, EgoVec *a1, EgoIVec *a2) {
+void ego_build_ground_omd_256(GroundOmd_09316 *ground, EgoVec *position, EgoIVec *rotation) {
     float mat[16];
     float v0[4];
     float v1[4];
@@ -27,12 +27,12 @@ void ego_build_ground_omd_256(GroundOmd_09316 *a0, EgoVec *a1, EgoIVec *a2) {
 
     tex = op_oef2_a_get(g_effect_oef2, OEF2_TABLE_TEXTURES, 0);
 
-    ego_vec_init(&a0->pos, &g_scene_root);
-    sceVu0ScaleVector(&a0->pos.v, &a1->v, 0.1f);
-    a0->pos.v.w = 1.0f;
+    ego_vec_init(&ground->pos, &g_scene_root);
+    sceVu0ScaleVector(&ground->pos.v, &position->v, 0.1f);
+    ground->pos.v.w = 1.0f;
 
-    ego_std_mat_init(&a0->mat, &g_scene_root, &g_root_mat, &a0->pos, a2, &g_ego_unit_scale);
-    ego_std_mat_visit(&a0->mat, g_ego_visit_mark);
+    ego_std_mat_init(&ground->mat, &g_scene_root, &g_root_mat, &ground->pos, rotation, &g_ego_unit_scale);
+    ego_std_mat_visit(&ground->mat, g_ego_visit_mark);
 
     v0[0] = -6.1f;
     v0[1] = 0.0f;
@@ -44,7 +44,7 @@ void ego_build_ground_omd_256(GroundOmd_09316 *a0, EgoVec *a1, EgoIVec *a2) {
     v1[2] = 6.1f;
     v1[3] = 1.0f;
 
-    sceVu0CopyMatrix(mat, a0->mat.worldMatrix);
+    sceVu0CopyMatrix(mat, ground->mat.worldMatrix);
     sceVu0InversMatrix(mat, mat);
 
     yiRectToOMD(g_ground_omd, 0x40000, 0, 0, mat, v0, v1, 1);
@@ -58,5 +58,5 @@ void ego_build_ground_omd_256(GroundOmd_09316 *a0, EgoVec *a1, EgoIVec *a2) {
         1.0f
     );
 
-    a0->state = 0;
+    ground->state = 0;
 }

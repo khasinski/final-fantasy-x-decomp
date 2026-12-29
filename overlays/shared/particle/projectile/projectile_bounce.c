@@ -64,10 +64,10 @@ void shape_projectile_spawn_bounce_debris(void *arg)
     }
 }
 
-void bounce_particle_cull_arena_bounds(BounceParticle *p)
+void bounce_particle_cull_arena_bounds(BounceParticle *particle)
 {
-    if (p->pos.x <= -55.0f || p->pos.x >= 55.0f || p->pos.z <= -91.0f) {
-        p->update = 0;
-        p->flags |= 1;
+    if (particle->pos.x <= -55.0f || particle->pos.x >= 55.0f || particle->pos.z <= -91.0f) {
+        particle->update = 0;
+        particle->flags |= 1;
     }
 }

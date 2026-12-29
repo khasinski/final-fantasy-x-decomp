@@ -3,10 +3,10 @@
 #include "shared/battle/effect_api.h"
 
 
-void particle_projectile_trail_fade_task(P8Task *t)
+void particle_projectile_trail_fade_task(P8Task *task)
 {
     float mat[16];
-    ParticleProjectile *o = t->arg.work;
+    ParticleProjectile *o = task->arg.work;
 
     if (o->trail.steps > 0) {
         float s;
@@ -19,6 +19,6 @@ void particle_projectile_trail_fade_task(P8Task *t)
         animated_trail_draw(&o->trail, mat, o->target);
     } else {
         o->flags |= 0x8000;
-        effect_task_free(t);
+        effect_task_free(task);
     }
 }

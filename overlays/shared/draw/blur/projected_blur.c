@@ -37,21 +37,21 @@ typedef struct {
     u8 mark;
 } BlurVisit;
 
-void EgdBlur2_visit(BlurVisit *arg0) {
+void EgdBlur2_visit(BlurVisit *visit) {
     float mat[4][4];            /* 0x00 */
     BlurParams3D p;             /* 0x40 */
     float proj[4];              /* 0x90 */
     s32 xyoff_i[4];             /* 0xA0 */
     s32 col[4];                 /* 0xB0 */
     s32 dbIdx;                  /* 0xC0 */
-    BlurNode *s2;
+    BlurNode *blur;
 
-    EgoVisitShortChildren((EgoShortVisit *)arg0);
-    if (!(arg0->done & 1)) {
+    EgoVisitShortChildren((EgoShortVisit *)visit);
+    if (!(visit->done & 1)) {
         return;
     }
-    s2 = arg0->cur;
-    if ((s2->fade.flags & 1) && s2->fade.currentColor[3] > 0.0f) {
+    blur = visit->cur;
+    if ((blur->fade.flags & 1) && blur->fade.currentColor[3] > 0.0f) {
         u8 *dbuf;
         u8 *base;
         GsDword *t2;
@@ -59,31 +59,31 @@ void EgdBlur2_visit(BlurVisit *arg0) {
         unsigned long xyoff;
         unsigned long f;
         s32 ox, oy;
-        float *v20;
+        float *color;
         float inv1024;
         float s0_u, t0_v, s1_u, t1_v;
         float *pos3d;
         float *pproj;
         s32 *pxy;
 
-        sceVu0MulMatrix(mat, g_ego_world_screen_mtx, s2->transform->matrix);
-        v20 = s2->fade.currentColor;
+        sceVu0MulMatrix(mat, g_ego_world_screen_mtx, blur->transform->matrix);
+        color = blur->fade.currentColor;
         dbuf = (u8 *)Sg_GetDBuffDC(&dbIdx);
 
         inv1024 = 1.0f / 1024.0f;
-        p.frame = *(unsigned long *)(dbuf + ((dbIdx + arg0->cur->bufferOffset) & 1) * 40 + 16);
+        p.frame = *(unsigned long *)(dbuf + ((dbIdx + visit->cur->bufferOffset) & 1) * 40 + 16);
         base = g_ego_packet_ptr;
-        pos3d = &s2->position->v.x;
+        pos3d = &blur->position->v.x;
         p.pos3d = pos3d;
         p.pkt = base + 0x10;
         p.mat = mat;
-        p.col_f = v20;
+        p.col_f = color;
         xyoff = *(unsigned long *)(dbuf + 128);
         p.ctx = 0;
         ox = (s32)((xyoff & 0xFFFF) - 8);
         oy = (s32)(((xyoff >> 32) & 0xFFFF) - 8);
         p.alpha = 0x44;
-        p.zoom = s2->fade.currentScalar;
+        p.zoom = blur->fade.currentScalar;
         p.b41 = 1;
         xyoff_i[0] = ox;
         xyoff_i[1] = oy;
@@ -92,10 +92,10 @@ void EgdBlur2_visit(BlurVisit *arg0) {
         pxy = xyoff_i;
         OVL_SCREEN_OFFSET_SPLIT(pproj, mat, pos3d, pxy);
 
-        col[0] = (s32)s2->fade.currentColor[0];
-        col[1] = (s32)v20[1];
-        col[2] = (s32)v20[2];
-        col[3] = (s32)v20[3];
+        col[0] = (s32)blur->fade.currentColor[0];
+        col[1] = (s32)color[1];
+        col[2] = (s32)color[2];
+        col[3] = (s32)color[3];
 
         t2 = (GsDword *)(base + 0x10);
         t1 = (GsDword *)(base + 0x70);
@@ -159,38 +159,38 @@ void EgdBlur2_visit(BlurVisit *arg0) {
         g_ego_packet_ptr = p.pkt;
     }
 
-    if (s2->fade.flags & 2) {
-        float *v30 = s2->fade.targetColor;
-        float *v50;
-        float f60;
-        float f64;
-        v50 = &s2->fade.colorRate;
-        OVL_APPROACH(s2->fade.currentColor, v30, v50);
-        f60 = s2->fade.currentScalar;
-        f64 = s2->fade.targetScalar;
-        s2->fade.currentScalar = f60 + (f64 - f60) * s2->fade.scalarRate;
+    if (blur->fade.flags & 2) {
+        float *targetColor = blur->fade.targetColor;
+        float *rate;
+        float scalar;
+        float targetScalar;
+        rate = &blur->fade.colorRate;
+        OVL_APPROACH(blur->fade.currentColor, targetColor, rate);
+        scalar = blur->fade.currentScalar;
+        targetScalar = blur->fade.targetScalar;
+        blur->fade.currentScalar = scalar + (targetScalar - scalar) * blur->fade.scalarRate;
     } else {
-        float t = s2->fade.colorPhase;
+        float t = blur->fade.colorPhase;
         if (t >= 1.0f) {
-        set_v30:
-            VU0_COPY_VEC_VF31(s2->fade.currentColor, s2->fade.targetColor);
+        color_done:
+            VU0_COPY_VEC_VF31(blur->fade.currentColor, blur->fade.targetColor);
         } else {
-            float *v40 = s2->fade.colorDelta;
-            float *v50;
-            v50 = &s2->fade.colorRate;
-            OVL_STEP(s2->fade.currentColor, v40, v50);
+            float *delta = blur->fade.colorDelta;
+            float *rate;
+            rate = &blur->fade.colorRate;
+            OVL_STEP(blur->fade.currentColor, delta, rate);
             if (t >= 1.0f) {
-                goto set_v30; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto color_done; /* DEBT(GOTO): preserve ee-gcc CFG */
             }
         }
-        if (s2->fade.scalarPhase >= 1.0f) {
-        set_f64:
-            s2->fade.currentScalar = s2->fade.targetScalar;
+        if (blur->fade.scalarPhase >= 1.0f) {
+        scalar_done:
+            blur->fade.currentScalar = blur->fade.targetScalar;
         } else {
-            s2->fade.scalarPhase += s2->fade.scalarRate;
-            s2->fade.currentScalar += s2->fade.scalarDelta * s2->fade.scalarRate;
+            blur->fade.scalarPhase += blur->fade.scalarRate;
+            blur->fade.currentScalar += blur->fade.scalarDelta * blur->fade.scalarRate;
             if (t >= 1.0f) {
-                goto set_f64; /* DEBT(GOTO): preserve ee-gcc CFG */
+                goto scalar_done; /* DEBT(GOTO): preserve ee-gcc CFG */
             }
         }
     }

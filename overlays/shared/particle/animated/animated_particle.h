@@ -59,48 +59,48 @@ static inline void *ParticleFrameImage(ShapeAnimation *data, int offset)
     return (void *)(offset + (uptr)data);
 }
 
-static inline void InitParticleAnimation(ParticleAnimation *p, ShapeAnimation *data)
+static inline void InitParticleAnimation(ParticleAnimation *animation, ShapeAnimation *data)
 {
-    memset(p, 0, sizeof(*p));
-    p->data = data;
-    p->frame = data->frames;
-    p->image = ParticleFrameImage(data, data->frames[0].offset);
-    p->timer = data->frames[0].duration;
-    p->pos[0] = 0.0f;
-    p->pos[1] = 0.0f;
-    p->pos[2] = 0.0f;
-    p->pos[3] = 1.0f;
-    p->scale = 1.0f;
-    p->r = p->g = p->b = 128;
-    p->alpha = 1.0f;
+    memset(animation, 0, sizeof(*animation));
+    animation->data = data;
+    animation->frame = data->frames;
+    animation->image = ParticleFrameImage(data, data->frames[0].offset);
+    animation->timer = data->frames[0].duration;
+    animation->pos[0] = 0.0f;
+    animation->pos[1] = 0.0f;
+    animation->pos[2] = 0.0f;
+    animation->pos[3] = 1.0f;
+    animation->scale = 1.0f;
+    animation->r = animation->g = animation->b = 128;
+    animation->alpha = 1.0f;
 }
 
-static inline void ResetParticleMotion(AnimatedParticle *p)
+static inline void ResetParticleMotion(AnimatedParticle *particle)
 {
-    p->pos[0] = 0.0f;
-    p->pos[1] = 0.0f;
-    p->pos[2] = 0.0f;
-    p->pos[3] = 1.0f;
-    p->velocity[0] = 0.0f;
-    p->velocity[1] = 0.0f;
-    p->velocity[2] = 0.0f;
-    p->velocity[3] = 0.0f;
+    particle->pos[0] = 0.0f;
+    particle->pos[1] = 0.0f;
+    particle->pos[2] = 0.0f;
+    particle->pos[3] = 1.0f;
+    particle->velocity[0] = 0.0f;
+    particle->velocity[1] = 0.0f;
+    particle->velocity[2] = 0.0f;
+    particle->velocity[3] = 0.0f;
 }
 
 /* Subtract drag from speed without reversing the direction of travel. */
-static inline void ApplyParticleForces(AnimatedParticlePool *pool, AnimatedParticle *p)
+static inline void ApplyParticleForces(AnimatedParticlePool *pool, AnimatedParticle *particle)
 {
     float len;
     float speed;
 
 
     if (pool->gravity_on) {
-        p->velocity[1] += pool->gravity;
+        particle->velocity[1] += pool->gravity;
     }
     if (pool->drag_on) {
-        double squared = p->velocity[0] * p->velocity[0] +
-                         p->velocity[1] * p->velocity[1] +
-                         p->velocity[2] * p->velocity[2];
+        double squared = particle->velocity[0] * particle->velocity[0] +
+                         particle->velocity[1] * particle->velocity[1] +
+                         particle->velocity[2] * particle->velocity[2];
 
         len = sqrt(squared);
         if (len != 0.0f) {
@@ -109,22 +109,22 @@ static inline void ApplyParticleForces(AnimatedParticlePool *pool, AnimatedParti
                 speed = 0.0f;
             }
             speed /= len;
-            p->velocity[0] *= speed;
-            p->velocity[1] *= speed;
-            p->velocity[2] *= speed;
+            particle->velocity[0] *= speed;
+            particle->velocity[1] *= speed;
+            particle->velocity[2] *= speed;
         }
     }
 }
 
-static inline void UpdateParticlePosition(AnimatedParticlePool *pool, AnimatedParticle *p)
+static inline void UpdateParticlePosition(AnimatedParticlePool *pool, AnimatedParticle *particle)
 {
     float pos[4];
 
     if (pool->matrix_on == 0) {
-        sceVu0CopyVector(p->anim.pos, p->pos);
+        sceVu0CopyVector(particle->anim.pos, particle->pos);
     } else {
-        sceVu0ApplyMatrix(pos, pool->matrix, p->pos);
-        sceVu0CopyVector(p->anim.pos, pos);
+        sceVu0ApplyMatrix(pos, pool->matrix, particle->pos);
+        sceVu0CopyVector(particle->anim.pos, pos);
     }
 }
 

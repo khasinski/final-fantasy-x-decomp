@@ -6,7 +6,7 @@ u32 opus_tri_fade_pool_size(void *res, int n)
     return (n * sizeof(P3FadeEnt) + op_mdc_triangle_count(res) * sizeof(s16) + 0x3F) & ~0xF;
 }
 
-void opus_tri_fade_pool_init(P3FadePool *pool, void *res, void *a2, int n)
+void opus_tri_fade_pool_init(P3FadePool *pool, void *res, void *matrix, int n)
 {
     P3FadeEnt *e;
     s16 *map;
@@ -27,5 +27,5 @@ void opus_tri_fade_pool_init(P3FadePool *pool, void *res, void *a2, int n)
     for (i = 0; i < cnt; i++) {
         *map++ = -1;
     }
-    op_md_list_bounds(res, a2, pool->min, pool->max);
+    op_md_list_bounds(res, matrix, pool->min, pool->max);
 }

@@ -7,19 +7,19 @@
 #include "shared/draw/vu0_overlay.h"
 #include "shared/draw/model_draw_vu0.h"
 
-void op_mul_m(void *mat, void *a1, void *a2);
-float op_random(float f);
-void opus_dissolve_sparks_emit(void *a0, float *a1, float *a2);
+void op_mul_m(void *dst, void *a, void *b);
+float op_random(float range);
+void opus_dissolve_sparks_emit(void *ring, float *position, float *velocity);
 
-void opus_tri_fade_pool_collect(MdcHdr *model, P3FadePool *a1, void *a2, void *a3, float (*vbuf)[4], float f12)
+void opus_tri_fade_pool_collect(MdcHdr *model, P3FadePool *pool, void *sparks, void *matrix, float (*vbuf)[4], float maxY)
 {
     u_long128 mat[4];
-    float vec1[4];
-    float vec2[4];
+    float position[4];
+    float velocity[4];
     MdcModelEntry *sub = model->entries;
     s32 tri_idx = 0;
     s32 i = 0;
-    float f;
+    float meanY;
 
     if ((s32)model->count > 0) {
         do {
@@ -27,7 +27,7 @@ void opus_tri_fade_pool_collect(MdcHdr *model, P3FadePool *a1, void *a2, void *a
             u8 *vsrc = (u8 *)mesh + mesh->vtx_off;
             P3MeshGroup *group;
 
-            op_mul_m(mat, a3, sub->mat);
+            op_mul_m(mat, matrix, sub->mat);
             {
                 /* DEBT(REG): original loads unused scratchpad base 0x70003F00 into a1 before VU0 transform. */
                 register u32 spr __asm__("$5") = 0x70003F00;
@@ -48,28 +48,28 @@ void opus_tri_fade_pool_collect(MdcHdr *model, P3FadePool *a1, void *a2, void *a
                     s32 j;
 
                     for (j = 0; j < group->count; tri++, tri_idx++, j++) {
-                        s16 *tbl = a1->map;
+                        s16 *tbl = pool->map;
                         if (tbl[tri_idx] == -1) {
                             float *v0 = vbuf[tri->vertex[0]];
                             float *v1 = vbuf[tri->vertex[1]];
                             float *v2 = vbuf[tri->vertex[2]];
 
-                            f = v0[1];
-                            f += v1[1];
-                            f += v2[1];
-                            f /= 3.0f;
-                            if (f <= f12) {
+                            meanY = v0[1];
+                            meanY += v1[1];
+                            meanY += v2[1];
+                            meanY /= 3.0f;
+                            if (meanY <= maxY) {
                                 P3FadeEnt *ent;
 
-                                tbl[tri_idx] = a1->nextSlot;
-                                ent = &a1->ent[a1->nextSlot];
+                                tbl[tri_idx] = pool->nextSlot;
+                                ent = &pool->ent[pool->nextSlot];
                                 if (ent->faceIndex >= 0) {
                                     s16 *ep = &tbl[ent->faceIndex];
                                     if (*ep >= 0) {
                                         *ep = -2;
                                     }
                                 }
-                                a1->nextSlot = (a1->nextSlot + 1) % a1->n;
+                                pool->nextSlot = (pool->nextSlot + 1) % pool->n;
 
                                 OVL_CENTER_TRIANGLE(ent, v0, v1, v2);
                                 {
@@ -80,19 +80,19 @@ void opus_tri_fade_pool_collect(MdcHdr *model, P3FadePool *a1, void *a2, void *a
                                     ent->alpha = c4096;
                                 }
 
-                                if (a2 != 0) {
+                                if (sparks != 0) {
                                     s32 k;
                                     for (k = 0; k < 8; k++) {
                                         float r2;
-                                        f = op_random(4.0f);
-                                        vec1[0] = ent->center[0] + f;
-                                        vec1[1] = ent->center[1] + f;
-                                        vec1[2] = ent->center[2] + f;
+                                        meanY = op_random(4.0f);
+                                        position[0] = ent->center[0] + meanY;
+                                        position[1] = ent->center[1] + meanY;
+                                        position[2] = ent->center[2] + meanY;
                                         r2 = op_random(16.0f) + -20.0f;
-                                        vec2[0] = 0.0f;
-                                        vec2[2] = 0.0f;
-                                        vec2[1] = r2;
-                                        opus_dissolve_sparks_emit(a2, vec1, vec2);
+                                        velocity[0] = 0.0f;
+                                        velocity[2] = 0.0f;
+                                        velocity[1] = r2;
+                                        opus_dissolve_sparks_emit(sparks, position, velocity);
                                     }
                                 }
                             }

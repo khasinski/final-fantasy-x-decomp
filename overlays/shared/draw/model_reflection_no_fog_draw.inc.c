@@ -9,7 +9,7 @@ extern void op_md_ref_uv_make(void *omd, void *req, void *spr, void *uv_buf, s32
 
 extern u32 g_OpTexSizeTable[];
 
-void REFLECTION_DRAW_FUNC(P1MdOmd *omd, P1MdReq *req, ScriptSub *sub, void *arg3, P1MdEnvTexture *envTex)
+void REFLECTION_DRAW_FUNC(P1MdOmd *omd, P1MdReq *req, ScriptSub *sub, void *unusedNode, P1MdEnvTexture *envTex)
 {
     s32 count;
     P1MdSprTex *spr;
@@ -18,7 +18,7 @@ void REFLECTION_DRAW_FUNC(P1MdOmd *omd, P1MdReq *req, ScriptSub *sub, void *arg3
     void *vtx_buf;
     u8 *uv_buf;
 
-    (void)arg3;
+    (void)unusedNode;
     __asm__(""); /* DEBT(ORDER): place sd ra after move s0, a0 and before sd s8..s2 */
 
     spr = op_spr_alloc(0x1800);

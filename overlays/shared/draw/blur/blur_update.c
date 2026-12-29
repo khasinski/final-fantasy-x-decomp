@@ -4,8 +4,8 @@
 #include "shared/battle/effect_api.h"
 
 
-void effect_screen_blur_task(P8Task *t) {
-    BlurTrack *b = t->arg.work;
+void effect_screen_blur_task(P8Task *task) {
+    BlurTrack *b = task->arg.work;
 
     if (b->delay > 0) {
         b->delay--;
@@ -18,7 +18,7 @@ void effect_screen_blur_task(P8Task *t) {
         }
         if ((b->flags & 1) == 0) {
             b->flags |= 0x8000;
-            effect_task_free(t);
+            effect_task_free(task);
         }
     } else {
         b->remaining--;

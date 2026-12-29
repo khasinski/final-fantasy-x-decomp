@@ -12,12 +12,12 @@ static inline float vu0_vec3_len(float *v)
     return f;
 }
 
-void particle_projectile_move_task(P8Task *t)
+void particle_projectile_move_task(P8Task *task)
 {
     float mat[16];
     float tmp[4];
     ParticleProjectile *o;
-    o = t->arg.work;
+    o = task->arg.work;
 
     if (o->delay > 0) {
         o->delay--;
@@ -54,10 +54,10 @@ void particle_projectile_move_task(P8Task *t)
             particle_mgr_free(o->manager, &o->object);
         }
         if (o->flags & 1) {
-            t->top->fn = particle_projectile_trail_fade_task;
+            task->top->fn = particle_projectile_trail_fade_task;
         } else {
             o->flags |= 0x8000;
-            effect_task_free(t);
+            effect_task_free(task);
             return;
         }
     }

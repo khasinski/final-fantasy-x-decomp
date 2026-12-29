@@ -30,38 +30,38 @@ struct Chr;
 
 int death_aura_draw_update(void);
 int death_aura_nodes_step(void);
-void death_aura_start_fade_out_cb(P8PObj *a0);
+void death_aura_start_fade_out_cb(P8PObj *particle);
 
-void death_effect_update_task(P8Task *a0)
+void death_effect_update_task(P8Task *task)
 {
-    int s0;
-    int s1;
-    int v1;
+    int motionDone;
+    int auraDone;
+    int particlesDone;
 
-    s0 = effect_motion_seq_update(&g_caster_motion_seq);
-    s1 = death_aura_draw_update();
-    v1 = particle_mgr_update(g_particle_mgr, g_ppp_packet_buf);
-    if (v1 == 1 && s0 == 1 && s1 == 1) {
+    motionDone = effect_motion_seq_update(&g_caster_motion_seq);
+    auraDone = death_aura_draw_update();
+    particlesDone = particle_mgr_update(g_particle_mgr, g_ppp_packet_buf);
+    if (particlesDone == 1 && motionDone == 1 && auraDone == 1) {
         effect_target_set_draw_en_effect(-1, 0);
         effect_target_set_texture_base(-1, -1, -1);
         effect_target_set_visible(-1, 0);
-        a0->arg.value = 3;
-        a0->top->fn = effect_task_terminate_after_delay;
+        task->arg.value = 3;
+        task->top->fn = effect_task_terminate_after_delay;
     }
 }
 
-void death_blade_spark_emitter_task(P8Task *a0)
+void death_blade_spark_emitter_task(P8Task *task)
 {
     float pos[4];
     ShapeParticle *p;
     int i;
 
-    if (a0->arg.half[0] != 0) {
-        a0->arg.half[0]--;
+    if (task->arg.half[0] != 0) {
+        task->arg.half[0]--;
         return;
     }
-    if (--a0->arg.half[1] == 0) {
-        effect_task_free(a0);
+    if (--task->arg.half[1] == 0) {
+        effect_task_free(task);
         return;
     }
     p = simple_particle_pool_alloc();
@@ -108,7 +108,7 @@ void death_blade_spark_emitter_task(P8Task *a0)
     }
 }
 
-void death_sync_par_to_bone45_cb(P8PObj *a0)
+void death_sync_par_to_bone45_cb(P8PObj *particle)
 {
     float pos[4];
 
@@ -116,21 +116,21 @@ void death_sync_par_to_bone45_cb(P8PObj *a0)
     pos[1] = 0.0f;
     pos[2] = 0.0f;
     pos[3] = 1.0f;
-    effect_target_get_bone_pos(-1, 0x45, pos, a0->trans.f);
-    effect_target_get_bone_mtx_unscaled(-1, 0x45, a0->basis.mtx);
-    a0->mode = 2;
+    effect_target_get_bone_pos(-1, 0x45, pos, particle->trans.f);
+    effect_target_get_bone_mtx_unscaled(-1, 0x45, particle->basis.mtx);
+    particle->mode = 2;
 }
 
-void death_aura_activate_cb(P8PObj *a0)
+void death_aura_activate_cb(P8PObj *particle)
 {
     g_dissolve_started = 1;
-    a0->on_frame = death_aura_start_fade_out_cb;
-    a0->trigger = 0x50;
+    particle->on_frame = death_aura_start_fade_out_cb;
+    particle->trigger = 0x50;
 }
 
-void death_aura_start_fade_out_cb(P8PObj *a0)
+void death_aura_start_fade_out_cb(P8PObj *particle)
 {
-    (void)a0;
+    (void)particle;
     g_dissolve_final_growth = 1;
 }
 
@@ -152,10 +152,10 @@ void death_aura_nodes_init(void)
 
 void death_target_apply_tex_and_mdc(void)
 {
-    void *s0 = effect_target_get_handle(-1);
+    void *chr = effect_target_get_handle(-1);
 
     effect_target_set_texture_base(-1, 0x3C00, 0x2EE0);
-    op_mdc_all_make_delhide(g_caster_mdc, s0, 1, 0);
+    op_mdc_all_make_delhide(g_caster_mdc, chr, 1, 0);
 }
 
 int death_aura_draw_update(void)

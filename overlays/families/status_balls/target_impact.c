@@ -10,11 +10,11 @@
 extern P8PObj g_hit_particle;
 
 
-void doze_ball_impact_cb(Flight *s1)
+void doze_ball_impact_cb(Flight *ball)
 {
-    P8PObj *s0 = &g_hit_particle;
+    P8PObj *impact = &g_hit_particle;
 
-    particle_mgr_start(g_particle_mgr, s0, ARG_A2, 0.1f, 0, 0, effect_apply_damage_all);
-    sceVu0CopyVector(s0->trans.f, &s1->target);
-    shape_projectile_spawn_bounce_debris(s1);
+    particle_mgr_start(g_particle_mgr, impact, ARG_A2, 0.1f, 0, 0, effect_apply_damage_all);
+    sceVu0CopyVector(impact->trans.f, &ball->target);
+    shape_projectile_spawn_bounce_debris(ball);
 }
