@@ -1,6 +1,8 @@
 #ifndef FFX_TYPES_ABM_H
 #define FFX_TYPES_ABM_H
 
+#include "ffx/abmap_ids.h"
+
 #include "ffx/disc_ptr.h"
 
 /* ======== types from the 0x24DCD0-0x276C38 (w8) ======== */
@@ -297,8 +299,8 @@ typedef struct AbmWork {
     s16 linkCount;
     s16 backgroundIndex;
     AbmMarker markers[128];
-    AbmNode nodes[1024];       /* 0x0808 */
-    AbmLink links[1024];     /* 0xA808 */
+    AbmNode nodes[ABM_NODE_CAPACITY]; /* 0x0808 */
+    AbmLink links[ABM_LINK_CAPACITY]; /* 0xA808 */
     s16 markerSizes[8][2];
     AbmNodeIcon icons[ABM_ICON_COUNT];
     u8 pad11088[8];

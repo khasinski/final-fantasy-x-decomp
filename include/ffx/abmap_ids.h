@@ -69,8 +69,34 @@ enum {
 
 enum { ABM_GRID_TYPE_0, ABM_GRID_TYPE_1, ABM_GRID_TYPE_2 };
 
+/* Files relative to the start of the Sphere Grid assets in group 0x25.
+ * The layout and the initial contents of its nodes are separate files. */
+enum {
+    ABM_ASSET_GROUP = 0x25,
+    ABM_ASSET_BASE = 8,
+    ABM_FILE_OEF = 0,
+    ABM_FILE_LAYOUT_0 = 1,
+    ABM_FILE_LAYOUT_1 = 2,
+    ABM_FILE_LAYOUT_2 = 3,
+    ABM_FILE_INITIAL_0 = 9,
+    ABM_FILE_INITIAL_1 = 10,
+    ABM_FILE_INITIAL_2 = 11,
+    ABM_FILE_OEF_TYPE_2 = 12,
+    ABM_FILE_OEF_ENGLISH = 13,
+    ABM_FILE_OEF_TYPE_2_ENGLISH = 14,
+    ABM_MAP_MAGIC = 0x31
+};
+
+enum {
+    ABM_TAG_UPPER_RIGHT, ABM_TAG_UPPER_LEFT, ABM_TAG_LOWER_LEFT, ABM_TAG_LOWER_RIGHT,
+    ABM_TAG_SIDE_MASK = 3, ABM_TAG_SHIFTED = 4,
+    ABM_TAG_LAST = ABM_TAG_SHIFTED | ABM_TAG_SIDE_MASK
+};
+
 enum {
     ABM_RANGE_GRID = 0x20,
+    ABM_NODE_CAPACITY = 1024, /* runtime grid, smaller than the array in a save */
+    ABM_LINK_CAPACITY = 1024,
     ABM_NO_NODE = 0xffff,
     ABM_UNREACHABLE = 0xffff,
     ABM_NO_PLAYER_MARKS = 0x1000,
