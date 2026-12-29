@@ -47,7 +47,7 @@ extern s8 g_AtelPreBgPage;
 extern s8 g_AtelIdPage;
 
 /* callee prototypes used by the wrappers in this range (parameter lists reconstructed from call sites) */
-void Atel_TranslateBGSeps(int a, int b, int c);
+void Atel_TranslateBGSeps(int frames, int volume, int includeExtra);
 void opd_exit_from_ovl(void);
 void Sg_EventjumpDispose(void);
 void AtelClearCtrlWorkActive(int a);
@@ -152,7 +152,7 @@ void Atel_ResetMsgWindowBank(int);
 void TkMenuInitDummyControler(void);
 void AtelSetOverlayStatus(u8 v);
 int AtelGetElemHandle(Actor *a, int i);
-int Atel_TransSepGroup(ScrBlobQ *p, AtelSepHeader *hdr, int sep_only, int idx, int flag);
+int Atel_TransSepGroup(ScrBlobQ *script, AtelSepHeader *hdr, int sepOnly, int group, int allowSepOnly);
 int AtelGetGuideMapActorNumber(void);
 #include "ffx/guide_actor.h"
 void Sg_Flash(int, int, int, int);

@@ -238,7 +238,7 @@ int AtelGetBinHdrSepFlags(ScrBlobQ *p, int i);
 int AtelGetBinHdrExpandAddChr(ScrBlobQ *p);
 float AtelGetBinHdrExpandGuideAng(ScrBlobQ *p);
 float AtelGetBinHdrGuideRotation(ScrBlobQ *p, int i);
-void AtelBGSepFade(int a, int b);
+void AtelBGSepFade(int frames, int volume);
 void AtelSetMapFadeFrames(int v);
 void AtelSetMapFadeType(int v);
 void AtelSetEventJumpNoFade(int a, int b);

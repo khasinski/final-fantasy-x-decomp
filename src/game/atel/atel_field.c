@@ -64,17 +64,16 @@ extern const char g_AtelTraceAlbhedDic[];
 #endif
 
 void Atel_QueueSepLoads(ScrBlobQ *p);
-void AtelPushSepQueue(int a, int b);
+void AtelPushSepQueue(int id, int frames);
 int AtelGetBinHdrSepCount(ScrBlobQ *p);
 int AtelGetBinHdrSepId(ScrBlobQ *p, int i);
 int AtelGetBinHdrGuideActorId(ScrBlobQ *p, int i);
 int AtelGetBinHdrGuideActorFlags(ScrBlobQ *p, int i);
 int AtelEventGetNowCtrlTopId(void);
 float AtelGetRotYawFromID(int id);
-int AtelScaleSepVolume(int v);
+int AtelScaleSepVolume(int volume);
 
-extern struct { int id; int flags; } g_AtelSepLoads[];
-
+/* Fade only retained sounds absent from the incoming event. */
 void Atel_QueueSepLoads(ScrBlobQ *p)
 {
     int n = AtelGetBinHdrSepCount(p);
@@ -86,7 +85,7 @@ void Atel_QueueSepLoads(ScrBlobQ *p)
         int flags = g_AtelSepLoads[i].flags;
         int id = g_AtelSepLoads[i].id;
 
-        if (flags & 0x8000) {
+        if (flags & SEP_RETAINED) {
             int found = 0;
             int j;
 
@@ -99,60 +98,62 @@ void Atel_QueueSepLoads(ScrBlobQ *p)
                 }
             }
             if (!found) {
-                int arg = (flags & 0x2000) ? 0x78 : 0xF0;
-
-                arg = (flags & 0x4000) ? 0x168 : arg;
-                ATEL_TRACE(g_AtelTraceQueueSepFade, g_AtelSepLoads[i].id, arg);
-                AtelPushSepQueue(g_AtelSepLoads[i].id, arg);
-                g_AtelSepLoads[i].flags &= ~0x8000;
+                int frames = (flags & SEP_FADE_OUT_FAST) ? SEP_FADE_SHORT : SEP_FADE_NORMAL;
+                frames = (flags & SEP_FADE_OUT_SLOW) ? SEP_FADE_LONG : frames;
+                ATEL_TRACE(g_AtelTraceQueueSepFade, g_AtelSepLoads[i].id, frames);
+                AtelPushSepQueue(g_AtelSepLoads[i].id, frames);
+                g_AtelSepLoads[i].flags &= ~SEP_RETAINED;
             }
         }
     }
 }
 
-int Atel_TransSepGroup(ScrBlobQ *p, AtelSepHeader *hdr, int sep_only, int idx, int flag)
+/* A negative group starts a new event. For an explicit group, skip
+ * preceding payloads using the sizes following the tagged first size. */
+int Atel_TransSepGroup(ScrBlobQ *script, AtelSepHeader *hdr, int sepOnly, int remaining, int allowSepOnly)
 {
-    int ret = 0;
-    int saved_idx = idx;
-    int *q;
+    int transferred = 0;
+    int group = remaining;
+    int *sizes;
 
     while (SndSyncTrans(0) != 0) {
         ATEL_TRACE(g_AtelTraceSPKSync);
         TkSyncV(0);
         TkSndUpdate2();
     }
-    if (idx < 0) {
-        Atel_QueueSepLoads(p);
+    if (remaining < 0) {
+        Atel_QueueSepLoads(script);
     } else {
-        flag = 1;
+        allowSepOnly = 1;
     }
     if (hdr == 0) {
         ATEL_TRACE(g_AtelTraceSPKMissing);
         return 0;
     }
-    q = hdr->sizes;
+    sizes = hdr->sizes;
     {
-        int w0 = *q++;
+        int firstSize = *sizes++;
 
-        if ((w0 & 0xC0000000) != 0) {
-            if (w0 < 0) {
+        if ((firstSize & 0xC0000000) != 0) {
+            if (firstSize < 0) {
                 ATEL_TRACE(g_AtelTraceSPKOld);
             } else {
-                char *data = (char *)q + (sizeof(*hdr) - sizeof(*q));
+                /* Advancing from hdr + 1 swaps a1 and v1 outside September. */
+                char *data = (char *)sizes + (sizeof(*hdr) - sizeof(*sizes));
                 int size;
 
                 ATEL_TRACE(g_AtelTraceSPKLoad);
-                size = w0 & 0x3FFFFFFF;
-                while (idx > 0) {
+                size = firstSize & 0x3FFFFFFF;
+                while (remaining > 0) {
                     data += size;
-                    idx--;
-                    size = *q++;
+                    remaining--;
+                    size = *sizes++;
                 }
                 ATEL_TRACE(g_AtelTraceSPKAddress, data);
                 ATEL_TRACE(g_AtelTraceSPKSize, size);
                 if (size != 0) {
-                    ret = 1;
-                    if (flag != 0 && sep_only != 0) {
+                    transferred = 1;
+                    if (allowSepOnly != 0 && sepOnly != 0) {
                         SndSepTransSepOnly(data, size);
                     } else {
                         SndSepTransNonblock(data, size);
@@ -163,16 +164,16 @@ int Atel_TransSepGroup(ScrBlobQ *p, AtelSepHeader *hdr, int sep_only, int idx, i
             ATEL_TRACE(g_AtelTraceSPKVeryOld);
         }
     }
-    if (saved_idx >= 0) {
-        AtelSetSepGroup(saved_idx);
+    if (group >= 0) {
+        AtelSetSepGroup(group);
     }
     ATEL_TRACE(g_AtelTraceSPKDone);
-    return ret;
+    return transferred;
 }
 
-int AtelSndTransSepSPKDataGroup(ScrBlobQ *a, AtelSepHeader *b, int c)
+int AtelSndTransSepSPKDataGroup(ScrBlobQ *script, AtelSepHeader *header, int group)
 {
-    int r = Atel_TransSepGroup(a, b, 1, c, 0);
+    int r = Atel_TransSepGroup(script, header, 1, group, 0);
 
     SndSyncTrans(1);
     return r;
@@ -190,9 +191,9 @@ int Atel_AddSepLoad(int id, int flags)
 
     ATEL_TRACE(g_AtelTraceSepLoads, g_AtelSepLoadCount);
     res = 1;
-    if (g_AtelSepLoadCount < 8) {
+    if (g_AtelSepLoadCount < SEP_LOAD_LIMIT) {
         int i;
-        int f;
+        int groups;
 
         for (i = 0; i < g_AtelSepLoadCount; i++) {
             if (g_AtelSepLoads[i].id == id) {
@@ -200,18 +201,18 @@ int Atel_AddSepLoad(int id, int flags)
                 return -1;
             }
         }
-        f = flags;
-        if ((flags & 0x7E0000) == 0) {
-            f = flags | 0x10000;
+        groups = flags;
+        if ((flags & SEP_OTHER_GROUPS) == 0) {
+            groups = flags | SEP_DEFAULT_GROUP;
         }
-        if (f & (AtelGetSepGroupMask() << 16)) {
+        if (groups & (AtelGetSepGroupMask() << SEP_GROUP_SHIFT)) {
             int idx;
 
             ATEL_TRACE(g_AtelTraceRegistSep, id);
             idx = g_AtelSepLoadCount;
 
             g_AtelSepLoads[idx].id = id;
-            g_AtelSepLoads[idx].flags = flags | 0x8000;
+            g_AtelSepLoads[idx].flags = flags | SEP_RETAINED;
             res = 0;
             g_AtelSepLoadCount = idx + 1;
         } else {
@@ -518,7 +519,7 @@ void Atel_ShowWaterFps(int on)
     }
 }
 
-void Atel_KickBGSepsOnFlag(ScrBlobQ *p, int on)
+void Atel_KickBGSepsOnFlag(ScrBlobQ *p, int inWater)
 {
     int i = 0;
     int n = AtelGetBinHdrSepCount(p);
@@ -527,22 +528,22 @@ void Atel_KickBGSepsOnFlag(ScrBlobQ *p, int on)
         int id = AtelGetBinHdrSepId(p, i);
         int flags = AtelGetBinHdrSepFlags(p, i);
 
-        if (flags & 2) {
+        if (flags & SEP_BACKGROUND) {
             int play = 0;
 
-            if ((g_AtelCurCtrlWork->flags.u & 0x80000) && (u32)g_AtelCurCtrlWork->activeFrames >= 4) {
-                if (flags & 0x100) {
-                    play = on ? play : 1;
+            if ((g_AtelCurCtrlWork->flags.u & ATEL_CTRL_WATER_KICK) && (u32)g_AtelCurCtrlWork->activeFrames >= 4) {
+                if (flags & SEP_ON_SURFACE) {
+                    play = inWater ? play : 1;
                 }
-                if (flags & 0x200) {
-                    play = on ? 1 : play;
+                if (flags & SEP_ON_DIVE) {
+                    play = inWater ? 1 : play;
                 }
             }
-            if (flags & 0x80) {
-                if (on != 0) {
+            if (flags & SEP_WATER_ONLY) {
+                if (inWater != 0) {
                     play = 1;
-                    if ((flags & 0x40) == 0) {
-                        AtelScaleSepVolume(0x7F);
+                    if ((flags & SEP_KEEP_VOLUME) == 0) {
+                        AtelScaleSepVolume(SEP_VOLUME_MAX);
                     }
                 } else {
                     if (id < 0) {
@@ -553,31 +554,31 @@ void Atel_KickBGSepsOnFlag(ScrBlobQ *p, int on)
                     SndSepStop(id);
                 }
             } else if (!play) {
-                int vol = (on != 0) ? 0x3F : 0x7F;
+                int vol = (inWater != 0) ? SEP_VOLUME_MAX / 2 : SEP_VOLUME_MAX;
 
-                if ((flags & 0x40) == 0) {
-                    ATEL_TRACE(g_AtelTraceWaterTrans, id, 0xC, vol);
-                    SndSepVolumeTranslate(id, 0xC, vol);
+                if ((flags & SEP_KEEP_VOLUME) == 0) {
+                    ATEL_TRACE(g_AtelTraceWaterTrans, id, 12, vol);
+                    SndSepVolumeTranslate(id, 12, vol);
                 }
             }
             if (play) {
-                ATEL_TRACE(g_AtelTraceWaterPlay, id, 0x7F);
-                SndSepPlay(id, 0x3F, 0x7F);
+                ATEL_TRACE(g_AtelTraceWaterPlay, id, SEP_VOLUME_MAX);
+                SndSepPlay(id, SEP_PAN_CENTER, SEP_VOLUME_MAX);
             }
         }
     }
 }
 
-void Atel_SetEventWaterFlag(int v)
+void Atel_SetEventWaterFlag(int inWater)
 {
     SaveData *r = TkGetSaveEventAddress();
 
-    if (v != r->effectMode) {
-        r->effectMode = v;
+    if (inWater != r->effectMode) {
+        r->effectMode = inWater;
         if (g_AtelCurCtrlWork->script) {
-            Atel_KickBGSepsOnFlag(g_AtelCurCtrlWork->script, v);
+            Atel_KickBGSepsOnFlag(g_AtelCurCtrlWork->script, inWater);
         }
-        Atel_ShowWaterFps(v);
+        Atel_ShowWaterFps(inWater);
     }
 }
 

@@ -118,22 +118,22 @@ char *AtelGetVersion(void) {
     return g_AtelVersionString;
 }
 
-void AtelRegistBattleEndMovieFadeout(int a, int b, int c) {
-    g_AtelBattleEndMovieFadeoutTime = a;
-    g_AtelBattleEndMovieFadeoutFrames = b;
-    g_AtelBattleEndMovieFadeoutWait = c;
-    ATEL_TRACE(g_AtelTraceEndMovieFade, a, b, c);
+void AtelRegistBattleEndMovieFadeout(int time, int frames, int wait) {
+    g_AtelBattleEndMovieFadeoutTime = time;
+    g_AtelBattleEndMovieFadeoutFrames = frames;
+    g_AtelBattleEndMovieFadeoutWait = wait;
+    ATEL_TRACE(g_AtelTraceEndMovieFade, time, frames, wait);
 }
 
 void AtelClearSepQueue(void) {
     g_AtelSepQueueCount = 0;
 }
 
-void AtelPushSepQueue(int a, int b) {
+void AtelPushSepQueue(int id, int frames) {
     int i = g_AtelSepQueueCount;
 
-    g_AtelSepQueueIds[i] = a;
-    g_AtelSepQueueFades[i] = b;
+    g_AtelSepQueueIds[i] = id;
+    g_AtelSepQueueFades[i] = frames;
     g_AtelSepQueueCount = i + 1;
 }
 
@@ -716,61 +716,61 @@ extern int Atel_AddSepLoad(int, int);
 extern void AtelClearSepLoadCount(void);
 extern void SndSepClearMask(int, int, int, int, int, int, int, int);
 
-void Atel_LoadEventSeps(ScrBlobQ *unused, int mode, int bit) {
-    int arr[16];
+void Atel_LoadEventSeps(ScrBlobQ *unused, int leavingEvent, int group) {
+    int keep[16];
     int i;
     EvGameState *old;
-    ScrBlobQ *p48;
+    ScrBlobQ *script;
     int count;
     int n;
 
     for (i = 15; i >= 0; i--) {
-        arr[i] = -1;
+        keep[i] = -1;
     }
     n = 0;
     old = AtelChangeCurrentCtrl(0);
-    p48 = g_AtelCurCtrlWork->script;
-    count = AtelGetBinHdrSepCount(p48);
+    script = g_AtelCurCtrlWork->script;
+    count = AtelGetBinHdrSepCount(script);
     AtelClearSepLoadCount();
     for (i = 0; i < count; i++) {
-        int id = AtelGetBinHdrSepId(p48, i);
+        int id = AtelGetBinHdrSepId(script, i);
         int skip = 1;
-        int flags = AtelGetBinHdrSepFlags(p48, i);
-        if (mode != 0) {
-            if (bit >= 0 && ((AtelGetSepGroupMask() >> bit) & 1)) {
-                if ((flags >> (bit + 16)) & 1) {
+        int flags = AtelGetBinHdrSepFlags(script, i);
+        if (leavingEvent != 0) {
+            if (group >= 0 && ((AtelGetSepGroupMask() >> group) & 1)) {
+                if ((flags >> (group + SEP_GROUP_SHIFT)) & 1) {
                     skip = 1;
                 } else {
                     skip = 0;
                 }
-            } else if (flags & 1) {
+            } else if (flags & SEP_KEEP_ON_REMOVE) {
                 skip = Atel_AddSepLoad(id, flags);
             } else {
                 skip = 1;
             }
         } else {
-            if (flags & 2) {
-                if (!(flags & 4)) {
+            if (flags & SEP_BACKGROUND) {
+                if (!(flags & SEP_RESTART)) {
                     skip = Atel_AddSepLoad(id, flags);
                 }
-            } else if (flags & 8) {
+            } else if (flags & SEP_EXTRA_TRACK) {
                 skip = Atel_AddSepLoad(id, flags);
             }
         }
         if (skip != 1 && !(id & 0x80000000)) {
-            arr[n] = id;
+            keep[n] = id;
             if (n <= 14) {
                 n++;
             }
         }
     }
-    if (bit >= 0) {
-        AtelClearSepGroup(bit);
+    if (group >= 0) {
+        AtelClearSepGroup(group);
     }
     AtelSetCurrentCtrl(old);
-    if (arr[0] != -1) {
+    if (keep[0] != -1) {
         ATEL_TRACE(g_AtelTraceSepClearMask);
-        SndSepClearMask(arr[0], arr[1], arr[2], arr[3], arr[4], arr[5], arr[6], arr[7]);
+        SndSepClearMask(keep[0], keep[1], keep[2], keep[3], keep[4], keep[5], keep[6], keep[7]);
     } else {
         ATEL_TRACE(g_AtelTraceSepClearAll);
         SndSepClearAll();
@@ -779,103 +779,98 @@ void Atel_LoadEventSeps(ScrBlobQ *unused, int mode, int bit) {
     AtelClearSepGroupMask();
 }
 
-void AtelLoadEventSepsAllGroups(ScrBlobQ *p, int b) {
-    Atel_LoadEventSeps(p, b, -1);
+void AtelLoadEventSepsAllGroups(ScrBlobQ *p, int leavingEvent) {
+    Atel_LoadEventSeps(p, leavingEvent, -1);
 }
 
 void AtelEventSetUpFoot3d(ScrBlobQ *p) {
     SndEventSetFoot3dCtrlp(AtelGetBinHdrFootWork(p));
 }
 
-void AtelEventSetUpSep(ScrBlobQ *a, AtelSepHeader *b, int c) {
-    EvGameState *v = AtelChangeCurrentCtrl(0);
+void AtelEventSetUpSep(ScrBlobQ *script, AtelSepHeader *header, int keepHeader) {
+    EvGameState *old = AtelChangeCurrentCtrl(0);
 
-    if (c == 1) {
-        g_AtelCurCtrlWork->sepHeader = b;
+    if (keepHeader == 1) {
+        g_AtelCurCtrlWork->sepHeader = header;
     }
-    Atel_TransSepGroup(a, b, c, -1, 0);
+    Atel_TransSepGroup(script, header, keepHeader, -1, 0);
     SndSyncTrans(1);
-    AtelSetCurrentCtrl(v);
+    AtelSetCurrentCtrl(old);
     AtelSetSnd3dVolumeTotalRatio(0.0f);
     AtelSetSnd3dVolumeDiffRatio(0.016666668f);
 }
 
-void AtelEventRemoveSep(int a) {
-    EvGameState *v;
+void AtelEventRemoveSep(int leavingEvent) {
+    EvGameState *old;
 
     SndStopStream();
-    v = AtelChangeCurrentCtrl(0);
+    old = AtelChangeCurrentCtrl(0);
     if (g_AtelCurCtrlWork->script != 0) {
-        AtelLoadEventSepsAllGroups(g_AtelCurCtrlWork->script, a);
-        AtelSetCurrentCtrl(v);
+        AtelLoadEventSepsAllGroups(g_AtelCurCtrlWork->script, leavingEvent);
+        AtelSetCurrentCtrl(old);
     }
 }
 
-int AtelScaleSepVolume(int n) {
+int AtelScaleSepVolume(int volume) {
     if (TkGetSaveEventAddress()->effectMode != 0) {
-        n = n / 2;
+        volume = volume / 2;
     }
-    return n;
+    return volume;
 }
 
 extern s32 g_AtelSepLoadCount;
-typedef struct {
-    s32 id;
-    u32 flags;
-} BgSepEntry;
-extern BgSepEntry g_AtelSepLoads[];
 
-void AtelEventKickBGSep(ScrBlobQ *p, int flag)
+void AtelEventKickBGSep(ScrBlobQ *p, int newEvent)
 {
     int n = AtelGetBinHdrSepCount(p);
     int i;
 
     ATEL_TRACE(g_AtelTraceBGSepTotal, n);
-    if (flag != 0) {
+    if (newEvent != 0) {
         Atel_FadeOutQueuedSeps();
     }
     for (i = 0; i < n; i++) {
         int id = AtelGetBinHdrSepId(p, i);
         int bits = AtelGetBinHdrSepFlags(p, i);
-        int ok;
+        int play;
 
-        if (!(bits & 2)) {
+        if (!(bits & SEP_BACKGROUND)) {
             continue;
         }
-        if (flag != 0) {
-            if (bits & 0x80) {
-                ok = 0;
+        if (newEvent != 0) {
+            if (bits & SEP_WATER_ONLY) {
+                play = 0;
             } else {
-                ok = 1;
+                play = 1;
             }
         } else {
-            if (bits & 4) {
-                ok = 1;
+            if (bits & SEP_RESTART) {
+                play = 1;
             } else {
-                ok = 0;
+                play = 0;
             }
         }
-        if (bits & 0x300) {
-            ok = 0;
+        if (bits & (SEP_ON_SURFACE | SEP_ON_DIVE)) {
+            play = 0;
         }
-        if (ok != 0) {
+        if (play != 0) {
             int vol;
             int playVol;
             int j;
 
-            if (bits & 0x30) {
+            if (bits & SEP_MUTED_MASK) {
                 vol = 0;
             } else {
-                vol = AtelScaleSepVolume(0x7F);
+                vol = AtelScaleSepVolume(SEP_VOLUME_MAX);
             }
-            playVol = (bits & 0x1C00) ? 0 : vol;
+            playVol = (bits & (SEP_FADE_IN | SEP_FADE_IN_FAST | SEP_FADE_IN_SLOW)) ? 0 : vol;
             for (j = 0; j < g_AtelSepLoadCount; j++) {
-                if (g_AtelSepLoads[j].flags & 0x8000) {
+                if (g_AtelSepLoads[j].flags & SEP_RETAINED) {
 #ifdef FFX_TARGET_SEP28
                     int different;
 
                     {
-                        /* DEBT(REG): release v0 before the matching sound is logged. */
+                        /* DEBT(REG): without the pin the add, load and comparison swap v0/v1. */
                         register int kept EE_ONLY(__asm__("$2")) = g_AtelSepLoads[j].id;
                         different = id != kept;
                     }
@@ -883,28 +878,28 @@ void AtelEventKickBGSep(ScrBlobQ *p, int flag)
 #else
                     if (id != g_AtelSepLoads[j].id) {
 #endif
-                        ok = 1;
+                        play = 1;
                     } else {
                         ATEL_TRACE(g_AtelTraceBGSepMatch, id, id);
-                        ok = 0;
+                        play = 0;
                         break;
                     }
                 }
             }
-            if (ok != 0) {
+            if (play != 0) {
                 int fade;
 
                 ATEL_TRACE(g_AtelTraceBGSepPlay, id, playVol);
-                SndSepPlay(id, 0x3F, playVol);
+                SndSepPlay(id, SEP_PAN_CENTER, playVol);
                 fade = 0;
-                if (bits & 0x400) {
-                    fade = 0xF0;
+                if (bits & SEP_FADE_IN) {
+                    fade = SEP_FADE_NORMAL;
                 }
-                if (bits & 0x800) {
-                    fade = 0x78;
+                if (bits & SEP_FADE_IN_FAST) {
+                    fade = SEP_FADE_SHORT;
                 }
-                if (bits & 0x1000) {
-                    fade = 0x168;
+                if (bits & SEP_FADE_IN_SLOW) {
+                    fade = SEP_FADE_LONG;
                 }
                 if (fade != 0) {
                     ATEL_TRACE(g_AtelTraceBGSepFade, id, fade, vol);
@@ -919,11 +914,11 @@ void AtelEventKickBGSep(ScrBlobQ *p, int flag)
     }
 }
 
-void Atel_TranslateBGSeps(int a, int b, int c) {
+void Atel_TranslateBGSeps(int frames, int volume, int includeExtra) {
     SaveData *r = TkGetSaveEventAddress();
     EvGameState *old = AtelChangeCurrentCtrl(0);
 
-    if (g_AtelCurCtrlWork->flags.w & 1) {
+    if (g_AtelCurCtrlWork->flags.w & ATEL_CTRL_ACTIVE) {
         int i = 0;
         ScrBlobQ *p = g_AtelCurCtrlWork->script;
         int n = AtelGetBinHdrSepCount(p);
@@ -932,26 +927,26 @@ void Atel_TranslateBGSeps(int a, int b, int c) {
             int id = AtelGetBinHdrSepId(p, i);
             int flags = AtelGetBinHdrSepFlags(p, i);
 
-            if ((flags & 0x30) == 0) {
-                int mask = flags & 2;
+            if ((flags & SEP_MUTED_MASK) == 0) {
+                int mask = flags & SEP_BACKGROUND;
 
-                if (c != 0) {
-                    mask = flags & 0xA;
+                if (includeExtra != 0) {
+                    mask = flags & (SEP_BACKGROUND | SEP_EXTRA_TRACK);
                 }
                 if (mask != 0) {
                     int vol;
 
-                    if (flags & 0x80) {
+                    if (flags & SEP_WATER_ONLY) {
                         if (r->effectMode != 0) {
-                            vol = (flags & 0x40) ? b : AtelScaleSepVolume(b);
+                            vol = (flags & SEP_KEEP_VOLUME) ? volume : AtelScaleSepVolume(volume);
                         } else {
                             vol = 0;
                         }
                     } else {
-                        vol = AtelScaleSepVolume(b);
+                        vol = AtelScaleSepVolume(volume);
                     }
-                    ATEL_TRACE(g_AtelTraceBGSepTrans, id, a, vol);
-                    SndSepVolumeTranslate(id, a, vol);
+                    ATEL_TRACE(g_AtelTraceBGSepTrans, id, frames, vol);
+                    SndSepVolumeTranslate(id, frames, vol);
                 }
             }
         }
@@ -959,8 +954,8 @@ void Atel_TranslateBGSeps(int a, int b, int c) {
     AtelSetCurrentCtrl(old);
 }
 
-void AtelBGSepFade(int a, int b) {
-    Atel_TranslateBGSeps(a, b, 0);
+void AtelBGSepFade(int frames, int volume) {
+    Atel_TranslateBGSeps(frames, volume, 0);
 }
 
 void AtelClearCtrlSepHeader(int id) {

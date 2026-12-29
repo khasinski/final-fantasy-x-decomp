@@ -56,10 +56,31 @@ void SqsSeBlockWaveLoad(int a, int b);
 int Native_019d_BindOff(Actor *a, AtelOpState *op, ScriptCtx *ctx);
 extern char g_TkMsgSndSaveStb[];
 extern char g_TkMsgSndSaveStbDone[];
+/* Event scripts and the carry-over list use the same pair of words.
+ * The low half of flags controls playback, the high half selects groups. */
+typedef struct AtelSepEntry {
+    s32 id, flags;
+} AtelSepEntry;
+
 typedef struct AtelSepTable {
     s32 count;
-    struct { s32 id, flags; } entries[1];
+    AtelSepEntry entries[1];
 } AtelSepTable;
+
+enum {
+    SEP_KEEP_ON_REMOVE = 1, SEP_BACKGROUND = 2, SEP_RESTART = 4,
+    SEP_EXTRA_TRACK = 8, SEP_MUTED_MASK = 0x30, SEP_KEEP_VOLUME = 0x40,
+    SEP_WATER_ONLY = 0x80, SEP_ON_SURFACE = 0x100, SEP_ON_DIVE = 0x200,
+    SEP_FADE_IN = 0x400, SEP_FADE_IN_FAST = 0x800, SEP_FADE_IN_SLOW = 0x1000,
+    SEP_FADE_OUT_FAST = 0x2000, SEP_FADE_OUT_SLOW = 0x4000, SEP_RETAINED = 0x8000,
+    SEP_GROUP_SHIFT = 16, SEP_DEFAULT_GROUP = 1 << SEP_GROUP_SHIFT,
+    SEP_OTHER_GROUPS = 0x7e << SEP_GROUP_SHIFT
+};
+enum {
+    SEP_LOAD_LIMIT = 8, SEP_PAN_CENTER = 63, SEP_VOLUME_MAX = 127,
+    SEP_FADE_SHORT = 120, SEP_FADE_NORMAL = 240, SEP_FADE_LONG = 360
+};
+extern AtelSepEntry g_AtelSepLoads[SEP_LOAD_LIMIT];
 
 typedef struct AtelFootRow { s32 sound[4]; } AtelFootRow;
 typedef struct AtelFootTable {

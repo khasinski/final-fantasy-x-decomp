@@ -277,7 +277,7 @@ void TkSetEventJumpMapNo(int a, int b);
 void AtelStartMapRead(int a, int b, int c);
 
 void Atel_LoadEventSeps(ScrBlobQ *p, int b, int c);
-int Atel_TransSepGroup(ScrBlobQ *p, AtelSepHeader *hdr, int sep_only, int idx, int flag);
+int Atel_TransSepGroup(ScrBlobQ *script, AtelSepHeader *hdr, int sepOnly, int group, int allowSepOnly);
 void AtelSetSnd3dVolumeTotalRatio(float v);
 void AtelLoadEventSepsAllGroups(ScrBlobQ *p, int b);
 
@@ -289,7 +289,7 @@ int TkGetNowEventJumpId(void);
 int TkGetNowEventJumpIndex(void);
 int TkGetNowEventJumpMapNo(void);
 int TkGetNowEventJumpMapIdNo(void);
-void Atel_TranslateBGSeps(int a, int b, int c);
+void Atel_TranslateBGSeps(int frames, int volume, int includeExtra);
 
 void AtelStrCat(u8 *d, const u8 *s);
 
