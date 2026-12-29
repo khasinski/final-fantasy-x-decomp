@@ -811,3 +811,31 @@ and `OpusPool` from the resident headers.
 Two places keep a cast, marked `DEBT(CAST)`, and the dome renderer keeps local
 views of the types: ee-gcc 2.9 puts an access through a union member in alias
 set 0, which changes the order of the loads and stores around it.
+
+## Overlay batch 2 · One name per object
+
+From `cc492be837`, 401 files. The count is of fields named after their offset.
+
+| Directory under overlays | Files | Offset field uses | Finding or constraint |
+|---|---:|---:|---|
+| families/elemental_spells | 1 | 19 → 0 | Particle, scale, position and transform of a strike. |
+| group11/09194_energy_ray | 10 | 55 → 2 | One `EgoCamera` type with its two target modes; `EgoLookAng` from the shared header. |
+| group11/09217_breath_emitter | 2 | 19 → 0 | The strand parameters are the `KeThCfg` of the resident trail code. |
+| group11/09249_descending_angel | 5 | 29 → 0 | One type for the work memory, in place of three partial ones. |
+| group11/09313_gatling_gun | 1 | 10 → 10 | Ejected shells and the sequence of hits. |
+| group11/09317_double_reaper | 4 | 30 → 2 | Frames of the blur: in, hold, out. |
+| group11/09431_total_annihilation | 5 | 54 → 1 | Matrix and mesh nodes with the shared types. The value at 0x150 of the matrix is a blend factor, not a roll angle. |
+| Other directories | 373 | 125 → 108 | Symbol names and template parameters, see below. |
+| Total | 401 | 341 → 123 | |
+
+The same object often had a name in one source file of an effect and its address
+in another. The manifests give the address of every symbol, so equal addresses
+in one container prove that two symbols are one object. The unnamed one now has
+the name of the other: 3912 unnamed pairs of container and address became 1600.
+One symbol in `cloud_path.c` keeps its old assembler name, because ee-gcc hashes
+the name and another one changes the register allocation.
+
+Function templates (`*.inc.c`) took their symbols through numbered parameters,
+`SHARED_S1` and so on. Nearly all users passed the same objects. The templates
+now name these objects directly, and the few parameters that differ have a name:
+1139 definitions became 127.
