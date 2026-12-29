@@ -216,8 +216,7 @@ typedef struct RcbgLayer {
     int i08;
     int i0C;
     int i10;
-    float f14;
-    u8 pad18[0xC];
+    float depth[4];     /* 0x14, grid corners TL/TR/BL/BR. Flat layers use depth[0]. */
     int i24;
     int i28;
     int i2C;

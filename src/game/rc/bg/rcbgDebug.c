@@ -15,6 +15,17 @@
 #include "ffx/menu_to_ext.h"
 #include "ffx/rc_vu0.h"
 
+enum {
+    RCBG_ANIM_PAUSED = 1,
+    RCBG_ANIM_BACKWARDS = 2,
+    RCBG_ANIM_END_MASK = 0xF00,
+    RCBG_ANIM_LOOP = 0,
+    RCBG_ANIM_HOLD = 0x100,
+    RCBG_ANIM_TICK = 256
+};
+
+/* The returned frame is the one visible at entry, even on a tick
+ * that advances the current index. Frame time includes tick zero. */
 R2AnimFrame *rcbgLayerAnimStep(R2Anim *a) {
     u32 flags = a->flags;
     R2AnimFrame *frame;
@@ -23,21 +34,21 @@ R2AnimFrame *rcbgLayerAnimStep(R2Anim *a) {
         return 0;
     }
     frame = &a->frames[a->cur];
-    if (!(flags & 1)) {
+    if (!(flags & RCBG_ANIM_PAUSED)) {
         a->frac += a->speed;
-        if (a->frac >= 0x100) {
-            a->time += a->frac / 256;
-            a->frac = a->frac % 256;
+        if (a->frac >= RCBG_ANIM_TICK) {
+            a->time += a->frac / RCBG_ANIM_TICK;
+            a->frac = a->frac % RCBG_ANIM_TICK;
             while (frame->time < a->time) {
                 a->time -= frame->time + 1;
-                if (!(flags & 2)) {
+                if (!(flags & RCBG_ANIM_BACKWARDS)) {
                     a->cur = a->cur + 1;
                     if (a->cur >= a->n) {
-                        switch (flags & 0xF00) {
-                        case 0:
+                        switch (flags & RCBG_ANIM_END_MASK) {
+                        case RCBG_ANIM_LOOP:
                             a->cur = 0;
                             break;
-                        case 0x100:
+                        case RCBG_ANIM_HOLD:
                             a->cur = a->n - 1;
                             break;
                         }
@@ -45,11 +56,11 @@ R2AnimFrame *rcbgLayerAnimStep(R2Anim *a) {
                 } else {
                     a->cur = a->cur - 1;
                     if (a->cur < 0) {
-                        switch (flags & 0xF00) {
-                        case 0:
+                        switch (flags & RCBG_ANIM_END_MASK) {
+                        case RCBG_ANIM_LOOP:
                             a->cur = a->n - 1;
                             break;
-                        case 0x100:
+                        case RCBG_ANIM_HOLD:
                             a->cur = 0;
                             break;
                         }
@@ -450,8 +461,13 @@ u32 Yn_DepthToScreen(float z);
 void rcCalcTex0Prm(int w, int h, int *tw, int *th, int *tbw);
 R2Qw *rcbgTrxPacketMake(RcbgTrx *img, R2Qw *p);
 void op_packet_add_ot_model(void *p, int qwc, int a, int b);
-R2Qw *rcbgLayerPackQuad(R2Qw *q, float *rect, float *zp, float ang, float sx, float sy);
-R2Qw *rcbgLayerPackGrid(R2Qw *q, float *rect, float *zp, float ang, float sx, float sy);
+typedef struct RcbgLayerRect {
+    float x, y, width, height;   /* screen pixels */
+    float u, v, texWidth, texHeight;
+} RcbgLayerRect;
+
+R2Qw *rcbgLayerPackQuad(R2Qw *q, RcbgLayerRect *rect, float *zp, float ang, float sx, float sy);
+R2Qw *rcbgLayerPackGrid(R2Qw *q, RcbgLayerRect *rect, float *zp, float ang, float sx, float sy);
 
 typedef struct DbgPsm13 {
     u32 v[13];
@@ -891,7 +907,7 @@ struct GuideSrc *rcbgIDLoad(void)
 
 void rcbgLayerInit(RcbgLayer *v)
 {
-    memset(v, 0, 0xC0);
+    memset(v, 0, sizeof(*v));
     rcbgAnimeInit(&v->sub90);
     rcbgPalInit(&v->palette);
     v->i2C = v->i30 = 0x100;
@@ -953,57 +969,57 @@ void rcbgLayerMoveProc(RcbgLayer *v)
 
 u64 __fixunssfdi(float x);
 
-void rcbgLayerDrawUpload(RcbgLayer *v, RcbgScene *pool, float *rect);
-void rcbgLayerDrawResident(RcbgLayer *v, RcbgScene *pool, float *rect);
+void rcbgLayerDrawUpload(RcbgLayer *v, RcbgScene *pool, RcbgLayerRect *rect);
+void rcbgLayerDrawResident(RcbgLayer *v, RcbgScene *pool, RcbgLayerRect *rect);
 
 void rcbgLayerDraw(RcbgLayer *v, int mode)
 {
-    float rect[8];
+    RcbgLayerRect rect;
     RcbgScene *pool;
     R2AnimFrame *off;
 
     pool = RCBG_PRE() != 0 ? RCBG_PRE()->pool : 0;
     off = rcbgAnimeGetCurrent(&v->sub90);
-    rect[0] = (float)v->i0C - (float)pool->i5C * (float)v->i2C * (1.0f / 256.0f);
-    rect[1] = (float)v->i10 - (float)pool->i60 * (float)v->i30 * (1.0f / 256.0f);
-    rect[2] = (float)v->i04;
-    rect[3] = (float)v->i08;
-    rect[4] = (float)v->i24;
-    rect[5] = (float)v->i28;
-    rect[6] = (float)v->i04;
-    rect[7] = (float)v->i08;
+    rect.x = (float)v->i0C - (float)pool->i5C * (float)v->i2C * (1.0f / 256.0f);
+    rect.y = (float)v->i10 - (float)pool->i60 * (float)v->i30 * (1.0f / 256.0f);
+    rect.width = (float)v->i04;
+    rect.height = (float)v->i08;
+    rect.u = (float)v->i24;
+    rect.v = (float)v->i28;
+    rect.texWidth = (float)v->i04;
+    rect.texHeight = (float)v->i08;
     if (off != 0) {
-        rect[0] += (float)off->x;
-        rect[1] += (float)off->y;
+        rect.x += (float)off->x;
+        rect.y += (float)off->y;
     }
     if (pool->i100 == 0) {
-        rect[1] *= 2.0f;
-        rect[3] *= 2.0f;
+        rect.y *= 2.0f;
+        rect.height *= 2.0f;
     }
-    rect[0] += pool->fC0;
-    rect[1] += pool->fC4 + (float)pool->i64 - 16.0f;
+    rect.x += pool->fC0;
+    rect.y += pool->fC4 + (float)pool->i64 - 16.0f;
     if (v->f44 != 1.0f) {
-        rect[6] /= v->f44;
-        rect[4] = v->f4C - rect[6] * 0.5f;
+        rect.texWidth /= v->f44;
+        rect.u = v->f4C - rect.texWidth * 0.5f;
     }
     if (v->f48 != 1.0f) {
-        rect[7] /= v->f48;
-        rect[5] = v->f50 - rect[7] * 0.5f;
+        rect.texHeight /= v->f48;
+        rect.v = v->f50 - rect.texHeight * 0.5f;
     }
     if (mode == 0) {
-        rcbgLayerDrawUpload(v, pool, rect);
+        rcbgLayerDrawUpload(v, pool, &rect);
     } else {
         if (v->sub90.n >= 2) {
             rcbgTrxDraw(&v->sub90.img->item);
         }
         rcbgTrxDraw(&v->palette.img->item);
-        rcbgLayerDrawResident(v, pool, rect);
+        rcbgLayerDrawResident(v, pool, &rect);
     }
 }
 
 void FlushCache(int a);
 
-void rcbgLayerDrawUpload(RcbgLayer *v, RcbgScene *pool, float *rect)
+void rcbgLayerDrawUpload(RcbgLayer *v, RcbgScene *pool, RcbgLayerRect *rect)
 {
     int tw;
     int th;
@@ -1037,8 +1053,8 @@ void rcbgLayerDrawUpload(RcbgLayer *v, RcbgScene *pool, float *rect)
     base = rcbgTrxPacketMake(img1, pool->pktCur);
     base = rcbgTrxPacketMake(img2, base);
     q = base + 1;
-    minu = (int)rect[4];
-    minv = (int)rect[5];
+    minu = (int)rect->u;
+    minv = (int)rect->v;
     q->d.lo = 6 | ((u64)1 << 60);
     q->d.hi = 0xE;
     q++;
@@ -1061,12 +1077,12 @@ void rcbgLayerDrawUpload(RcbgLayer *v, RcbgScene *pool, float *rect)
     q++;
     clamp = (u64)minu << 4;
     {
-        float h = rect[7];
-        clamp |= __fixunssfdi(rect[5] + h - 1.0f) << 34;
+        float h = rect->texHeight;
+        clamp |= __fixunssfdi(rect->v + h - 1.0f) << 34;
     }
     {
-        float w = rect[6];
-        u64 t = __fixunssfdi(rect[4] + w - 1.0f);
+        float w = rect->texWidth;
+        u64 t = __fixunssfdi(rect->u + w - 1.0f);
         u64 ten = 0xA;
         t = (t << 14) | ten;
         clamp |= t;
@@ -1084,9 +1100,9 @@ void rcbgLayerDrawUpload(RcbgLayer *v, RcbgScene *pool, float *rect)
         q++;
     }
     if (b2 == 0) {
-        q = rcbgLayerPackQuad(q, rect, &v->f14, pool->fB4, pool->fB8, pool->fBC);
+        q = rcbgLayerPackQuad(q, rect, v->depth, pool->fB4, pool->fB8, pool->fBC);
     } else {
-        q = rcbgLayerPackGrid(q, rect, &v->f14, pool->fB4, pool->fB8, pool->fBC);
+        q = rcbgLayerPackGrid(q, rect, v->depth, pool->fB4, pool->fB8, pool->fBC);
     }
     q->d.lo = 0x8000 | ((u64)1 << 60);
     q->d.hi = 0;
@@ -1100,7 +1116,7 @@ void rcbgLayerDrawUpload(RcbgLayer *v, RcbgScene *pool, float *rect)
     pool->pktCur = q;
 }
 
-void rcbgLayerDrawResident(RcbgLayer *v, RcbgScene *pool, float *rect)
+void rcbgLayerDrawResident(RcbgLayer *v, RcbgScene *pool, RcbgLayerRect *rect)
 {
     int tw;
     int th;
@@ -1143,7 +1159,7 @@ void rcbgLayerDrawResident(RcbgLayer *v, RcbgScene *pool, float *rect)
     q->d.lo = (u64)v->rgba[0] | ((u64)v->rgba[1] << 8) | ((u64)v->rgba[2] << 16) | ((u64)v->b43 << 24);
     q->d.hi = 1;
     q++;
-    q->d.lo = SCE_GS_SET_CLAMP(2, 2, rect[4], rect[4] + rect[2] - 1.0f, rect[5], rect[5] + rect[3] - 1.0f);
+    q->d.lo = SCE_GS_SET_CLAMP(2, 2, rect->u, rect->u + rect->width - 1.0f, rect->v, rect->v + rect->height - 1.0f);
     q->d.hi = GS_REG_CLAMP_1;
     q++;
     q->d.lo = 0x31000108ULL | ((u64)b5 << 32);
@@ -1156,9 +1172,9 @@ void rcbgLayerDrawResident(RcbgLayer *v, RcbgScene *pool, float *rect)
     q->d.hi = GS_REG_TEST_1;
     q++;
     if (b2 == 0) {
-        q = rcbgLayerPackQuad(q, rect, &v->f14, pool->fB4, pool->fB8, pool->fBC);
+        q = rcbgLayerPackQuad(q, rect, v->depth, pool->fB4, pool->fB8, pool->fBC);
     } else {
-        q = rcbgLayerPackGrid(q, rect, &v->f14, pool->fB4, pool->fB8, pool->fBC);
+        q = rcbgLayerPackGrid(q, rect, v->depth, pool->fB4, pool->fB8, pool->fBC);
     }
     q = rcbgRestoreRegPacket(q);
     q->d.lo = 0x8000 | ((u64)1 << 60);
@@ -1167,11 +1183,11 @@ void rcbgLayerDrawResident(RcbgLayer *v, RcbgScene *pool, float *rect)
     *(u_long128 *)base = 0;
     qwc = (u32)((u8 *)q - (u8 *)base) >> 4;
     base->w[0] = qwc | 0x70000000;
-    op_packet_add_ot_model(base, qwc, rcbgGetZ(v->f14), 0);
+    op_packet_add_ot_model(base, qwc, rcbgGetZ(v->depth[0]), 0);
     pool->pktCur = q;
 }
 
-R2Qw *rcbgLayerPackQuad(R2Qw *q, float *rect, float *zp, float ang, float sx, float sy)
+R2Qw *rcbgLayerPackQuad(R2Qw *q, RcbgLayerRect *rect, float *zp, float ang, float sx, float sy)
 {
     float fv[4];
     int iv[4];
@@ -1200,14 +1216,14 @@ R2Qw *rcbgLayerPackQuad(R2Qw *q, float *rect, float *zp, float ang, float sx, fl
         s_xy = s * r2;
         s_yx = s * r1;
     }
-    x0 = rect[0] - 256.0f;
-    y0 = rect[1] - 208.0f;
-    x1 = x0 + rect[2];
-    y1 = y0 + rect[3];
-    u0 = rect[4];
-    v0 = rect[5];
-    u1 = u0 + rect[6];
-    v1 = v0 + rect[7];
+    x0 = rect->x - 256.0f;
+    y0 = rect->y - 208.0f;
+    x1 = x0 + rect->width;
+    y1 = y0 + rect->height;
+    u0 = rect->u;
+    v0 = rect->v;
+    u1 = u0 + rect->texWidth;
+    v1 = v0 + rect->texHeight;
     z = Yn_DepthToScreen(*zp);
     q->d.lo = 0x80AA400000000001ULL;
     q->d.hi = 0x53535353ULL;
@@ -1284,7 +1300,9 @@ R2Qw *rcbgLayerPackQuad(R2Qw *q, float *rect, float *zp, float ang, float sx, fl
     return q;
 }
 
-R2Qw *rcbgLayerPackGrid(R2Qw *q, float *rect, float *zp, float ang, float sx, float sy)
+/* Each row is a triangle strip. Interpolate both edge depths vertically,
+ * then step across the two scan lines while emitting alternating UV/XYZ2. */
+R2Qw *rcbgLayerPackGrid(R2Qw *q, RcbgLayerRect *rect, float *zp, float ang, float sx, float sy)
 {
     float fv[4];
     int iv[4];
@@ -1342,8 +1360,8 @@ R2Qw *rcbgLayerPackGrid(R2Qw *q, float *rect, float *zp, float ang, float sx, fl
         s_xy = s * r2;
         s_yx = s * r1;
     }
-    ny = rect[3] * 0.0625f;
-    nx = rect[2] * 0.0625f;
+    ny = rect->height * (1.0f / 16.0f);
+    nx = rect->width * (1.0f / 16.0f);
     if (ny == 0) {
         ny = 1;
     }
@@ -1352,14 +1370,14 @@ R2Qw *rcbgLayerPackGrid(R2Qw *q, float *rect, float *zp, float ang, float sx, fl
     }
     fny = ny;
     fnx = nx;
-    x0 = rect[0] - 256.0f;
-    y = rect[1] - 208.0f;
-    u0 = rect[4];
-    v0 = rect[5];
-    dx = rect[2] / fnx;
-    dy = rect[3] / fny;
-    du = rect[6] / fnx;
-    dv = rect[7] / fny;
+    x0 = rect->x - 256.0f;
+    y = rect->y - 208.0f;
+    u0 = rect->u;
+    v0 = rect->v;
+    dx = rect->width / fnx;
+    dy = rect->height / fny;
+    du = rect->texWidth / fnx;
+    dv = rect->texHeight / fny;
     dza = (zp[2] - zp[0]) / fny;
     dzb = (zp[3] - zp[1]) / fny;
     {

@@ -161,7 +161,7 @@ void Yn_MapPartSet14(int idx, float f)
 
     if (idx < Yn_MapPartCount()) {
         voice = RCBG_SCENE()->layers + idx;
-        voice->f14 = f;
+        voice->depth[0] = f;
     }
 }
 
@@ -175,7 +175,7 @@ float Yn_MapPartGet14(int idx)
     ret = 0;
     if (idx < count) {
         voice = RCBG_SCENE()->layers + idx;
-        ret = voice->f14;
+        ret = voice->depth[0];
     }
     return ret;
 }
