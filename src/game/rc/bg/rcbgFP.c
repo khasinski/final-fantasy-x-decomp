@@ -11,6 +11,7 @@
 #include "ffx/rc_bg_ext.h"
 #include "ffx/battle_fx_ext.h"
 #include "ffx/rc_vu0.h"
+#include "ffx/particle_sea.h"
 
 void rcbgSetWorldMatrix(void *source) {
     sceVu0CopyMatrix(g_RcbgWorldMatrix, source);
@@ -559,53 +560,41 @@ void rcbgFPm565Proc000(RcbgObject *object) {
     }
 }
 
-typedef struct {
-    float f00;
-    float f04;
-    float f08;
-    float f0C;
-    float f10;
-    u8 pad14[0xA4];
-    float fB8;
-    u8 padBC[0x8];
-    float fC4;
-    u8 padC8[0x1D];
-    u8 bE5;
-} FpWork565;
-
+/* Mirror the tiled surface's UV scroll on the simulated surface. Both
+ * programs wrap their texture offsets at 32768 in pppYanagi. */
 
 void rcbgFPm565Proc001(void) {
-    float sp00[16];
+    Matrix4 orientation;
     Slot80 *mng;
     ParticleAttachment *obj;
-    void *m;
-    FpWork565 *p1;
-    FpWork565 *p2;
+    W3Whole *sea;
+    YanagiGridWork *grid;
+    YanagiSimulationWork *simulation;
     FieldParticleEntry *e;
     int i;
 
-    m = (void *)Yn_SeaGetMatrix();
-    if (m != 0) {
-        p1 = rcbgFpGetWork(0x5A, 6, 2);
-        p2 = rcbgFpGetWork2(0x5A, 1, 6, 2);
-        if (p1 != 0 && p2 != 0) {
-            sceVu0CopyMatrix(p1, m);
-            p1->bE5 = 1;
-            sceVu0CopyMatrix(sp00, m);
-            sp00[12] = sp00[13] = sp00[14] = 0.0f;
-            p2->f04 = 32768.0f - p1->fB8;
-            p2->f10 = 32768.0f - p1->fC4;
+    sea = Yn_SeaGetMatrix();
+    if (sea != 0) {
+        grid = rcbgFpGetWork(0x5A, 6, 2);
+        simulation = rcbgFpGetWork2(0x5A, 1, 6, 2);
+        if (grid != 0 && simulation != 0) {
+            sceVu0CopyMatrix(grid->matrix, sea);
+            grid->useMatrix = 1;
+            sceVu0CopyMatrix(orientation.m, sea);
+            orientation.rows[3].x = orientation.rows[3].y = orientation.rows[3].z = 0.0f;
+            simulation->u.offset = 32768.0f - grid->u.offset;
+            simulation->v.offset = 32768.0f - grid->v.offset;
             e = g_RcbgFPm565List;
             for (i = 0; i < 3; i++, e++) {
                 if (e->type == 5) {
                     pppFpGetMngPtr(e->id, &mng, &obj);
                     if (mng != 0) {
                         pppSetMatrix(mng);
-                        sceVu0MulMatrix(obj->mtx, m, g_pppWorldMatrix);
+                        sceVu0MulMatrix(obj->mtx, sea, g_pppWorldMatrix);
                     }
                 }
             }
-            yiSetMatrixDObj(10, sp00);
+            yiSetMatrixDObj(10, orientation.flat);
         }
     }
 }

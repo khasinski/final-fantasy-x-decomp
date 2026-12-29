@@ -14,6 +14,7 @@
 #include "ffx/particle_entry.h"
 #include "ffx/status_history.h"
 #include "ffx/particle_light.h"
+#include "ffx/particle_sea.h"
 #include "ffx/particle_prog_ext.h"
 #include "ffx/particle_tables.h"
 #include "ffx/particle_work_ext.h"
@@ -518,10 +519,6 @@ void pppDrawShapeFieldStep(PtEmitter *e, PtOwner *o)
     }
 }
 
-typedef struct YanagiScroll {
-    float offset, velocity, acceleration;
-} YanagiScroll;
-
 typedef struct YanagiWave {
     Vec4 amplitude;
     Vec4 phaseStep;
@@ -770,25 +767,6 @@ typedef struct YanagiGridKey {
     float radius;
     u8 followCamera;
 } YanagiGridKey;
-
-typedef struct YanagiGridWork {
-    Vec4 matrix[4];
-    Vec4 translation;
-    Vec4 rotation;
-    Vec4 scrollStep;
-    Vec4 phaseXZ;
-    Vec4 phaseX;
-    Vec4 minimum;
-    Vec4 maximum;
-    float width, depth;
-    YanagiScroll u, v;
-    T6_LtPt *vertices;
-    u16 *xPhase, *zPhase;
-    YanagiGridKey *key;
-    ParticleTextureCursor animation;
-    u8 waves;
-    u8 overrideScroll, useMatrix;
-} YanagiGridWork;
 
 enum {
     YANAGI_WAVE_XZ = 1,
@@ -1237,12 +1215,6 @@ typedef struct SimulationEvent {
     u8 pad79;
     s16 group[4];
 } SimulationEvent;
-
-typedef struct {
-    R2ObjA8 *simulation;
-    YanagiScroll u, v;
-    SimulationEvent *event;
-} YanagiSimulationWork;
 
 s32 pppDrawMdlPSimInit(ScriptWork *base, SimulationEvent *key, YanagiSimulationWork *w)
 {
