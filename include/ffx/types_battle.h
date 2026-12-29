@@ -296,6 +296,22 @@ enum {
     BTL_DAMAGE_CTB = 4
 };
 
+/* DmgCalc records the reaction and any status immunities for MsSetHitFlagEffect. */
+enum BattleHitFlags {
+    BTL_HIT_DEFEND = 0x08,
+    BTL_HIT_SENTINEL = 0x10,
+    BTL_HIT_SHELL = 0x20,
+    BTL_HIT_PROTECT = 0x40,
+    BTL_HIT_LETHAL = 0x80,
+    BTL_HIT_CRITICAL = 0x100,
+    BTL_HIT_IMMUNE_SLEEP = 0x200,
+    BTL_HIT_IMMUNE_SILENCE = 0x400,
+    BTL_HIT_IMMUNE_DARKNESS = 0x800,
+    BTL_HIT_IMMUNE_ZOMBIE = 0x2000,
+    BTL_HIT_IMMUNE_STONE = 0x4000,
+    BTL_HIT_SHIELD = 0x8000
+};
+
 /* One hit. MsMergeDamage sums HP, MP and CTB changes across a slot. */
 typedef struct BtlDamageEntry {
     s8 result;
