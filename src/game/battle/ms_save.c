@@ -333,36 +333,42 @@ void MsDebugAbilityOne(void) {
     }
 }
 
+/* SaveOptionBit stores bit indices. Limit the script argument to one bit
+ * before merging it with the other settings. */
+#define GET_OPTION(bit) ((g_SaveMenu.options.flags >> (bit)) & 1)
+#define SET_OPTION(bit, on) \
+    (g_SaveMenu.options.flags = (g_SaveMenu.options.flags & ~(1U << (bit))) | (((on) & 1) << (bit)))
+
 int MsGetSaveConfigStereo(void) {
-    return g_SaveMenu.options.flags & 1;
+    return GET_OPTION(SAVE_OPTION_STEREO);
 }
 
 void MsSetSaveConfigStereo(int on) {
-    g_SaveMenu.options.flags = (g_SaveMenu.options.flags & ~1U) | (on & 1);
+    SET_OPTION(SAVE_OPTION_STEREO, on);
 }
 
 int MsGetSaveConfigCursorSave(void) {
-    return (g_SaveMenu.options.flags >> 1) & 1;
+    return GET_OPTION(SAVE_OPTION_CURSOR_SAVE);
 }
 
 void MsSetSaveConfigCursorSave(int on) {
-    g_SaveMenu.options.flags = (g_SaveMenu.options.flags & ~2U) | ((on & 1) << 1);
+    SET_OPTION(SAVE_OPTION_CURSOR_SAVE, on);
 }
 
 int MsGetSaveConfigController(void) {
-    return (g_SaveMenu.options.flags >> 2) & 1;
+    return GET_OPTION(SAVE_OPTION_CONTROLLER);
 }
 
 void MsSetSaveConfigController(int on) {
-    g_SaveMenu.options.flags = (g_SaveMenu.options.flags & ~4U) | ((on & 1) << 2);
+    SET_OPTION(SAVE_OPTION_CONTROLLER, on);
 }
 
 int MsGetSaveConfigHiragana(void) {
-    return (g_SaveMenu.options.flags >> 3) & 1;
+    return GET_OPTION(SAVE_OPTION_HIRAGANA);
 }
 
 void MsSetSaveConfigHiragana(int on) {
-    g_SaveMenu.options.flags = (g_SaveMenu.options.flags & ~8U) | ((on & 1) << 3);
+    SET_OPTION(SAVE_OPTION_HIRAGANA, on);
 }
 
 #ifndef FFX_BTL_EARLY
@@ -404,7 +410,7 @@ int MsGetSaveConfigEnglish(void) {
     if (MsGetCheckEnglish() != 0 && lang != 6) {
 #endif
         highFlags = g_SaveMenuOptionsHigh;
-        return highFlags & 1;
+        return (highFlags >> (SAVE_OPTION_ENGLISH - 16)) & 1;
     }
     return 0;
 }
@@ -416,46 +422,49 @@ void MsSetSaveConfigEnglish(int on) {
 #else
     if (MsGetCheckEnglish() != 0 && lang != 6) {
 #endif
-        g_SaveMenu.options.flags = (g_SaveMenu.options.flags & 0xFFFEFFFF) | ((on & 1) << 16);
+        SET_OPTION(SAVE_OPTION_ENGLISH, on);
 #ifndef FFX_TARGET_OCT26
     } else {
-        g_SaveMenu.options.flags &= 0xFFFEFFFF;
+        g_SaveMenu.options.flags &= ~(1U << SAVE_OPTION_ENGLISH);
 #endif
     }
 }
 #endif
 
 int MsGetSaveConfigVibrate(void) {
-    return (g_SaveMenu.options.flags >> 4) & 1;
+    return GET_OPTION(SAVE_OPTION_VIBRATE);
 }
 
 void MsSetSaveConfigVibrate(int on) {
-    g_SaveMenu.options.flags = (g_SaveMenu.options.flags & ~0x10U) | ((on & 1) << 4);
+    SET_OPTION(SAVE_OPTION_VIBRATE, on);
 }
 
 int MsGetSaveConfigCreditName(void) {
-    return (g_SaveMenu.options.flags >> 5) & 1;
+    return GET_OPTION(SAVE_OPTION_CREDIT_NAME);
 }
 
 void MsSetSaveConfigCreditName(int on) {
-    g_SaveMenu.options.flags = (g_SaveMenu.options.flags & ~0x20U) | ((on & 1) << 5);
+    SET_OPTION(SAVE_OPTION_CREDIT_NAME, on);
 }
 
 int MsGetSaveConfigSubTitle(void) {
-    return (g_SaveMenu.options.flags >> 9) & 1;
+    return GET_OPTION(SAVE_OPTION_SUBTITLE);
 }
 
 void MsSetSaveConfigSubTitle(int on) {
-    g_SaveMenu.options.flags = (g_SaveMenu.options.flags & ~0x200U) | ((on & 1) << 9);
+    SET_OPTION(SAVE_OPTION_SUBTITLE, on);
 }
 
 int MsGetSaveConfigGuideMap(void) {
-    return (g_SaveMenu.options.flags >> 6) & 1;
+    return GET_OPTION(SAVE_OPTION_GUIDE_MAP);
 }
 
 void MsSetSaveConfigGuideMap(int on) {
-    g_SaveMenu.options.flags = (g_SaveMenu.options.flags & ~0x40U) | ((on & 1) << 6);
+    SET_OPTION(SAVE_OPTION_GUIDE_MAP, on);
 }
+
+#undef GET_OPTION
+#undef SET_OPTION
 
 void *MsGetSaveWindow(int id, int kind, int *out_cnt) {
     u16 *res;
