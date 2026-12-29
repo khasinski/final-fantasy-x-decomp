@@ -4,7 +4,7 @@ from io import StringIO
 from pathlib import Path
 import unittest
 
-from overlays.verify_overlays import OVERLAY_UNITS, unit_stem
+from overlays.verify_overlays import OVERLAY_UNITS, select_units, source_index, unit_stem
 from tools import effect_names as names
 
 
@@ -56,6 +56,19 @@ class EffectNames(unittest.TestCase):
         self.assertEqual(len({unit_stem(u).casefold() for u in OVERLAY_UNITS}), len(paths))
         self.assertIn("shared__fire_burst", {unit_stem(u) for u in OVERLAY_UNITS})
         self.assertIn("09120_fire__init_scene", {unit_stem(u) for u in OVERLAY_UNITS})
+
+    def test_nested_names_and_collisions(self):
+        a = dict(src="overlays/shared/ego/task/tick.c")
+        b = dict(src="overlays/shared/task/tick.c")
+        self.assertEqual(unit_stem(a), "shared__ego__task__tick")
+        self.assertEqual(select_units([a, b, a], [unit_stem(a)]), [a, a])
+        self.assertEqual(select_units([a, b], [b["src"]]), [b])
+        with self.assertRaisesRegex(ValueError, "Ambiguous"):
+            select_units([a, b], ["tick"])
+        with self.assertRaisesRegex(ValueError, "Unknown"):
+            select_units([a, b], ["missing"])
+        with self.assertRaisesRegex(ValueError, "Duplicate"):
+            source_index([a, dict(src="overlays/shared/ego__task/tick.c")])
 
     def test_lookup(self):
         with redirect_stdout(StringIO()) as out:

@@ -46,9 +46,6 @@ def load_registry():
     return resident, units
 
 
-RESIDENT_SYMS, OVERLAY_UNITS = load_registry()
-
-
 def resident_symbol(name: str, funcs_txt: dict[str, int]):
     """Address of an undefined resident symbol: RESIDENT_SYMS, then config/funcs.txt and applied data names, then
     the func_XXXXXXXX / D_XXXXXXXX spelling. Overlay-internal (>= 0x01B00000) names are never
@@ -82,9 +79,49 @@ def load_funcs_txt() -> dict[str, int]:
 
 
 def unit_stem(unit: dict) -> str:
-    """Give equally named files in different effect directories separate outputs."""
+    """Keep the entire subject path, including any nested shared directories."""
     src = Path(unit["src"])
-    return src.parent.name + "__" + src.stem
+    parts = src.with_suffix("").parts
+    if parts[:1] == ("overlays",):
+        parts = parts[1:]
+    if parts[:1] == ("group11",):
+        parts = parts[1:]
+    return "__".join(parts)
+
+
+def source_index(units):
+    """A source can have several placements. Distinct sources must never share an object."""
+    index = {}
+    seen = {}
+    for i, unit in enumerate(units):
+        stem = unit_stem(unit)
+        prior = seen.setdefault(stem.casefold(), unit["src"])
+        if prior != unit["src"]:
+            raise ValueError(f"Duplicate overlay object {stem}.o for {prior} and {unit['src']}")
+        index[stem] = i
+    return index
+
+
+def select_units(units, names):
+    if not names:
+        return units
+    selected = set()
+    for name in names:
+        matches = {u["src"] for u in units if name in (unit_stem(u), u["src"])}
+        if not matches:
+            matches = {u["src"] for u in units if name in (Path(u["src"]).stem, Path(u["src"]).name)
+                       or u["src"].endswith("/" + name)}
+        if not matches:
+            raise ValueError(f"Unknown overlay unit {name!r} (see --list)")
+        if len(matches) > 1:
+            choices = ", ".join(sorted(matches)[:4])
+            raise ValueError(f"Ambiguous overlay unit {name!r}. Supply a qualified name or path ({choices})")
+        selected.update(matches)
+    return [u for u in units if u["src"] in selected]
+
+
+RESIDENT_SYMS, OVERLAY_UNITS = load_registry()
+SOURCE_INDEX = source_index(OVERLAY_UNITS)
 
 
 def unit_layouts(unit):
@@ -146,6 +183,11 @@ def main(argv=None) -> int:
         return list_units()
     if args.list_open is not None:
         return list_open(args.list_open)
+    try:
+        units = select_units(OVERLAY_UNITS, args.unit)
+    except ValueError as exc:
+        print(exc, file=sys.stderr)
+        return 1
     if sys.platform != "linux":
         cmd = [
             "docker", "run", "--rm", "-v", f"{ROOT}:/work", "ffx-decomp",
@@ -153,8 +195,6 @@ def main(argv=None) -> int:
         ]
         return subprocess.run(cmd).returncode
 
-    units = [u for u in OVERLAY_UNITS if not args.unit or any(
-        k in unit_stem(u) or k in u["src"] for k in args.unit)]
     if args.container:
         selected = set(args.container)
         units = [u for u in units if any(layout["cid"] in selected for layout in unit_layouts(u))]

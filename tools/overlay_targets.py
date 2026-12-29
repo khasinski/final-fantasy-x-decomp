@@ -10,8 +10,8 @@ import struct
 import subprocess
 import tempfile
 
-from overlays.verify_overlays import (BASE, OVERLAY_UNITS, load_funcs_txt, resident_symbol,
-                                     unit_layouts, unit_stem)
+from overlays.verify_overlays import (BASE, OVERLAY_UNITS, SOURCE_INDEX, load_funcs_txt, resident_symbol,
+                                     source_index as index_sources, unit_layouts, unit_stem)
 from tools.overlay_disc import bundle_digest, read_bundle, reference_path
 from tools.overlay_map import function_ranges
 from tools.port_units import (Object, candidates, read_object, relocate,
@@ -33,9 +33,6 @@ JP_SOURCES = {
     "shared__opus_hooked_draw_shards": "shared__opus_draw_shards",
     "shared__opus_hooked_draw_dissolve_fog": "shared__opus_draw_dissolve_fog",
 }
-SOURCE_INDEX = {unit_stem(u): i for i, u in enumerate(OVERLAY_UNITS)}
-if len(SOURCE_INDEX) != len({u["src"] for u in OVERLAY_UNITS}):
-    raise ValueError("Overlay source name collision")
 
 # Korean effect 662 uses the earlier compiler for these shared units.
 TITLE = {
@@ -119,12 +116,15 @@ def scene_sources():
         stem = item["source"]
         # Local scene units use a basename. Reused PAL units name their
         # directory too, so a stale reference cannot become a local file.
+        if "__" in stem and stem not in SOURCE_INDEX:
+            raise ValueError(f"Unknown PAL source {stem!r} in {folder}/sources.json")
         i = SOURCE_INDEX[stem] if "__" in stem else None
         src = OVERLAY_UNITS[i]["src"] if i is not None else str(folder / (stem + ".c"))
         yield dict(src=src, originals=i, mode=item.get("mode", ""), starts=item["starts"])
 
 
 RELEASE_UNITS = [*OVERLAY_UNITS, *scene_sources()]
+index_sources(RELEASE_UNITS)
 
 
 def variant(key, effect, unit):
