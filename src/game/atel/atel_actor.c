@@ -34,7 +34,7 @@ extern const char g_AtelTraceVarAccess[];
 
 void AtelUpdatePadState(void)
 {
-    if (func_00124B50 != 0) {
+    if (TkGetCtrlStepDone != 0) {
         int i = TkGetLastSyncVCounter() - 1;
         g_AtelPadHeld2 = 0;
         g_AtelPadHeld = 0;

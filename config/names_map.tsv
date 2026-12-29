@@ -908,6 +908,7 @@ func_00124870	TkSetLocalStartMapIndex	ffxsym	agent-pc	high	pc@0x88eb80 (id,index
 func_00124888	TkGetStartMapEventId	ffxsym	agent-pc	high	pc@0x88d6b0 first word of start pair
 func_00124898	TkGetStartMapEventIndex	ffxsym	agent-pc	high	pc@0x88d6c0 second word of start pair
 func_001248A8	TkGetLocalStartMapEventId	ffxsym	agent-pc	high	pc@0x88d640 first word of local pair
+func_00124B50	TkGetCtrlStepDone	ps2	agent-review	high	returns g_TkCtrlStepDone, AtelUpdatePadState tests the function address
 func_00124B60	TkSetEventJumpMapNo	switch	xport	high	sw@710048f610 via steam callgraph(high); steam@88ea60 callgraph agrees
 func_00124BC8	TkGetLastEventJumpId	ffxsym	agent-pc	high	pc@0x88d600 save previousEventId
 func_00124BE8	TkGetLastEventJumpMapNo	ffxsym	agent-pc	high	pc@0x88d630 save previousMap

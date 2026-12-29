@@ -762,7 +762,7 @@
 <rect x="417.17" y="308" width="0.80" height="13" fill="#22c55e"><title>TkGetLocalStartMapEventId | tk | 0x1248A8 (12 B) | C</title></rect>
 <rect x="417.42" y="308" width="0.80" height="13" fill="#22c55e"><title>TkGetLocalStartMapEventIndex | tk | 0x1248B8 (12 B) | C</title></rect>
 <rect x="417.67" y="308" width="10.22" height="13" fill="#22c55e"><title>TkParseStartMapText (+1 more) | tk | 0x1248C8 (644 B) | C</title></rect>
-<rect x="427.96" y="308" width="0.80" height="13" fill="#22c55e"><title>func_00124B50 | tk | 0x124B50 (12 B) | C</title></rect>
+<rect x="427.96" y="308" width="0.80" height="13" fill="#22c55e"><title>TkGetCtrlStepDone | tk | 0x124B50 (12 B) | C</title></rect>
 <rect x="428.21" y="308" width="9.08" height="13" fill="#22c55e"><title>TkSetEventJumpMapNo (+11 more) | tk | 0x124B60 (572 B) | C</title></rect>
 <rect x="437.35" y="308" width="3.24" height="13" fill="#22c55e"><title>TkRemoveScene (+2 more) | tk | 0x124DA0 (204 B) | C</title></rect>
 <rect x="440.65" y="308" width="2.60" height="13" fill="#22c55e"><title>func_00124E70 (+3 more) | tk | 0x124E70 (164 B) | C</title></rect>

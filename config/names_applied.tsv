@@ -1020,6 +1020,7 @@
 0x001248B8	func_001248B8	TkGetLocalStartMapEventIndex	func	game/tk/tklib
 0x001248C8	func_001248C8	TkParseStartMapText	func	game/tk/tklib
 0x00124A98	func_00124A98	TkLoadStartMapFile	func	game/tk/tklib
+0x00124B50	func_00124B50	TkGetCtrlStepDone	func	game/tk/tklib
 0x00124B60	func_00124B60	TkSetEventJumpMapNo	func	game/tk/tklib
 0x00124BC8	func_00124BC8	TkGetLastEventJumpId	func	game/tk/tklib
 0x00124BE8	func_00124BE8	TkGetLastEventJumpMapNo	func	game/tk/tklib

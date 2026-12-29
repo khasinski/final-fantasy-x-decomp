@@ -539,7 +539,7 @@ s32 TkGetStartMapEventId(void);
 s32 TkGetStartMapEventIndex(void);
 s32 TkGetLocalStartMapEventId(void);
 s32 TkGetLocalStartMapEventIndex(void);
-s32 func_00124B50(void);
+s32 TkGetCtrlStepDone(void);
 void TkCtrl(void);
 void TkDrawNoTrans(void);
 void TkDrawDebug(void);

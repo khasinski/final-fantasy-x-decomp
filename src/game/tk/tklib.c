@@ -387,7 +387,7 @@ void TkLoadStartMapFile(void)
     }
 }
 
-s32 func_00124B50(void)
+s32 TkGetCtrlStepDone(void)
 {
     return g_TkCtrlStepDone;
 }
