@@ -7,6 +7,7 @@
 #include "ffx/atel_expansion.h"
 #include "ffx/atel_chr_cmd.h"
 #include "ffx/atel_actor_table.h"
+#include "ffx/menu_queue.h"
 
 #ifdef FFX_TARGET_SEP28
 #define ATEL_TRACE(args...) printf(args)
@@ -26,11 +27,13 @@ extern const char g_AtelTraceActorBufferBase[];
 
 char *Atel_GetBinHdrExpandName(ScrBlobQ *script);
 
+/* Counts overlap in the header. Subtract the smaller record classes
+ * before multiplying each remaining count by its own stride. */
 int AtelGetActorBufferSize(ScrBlobQ *bin)
 {
     int actors = AtelGetActorNumber(bin);
     int lines = AtelGetLineNumber(bin);
-    int event_lines = AtelGetELineNumber(bin);
+    int eventLines = AtelGetELineNumber(bin);
     int backgrounds = AtelGetBgNumber(bin);
     int namespaces;
 
@@ -39,19 +42,19 @@ int AtelGetActorBufferSize(ScrBlobQ *bin)
     ATEL_TRACE(g_AtelTraceLocalAddress, (u8 *)bin + bin->sharedVarsOffset);
     ATEL_TRACE(g_AtelTraceActorCount, actors);
     ATEL_TRACE(g_AtelTraceLineCount, lines);
-    ATEL_TRACE(g_AtelTraceEventLineCount, event_lines);
+    ATEL_TRACE(g_AtelTraceEventLineCount, eventLines);
     ATEL_TRACE(g_AtelTraceControlCount, backgrounds);
     namespaces = AtelGetNamespaceNumber(bin);
     namespaces -= actors;
-    actors -= event_lines + lines + backgrounds;
+    actors -= eventLines + lines + backgrounds;
     ATEL_TRACE(g_AtelTraceFunctionCount, namespaces);
     actors *= ATEL_ACTOR_BYTES;
     lines *= ATEL_LINE_BYTES;
-    event_lines *= ATEL_EVENT_LINE_BYTES;
+    eventLines *= ATEL_EVENT_LINE_BYTES;
     backgrounds *= ATEL_BACKGROUND_BYTES;
     namespaces *= ATEL_NAMESPACE_BYTES;
     actors += lines;
-    actors += event_lines;
+    actors += eventLines;
     actors += backgrounds;
     actors += namespaces;
     ATEL_TRACE(g_AtelTraceActorBufferSize, actors);
@@ -61,10 +64,10 @@ int AtelGetActorBufferSize(ScrBlobQ *bin)
 
 ActorState *AtelGetPosWorkAdrs(Actor *a) {
     switch (a->hdr->type) {
-    case 5:
-    case 6:
+    case ATEL_ACTOR_COMPACT_LINE:
+    case ATEL_ACTOR_COMPACT_BOX:
         return &a->work.compact.position;
-    case 4:
+    case ATEL_ACTOR_NO_POSITION:
         return 0;
     default:
         return &a->st558;
@@ -72,48 +75,48 @@ ActorState *AtelGetPosWorkAdrs(Actor *a) {
 }
 
 void AtelCloseMesWinWork(int id) {
-    AtelMessageWindow *e = AtelGetMesWinWork(id);
-    int kind = e->status;
+    AtelMessageWindow *window = AtelGetMesWinWork(id);
+    int status = window->status;
 
-    e->initialChoice = -1;
-    e->cancelChoice = -1;
-    if (kind != 0) {
-        if (kind != 3) {
-            e->status = 3;
-            TOCloseMessageWindow(id);
-        }
+    window->initialChoice = -1;
+    window->cancelChoice = -1;
+    if (status != TO_MSG_IDLE && status != TO_MSG_CLOSING) {
+        window->status = TO_MSG_CLOSING;
+        TOCloseMessageWindow(id);
     }
 }
 
-int AtelSetUpMesWin(AtelMessageWindow *q, int flags) {
-    int lo;
-    int hi;
+/* The choice bit gates both checks. Drop input modes with no entries
+ * and clamp the two cursor positions to the last available entry. */
+int AtelSetUpMesWin(AtelMessageWindow *window, int flags) {
+    int digits;
+    int choices;
 
-    if (flags & 2) {
-        lo = q->options & 0xF;
-        hi = q->options >> 8;
-        if (lo == 0) {
-            q->initialDigit = 0;
-            flags &= ~0x40;
-            q->cancelDigit = 0;
+    if (flags & ATEL_MSG_CHOICE) {
+        digits = window->options & 0xF;
+        choices = window->options >> 8;
+        if (digits == 0) {
+            window->initialDigit = 0;
+            flags &= ~ATEL_MSG_INPUT;
+            window->cancelDigit = 0;
         } else {
-            if (q->initialDigit >= lo) {
-                q->initialDigit = lo - 1;
+            if (window->initialDigit >= digits) {
+                window->initialDigit = digits - 1;
             }
-            if (q->cancelDigit >= lo) {
-                q->cancelDigit = lo - 1;
+            if (window->cancelDigit >= digits) {
+                window->cancelDigit = digits - 1;
             }
         }
-        if (hi == 0) {
-            q->initialChoice = 0;
-            flags &= ~2;
-            q->cancelChoice = 0;
+        if (choices == 0) {
+            window->initialChoice = 0;
+            flags &= ~ATEL_MSG_CHOICE;
+            window->cancelChoice = 0;
         } else {
-            if (q->initialChoice >= hi) {
-                q->initialChoice = hi - 1;
+            if (window->initialChoice >= choices) {
+                window->initialChoice = choices - 1;
             }
-            if (q->cancelChoice >= hi) {
-                q->cancelChoice = hi - 1;
+            if (window->cancelChoice >= choices) {
+                window->cancelChoice = choices - 1;
             }
         }
     }
