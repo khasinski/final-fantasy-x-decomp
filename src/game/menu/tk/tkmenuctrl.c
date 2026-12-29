@@ -1197,7 +1197,8 @@ int TkMn2GetMainFrameRatio(void) {
     return g_TkMn2MainFrameRatio;
 }
 
-extern V5Proc g_TkMenuAbilityMap2Procs, g_TkMenuStatusProcs, g_TkMenuFirstReadProcs, g_TkMenuLoadProcs, g_TkMenuSaveProcs;
+extern V5Proc g_TkMenuAbilityMap2Procs, g_TkMenuStatusProcs, g_TkMenuFirstReadProcs;
+extern V5Proc g_TkMenuSaveWriteProcs, g_TkMenuSaveReadProcs;
 extern V5Proc g_TkMenuItemProcs, g_TkMenuSummonProcs, g_TkMenuAbilityProcs, g_TkMenuConfigProcs, g_TkMenuWorldMapProcs;
 extern V5Proc g_TkMenuHelpProcs, g_TkMenuLimitProcs, g_TkMenuHddProcTable, g_TkMenuEquipProcs, g_TkMenuKaizouProcs;
 extern V5Proc g_TkMenuBtlEndProcs, g_TkMenuNameEntryProcs, g_TkMenuIShopProcs, g_TkMenuWShopProcs, g_TkMenuTutoProcs, g_TkMenuMainProcs;
@@ -1209,9 +1210,8 @@ void TkMenuMainOpenMode(u32 mode, u32 arg)
         TkMenuMainRegistMenu(TK_MENU_ABILITY_MAP, &g_TkMenuAbilityMap2Procs);
         TkMenuMainRegistMenu(TK_MENU_STATUS, &g_TkMenuStatusProcs);
         TkMenuMainRegistMenu(TK_MENU_FIRST_READ, &g_TkMenuFirstReadProcs);
-        /* The historical Load callback writes SaveFile. The other reads it. */
-        TkMenuMainRegistMenu(TK_MENU_SAVE, &g_TkMenuLoadProcs);
-        TkMenuMainRegistMenu(TK_MENU_LOAD, &g_TkMenuSaveProcs);
+        TkMenuMainRegistMenu(TK_MENU_SAVE, &g_TkMenuSaveWriteProcs);
+        TkMenuMainRegistMenu(TK_MENU_LOAD, &g_TkMenuSaveReadProcs);
         TkMenuMainRegistMenu(TK_MENU_ITEM, &g_TkMenuItemProcs);
         TkMenuMainRegistMenu(TK_MENU_SUMMON, &g_TkMenuSummonProcs);
         TkMenuMainRegistMenu(TK_MENU_ABILITY, &g_TkMenuAbilityProcs);

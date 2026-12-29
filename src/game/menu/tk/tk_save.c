@@ -467,7 +467,7 @@ void TkMenuInitSaveChoice(Task *window)
     int i;
     int width;
 
-    if (g_TkMenuLoadMode == 1) {
+    if (g_TkMenuWritingSave == 1) {
         text = TOMenuGetSaveMes(SAVE_TEXT_CHOOSE_PORT);
     } else {
         text = TOMenuGetSaveMes(SAVE_TEXT_CHOOSE_PORT);
@@ -513,7 +513,7 @@ void TkMenuSaveLoad_CloseChoice(void) {
 int TOSaveSlotShown(Task *window, int slot, int action) {
     int selectable;
 
-    if (g_TkMenuLoadMode != 0) {
+    if (g_TkMenuWritingSave != 0) {
         slot = g_TkMenuSaveSlotStates[slot];
         if (slot >= SAVE_SLOT_EMPTY) {
             if (slot < SAVE_SLOT_FULL || slot == SAVE_SLOT_OTHER_EMPTY) {
@@ -902,7 +902,7 @@ void MenuSaveLoad_DrawSlotRow(Task *window, int x, int y, int idx, int mode)
         return;
     }
     state = g_TkMenuSaveSlotStates[idx];
-    if (g_TkMenuLoadMode == 1) {
+    if (g_TkMenuWritingSave == 1) {
         switch (state) {
         case SAVE_SLOT_EMPTY:
         case SAVE_SLOT_VALID:
@@ -1055,7 +1055,7 @@ Task *MenuSaveLoad_OpenWindow(Task *source)
     Task *t = TkMenuMainAllocWindow();
 
     g_TkMenuSaveFileWindow = t;
-    if (g_TkMenuLoadMode != 0) {
+    if (g_TkMenuWritingSave != 0) {
         TkMenuSetHelpMessage(TkMenuSaveMes(SAVE_TEXT_CHOOSE_SAVE));
     } else {
         TkMenuSetHelpMessage(TkMenuSaveMes(SAVE_TEXT_CHOOSE_LOAD));
@@ -1601,7 +1601,7 @@ loop:
         } else if (trg & OP_PAD_CROSS) {
             PLAY_SE(MENU_SE_CANCEL);
             TkMenuSaveLoad_CloseChoice();
-            if (g_TkMenuLoadMode != 0 && g_TkMenuSaveLoadDoneFlag == 0) {
+            if (g_TkMenuWritingSave != 0 && g_TkMenuSaveLoadDoneFlag == 0) {
                 st = SAVE_CONFIRM_EXIT;
             } else {
                 st = SAVE_FADE_OUT;
@@ -1900,7 +1900,7 @@ loop:
         break;
     }
     case SAVE_CHECK_SPACE:
-        if (g_TkMenuLoadMode != 0) {
+        if (g_TkMenuWritingSave != 0) {
             if (g_TkMenuSaveHasValidSlot == 0 && g_TkMenuMcFreeKB < g_TkMenuSaveRequiredKB) {
                 u8 *msg;
 
@@ -1965,7 +1965,7 @@ loop:
     case SAVE_RESET_LIST:
         TkMenuMainClearSelectWindow(g_TkMenuSaveFileWindow);
         MenuSaveLoad_ResetToggles();
-        if (g_TkMenuLoadMode != 0) {
+        if (g_TkMenuWritingSave != 0) {
             TkMenuSetHelpMessage(TkMenuSaveMes(SAVE_TEXT_CHOOSE_SAVE));
         } else {
             TkMenuSetHelpMessage(TkMenuSaveMes(SAVE_TEXT_CHOOSE_LOAD));
@@ -1978,7 +1978,7 @@ loop:
             *state = SAVE_CARD_REMOVED;
         } else if (g_TkMenuSaveFileWindow->selectionStep > 0) {
             g_TkMenuSaveSelectedSlot = g_TkMenuSaveFileWindow->results[0];
-            if (g_TkMenuLoadMode != 0) {
+            if (g_TkMenuWritingSave != 0) {
                 *state = SAVE_CHECK_OVERWRITE;
             } else {
                 *state = SAVE_BEGIN_READ;
@@ -2967,7 +2967,7 @@ loop:
         int reserved;
         __asm__("" : "=m"(reserved));
         TkMenuSaveLoadCloseWindow2();
-        if (g_TkMenuLoadMode != 0) {
+        if (g_TkMenuWritingSave != 0) {
             TkMenuMainSleepMenu(TK_MENU_SAVE);
             TkMenuMainActiveMenu(TK_MENU_MAIN, 0);
         } else {
@@ -3063,9 +3063,9 @@ static inline void menuSetSaveName(int language)
 #undef MENU_SAVE_JP_PRODUCT
 #endif
 
-/* The callback registered as menu 15 allows overwrites and writes a
- * SaveFile. Menu 16 only offers existing saves and reads a SaveFile. */
-void TOLoadMenuOpen(V5Proc *menu, int arg)
+/* The PC symbol TOLoadMenuOpen was mapped to this entry. On PS2, menu
+ * 15 enables overwrites and reaches MenuSave_McWrite with a full SaveFile. */
+void TkMenuOpenSaveWriter(V5Proc *menu, int arg)
 {
     int i;
 
@@ -3082,12 +3082,13 @@ void TOLoadMenuOpen(V5Proc *menu, int arg)
         g_TkMenuSaveChoiceEnabled[i] = 0;
     }
     MenuSaveLoad_ResetToggles();
-    g_TkMenuLoadMode = 1;
+    g_TkMenuWritingSave = 1;
     TkMenuSetScreenX2Flag(0);
     TkMn2SetMainFrameRatioDiff(-0x10);
 }
 
-void TOSaveMenuOpen(V5Proc *menu, int arg)
+/* Menu 16 offers existing files and reads a SaveFile with TkMcRead. */
+void TkMenuOpenSaveReader(V5Proc *menu, int arg)
 {
     int i;
 
@@ -3104,7 +3105,7 @@ void TOSaveMenuOpen(V5Proc *menu, int arg)
         g_TkMenuSaveChoiceEnabled[i] = 0;
     }
     MenuSaveLoad_ResetToggles();
-    g_TkMenuLoadMode = 0;
+    g_TkMenuWritingSave = 0;
     TkMenuSetScreenX2Flag(0);
     TkMn2SetMainFrameRatioDiff(-0x10);
 }
@@ -3142,20 +3143,20 @@ void TOMenuMakeSaveFileName(void)
 
 #ifndef FFX_PARTIAL_EE
 /* Load and save use the same controller. They register and open separately. */
-V5Proc g_TkMenuLoadProcs PAL_DATA("tk_load") = {
+V5Proc g_TkMenuSaveWriteProcs PAL_DATA("tk_load") = {
     .update = (int (*)())TkMenuCtrlSaveLoad,
     .draw = MenuSaveLoad_DrawNop,
     .onRegister = TkMenuSetSaveRequiredKB,
-    .activate = TOLoadMenuOpen,
+    .activate = TkMenuOpenSaveWriter,
     .sleep = MenuSaveLoad_SleepNop,
     .remove = MenuSaveLoad_ClearDebugLock,
 };
 
-V5Proc g_TkMenuSaveProcs PAL_DATA("tk_save") = {
+V5Proc g_TkMenuSaveReadProcs PAL_DATA("tk_save") = {
     .update = (int (*)())TkMenuCtrlSaveLoad,
     .draw = MenuSaveLoad_DrawNop,
     .onRegister = MenuSave_RegistNop,
-    .activate = TOSaveMenuOpen,
+    .activate = TkMenuOpenSaveReader,
     .sleep = MenuSaveLoad_SleepNop,
     .remove = MenuSaveLoad_ClearDebugLock,
 };

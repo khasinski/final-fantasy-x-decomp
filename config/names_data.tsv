@@ -890,9 +890,9 @@ D_00326370	g_MenuSaveIconSysLightDirs	ps2	agent-descr	high	Blk30 copied to icon.
 D_003263A0	g_MenuSaveIconSysLightColors	ps2	agent-descr	high	Blk30 copied to icon.sys at 0x80
 D_003263D0	g_MenuSaveIconSysAmbient	ps2	agent-descr	high	Blk10 copied to icon.sys at 0xB0
 D_003263E0	g_TkMenuSaveLoadLangSwapPending	ps2	agent-review	high	1 when a load finished; triggers TOSwapInternationalEnv, cleared after it
-D_003263E8	g_TkMenuLoadProcs	ps2	agent-descr	high	V5Proc registered id 0xF with TOLoadMenuOpen
-D_00326404	g_TkMenuLoadLinkDummy	ps2	agent-review	high	zero word after g_TkMenuLoadProcs; only summed in func_00138738
-D_00326410	g_TkMenuSaveProcs	ps2	agent-descr	high	V5Proc registered id 0x10 (SaveLoad ctrl)
+D_003263E8	g_TkMenuSaveWriteProcs	ps2	agent-descr	high	V5Proc registered id 0xF with TkMenuOpenSaveWriter
+D_00326404	g_TkMenuLoadLinkDummy	ps2	agent-review	high	zero word after g_TkMenuSaveWriteProcs, only summed in func_00138738
+D_00326410	g_TkMenuSaveReadProcs	ps2	agent-descr	high	V5Proc registered id 0x10 with TkMenuOpenSaveReader
 D_00326438	g_TkMenuAbmActive	ps2	agent-review	high	1 while the ability map menu is active: set by TOMenuEndScreenX2 (activate slot of the ability map menu record 0x326DB0) and cleared by TkMenuAbmExit (sleep slot) (tk_main.c:918,923). TkMenuMainLoop then waits TkSyncV(2) instead of 0 and runs the message windows every frame (tkmenuctrl.c:1275,1296).
 D_00326439	g_TOMenuFirstReadEndFlag	ps2	agent-review	high	Returned by TOMenuGetFirstReadEndFlag (tkmenuctrl.c:1558); 0 in TkMenuStart (1525), 1 in the last state of TOMenuFirstReadProc when all first files are read (819).
 D_0032643C	g_TkMenuSkipUpperLayersFlag	ps2	agent-review	high	TkMenuDrawLayer: when 1, layers 6 and up are not drawn
@@ -3866,7 +3866,7 @@ D_0069A680	g_TkMenuSaveCursorSlot	ps2	agent-descr	high	load file pos -> selectio
 D_0069A684	g_TkMenuSaveChoiceWidth	ffxsym	agent-pc	high	pc@0x1866288 u16 widest choice text from TkMenuInitSaveChoice
 D_0069A686	g_TkMenuSaveSyncPort	ps2	agent-review	high	memory card port polled by MenuSaveLoad_SyncToggle, toggles 0/1
 D_0069A687	g_TkMenuSaveSyncStep	ps2	agent-descr	high	sync state byte 0..2 of SyncToggle
-D_0069A688	g_TkMenuLoadMode	ps2	agent-descr	high	mode byte set to 1 by TOLoadMenuOpen (0x0186628a), picks help text and slot-state rules
+D_0069A688	g_TkMenuWritingSave	ps2	agent-descr	high	menu 15 sets 1 for overwrite and MenuSave_McWrite, menu 16 sets 0 for TkMcRead
 D_0069A690	g_TkMenuSaveSlotStates	ps2	agent-review	high	u8[99]: 0 empty, 1 valid, 2 broken, 3 no room
 D_0069A6F8	g_TkMenuSaveSlotUsedKB	ps2	agent-review	high	KB the slot's existing files already occupy; ctrl computes need = required(D_0069A7C8) - $[slot]
 D_0069A75C	g_TkMenuSaveSelectedSlot	ps2	agent-descr	high	window result slot index

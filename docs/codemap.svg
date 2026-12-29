@@ -4358,7 +4358,7 @@
 <rect x="122.00" y="578" width="74.08" height="13" fill="#22c55e"><title>TkMenuCtrlSaveLoad | menu/tk | 0x240000 (4,668 B) | C</title></rect>
 <rect x="196.14" y="578" width="0.80" height="13" fill="#22c55e"><title>MenuSaveLoad_DrawNop (+1 more) | menu/tk | 0x241240 (44 B) | C</title></rect>
 <rect x="196.90" y="578" width="2.35" height="13" fill="#22c55e"><title>MenuSave_RegistNop (+1 more) | menu/tk | 0x241270 (148 B) | C</title></rect>
-<rect x="199.31" y="578" width="7.68" height="13" fill="#22c55e"><title>TOSaveMenuOpen (+6 more) | menu/tk | 0x241308 (484 B) | C</title></rect>
+<rect x="199.31" y="578" width="7.68" height="13" fill="#22c55e"><title>TkMenuOpenSaveReader (+6 more) | menu/tk | 0x241308 (484 B) | C</title></rect>
 <rect x="207.06" y="578" width="0.80" height="13" fill="#22c55e"><title>TkMenuSetDummyControlerFlag | menu/tk | 0x2414F0 (12 B) | C | src/game/menu/tk/tk_dummy_pad.c</title></rect>
 <rect x="207.31" y="578" width="0.80" height="13" fill="#22c55e"><title>TkMenuGetDummyControlerFlag | menu/tk | 0x241500 (12 B) | C</title></rect>
 <rect x="207.57" y="578" width="0.80" height="13" fill="#22c55e"><title>TkMenuGetDummyControler | menu/tk | 0x241510 (12 B) | C</title></rect>

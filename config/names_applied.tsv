@@ -8135,8 +8135,8 @@
 0x00241240	func_00241240	MenuSaveLoad_DrawNop	func	game/menu/tk/tk_save
 0x00241248	func_00241248	TkMenuSetSaveRequiredKB	func	game/menu/tk/tk_save
 0x00241270	func_00241270	MenuSave_RegistNop	func	game/menu/tk/tk_save
-0x00241278	func_00241278	TOLoadMenuOpen	func	game/menu/tk/tk_save
-0x00241308	func_00241308	TOSaveMenuOpen	func	game/menu/tk/tk_save
+0x00241278	func_00241278	TkMenuOpenSaveWriter	func	game/menu/tk/tk_save
+0x00241308	func_00241308	TkMenuOpenSaveReader	func	game/menu/tk/tk_save
 0x00241390	func_00241390	MenuSaveLoad_SleepNop	func	game/menu/tk/tk_save
 0x00241398	func_00241398	MenuSaveLoad_ClearDebugLock	func	game/menu/tk/tk_save
 0x002413A0	func_002413A0	TkMenuClearLoadFilePos	func	game/menu/tk/tk_save
@@ -12320,9 +12320,9 @@
 0x003263A0	D_003263A0	g_MenuSaveIconSysLightColors	data	data
 0x003263D0	D_003263D0	g_MenuSaveIconSysAmbient	data	data
 0x003263E0	D_003263E0	g_TkMenuSaveLoadLangSwapPending	data	data
-0x003263E8	D_003263E8	g_TkMenuLoadProcs	data	data
+0x003263E8	D_003263E8	g_TkMenuSaveWriteProcs	data	data
 0x00326404	D_00326404	g_TkMenuLoadLinkDummy	data	data
-0x00326410	D_00326410	g_TkMenuSaveProcs	data	data
+0x00326410	D_00326410	g_TkMenuSaveReadProcs	data	data
 0x00326438	D_00326438	g_TkMenuAbmActive	data	data
 0x00326439	D_00326439	g_TOMenuFirstReadEndFlag	data	data
 0x0032643C	D_0032643C	g_TkMenuSkipUpperLayersFlag	data	data
@@ -15324,7 +15324,7 @@
 0x0069A684	D_0069A684	g_TkMenuSaveChoiceWidth	data	bss
 0x0069A686	D_0069A686	g_TkMenuSaveSyncPort	data	bss
 0x0069A687	D_0069A687	g_TkMenuSaveSyncStep	data	bss
-0x0069A688	D_0069A688	g_TkMenuLoadMode	data	bss
+0x0069A688	D_0069A688	g_TkMenuWritingSave	data	bss
 0x0069A690	D_0069A690	g_TkMenuSaveSlotStates	data	bss
 0x0069A6F8	D_0069A6F8	g_TkMenuSaveSlotUsedKB	data	bss
 0x0069A75C	D_0069A75C	g_TkMenuSaveSelectedSlot	data	bss

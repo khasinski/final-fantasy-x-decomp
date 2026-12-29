@@ -135,7 +135,7 @@
       ["0x2ff4c8", "0x325d28"],
       ["0x2ff680", "0x325f10"],
       ["g_TkMenuConfigProcs", "0x326008"],
-      ["g_TkMenuLoadProcs", "0x3263e8"],
+      ["g_TkMenuSaveWriteProcs", "0x3263e8"],
       ["g_MenuSaveFilePath", null],
       ["g_MenuSaveSjisDigitBase", "0x326f20"],
       ["0x3005e0", "0x30bdb0"],

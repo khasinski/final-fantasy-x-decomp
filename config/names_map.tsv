@@ -6634,7 +6634,7 @@ func_0023EB20	MenuSaveLoad_SyncToggle	ffxsym	agent-pc	high	pc@0x8b4da0 port togg
 func_0023ED40	MenuSaveLoad_ResetToggles	ffxsym	agent-pc	high	pc@0x8b4eb0 two bytes cleared
 func_0023ED58	MenuSaveLoad_Reset	ffxsym	agent-pc	high	pc@0x8b4e70 flags cleared, second window word = v
 func_0023F298	TkMenuCtrlSaveLoad	ffxsym	agent-pc	high	pc@0x8b15d0 save/load menu step: card poll, port choice, yes/no windows, file list
-func_00241278	TOLoadMenuOpen	ffxsym	agent-pc	high	pc@0x8b3510 mode flag 1, ResetToggles, frame ratio diff -0x10, debug lock
+func_00241278	TkMenuOpenSaveWriter	ps2	agent-review	high	pc@0x8b3510 TOLoadMenuOpen correspondence, PS2 mode 1 writes SaveFile
 func_002413D0	TOMenuMakeSaveFileName	switch	strings	high	sw@71004dde30 strs=9/10 score=8.50 e.g.'BISLPS-25088'; steam@8b39f0 strings+bridge agrees
 func_002414F0	TkMenuSetDummyControlerFlag	switch	xport	high	sw@71004c3960 via steam callgraph(medium); steam@8ca540 xport agrees
 func_00241500	TkMenuGetDummyControlerFlag	switch	xport	high	sw@71004c3970 via steam callgraph(high); steam@8ca4e0 xport agrees
@@ -10294,7 +10294,7 @@ func_00236560	MenuSubCmd_OpenMain	ps2	agent-review	high	Base variant of MenuSubC
 func_002396F8	MenuWShop_SubWindow4Draw	ps2	agent-review	high	installed as draw by MenuWShop_OpenSubWindow4; owner face, compare panel, gil plate
 func_0023EC50	MenuSaveLoad_FinishSyncToggle	ps2	agent-review	high	completes only step 2 of MenuSaveLoad_SyncToggle's card query; returns 1 when nothing is left pending, 0 while busy
 func_0023ED88	MenuSaveLoad_ScanSlots	ps2	agent-review	high	state machine: reads SaveSummary of 99 slots, sets slot states/used KB/latest slot, then free KB and MarkSlots
-func_00241308	TOSaveMenuOpen	ps2	agent-review	high	identical to TOLoadMenuOpen except g_TkMenuLoadMode = 0 instead of 1
+func_00241308	TkMenuOpenSaveReader	ps2	agent-review	high	g_TkMenuWritingSave = 0 selects TkMcRead of SaveFile
 func_00242300	MenuMain_LoadPsmt8Image256	ps2	agent-review	high	sceGsExecLoadImage of a 256x256 PSMT8 (0x13), bw 4 image to VRAM y/64
 func_00244678	MenuMain_SaveVram7Blocks	ps2	agent-review	high	as MenuMain_SaveVram (13 blocks from 0xBC000) but 7 blocks of 0x10000 bytes from VRAM 0x68000
 func_00244938	MenuMain_RestoreVram7Blocks	ps2	agent-review	high	inverse of func_00244678: MenuMain_LoadVramBlock x7 to VRAM 0x68000
@@ -11166,10 +11166,10 @@ func_0023E660	TkMenuDrawSelectedRowBarCaps	ps2	agent-review	high	bar caps (func_
 func_0023E688	TkMenuDrawSelectedRowSp30	ps2	agent-review	high	TkMenuDrawSp30 at y + (selection - firstRow) * 15
 func_0023E928	MenuSaveLoad_WindowInit	ps2	agent-review	high	onRegister callback of MenuSaveLoad_OpenWindow, state = 0
 func_0023E930	MenuSaveLoad_WindowCanClose	ps2	agent-review	high	canClose callback of MenuSaveLoad_OpenWindow, always 1
-func_00241240	MenuSaveLoad_DrawNop	ps2	agent-review	high	empty; slot 4 (draw) of g_TkMenuLoadProcs and g_TkMenuSaveProcs
-func_00241248	TkMenuSetSaveRequiredKB	ps2	agent-review	high	g_TkMenuSaveRequiredKB = TkCdSizeKBCached(); slot 8 of g_TkMenuLoadProcs
-func_00241270	MenuSave_RegistNop	ps2	agent-review	high	empty; slot 8 of g_TkMenuSaveProcs, called by TkMenuMainRegistMenu
-func_00241390	MenuSaveLoad_SleepNop	ps2	agent-review	high	empty; slot 0x10 (sleep) of g_TkMenuLoadProcs and g_TkMenuSaveProcs
+func_00241240	MenuSaveLoad_DrawNop	ps2	agent-review	high	empty draw slot of both save controllers
+func_00241248	TkMenuSetSaveRequiredKB	ps2	agent-review	high	g_TkMenuSaveRequiredKB = TkCdSizeKBCached(), slot 8 of g_TkMenuSaveWriteProcs
+func_00241270	MenuSave_RegistNop	ps2	agent-review	high	empty slot 8 of g_TkMenuSaveReadProcs, called by TkMenuMainRegistMenu
+func_00241390	MenuSaveLoad_SleepNop	ps2	agent-review	high	empty sleep slot of both save controllers
 func_00241398	MenuSaveLoad_ClearDebugLock	ps2	agent-review	high	TkMcSetDebugLock(0); remove slot of the load and save procs, the open functions set it to 1
 func_002413A0	TkMenuClearLoadFilePos	ps2	agent-review	high	TkMcSetLoadFilePos(a0, -1)
 func_002413A8	TkMenuClearLoadFilePosAll	ps2	agent-review	high	clears the load file position of slots 0 and 1; called by AtelInitTotal
