@@ -66,6 +66,15 @@ enum { TK_SHAPE_ROW_ICON = 0xD7, TK_ROW_HEIGHT = 32 };
 enum { TK_WIPE_STATIC = 0, TK_WIPE_OUT = 1, TK_WIPE_IN = 2, TK_WIPE_FULL = 0x1000 };
 enum { TK_FADE_FULL = 0x1000, TK_STATUS_BG_STEP = TK_FADE_FULL / 12 };
 
+/* Item and weapon shops share these TkMenuMainMes and TkMenuMainHelp entries. */
+enum {
+    WSHOP_TEXT_BUY = 0x16, WSHOP_TEXT_SELL = 0x17, WSHOP_TEXT_EXIT = 0x18,
+    WSHOP_TEXT_NO_ROOM = 0x19, WSHOP_TEXT_NO_GIL = 0x1A
+};
+
+/* A change of equipment can reduce current HP, MP or both. */
+enum { EQUIP_LOSES_HP = 1, EQUIP_LOSES_MP = 2 };
+
 /* Lists of TkMn2BuildItemList */
 enum {
     TK_LIST_COMMAND = 0, /* of the character; Yuna: her aeons */

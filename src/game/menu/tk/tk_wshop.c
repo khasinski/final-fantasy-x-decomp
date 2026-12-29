@@ -34,7 +34,6 @@ extern char g_TkMenuWShopWeaponClearResultFmt[];
 
 /* Texts of the shop for TkMenuMainMes and TkMenuMainHelp, named after their use here */
 enum {
-    WSHOP_TEXT_BUY = 0x16, WSHOP_TEXT_SELL = 0x17, WSHOP_TEXT_EXIT = 0x18, WSHOP_TEXT_NO_ROOM = 0x19, WSHOP_TEXT_NO_GIL = 0x1A,
     WSHOP_TEXT_ASK_BUY = 0x1B, WSHOP_TEXT_YES = 0x1C, WSHOP_TEXT_NO = 0x1D, WSHOP_TEXT_ASK_EQUIP = 0x28, WSHOP_TEXT_ASK_SELL = 0x29,
     WSHOP_TEXT_EQUIP_LOSES_HP = 0x31, WSHOP_TEXT_EQUIP_LOSES_MP = 0x32, WSHOP_TEXT_EQUIP_LOSES_BOTH = 0x33,
     WSHOP_TEXT_WEAPON_IN_USE = 0x34, WSHOP_TEXT_ARMOR_IN_USE = 0x35, WSHOP_TEXT_NOT_FOR_SALE = 0x36
@@ -42,9 +41,6 @@ enum {
 
 /* Lines of the command window */
 enum { WSHOP_LINE_BUY, WSHOP_LINE_SELL, WSHOP_LINE_EXIT };
-
-/* Result of MenuWShop_EquipLoss */
-enum { EQUIP_LOSES_HP = 1, EQUIP_LOSES_MP = 2 };
 
 void MenuWShop_OpenCommandWindow(void)
 {
