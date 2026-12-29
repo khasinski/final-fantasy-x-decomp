@@ -94,12 +94,12 @@ void rcbgDrawLayerChadist(void) {
 }
 
 void Yn_BattleCaptureNum(void) {
-    int v;
+    int battleNum;
 
     if (g_pMainWork->battleNum == 0) {
-        v = MsBattleGetNum();
-        if (v != 0) {
-            g_pMainWork->battleNum = v;
+        battleNum = MsBattleGetNum();
+        if (battleNum != 0) {
+            g_pMainWork->battleNum = battleNum;
             g_pMainWork->fpAdded = 0;
         }
     }
@@ -117,31 +117,31 @@ void rcbgPreAddFpObjects(void) {
 }
 
 int rcbgPreGetMapNo(void) {
-    int v = MsBattleGetNum();
+    int mapNo = MsBattleGetNum();
 
-    if (v != 0) {
-        switch (v) {
+    if (mapNo != 0) {
+        switch (mapNo) {
         case 0x610000:
-            v = 0x61;
+            mapNo = 0x61;
             break;
         case 0x2350000:
-            v = 0x235;
+            mapNo = 0x235;
             break;
         case 0x2360000:
-            v = 0x236;
+            mapNo = 0x236;
             break;
         default:
-            v = 0;
+            mapNo = 0;
             break;
         }
     } else {
-        v = AtelGetNowEventJumpMapNo();
+        mapNo = AtelGetNowEventJumpMapNo();
     }
-    return v;
+    return mapNo;
 }
 
-void rcbgPreAddFp(int id) {
-    switch (id) {
+void rcbgPreAddFp(int mapNo) {
+    switch (mapNo) {
     case 0x235:
     case 0x236:
         rcbgPreAddObject(rcbgFPm565New());
@@ -155,76 +155,76 @@ void rcbgPreAddFp(int id) {
     }
 }
 
-void rcbgPreAddObject(void *a) {
+void rcbgPreAddObject(void *object) {
     RcbgPre *core = RCBG_PRE();
 
     if (core == 0) {
         rcbgPreDummyInit();
     }
-    rcbgSceneAddObject(RCBG_SCENE(), a);
+    rcbgSceneAddObject(RCBG_SCENE(), object);
 }
 
-extern int rcbgSceneCountObjects(RcbgScene *p, int a);
+extern int rcbgSceneCountObjects(RcbgScene *scene, int id);
 
-int Yn_SceneCountObjects(int a) {
-    RcbgPre *c;
-    int ret;
-    RcbgScene *p;
+int Yn_SceneCountObjects(int id) {
+    RcbgPre *core;
+    int count;
+    RcbgScene *scene;
 
-    c = RCBG_PRE();
-    ret = 0;
-    if (c != 0) {
-        p = RCBG_SCENE();
-        if (p != 0) {
-            ret = rcbgSceneCountObjects(p, a);
+    core = RCBG_PRE();
+    count = 0;
+    if (core != 0) {
+        scene = RCBG_SCENE();
+        if (scene != 0) {
+            count = rcbgSceneCountObjects(scene, id);
         }
     }
-    return ret;
+    return count;
 }
 
-void *Yn_SceneGetObject(int a, int b) {
-    RcbgPre *c;
-    void *ret;
-    RcbgScene *p;
+void *Yn_SceneGetObject(int id, int index) {
+    RcbgPre *core;
+    void *object;
+    RcbgScene *scene;
 
-    c = RCBG_PRE();
-    ret = 0;
-    if (c != 0) {
-        p = RCBG_SCENE();
-        if (p != 0) {
-            ret = rcbgSceneGetObject(p, a, b);
+    core = RCBG_PRE();
+    object = 0;
+    if (core != 0) {
+        scene = RCBG_SCENE();
+        if (scene != 0) {
+            object = rcbgSceneGetObject(scene, id, index);
         }
     }
-    return ret;
+    return object;
 }
 
-RcbgObject *Yn_SceneFindObject(int a, int b) {
-    RcbgPre *c;
-    RcbgObject *ret;
-    RcbgScene *p;
+RcbgObject *Yn_SceneFindObject(int id, int index) {
+    RcbgPre *core;
+    RcbgObject *object;
+    RcbgScene *scene;
     int i;
 
-    c = RCBG_PRE();
-    ret = 0;
-    if (c != 0) {
-        p = RCBG_SCENE();
-        if (p != 0) {
-            ret = rcbgSceneGetObject(p, a, b);
-            if (ret == 0) {
-                for (i = 0; i < c->npool; i++) {
-                    ret = rcbgSceneGetObject(&c->pools[i], a, b);
-                    if (ret != 0) {
+    core = RCBG_PRE();
+    object = 0;
+    if (core != 0) {
+        scene = RCBG_SCENE();
+        if (scene != 0) {
+            object = rcbgSceneGetObject(scene, id, index);
+            if (object == 0) {
+                for (i = 0; i < core->npool; i++) {
+                    object = rcbgSceneGetObject(&core->pools[i], id, index);
+                    if (object != 0) {
                         break;
                     }
                 }
             }
         }
     }
-    return ret;
+    return object;
 }
 
-void rcbgDelObject(void *a) {
-    rcbgSceneDelObject(RCBG_SCENE(), a);
+void rcbgDelObject(void *object) {
+    rcbgSceneDelObject(RCBG_SCENE(), object);
 }
 
 void rcbgDelObjects(int id) {
@@ -240,30 +240,30 @@ void rcbgDelObjects(int id) {
     }
 }
 
-void rcbgLoadBin(YnChunk *c) {
+void rcbgLoadBin(YnChunk *chunk) {
     RcdtChunk blk;
     RcdtParse rd;
     RcbgScene *pool;
-    RcbgScene *p;
+    RcbgScene *scene;
     RcbgPre *core;
-    YnChunk *h;
-    void *o;
-    int npool;
+    YnChunk *header;
+    void *object;
+    int nextPool;
     int id;
-    int size;
+    int payloadBytes;
 
     pool = 0;
-    if (rcbgChkId(c->tag) != 0) {
+    if (rcbgChkId(chunk->tag) != 0) {
         return;
     }
-    c++;
-    npool = 0;
+    chunk++;
+    nextPool = 0;
     for (;;) {
-        h = c;
-        id = rcbgChkId(c->tag);
-        size = c->size * 16;
-        c++;
-        rcdtChunkSetBin(&blk, c);
+        header = chunk;
+        id = rcbgChkId(chunk->tag);
+        payloadBytes = chunk->size * 16;
+        chunk++;
+        rcdtChunkSetBin(&blk, chunk);
         rcdtParseInit(&rd);
         rcdtParseSet(&rd, &blk);
         switch (id) {
@@ -272,7 +272,7 @@ void rcbgLoadBin(YnChunk *c) {
             rcbgPreLoad(&rd);
             break;
         case 2:
-            pool = &RCBG_PRE()->pools[npool++];
+            pool = &RCBG_PRE()->pools[nextPool++];
             rcbgSceneLoad(pool, &rd);
             break;
         case 5:
@@ -282,14 +282,14 @@ void rcbgLoadBin(YnChunk *c) {
             rcbgSceneTrxLoad(pool, &rd);
             break;
         case 8:
-            o = rcbgTrxTexNew();
-            rcbgTrxTexLoad(o, &rd);
-            rcbgPreAddObject(o);
+            object = rcbgTrxTexNew();
+            rcbgTrxTexLoad(object, &rd);
+            rcbgPreAddObject(object);
             break;
         case 10:
-            o = rcbgFpTrxTexNew();
-            rcbgTrxTexLoad(o, &rd);
-            rcbgPreAddObject(o);
+            object = rcbgFpTrxTexNew();
+            rcbgTrxTexLoad(object, &rd);
+            rcbgPreAddObject(object);
             break;
         case 11:
             core = RCBG_PRE();
@@ -297,14 +297,14 @@ void rcbgLoadBin(YnChunk *c) {
                 rcbgPreDummyInit();
                 core = RCBG_PRE();
             }
-            p = &core->pools[h->index];
-            if (p->items[p->numItems] != 0) {
-                rcbgModelDelete(p->items[p->numItems]);
+            scene = &core->pools[header->index];
+            if (scene->items[scene->numItems] != 0) {
+                rcbgModelDelete(scene->items[scene->numItems]);
             }
-            o = rcbgModelNew();
-            rcbgModelLoad(o, &rd);
-            p->items[p->numItems] = o;
-            p->numItems++;
+            object = rcbgModelNew();
+            rcbgModelLoad(object, &rd);
+            scene->items[scene->numItems] = object;
+            scene->numItems++;
             break;
         case 7:
             break;
@@ -316,7 +316,7 @@ void rcbgLoadBin(YnChunk *c) {
             break;
         }
         rcdtParseFini(&rd);
-        c = (YnChunk *)((u8 *)c + size);
+        chunk = (YnChunk *)((u8 *)chunk + payloadBytes);
     }
 }
 
