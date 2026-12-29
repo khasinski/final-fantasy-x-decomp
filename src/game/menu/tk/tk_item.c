@@ -1764,7 +1764,7 @@ void TkMenuItemClearWindow(void)
     }
 }
 
-void func_0024ECE0(void) {
+void MenuItem_ListNop(void) {
 }
 
 
@@ -2108,7 +2108,7 @@ loop:
         g_TkMenuItemListWindow->requiredSelections = 1;
         g_TkMenuItemListWindow->control.check = MenuItem_EntryUsable;
         TkMenuItemRefresh(TK_ITEMS_MENU);
-        func_0024ECE0();
+        MenuItem_ListNop();
         *state = ITEM_STEP_USE_OPEN_WAIT;
         break;
     case ITEM_STEP_USE_OPEN_WAIT:
@@ -2639,7 +2639,7 @@ void MenuItem_Open(Task *t)
     TkMenuOpenSubCmdWindowStdWidth(MenuItem_IsUsable, labels, help, 4, 2);
     MenuSubCmd_CenterOpen();
     TkMenuSetSubCmdWindowCursor(0);
-    func_0024ECE0();
+    MenuItem_ListNop();
     g_TkMenuListIsItemFlag = 1;
     TOSeqInitScene(1);
     TOSeqStartScene(1, g_MenuItemSeqScene0);
@@ -2743,7 +2743,7 @@ static inline void MenuAbility_Step(Task *task, int step, int pad, int rep)
                 MENU_GRID(g_TkMenuItemListWindow)->positions[0] = g_TkMenuAbilityCursorColumn[p];
                 g_TkMenuItemListWindow->targetRow = g_TkMenuItemListWindow->firstRow = g_TkMenuAbilityTopRow[p];
             } else {
-                func_0024ECE0();
+                MenuItem_ListNop();
             }
             MenuItem_RefreshHelp(g_TkMenuItemListWindow);
         } else if ((rep & OP_PAD_R1) && pad == OP_PAD_R1) {
@@ -2764,7 +2764,7 @@ static inline void MenuAbility_Step(Task *task, int step, int pad, int rep)
                 MENU_GRID(g_TkMenuItemListWindow)->positions[0] = g_TkMenuAbilityCursorColumn[p];
                 g_TkMenuItemListWindow->targetRow = g_TkMenuItemListWindow->firstRow = g_TkMenuAbilityTopRow[p];
             } else {
-                func_0024ECE0();
+                MenuItem_ListNop();
             }
             MenuItem_RefreshHelp(g_TkMenuItemListWindow);
         }
@@ -2911,7 +2911,7 @@ void MenuAbility_OpenWindow(Task *t)
     t->control.step = 0;
     g_TkMenuItemListWindow = MenuItem_OpenListWindow(TK_LIST_WINDOW_ABILITY);
     TkMenuItemClearWindow();
-    func_0024ECE0();
+    MenuItem_ListNop();
     for (i = 0; i < 8; i++) {
         int rows;
 

@@ -1699,7 +1699,7 @@ void AtelInitTotalMenuHookStub(void) {
 
 u32 func_00245458(void) { return 0x1D4EB00; }
 
-u32 func_00245468(void) { return TO_BUF_TK_MENU_ADDR; }
+u32 TkMenuGetWorkAdrs(void) { return TO_BUF_TK_MENU_ADDR; }
 
 SgDBuffDc *TOMenuGetDBuffDC(int *frameCount) {
     SgDBuffDc *dbuff = Sg_GetDBuffDC(0);

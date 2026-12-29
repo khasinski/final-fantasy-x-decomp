@@ -10,7 +10,7 @@ void MenuItem_HoldListWindow(Task *obj);
 void MenuItem_HoldListWindow_thunk(Task *obj);
 void TkMenuItemClearWindow2(void);
 void TkMenuItemClearWindow(void);
-void func_0024ECE0(void);
+void MenuItem_ListNop(void);
 int MenuItem_ListWindowCanClose(Task *window);
 void MenuItem_StepStatusPlateTick(void);
 int MenuItem_IsUsable(Task *window, int index, int action);

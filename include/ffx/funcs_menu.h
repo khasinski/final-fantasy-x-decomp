@@ -723,7 +723,7 @@ void MenuMain_RestoreVram7Blocks(void);
 void TkMenuRefreshPartyList(void);
 void AtelInitTotalMenuHookStub(void);
 u32 func_00245458(void);
-u32 func_00245468(void);
+u32 TkMenuGetWorkAdrs(void);
 SgDBuffDc *TOMenuGetDBuffDC(int *frameCount);
 int TOMenuGetFirstReadEndFlag(void);
 u32 TkMenuGetSaveFileBuffer(void);
