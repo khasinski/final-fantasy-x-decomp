@@ -10,7 +10,18 @@
 #include "ffx/menu_to_ext.h"
 #include "ffx/menu_popup.h"
 #include "ffx/menu_layout.h"
+#include "ffx/menu_screens.h"
 #include "ffx/op_pad.h"
+
+enum {
+    MENU_ATEL_CONTROLLER = 6,
+    MENU_DRAW_ENV = 0,
+    MENU_DRAW_MODE2 = 2,
+    MENU_STICK_LOW = 0x18,
+    MENU_STICK_HIGH = 0xE9,
+    MENU_REPEAT_DELAY = 14,
+    MENU_REPEAT_PERIOD = 5
+};
 
 void TOMenuInit(void)
 {
@@ -51,17 +62,17 @@ int TOMenuOpen(int openParam)
     g_TOMenuOpenFlag = 1;
 #endif
     TOMenuClearControlPadBuff();
-    TOSetExeMessageWindowArea(2);
+    TOSetExeMessageWindowArea(TO_AREA_MENU);
     g_TOMenuOpenParam = openParam;
     TOTransTextureMenu();
 #ifdef FFX_TARGET_SEP28
-    TOSeqInitScene(1);
+    TOSeqInitScene(TO_SEQ_MENU);
 #else
-    TOSeqBuffFlashScene(1);
+    TOSeqBuffFlashScene(TO_SEQ_MENU);
 #endif
     TkMenuStart(openParam);
     TOMenuClearControlPadBuff();
-    TOSetExeMessageWindowArea(0);
+    TOSetExeMessageWindowArea(TO_AREA_FIELD);
 #ifndef FFX_MSG_EARLY
     if (g_TOMenuOpenEnglish != MsGetSaveConfigEnglish()) {
         TOSwapInternationalMessageWindow();
@@ -79,7 +90,7 @@ void TODrawMenu(void)
     TOSetAddPkt();
     TOOpenPktbuff();
     g_TODrawMenuFuncTable[g_TODrawMenuMode]();
-    TOMakePktScissor(0, 0, 0x1FF, 0x19F);
+    TOMakePktScissor(0, 0, MENU_SCREEN_W - 1, MENU_SCREEN_H - 1);
     TOClosePktbuff();
     TODrawKick();
     sceGsSyncPath(0, 0);
@@ -100,6 +111,7 @@ void TOSwapMenuDrawBuff(void)
     g_TOMenuDrawBuffIdx++;
 }
 
+/* Keep D-pad and stick repeats separate. Held D-pad directions take priority in the getters. */
 void TOMenuGetPadStatus(void)
 {
     u16 previousHold = toPad.stickHold;
@@ -135,17 +147,17 @@ void TOMenuGetPadStatus(void)
         toPad.repeat2 |= TkGetControlerReptHist(0, 0, -1);
         toPad.leftX = TkGetControlerAnalogHist(0, 0, 2, 0);
         toPad.leftY = TkGetControlerAnalogHist(0, 0, 3, 0);
-        toPad.stickHold = toPad.hold & 0xFFF;
-        if (toPad.leftY < 0x18) {
+        toPad.stickHold = toPad.hold & ~OP_PAD_DIRECTIONS;
+        if (toPad.leftY < MENU_STICK_LOW) {
             toPad.stickHold |= OP_PAD_UP;
         }
-        if (toPad.leftY >= 0xE9) {
+        if (toPad.leftY >= MENU_STICK_HIGH) {
             toPad.stickHold |= OP_PAD_DOWN;
         }
-        if (toPad.leftX < 0x18) {
+        if (toPad.leftX < MENU_STICK_LOW) {
             toPad.stickHold |= OP_PAD_LEFT;
         }
-        if (toPad.leftX >= 0xE9) {
+        if (toPad.leftX >= MENU_STICK_HIGH) {
             toPad.stickHold |= OP_PAD_RIGHT;
         }
         toPad.stickTrigger = toPad.stickHold & (previousHold ^ toPad.stickHold);
@@ -165,9 +177,9 @@ void TOMenuGetPadStatus(void)
             if ((toPad.stickHold & bit) == 0) {
                 toPad.repeatTimer[button] = 0;
             }
-            if (toPad.repeatTimer[button] == 14) {
+            if (toPad.repeatTimer[button] == MENU_REPEAT_DELAY) {
                 toPad.stickRepeat |= bit;
-                toPad.repeatTimer[button] = 9;
+                toPad.repeatTimer[button] = MENU_REPEAT_DELAY - MENU_REPEAT_PERIOD;
             }
         }
     }
@@ -175,7 +187,7 @@ void TOMenuGetPadStatus(void)
 
 void TOMenuClearControlPadBuff(void)
 {
-    memset(&toPad, 0, 0x40);
+    memset(&toPad, 0, sizeof(toPad));
     toPad.leftX = 0x80;
     toPad.leftY = 0x80;
     toPad.b20 = 0x80;
@@ -187,7 +199,7 @@ u16 TOMenuGetControlPad(void)
     if (TkMenuGetDummyControlerFlag() == 1) {
         return g_TOMenuPadHold;
     }
-    if (toPad.hold & (OP_PAD_UP | OP_PAD_RIGHT | OP_PAD_DOWN | OP_PAD_LEFT)) {
+    if (toPad.hold & OP_PAD_DIRECTIONS) {
         return toPad.hold;
     }
     return toPad.stickHold;
@@ -198,7 +210,7 @@ u16 TOMenuGetControlPadTrg(void)
     if (TkMenuGetDummyControlerFlag() == 1) {
         return g_TOMenuPadTrigger;
     }
-    if (toPad.hold & (OP_PAD_UP | OP_PAD_RIGHT | OP_PAD_DOWN | OP_PAD_LEFT)) {
+    if (toPad.hold & OP_PAD_DIRECTIONS) {
         return toPad.trigger;
     }
     return toPad.stickTrigger;
@@ -209,7 +221,7 @@ u16 TOMenuGetControlPadRep(void)
     if (TkMenuGetDummyControlerFlag() == 1) {
         return g_TOMenuPadRepeat;
     }
-    if (toPad.hold & (OP_PAD_UP | OP_PAD_RIGHT | OP_PAD_DOWN | OP_PAD_LEFT)) {
+    if (toPad.hold & OP_PAD_DIRECTIONS) {
         return toPad.repeat;
     }
     return toPad.stickRepeat;
@@ -264,19 +276,19 @@ void TOGetMainMenuDataP(void)
 {
     if (toPad.trigger & OP_PAD_CROSS) {
         g_TOMenuOpenParam = 0;
-        SndPlayClick(4);
+        SndPlayClick(TO_CLICK_CANCEL);
     }
     if (toPad.trigger & OP_PAD_L2) {
-        SndPlayClick(1);
+        SndPlayClick(TO_CLICK_CURSOR);
         D_00692C3C = 1;
         TOInitMessageWindow(7);
-        g_TODrawMenuMode = 2;
+        g_TODrawMenuMode = MENU_DRAW_MODE2;
     } else {
-        if (TOMenuGetControlPadRep() & 0x1000) {
-            SndPlayClick(1);
+        if (TOMenuGetControlPadRep() & OP_PAD_UP) {
+            SndPlayClick(TO_CLICK_CURSOR);
         }
-        if (TOMenuGetControlPadRep() & 0x4000) {
-            SndPlayClick(1);
+        if (TOMenuGetControlPadRep() & OP_PAD_DOWN) {
+            SndPlayClick(TO_CLICK_CURSOR);
         }
     }
 }
@@ -284,7 +296,7 @@ void TOGetMainMenuDataP(void)
 void TODrawMenuBack(void)
 {
     TOOpenPktbuff();
-    TOMakePktScissor(0, 0, 0x1FF, 0x19F);
+    TOMakePktScissor(0, 0, MENU_SCREEN_W - 1, MENU_SCREEN_H - 1);
     TOClosePktbuff();
     TODrawKick();
     sceGsSyncPath(0, 0);
@@ -296,17 +308,17 @@ void TODrawMenuMode6Nop(void) {
 void TODrawMenuMode2Nop(void) {
 }
 
-void TODrawMenuResetOnZero(int a)
+void TODrawMenuResetOnZero(int keepMode)
 {
-    if (a == 0) {
+    if (keepMode == 0) {
         D_00692C3C = 0;
-        g_TODrawMenuMode = 0;
+        g_TODrawMenuMode = MENU_DRAW_ENV;
     }
 }
 
 int TOMenuAtelStart(void)
 {
-    AtelCommonSetUp(6, MENU_ATEL_WORK, MENU_ATEL_SCRIPT, MENU_ATEL_TEXT, 0, 0);
+    AtelCommonSetUp(MENU_ATEL_CONTROLLER, MENU_ATEL_WORK, MENU_ATEL_SCRIPT, MENU_ATEL_TEXT, 0, 0);
     g_TOMenuAtelActiveFlag = 1;
     NO_RESULT;
 }
@@ -314,14 +326,14 @@ int TOMenuAtelStart(void)
 void TOMenuAtelFree(void)
 {
     if (g_TOMenuAtelActiveFlag != 0) {
-        AtelCtrlRemove(6);
+        AtelCtrlRemove(MENU_ATEL_CONTROLLER);
         g_TOMenuAtelActiveFlag = 0;
     }
 }
 
 void TOMenuAtelReq(int level, int receiver, int entry)
 {
-    EvGameState *previous = AtelChangeCurrentCtrl(6);
+    EvGameState *previous = AtelChangeCurrentCtrl(MENU_ATEL_CONTROLLER);
 
     AtelRegistSignalWithoutSameTag(0xFFFF, receiver, 0, level, entry);
     AtelSetCurrentCtrl(previous);

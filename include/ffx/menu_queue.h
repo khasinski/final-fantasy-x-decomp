@@ -9,6 +9,18 @@
 
 extern MessageInput *g_TOMsgSelects[];
 
+/* Message routing and sequence playback use different indices for battle. */
+enum TOMessageArea { TO_AREA_FIELD = 0, TO_AREA_BATTLE = 1, TO_AREA_MENU = 2 };
+enum TOSequenceBank { TO_SEQ_MENU = 1, TO_SEQ_BATTLE = 2 };
+
+/* SndPlayClick takes the sound index without the SndSepPlaySimple flag. */
+enum {
+    TO_CLICK_CURSOR = 1,
+    TO_CLICK_OPEN = 2,
+    TO_CLICK_ERROR = 3,
+    TO_CLICK_CANCEL = 4
+};
+
 /* Each macro argument keeps the original type while the formatter edits its working copy. */
 typedef struct MenuMacroArg {
     s8 baseType;
