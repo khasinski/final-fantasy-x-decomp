@@ -225,7 +225,7 @@ extern int hdd_module_file_sector_rel(int a, int b);
 void SndStandbyStreamMain(u32 voice, int group, int firstFile) {
     char buf[0x10];
     s32 file;
-    FfxConfig *cfg = (FfxConfig *)TkGetFFXCofingAdrs();
+    FfxConfig *cfg = TkGetFFXCofingAdrs();
 
     if (g_FFXPcFlag != 0 && g_HddMode == 0) {
         if (SndStreamDVDPos(voice) == SND_NO_POSITION) {

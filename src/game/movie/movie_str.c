@@ -320,7 +320,7 @@ void MovieViewer_PlayLoop(void)
         int dead_b;
 
         __asm__("" : "=r"(dead_a), "=r"(dead_b) : "r"(g_MoviePlayWork), "r"(dead_a)); /* DEBT(ORDER): load the work address again before the loop; natural form 106 */
-        g_CdSys.setStreamSpindle(((FfxConfig *)TkGetFFXCofingAdrs())->movie);
+        g_CdSys.setStreamSpindle(TkGetFFXCofingAdrs()->movie);
     }
     MovieSetDolbyFromSaveOption();
 

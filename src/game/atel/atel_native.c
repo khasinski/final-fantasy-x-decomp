@@ -47,7 +47,7 @@ void TkRefreshHDD(void)
     int installed = HDD_INSTALLED;
 #endif
     SaveMenu *menu = MsGetSaveMenu();
-    FfxConfig *cfg = (FfxConfig *)TkGetFFXCofingAdrs();
+    FfxConfig *cfg = TkGetFFXCofingAdrs();
     s32 enabled = (menu->options.flags >> SAVE_OPTION_HDD) & 1;
 
     if (hdd_install_error_get() == HDD_FORMAT_ERROR_3 || get_hdd_inst_info() != installed) {

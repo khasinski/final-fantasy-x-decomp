@@ -527,7 +527,7 @@ u8 TkGetHddErrorFlag(void);
 AtelRumbleBank *TkGetCommonVibrate(void);
 void TkSetTGS(u8 v);
 u8 TkGetTGS(void);
-u8 *TkGetFFXCofingAdrs(void);
+FfxConfig *TkGetFFXCofingAdrs(void);
 u8 TkGetFirstCallFlag(void);
 SqsMusicHeader *TkGetBattleMusicBuffer(void);
 s32 TkGetBattleMusicSize(void);
@@ -552,7 +552,7 @@ void TkDrawNoTrans(void);
 void TkDrawDebug(void);
 void func_00125018(void);
 void func_00125020(void);
-s32 TkCdSize(int a, int b);
+s32 TkCdSize(int group, int file);
 void func_001254E0(void);
 void TkResetCycleCounter(void);
 void TkPrintMsgStub(const char *msg); /* debug print stub */

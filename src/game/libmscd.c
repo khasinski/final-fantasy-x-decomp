@@ -790,7 +790,7 @@ void cd_read_thread_file(SysVt *cd, CdReadRequest *rec, int idx)
         }
     }
     if (request->compressed != 0) {
-        if (((FfxConfig *)TkGetFFXCofingAdrs())->thread != 0) {
+        if (TkGetFFXCofingAdrs()->thread != 0) {
             while (g_CdBGRequestPlain != 0) {
                 task_wait(1);
             }
@@ -1732,7 +1732,7 @@ void printf2(char *fmt, va_list ap)
                 printf_unhooked(buf);
             }
         }
-    } else if (((FfxConfig *)TkGetFFXCofingAdrs())->dvd != 0) {
+    } else if (TkGetFFXCofingAdrs()->dvd != 0) {
         if (g_PrintfMaskString[0] == 0) {
             printf_unhooked(buf);
         } else {

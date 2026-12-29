@@ -50,7 +50,7 @@ extern char g_AtelStrMovieInitMalloc2Done[];
 extern char g_AtelStrMovieInitChange[];
 extern s32 g_AtelMovieCdSize;
 void MovieGetCdFileInfo(int a, int *b, int *c);
-s32 TkCdSize(int a, int b);
+s32 TkCdSize(int group, int file);
 int sa_task_buff_size_get(int a);
 s32 MovieCalcMemWorkSize(const MovieHeader *header);
 int yiFieldTexReadNB(int a);

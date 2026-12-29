@@ -268,4 +268,26 @@ typedef struct FfxConfig {
     u8 unused19[0x27];
 } FfxConfig;
 
+/* The bit of a file group in FfxConfig.discOnlyGroups. */
+#define DISC_ONLY_BYTE(group) ((group) / 8)
+#define DISC_ONLY_BIT(group) (1 << ((group) % 8))
+
+/* File groups of the disc, SysVt.selectGroup. */
+enum {
+    FILE_GROUP_SYSTEM = 0x18,
+    FILE_GROUP_STREAM_TABLE = 0x19,     /* disc positions of the voice streams */
+    FILE_GROUP_BATTLE_MUSIC = 0x26,
+    FILE_GROUP_WAVE = 0x2C,
+    FILE_GROUP_MUSIC = 0x2D
+};
+
+/* Files of FILE_GROUP_SYSTEM. */
+enum {
+    SYSTEM_FILE_SOUND_BLOCK = 0,
+    SYSTEM_FILE_FONT = 1,
+    SYSTEM_FILE_MAP_INFO = 4,
+    SYSTEM_FILE_SHOUT = 5,
+    SYSTEM_FILE_VIBRATION = 8
+};
+
 #endif /* FFX_TYPES_CORE_H */

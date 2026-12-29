@@ -107,7 +107,7 @@ s64 hdd_head_sectors(s32 arg0) {
 int hdd_head_init(void)
 {
     int i;
-    u8 *discOnly = ((FfxConfig *)TkGetFFXCofingAdrs())->discOnlyGroups;
+    u8 *discOnly = TkGetFFXCofingAdrs()->discOnlyGroups;
     HddHead *r = g_HddHeads;
 
     for (i = 0; i < 50; i++, r++) {

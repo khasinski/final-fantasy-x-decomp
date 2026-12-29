@@ -343,7 +343,7 @@ void sa_HddExFileRead(void)
                     memcpy(req->buffer.dst + total - rest, scratch, rest);
                 after_copy:
                     if (req->compressed != 0) {
-                        if (((FfxConfig *)TkGetFFXCofingAdrs())->thread != 0) {
+                        if (TkGetFFXCofingAdrs()->thread != 0) {
                             while (g_CdBGRequest != 0) {
                                 task_wait(1);
                             }
