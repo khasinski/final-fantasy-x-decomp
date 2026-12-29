@@ -101,7 +101,7 @@ typedef union {
 
 /* The model renderers build their DMA chain at scratchpad offset 0x100.
  * Four-register draws omit TEST. The extra texture pass replaces the
- * last two entries with primitive data and a second TEX0. */
+ * CLAMP value and appends a second TEX0. */
 typedef struct {
     u8 reserved[0x100];
     u64 dma[2];
@@ -138,8 +138,12 @@ typedef struct {
 typedef struct {
     ModelDrawScratch head;
     u8 reserved[0x10];
-    GsAdPacket primitive, tex0;
+    GsAdPacket clamp, tex0;
 } ModelExtraDraw;
+
+typedef char ModelClampSlotCheck[
+    offsetof(ModelExtraDraw, clamp) == offsetof(ModelCompactDraw, clamp) &&
+    offsetof(ModelExtraDraw, clamp.reg) == 0x158 ? 1 : -1];
 
 #define MODEL_DRAW(spr) ((ModelDrawScratch *)(spr))
 #define MODEL_FULL(spr) ((ModelFullDraw *)(spr))
@@ -152,10 +156,5 @@ typedef struct {
     u32 uv[3];
     u16 n[3], pad1A;
 } OmdFlatTriangle;
-
-typedef struct {
-    OmdG3 face;
-    u8 reserved14[12];
-} OmdTriangle20;
 
 #endif

@@ -54,13 +54,10 @@ typedef struct V2Tex0 {
     u64 cbp : 14; u64 cpsm : 4; u64 csm : 1; u64 csa : 5; u64 cld : 3;
 } V2Tex0;
 
-/* OMD offsets are relative to the model header. Each primitive group
-   has a 16-byte header followed by pc records of the selected type. */
-enum {
-    OMD_G3 = 0, OMD_G3L, OMD_GT3, OMD_GT3L,
-    OMD_G4, OMD_G4L, OMD_GT4, OMD_GT4L
-};
+#include "ffx/omd_type.h"
 
+/* OMD offsets are relative to the model header. Each primitive group
+   starts with a 16-byte header and carries pc records of the selected type. */
 typedef struct OmdPrimH {
     s8 flag;
     s8 ptype;
@@ -72,6 +69,14 @@ typedef struct OmdPrimH {
         u16 halves[4];
     } tex0;
 } OmdPrimH;
+
+/* YI emits two extra doublewords. OP replaces the compact draw's CLAMP_1
+ * value and follows it with a second TEX0_1 for OMD_EXTENDED_GT3. */
+typedef struct {
+    OmdPrimH header;
+    u64 tex0;
+    u64 clamp;
+} OmdExtendedGroup;
 
 /* A G3 record can leave the next header only word aligned. The textured
    groups used for animation and bump mapping carry a doubleword TEX0. */
@@ -98,6 +103,10 @@ typedef struct OmdH {
 } OmdH;
 
 typedef struct OmdG3 { u32 col[3]; u16 v[3]; u16 pad; } OmdG3;
+typedef struct {
+    OmdG3 face;
+    u16 st[3][2];
+} OmdTriangle20;
 typedef struct OmdGT3 {
     float normal[3]; /* bump mapping reuses the color words for a face normal */
     u16 v[3];

@@ -26,19 +26,6 @@
 
 extern s32 g_OpMdPrimSizeTable[];
 
-/* OmdH.flag */
-enum {
-    OMD_TEXTURE_REPEAT = 0x4,        /* repeat the texture outside of its area, else clamp it */
-    OMD_NORMAL_INDEX = 0x8,          /* op_md_vn_index has added the list of normals per vertex */
-    OMD_REGION_CLAMP = 0x10          /* clamp to the area in the request */
-};
-
-/* OmdPrimH.ptype: the types OMD_G3 to OMD_GT4L, or the mark behind the last group */
-enum { OMD_PRIM_TEXTURED = 0x2 /* bit of the types with TEX0 */, OMD_PRIM_TYPE_MASK = 0x7, OMD_PRIM_END = -1 };
-
-/* Types of the groups with a header of three quadwords (OmdExtendedGroup), besides MDC_TRIANGLE_GROUP */
-enum { OMD_EXTENDED_G3 = 0x20, OMD_EXTENDED_GT3 = 0x22 };
-
 /* Bytes of scratchpad for one drawer. The ordering table paths collect larger packets. */
 #define MODEL_SCRATCH_SIZE 0x1800
 #define MODEL_SCRATCH_SIZE_OT 0x2800
@@ -987,14 +974,6 @@ static inline u32 modelPacketWord(const u8 *scratch)
 
 #define OP_MD_KEEP_PTBYTE(v) __asm__ volatile("" : "+r"(v)) /* DEBT(ORDER): keep sll in b next_prim delay slot */
 
-/* Header of the groups MDC_TRIANGLE_GROUP, OMD_EXTENDED_G3 and OMD_EXTENDED_GT3. Only the last one uses the two extra
- * registers here. */
-typedef struct {
-    OmdPrimH header;
-    u64 tex0;
-    u64 primitive;
-} OmdExtendedGroup;
-
 static inline void opMdCopyRequest(OpMdDrawReq *dst, const u8 *src)
 {
     OP_MD_COPY_REQUEST(dst, src, 0);
@@ -1497,7 +1476,7 @@ extern u_long128 g_OpMdStripEndPacket[2];
 
 /* Draws a model at once over PATH3, in the order of its groups. The settings are sent once per group, the faces follow
  * in batches from the scratchpad. Lights as in op_md_prim_ot; also draws the extended groups, of which OMD_EXTENDED_GT3
- * brings a second TEX0 and a PRIM value. Nothing goes to memory: request.packet is returned as it came. */
+ * brings a second TEX0 and a CLAMP value. Nothing goes to memory: request.packet is returned as it came. */
 u8 *op_md_path3(OmdH *omd, OpMdDrawReq *reqBuf)
 {
     u32 stackPad[8]; /* DEBT(PADDING): preserve original 0x150 stack frame */
@@ -1727,7 +1706,7 @@ u8 *op_md_path3(OmdH *omd, OpMdDrawReq *reqBuf)
                 u64 secondTex0;
                 MODEL_DRAW(spr)->dma[0] = DMA_TAG_END(6);
                 MODEL_DRAW(spr)->gif[0] = MODEL_AD_TAG(5);
-                MODEL_EXTRA(spr)->primitive.data = ((OmdExtendedGroup *)prim)->primitive;
+                MODEL_EXTRA(spr)->clamp.data = ((OmdExtendedGroup *)prim)->clamp;
                 secondTex0 = ((OmdExtendedGroup *)prim)->tex0;
                 if (secondTex0 == 0) {
                     secondTex0 = ((ModelPackedTex *)spr)->tex0.data;

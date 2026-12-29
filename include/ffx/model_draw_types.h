@@ -2,6 +2,7 @@
 #define FFX_MODEL_DRAW_TYPES_H
 
 #include "common.h"
+#include "ffx/omd_type.h"
 
 /* OpMdDrawReq.flags */
 enum {
