@@ -939,7 +939,7 @@ void opus_frame_grab_path3(ScriptThread *th, u8 *t, int oppositeBuffer)
     p->restoreTexa.ul128 = g->texa.quad;
     sceGsSyncPath(0, 0);
     /* DEBT(ORDER): EE adds the scratchpad bit (subu). DMA_SCRATCHPAD_CHAIN uses or. */
-    sceDmaSend(g_OpDmaGif, (void *)((uptr)p + 0x80000000U));
+    sceDmaSend(g_OpDmaGif, (void *)((uptr)p + DMA_SPR_BIT));
     sceGsSyncPath(0, 0);
 }
 
