@@ -10,6 +10,17 @@
 #include "ffx/atel_rumble.h"
 #include "ffx/chr_atel_ext.h"
 #include "ffx/chr_motion_names.h"
+#include "ffx/battle_ids.h"
+#include "ffx/op_pad.h"
+#include "ffx/menu_screens.h"
+
+/* Character binding IDs differ from party indices. */
+enum { MODEL_AURON = 3, MODEL_RIKKU = 7, MODEL_SAVE_SPHERE = 0x5001 };
+enum { MOTION_FIELD = 0, MOTION_SWIM = 2 };
+enum { LINK_KEEP_MOTION = 0x80, ACTOR_RESTORED = 1 };
+enum { MUSIC_BATTLE = 0x10, MUSIC_FADE_FRAMES = 120 };
+enum { FIELD_OBJECTS_BUSY = 0x20, FIELD_TEXTURES_BUSY = 0x40 };
+enum { REWARDS_MENU = 0x40000000 | TK_MENU_MODE_BTL_END | 2 };
 
 #ifdef FFX_TARGET_SEP28
 #define ATEL_TRACE(args...) printf(args)
@@ -164,16 +175,16 @@ void AtelInitTotal(void)
 {
     int i;
 #ifndef FFX_MSG_EARLY
-    u8 buf[0x400];
+    u8 converted[0x400];
 
 #ifndef FFX_MSG_LEGACY
     TkInitMessageSpeed();
 #endif
     if (g_FFXPcFlag != 0) {
-        Str5 s1 = g_AtelInitNameFromLang1Src;
-        Str5 s2 = g_AtelInitNameToLang1Src;
-        Atel_NameFromLang1(s1.b, buf);
-        Atel_NameToLang1((u8 *)s2.b, buf);
+        Str5 fromLang1 = g_AtelInitNameFromLang1Src;
+        Str5 toLang1 = g_AtelInitNameToLang1Src;
+        Atel_NameFromLang1(fromLang1.b, converted);
+        Atel_NameToLang1((u8 *)toLang1.b, converted);
     }
 #endif
     TkMenuClearLoadFilePosAll();
@@ -194,35 +205,35 @@ void AtelInitTotal(void)
     AtelSetHalfTurnAngle(179.0f);
     Vibrate_ResetAll();
     AtelRegistExpandFTCAdrs(0);
-    AtelRegistMusicNumber(-1);
+    AtelRegistMusicNumber(ATEL_MUSIC_NONE);
     Atel_InitMovieState();
     AtelInitTotalMenuHookStub();
-    AtelSetOverlayStatus(0);
+    AtelSetOverlayStatus(ATEL_OVERLAY_NONE);
     g_AtelErrorCount = 0;
     g_AtelPlayTimeFrames = 0;
     TkSetThreadFunc(2, Atel_PlayTimeUpdate);
     g_AtelBattleEndStatus = ATEL_END_DEFAULT;
     AtelSetEffectState(0);
     AtelRegistEventHooks(0, 0);
-    for (i = 0; i < 16; i++) {
+    for (i = 0; i < ATEL_NATIVE_TABLE_COUNT; i++) {
         AtelSetNativeTable(i, 0);
     }
-    AtelSetNativeTable(1, g_AtelNativeTableId1);
-    AtelSetNativeTable(0, g_AtelNativeTableId0);
-    AtelSetNativeTable(12, g_AtelNativeTableId12);
-    AtelSetNativeTable(6, g_AtelNativeTableId6);
-    AtelSetNativeTable(9, g_AtelNativeTableId9);
-    AtelSetNativeTable(5, g_AtelNativeTableId5);
-    AtelSetNativeTable(4, g_AtelNativeTableId4);
-    AtelSetNativeTable(11, g_AtelNativeTableId11);
-    AtelSetNativeTable(7, g_AtelNativeTableId7);
-    AtelSetNativeTable(8, g_AtelNativeTableId8);
-    AtelSetNativeTable(13, g_AtelNativeDebugOpTable);
-    for (i = 0; i < 7; i++) {
+    AtelSetNativeTable(ATEL_NATIVE_MATH, g_AtelNativeTableId1);
+    AtelSetNativeTable(ATEL_NATIVE_FIELD, g_AtelNativeTableId0);
+    AtelSetNativeTable(ATEL_NATIVE_DEBUG, g_AtelNativeTableId12);
+    AtelSetNativeTable(ATEL_NATIVE_CAMERA, g_AtelNativeTableId6);
+    AtelSetNativeTable(ATEL_NATIVE_PRINT, g_AtelNativeTableId9);
+    AtelSetNativeTable(ATEL_NATIVE_CHARACTER, g_AtelNativeTableId5);
+    AtelSetNativeTable(ATEL_NATIVE_SCREEN, g_AtelNativeTableId4);
+    AtelSetNativeTable(ATEL_NATIVE_MOVIE, g_AtelNativeTableId11);
+    AtelSetNativeTable(ATEL_NATIVE_BATTLE, g_AtelNativeTableId7);
+    AtelSetNativeTable(ATEL_NATIVE_MAP, g_AtelNativeTableId8);
+    AtelSetNativeTable(ATEL_NATIVE_ABILITY_MAP_DEBUG, g_AtelNativeDebugOpTable);
+    for (i = 0; i < ATEL_CTRL_COUNT; i++) {
         AtelRemoveCtrlWork(i);
         AtelChangeCurrentCtrl(i);
     }
-    AtelChangeCurrentCtrl(0);
+    AtelChangeCurrentCtrl(ATEL_EVENT_CTRL);
     AtelSetGameSpeed(1.0f);
     AtelInitActorBuffer();
     AtelInitCalcSound();
@@ -243,32 +254,32 @@ void AtelInitSaveWork(void)
     AbmapGetBuildDateStr();
 }
 
-int AtelGetElemId(int a, int b)
+int AtelGetElemId(int pcId, int attachment)
 {
-    int r;
+    int modelId;
 
-    switch (b) {
+    switch (attachment) {
     case 1:
-        r = MsGetSaveChrArmorModel(a);
+        modelId = MsGetSaveChrArmorModel(pcId);
         break;
     case 0:
     default:
-        r = MsGetSaveChrWeaponModel(a);
+        modelId = MsGetSaveChrWeaponModel(pcId);
         break;
     }
-    ATEL_TRACE(g_AtelTraceElemId, a, b, r);
-    return r;
+    ATEL_TRACE(g_AtelTraceElemId, pcId, attachment, modelId);
+    return modelId;
 }
 
 void AtelDisposeFPForBattle(Actor *a)
 {
     int i;
-    int v;
+    int particleId;
 
     for (i = 0; i < ATEL_PARTICLE_SLOTS; i++) {
-        v = a->particles[i].idAndFlags & ~ATEL_PARTICLE_HAS_POSITION;
-        if (v) {
-            pppFpResetStick(v);
+        particleId = a->particles[i].idAndFlags & ~ATEL_PARTICLE_HAS_POSITION;
+        if (particleId) {
+            pppFpResetStick(particleId);
         }
     }
 }
@@ -276,26 +287,26 @@ void AtelDisposeFPForBattle(Actor *a)
 void AtelRecoverFPFromBattle(Actor *a)
 {
     int i;
-    int v;
+    int particleId;
     float vec[4];
 
     for (i = 0; i < ATEL_PARTICLE_SLOTS; i++) {
-        v = a->particles[i].idAndFlags & ~ATEL_PARTICLE_HAS_POSITION;
-        if (v) {
+        particleId = a->particles[i].idAndFlags & ~ATEL_PARTICLE_HAS_POSITION;
+        if (particleId) {
             switch (a->bindingType) {
             case ATEL_BIND_CHARACTER:
                 if (a->character) {
-                    ATEL_TRACE(g_AtelTraceBindFP, i, v, a->particles[i].target);
-                    pppFpSetStickChr(v, a->character, a->particles[i].target);
+                    ATEL_TRACE(g_AtelTraceBindFP, i, particleId, a->particles[i].target);
+                    pppFpSetStickChr(particleId, a->character, a->particles[i].target);
                 }
                 break;
             case ATEL_BIND_DOBJ:
-                ATEL_TRACE(g_AtelTraceBindDobj, i, v, a->particles[i].target);
-                pppFpSetStickMapDObj(v, a->particles[i].target);
+                ATEL_TRACE(g_AtelTraceBindDobj, i, particleId, a->particles[i].target);
+                pppFpSetStickMapDObj(particleId, a->particles[i].target);
                 break;
             case ATEL_BIND_GROUP:
-                ATEL_TRACE(g_AtelTraceBindMap, i, v, a->particles[i].target);
-                pppFpSetStickMap(v, a->particles[i].target);
+                ATEL_TRACE(g_AtelTraceBindMap, i, particleId, a->particles[i].target);
+                pppFpSetStickMap(particleId, a->particles[i].target);
                 break;
             default:
                 return;
@@ -306,7 +317,7 @@ void AtelRecoverFPFromBattle(Actor *a)
                 vec[2] = a->particles[i].position.z;
                 vec[3] = 1.0f;
                 ATEL_TRACE(g_AtelTraceBindFPPos, a->id, i, vec[0], vec[1], vec[2]);
-                pppFpSetStickPos(v, vec);
+                pppFpSetStickPos(particleId, vec);
             }
         }
     }
@@ -316,15 +327,15 @@ void AtelReadSavedSystemMotionGroups(Actor *a)
 {
     if (a->flags34.b.savedMotionGroups & ATEL_SAVED_MGRP_2) {
         ATEL_TRACE(g_AtelTraceRecoverSwim, a->bindingId);
-        ChN_ReadSystemMGRP(a->bindingId, 2);
+        ChN_ReadSystemMGRP(a->bindingId, MOTION_SWIM);
     }
     if (a->flags34.b.savedMotionGroups & ATEL_SAVED_MGRP_0) {
         ATEL_TRACE(g_AtelTraceRecoverField, a->bindingId);
-        ChN_ReadSystemMGRP(a->bindingId, 0);
+        ChN_ReadSystemMGRP(a->bindingId, MOTION_FIELD);
     }
 }
 
-void Atel_SetElemsHideEventShadowOff(Actor *a, int v)
+void Atel_SetElemsHideEventShadowOff(Actor *a, int hide)
 {
     int i;
 
@@ -333,7 +344,7 @@ void Atel_SetElemsHideEventShadowOff(Actor *a, int v)
             if (a->attachments.modelIds[i] != 0xFF) {
                 if (a->attachments.bindings.parts.characters[i]) {
                     ATEL_TRACE(g_AtelTraceHideElem, i, a->id, a->attachments.bindings.parts.characters[i]);
-                    Ch_SetHideEvent(a->attachments.bindings.parts.characters[i], v);
+                    Ch_SetHideEvent(a->attachments.bindings.parts.characters[i], hide);
                     Ch_SetShadowMode(a->attachments.bindings.parts.characters[i], 0);
                 }
             }
@@ -341,7 +352,7 @@ void Atel_SetElemsHideEventShadowOff(Actor *a, int v)
     }
 }
 
-void Atel_RestoreActorModel(Actor *actor, s32 arg1, s32 arg2)
+void Atel_RestoreActorModel(Actor *actor, s32 keepMotion, s32 applyPartyMask)
 {
     Chr *chr;
     Chr *chrForMask;
@@ -369,19 +380,19 @@ void Atel_RestoreActorModel(Actor *actor, s32 arg1, s32 arg2)
         actor->eventLinkFlags = flags & ~ATEL_LINK_RESTORE_HIDE;
         if (actor->character != 0)
         {
-            if (actor->flags38.raw & 0x1000)
+            if (actor->flags38.raw & ATEL_BATTLE_END_FORCE_SHOW)
             {
                 printf(g_AtelForceDisableHideFmt, actor->id);
                 Ch_SetHideEvent(actor->character, 0);
                 Atel_SetElemsHideEventShadowOff(actor, 0);
             }
         }
-        actor->flags38.raw &= ~0x1000;
-        if (arg2 != 0)
+        actor->flags38.raw &= ~ATEL_BATTLE_END_FORCE_SHOW;
+        if (applyPartyMask != 0)
         {
             chrForMask = actor->character;
             slot = actor->boundPcId;
-            if ((chrForMask != 0) && (slot < 8))
+            if (chrForMask != 0 && slot < ATEL_PC_COUNT)
             {
                 if (((s32) g_AtelPartyMask >> slot) & 1)
                 {
@@ -395,7 +406,7 @@ void Atel_RestoreActorModel(Actor *actor, s32 arg1, s32 arg2)
                 }
             }
         }
-        if (arg1 == 0)
+        if (!keepMotion)
         {
             ATEL_TRACE(g_AtelTraceResetMotion, actor->id, actor->character);
             Ch_ResetMotion(actor->character);
@@ -410,21 +421,26 @@ void Atel_SetRunInBattle(void)
     EvGameState *saved;
 
     ATEL_TRACE(g_AtelTraceRestartBattle);
-    if (AtelGetCtrlWorkStatus(0)) {
+    if (AtelGetCtrlWorkStatus(ATEL_EVENT_CTRL)) {
         i = 0;
-        saved = AtelChangeCurrentCtrl(0);
+        saved = AtelChangeCurrentCtrl(ATEL_EVENT_CTRL);
         n = AtelGetCtrlworkActorTotal(AtelGetCurCtrlWork());
         for (; i < n; i++) {
-            AtelGetBasicWork(i)->flags34.w |= 4;
+            AtelGetBasicWork(i)->flags34.w |= ATEL_ACTOR_BATTLE_RESUMED;
         }
         AtelSetCurrentCtrl(saved);
     }
 }
 
+/* Once disc and sound reads finish, request standby in the same frame. */
 int Atel_BattleMusicStep(s32 *st)
 {
+    enum {
+        BEGIN, WAIT_FOR_SEP, STOP_SEP, FADE_BACKGROUND, STOP_FIELD_MUSIC,
+        WAIT_FOR_DISC, LOAD_BATTLE_MUSIC, WAIT_FOR_MUSIC, START_BATTLE_MUSIC, FINISHED
+    };
     int ret = 0;
-    int s;
+    int step;
 
 #ifdef FFX_TARGET_SEP28
     if (TODebugGetPadPrintFlag()) {
@@ -436,50 +452,51 @@ int Atel_BattleMusicStep(s32 *st)
         TODapsPrintf(g_AtelTraceJump, *st);
     }
 #endif
-    s = *st;
-next_step:
-    switch (s) {
-    case 0:
-        *st = 1;
+    step = *st;
+dispatch:
+    switch (step) {
+    case BEGIN:
+        *st = WAIT_FOR_SEP;
         break;
-    case 1:
+    case WAIT_FOR_SEP:
         {
             SysVt *cd = GetCD();
             if (SndIsReadStatus_thunk() != 0 || cd->f8(1) != 0) {
                 ATEL_TRACE(g_AtelTraceSepWait, SndIsReadStatus_thunk(), cd->f8(1));
                 break;
             }
-            *st = 2;
+            *st = STOP_SEP;
         }
         break;
-    case 2:
+    case STOP_SEP:
         ATEL_TRACE(g_AtelTraceSepStop);
         AtelLoadEventSepsAllGroups(g_AtelCurCtrlWork->script, 0);
-        *st = 3;
+        *st = FADE_BACKGROUND;
         break;
-    case 3:
+    case FADE_BACKGROUND:
         ATEL_TRACE(g_AtelTraceFadeBG);
         Atel_TranslateBGSeps(0xF, 0x3F, 1);
         if (g_AtelBattleMusicSetUpFlag == 0) {
             ret = 1;
         } else {
-            *st = 4;
+            *st = STOP_FIELD_MUSIC;
         }
         break;
-    case 4:
-        if (SndGetNowPlayMusic() != 0x8A) {
+    case STOP_FIELD_MUSIC:
+        if (SndGetNowPlayMusic() != ATEL_MUSIC_FANFARE) {
             ATEL_TRACE(g_AtelTraceStopMusic);
-            SndMusicStop(0x8A);
-            SndMusicClear(0x8A);
+            SndMusicStop(ATEL_MUSIC_FANFARE);
+            SndMusicClear(ATEL_MUSIC_FANFARE);
         }
-        if (AtelGetMusicNumber() >= 0 && !(g_AtelBattleEndStatus & 0x400) && AtelGetMusicNumber() != 0x10) {
+        if (AtelGetMusicNumber() >= 0 && !(g_AtelBattleEndStatus & ATEL_END_KEEP_MUSIC) &&
+            AtelGetMusicNumber() != MUSIC_BATTLE) {
             SndMusicReplayPointSet();
             SndMusicStop(AtelGetMusicNumber());
             SndMusicClear(AtelGetMusicNumber());
         }
-        *st = 5;
+        *st = WAIT_FOR_DISC;
         break;
-    case 5:
+    case WAIT_FOR_DISC:
         {
             SysVt *cd = GetCD();
             if (SndIsReadStatus_thunk() != 0) {
@@ -488,32 +505,33 @@ next_step:
             if (cd->f8(1) != 0) {
                 break;
             }
-            s = 6;
-            goto next_step;
+            /* A loop aligns the switch and a fallthrough omits the EE redispatch. */
+            step = LOAD_BATTLE_MUSIC;
+            goto dispatch;
         }
         break;
-    case 6:
+    case LOAD_BATTLE_MUSIC:
         {
-            SqsMusicHeader *a = TkGetBattleMusicBuffer();
-            int b = TkGetBattleMusicSize();
-            SndMusicStandby(a, b);
-            *st = 7;
+            SqsMusicHeader *music = TkGetBattleMusicBuffer();
+            int size = TkGetBattleMusicSize();
+            SndMusicStandby(music, size);
+            *st = WAIT_FOR_MUSIC;
         }
         break;
-    case 7:
+    case WAIT_FOR_MUSIC:
         if (SndSyncMusicStandby(0) == 0) {
-            *st = 8;
+            *st = START_BATTLE_MUSIC;
         }
         break;
-    case 8:
-        if (SndGetNowPlayMusic() == 0x10) {
-            SndMusicStop(0x10);
-            SndMusicReplayPointClear(0x10);
+    case START_BATTLE_MUSIC:
+        if (SndGetNowPlayMusic() == MUSIC_BATTLE) {
+            SndMusicStop(MUSIC_BATTLE);
+            SndMusicReplayPointClear(MUSIC_BATTLE);
         }
-        SndMusicStart(0x10);
-        *st = 9;
+        SndMusicStart(MUSIC_BATTLE);
+        *st = FINISHED;
         break;
-    case 9:
+    case FINISHED:
         ret = 1;
         break;
     }
@@ -522,7 +540,7 @@ next_step:
 
 void AtelEventSetUpForBattleMusic(void)
 {
-    if (!(g_AtelBattleEndStatus & 0x400)) {
+    if (!(g_AtelBattleEndStatus & ATEL_END_KEEP_MUSIC)) {
         g_AtelBattleMusicSetUpFlag = 1;
     } else {
         g_AtelBattleMusicSetUpFlag = 0;
@@ -548,30 +566,30 @@ void AtelEventSetUpForBattle(int unused)
     TkSetVibrateMaskBit(3, 0);
     SndPushFootStatus();
     SndClearFootStatus();
-    AtelSetOverlayStatus(0);
+    AtelSetOverlayStatus(ATEL_OVERLAY_NONE);
     ATEL_TRACE(g_AtelTracePushRenderState);
     yiPushRenderState();
     ATEL_TRACE(g_AtelTraceBattleFPStart);
-    saved = AtelChangeCurrentCtrl(0);
+    saved = AtelChangeCurrentCtrl(ATEL_EVENT_CTRL);
     n = AtelGetCtrlworkActorTotal(AtelGetCurCtrlWork());
     for (i = 0; i < n; i++) {
         Actor *a = AtelGetBasicWork(i);
-        a->flags34.w &= ~4;
+        a->flags34.w &= ~ATEL_ACTOR_BATTLE_RESUMED;
         if (a->character != 0) {
             a->config.bytes.savedFieldMode = Ch_GetFieldMode(a->character);
             a->savedGravityMode = Ch_GetGravMode(a->character);
             a->savedCharacter = Ch_WorkSwap(a->character);
             ATEL_TRACE(g_AtelTraceHitKeep, a->id, Ch_GetBodyHit(a->character), Ch_GetThickness(a->character));
             ATEL_TRACE(g_AtelTraceWorkSwap, a->character, a->savedCharacter);
-            if (a->flags38.raw & 8) {
+            if (a->flags38.raw & ATEL_KEEP_BATTLE_MOTION) {
                 ATEL_TRACE(g_AtelTraceKeepMotion, a->id);
-                a->eventLinkFlags |= 0x80;
+                a->eventLinkFlags |= LINK_KEEP_MOTION;
             }
         }
     }
     for (i = 0; i < n; i++) {
         Actor *a = AtelGetBasicWork(i);
-        if (a->character != 0 && a->bindingId == 0x5001) {
+        if (a->character != 0 && a->bindingId == MODEL_SAVE_SPHERE) {
             int j;
             for (j = 0; j < ATEL_PARTICLE_SLOTS; j++) {
                 u32 id = a->particles[j].idAndFlags & ~ATEL_PARTICLE_HAS_POSITION;
@@ -583,7 +601,7 @@ void AtelEventSetUpForBattle(int unused)
         }
     }
     ATEL_TRACE(g_AtelTraceBattleFPDone);
-    g_AtelCurCtrlWork->flags.w |= 0x80000000;
+    g_AtelCurCtrlWork->flags.w |= ATEL_CTRL_UC_RECOVERY;
     AtelSetCurrentCtrl(saved);
     Atel_UcRestore();
     ATEL_TRACE(g_AtelTraceBattleGuideMapStart);
@@ -594,7 +612,7 @@ void AtelEventSetUpForBattle(int unused)
 extern void Atel_SaveLights(void);
 extern int Yn_GuideMapGetMapNo(void);
 
-void AtelEventRemoveForBattle(int v)
+void AtelEventRemoveForBattle(int battleMapNo)
 {
     int dispose;
     EvGameState *save;
@@ -603,7 +621,7 @@ void AtelEventRemoveForBattle(int v)
 
     SndSepLock(0);
     dispose = MsBattleGetChrDisposeFlag();
-    ATEL_TRACE(g_AtelTraceRemoveForBattle, v);
+    ATEL_TRACE(g_AtelTraceRemoveForBattle, battleMapNo);
     ATEL_TRACE(g_AtelTraceDisposeStatus, dispose);
     Yn_BattleBegin();
     Yn_GuideMapSetDispProg(0);
@@ -612,59 +630,59 @@ void AtelEventRemoveForBattle(int v)
     pppFpSaveStat(&g_AtelBattleFieldParticles);
     Atel_SaveLights();
     g_AtelBattleGuideMapNo = Yn_GuideMapGetMapNo();
-    if (AtelGetCtrlWorkStatus(0) == 0) {
+    if (AtelGetCtrlWorkStatus(ATEL_EVENT_CTRL) == 0) {
         return;
     }
-    save = AtelChangeCurrentCtrl(0);
+    save = AtelChangeCurrentCtrl(ATEL_EVENT_CTRL);
     total = AtelGetCtrlworkActorTotal(AtelGetCurCtrlWork());
     SndStopStream();
     for (i = 0; i < total; i++) {
         Actor *w = AtelGetBasicWork(i);
-        w->flags34.w &= ~4;
+        w->flags34.w &= ~ATEL_ACTOR_BATTLE_RESUMED;
         if (w->bindingType != ATEL_BIND_CHARACTER) {
             continue;
         }
         if (w->character != 0) {
-            if (!(w->flags34.w & 0x400000)) {
+            if (!(w->flags34.w & ATEL_ACTOR_RUN_IN_BATTLE)) {
                 Ch_SetSp(w->character, 0.0f);
             }
             ATEL_TRACE(g_AtelTraceGravityMode, w->id, (u8)w->savedGravityMode);
         }
         w->eventLinkFlags &= ~ATEL_LINK_RELOAD_CHARACTER;
         w->flags34.b.savedMotionGroups = 0;
-        w->recoveryFlags &= ~1;
+        w->recoveryFlags &= ~ACTOR_RESTORED;
         w->savedHideEvent = 0;
         if (w->character == 0) {
             continue;
         }
-        if (ChN_ExistSystemMGRP(w->bindingId, 0) != 0) {
+        if (ChN_ExistSystemMGRP(w->bindingId, MOTION_FIELD) != 0) {
             ATEL_TRACE(g_AtelTraceMotionGroupField, w->bindingId);
             w->flags34.b.savedMotionGroups |= ATEL_SAVED_MGRP_0;
         }
-        if (ChN_ExistSystemMGRP(w->bindingId, 2) != 0) {
+        if (ChN_ExistSystemMGRP(w->bindingId, MOTION_SWIM) != 0) {
             ATEL_TRACE(g_AtelTraceMotionGroupSwim, w->bindingId);
             w->flags34.b.savedMotionGroups |= ATEL_SAVED_MGRP_2;
         }
         w->savedHideEvent = Ch_GetHideEvent(w->character);
-        if (w->flags38.raw & 0x1000) {
+        if (w->flags38.raw & ATEL_BATTLE_END_FORCE_SHOW) {
             w->savedHideEvent = 0;
         }
-        if (!(w->flags38.raw & 0x800)) {
+        if (!(w->flags38.raw & ATEL_KEEP_BATTLE_RESOURCE_HIDE)) {
             Ch_SetResHide(w->character, 0);
         }
-        w->flags38.raw &= ~0x800;
+        w->flags38.raw &= ~ATEL_KEEP_BATTLE_RESOURCE_HIDE;
         AtelDisposeFPForBattle(w);
         if (w->character == 0) {
             continue;
         }
         if (w->eventLinkFlags & ATEL_RELEASE_MOTION_GROUPS) {
             ATEL_TRACE(g_AtelTraceDisposeMotion, w->bindingId);
-            if (!(w->flags34.w & 0x400000)) {
-                if (ChN_ExistSystemMGRP(w->bindingId, 0) != 0) {
-                    ChN_DisposeSystemMGRP(w->bindingId, 0);
+            if (!(w->flags34.w & ATEL_ACTOR_RUN_IN_BATTLE)) {
+                if (ChN_ExistSystemMGRP(w->bindingId, MOTION_FIELD) != 0) {
+                    ChN_DisposeSystemMGRP(w->bindingId, MOTION_FIELD);
                 }
-                if (ChN_ExistSystemMGRP(w->bindingId, 2) != 0) {
-                    ChN_DisposeSystemMGRP(w->bindingId, 2);
+                if (ChN_ExistSystemMGRP(w->bindingId, MOTION_SWIM) != 0) {
+                    ChN_DisposeSystemMGRP(w->bindingId, MOTION_SWIM);
                 }
             }
             w->eventLinkFlags &= ~ATEL_RELEASE_MOTION_GROUPS;
@@ -673,7 +691,7 @@ void AtelEventRemoveForBattle(int v)
             continue;
         }
         if (w->eventLinkFlags & ATEL_RELEASE_ATTACHMENT_0) {
-            if (!(w->flags34.w & 0x400000)) {
+            if (!(w->flags34.w & ATEL_ACTOR_RUN_IN_BATTLE)) {
                 ATEL_TRACE(g_AtelTraceDropElem0, w->id);
                 if (w->attachments.bindings.parts.characters[0] != 0) {
                     ATEL_TRACE(g_AtelTraceDisposeElem0, w->id, w->attachments.bindings.parts.characters[0]);
@@ -692,7 +710,7 @@ void AtelEventRemoveForBattle(int v)
             continue;
         }
         if (w->eventLinkFlags & ATEL_RELEASE_ATTACHMENT_1) {
-            if (!(w->flags34.w & 0x400000)) {
+            if (!(w->flags34.w & ATEL_ACTOR_RUN_IN_BATTLE)) {
                 ATEL_TRACE(g_AtelTraceDropElem1, w->id);
                 if (w->attachments.bindings.parts.characters[1] != 0) {
                     ATEL_TRACE(g_AtelTraceDisposeElem1, w->id, w->attachments.bindings.parts.characters[1]);
@@ -713,7 +731,7 @@ void AtelEventRemoveForBattle(int v)
         if (w->eventLinkFlags & ATEL_RELEASE_CHARACTER) {
             int j;
             ATEL_TRACE(g_AtelTraceDropChr, w->id, w->eventLinkFlags);
-            if (w->flags34.w & 0x400000) {
+            if (w->flags34.w & ATEL_ACTOR_RUN_IN_BATTLE) {
                 continue;
             }
             w->eventLinkFlags &= ~ATEL_RELEASE_CHARACTER;
@@ -760,8 +778,8 @@ void Atel_RequestBattleEndEntries(int battleKey)
 
                 ATEL_TRACE(g_AtelTraceBattleActor, receiver);
                 ATEL_TRACE(g_AtelTraceBattleTag, entry);
-                AtelRegistSignal(0xFFFF, receiver, 0, 8, entry);
-                AtelDecodeSignal(receiver, -1);
+                AtelRegistSignal(ATEL_NO_ACTOR, receiver, ATEL_SIGNAL_REQUEST, ATEL_ACTOR_SLOTS - 1, entry);
+                AtelDecodeSignal(receiver, ATEL_CURRENT_SLOT);
             }
         }
     }
@@ -789,7 +807,7 @@ int Atel_BattleEndMusicStep(s32 *state)
             } else {
                 if (SndGetNowPlayMusic() >= 0 && AtelGetKeepPlayStatusOtakara() == 0) {
                     ATEL_TRACE(g_AtelTraceNoRecoverFadeOut);
-                    SndMusicVolumeFadeOut(SndGetNowPlayMusic(), 0x78);
+                    SndMusicVolumeFadeOut(SndGetNowPlayMusic(), MUSIC_FADE_FRAMES);
                 }
                 ret = 1;
             }
@@ -814,10 +832,10 @@ int Atel_BattleEndMusicStep(s32 *state)
             if (AtelGetKeepPlayStatusNoStopFanfare() == 0 && AtelGetKeepPlayStatusOtakara() == 0) {
                 if (AtelGetMusicNumber() >= 0) {
                     ATEL_TRACE(g_AtelTraceRecoverCross);
-                    SndMusicCrossStart(AtelGetMusicNumber(), 0x78);
+                    SndMusicCrossStart(AtelGetMusicNumber(), MUSIC_FADE_FRAMES);
                 } else {
                     ATEL_TRACE(g_AtelTraceRecoverFadeOut);
-                    SndMusicVolumeFadeOut(SndGetNowPlayMusic(), 0x78);
+                    SndMusicVolumeFadeOut(SndGetNowPlayMusic(), MUSIC_FADE_FRAMES);
                 }
             }
             ret = 1;
@@ -846,14 +864,15 @@ static inline void AtelBattleEndNextSepGroup(s32 *state)
 int Atel_BattleEndSepStep(s32 *state)
 {
     int ret = 0;
-    EvGameState *h = AtelChangeCurrentCtrl(0);
+    EvGameState *saved = AtelChangeCurrentCtrl(ATEL_EVENT_CTRL);
 
     switch (*state) {
     case 0:
         g_AtelBattleEndSepGroup = 0;
         *state = 1;
     case 1:
-        if (EE_PROTO(int (*)(u32), op_oef2_sound_cue_check)(0xFFFFFFFF) == 0) {
+        /* This caller passes an unsigned word. The signed declaration extends -1 to 64 bits. */
+        if (EE_PROTO(int (*)(u32), op_oef2_sound_cue_check)(0xFFFFFFFFU) == 0) {
             *state = 4;
         }
         break;
@@ -885,7 +904,7 @@ int Atel_BattleEndSepStep(s32 *state)
     default:
         break;
     }
-    AtelSetCurrentCtrl(h);
+    AtelSetCurrentCtrl(saved);
     return ret;
 }
 
@@ -901,8 +920,8 @@ void AtelRegistBattleEndSepStep(void)
 
 int Atel_BattleEndMapStep(s32 *state)
 {
-    int busy = 0;
-    EvGameState *h = AtelChangeCurrentCtrl(0);
+    int done = 0;
+    EvGameState *saved = AtelChangeCurrentCtrl(ATEL_EVENT_CTRL);
 
     switch (*state) {
     case 0:
@@ -911,7 +930,7 @@ int Atel_BattleEndMapStep(s32 *state)
         *state = 1;
         break;
     case 1:
-        if (yiGetRenderStatus() & 0x40) {
+        if (yiGetRenderStatus() & FIELD_TEXTURES_BUSY) {
             break;
         }
         ATEL_TRACE(g_AtelTraceReadTexDone);
@@ -919,15 +938,15 @@ int Atel_BattleEndMapStep(s32 *state)
         *state = 2;
         break;
     case 2: {
-        int v;
+        int mapNo;
         ATEL_TRACE(g_AtelTraceReadFieldObj, TkGetNowEventJumpMapNo(), TkGetNowEventJumpMapIdNo());
-        v = TkGetNowEventJumpMapNo();
-        yiFieldObjReadNB(v, TkGetNowEventJumpMapIdNo());
+        mapNo = TkGetNowEventJumpMapNo();
+        yiFieldObjReadNB(mapNo, TkGetNowEventJumpMapIdNo());
         *state = 3;
         break;
     }
     case 3:
-        if (yiGetRenderStatus() & 0x20) {
+        if (yiGetRenderStatus() & FIELD_OBJECTS_BUSY) {
             break;
         }
         *state = 4;
@@ -939,11 +958,12 @@ int Atel_BattleEndMapStep(s32 *state)
         ATEL_TRACE(g_AtelTraceRecoverFP);
         FlushCache(0);
         Yn_GuideMapSetMapNo(g_AtelBattleGuideMapNo);
-        EE_PROTO(int (*)(const FieldParticleSnapshot *), pppFpLoadStat)(&g_AtelBattleFieldParticles); /* an int result is reserved here, the definition can only be void */
+        /* The caller reserves v0 after the call despite the void implementation. */
+        EE_PROTO(int (*)(const FieldParticleSnapshot *), pppFpLoadStat)(&g_AtelBattleFieldParticles);
         ATEL_TRACE(g_AtelTraceRecoverFPDone);
         *state = 5;
     case 5:
-        busy = 1;
+        done = 1;
         ATEL_TRACE(g_AtelTraceRecoverMap);
         AtelRecoverPreBgPage();
         ATEL_TRACE(g_AtelTraceRecoverFPDone);
@@ -954,59 +974,62 @@ int Atel_BattleEndMapStep(s32 *state)
     default:
         break;
     }
-    AtelSetCurrentCtrl(h);
-    return busy;
+    AtelSetCurrentCtrl(saved);
+    return done;
 }
 
-void Atel_BattleEndMapStart(int a)
+void Atel_BattleEndMapStart(int battleMapNo)
 {
-    if (a != TkGetNowEventJumpMapNo()) {
+    if (battleMapNo != TkGetNowEventJumpMapNo()) {
         AtelRegistCallbackQue2(0, Atel_BattleEndMapStep, g_AtelStrBattleEndMapReg);
     } else {
         ATEL_TRACE(g_AtelTracePopRenderState);
         yiPopRenderState();
         AtelSetMapIdPage(TkGetNowEventJumpMapIdNo());
         Yn_GuideMapSetMapNo(g_AtelBattleGuideMapNo);
-        EE_PROTO(int (*)(const FieldParticleSnapshot *), pppFpLoadStat)(&g_AtelBattleFieldParticles); /* an int result is reserved here, the definition can only be void */
+        /* As in Atel_BattleEndMapStep, the caller reserves v0. */
+        EE_PROTO(int (*)(const FieldParticleSnapshot *), pppFpLoadStat)(&g_AtelBattleFieldParticles);
         yiSetDrawMask(g_AtelBattleDrawMask);
         AtelSetGuideMapFlag();
         Yn_Dummy();
     }
 }
 
-void Atel_ReturnActorFromBattle(Actor *a, s32 arg1) {
-    u32 w38 = a->flags38.raw;
-    int b2 = (w38 >> 2) & 1;
-    int b8 = (w38 >> 8) & 1;
-    int b3 = (w38 >> 3) & 1;
+/* Keep the target of an outstanding battle-end effect in place. */
+void Atel_ReturnActorFromBattle(Actor *a, s32 deferEffectTarget) {
+    u32 flags = a->flags38.raw;
+    int keepPosition = (flags >> 2) & 1;
+    int applyPartyMask = (flags >> 8) & 1;
+    int keepMotion = (flags >> 3) & 1;
     ActorState *pos;
     int i;
 
-    a->flags38.raw &= ~4;
-    a->flags38.raw &= ~8;
-    a->flags38.raw &= ~0x100;
+    a->flags38.raw &= ~ATEL_KEEP_BATTLE_POS;
+    a->flags38.raw &= ~ATEL_KEEP_BATTLE_MOTION;
+    a->flags38.raw &= ~ATEL_KEEP_BATTLE_POS_PARTY;
     pos = AtelGetPosWorkAdrs(a);
-    if (arg1 == 0 || (u32)((g_AtelBattleEndKeepStatus & ATEL_END_MODE_MASK) - 3) >= 2 || a->boundPcId != g_AtelBattleEndStatusArg2) {
-        if (b2 && a->bindingType == ATEL_BIND_CHARACTER && a->character != 0) {
+    if (!deferEffectTarget || (u32)((g_AtelBattleEndKeepStatus & ATEL_END_MODE_MASK) - ATEL_END_EFFECT_WAIT) >= 2 ||
+        a->boundPcId != g_AtelBattleEndStatusArg2) {
+        if (keepPosition && a->bindingType == ATEL_BIND_CHARACTER && a->character != 0) {
             Ch_GetPos(a->character, &pos->x, &pos->y, &pos->z);
             Atel_SyncChrDir(a);
             pos->pose.rotation.yaw = pos->moveYaw;
 #ifdef FFX_TARGET_SEP28
             {
-                /* DEBT(REG): keep the actor ID in s3 across the float conversions. */
+                /* Without the pin the first position and actor ID swap s2 and s3. */
                 register int id EE_ONLY(__asm__("$19")) = a->id;
                 printf(g_AtelTraceBattlePos, id, pos->x, pos->y, pos->z);
                 printf(g_AtelTraceBattleAngle, pos->moveYaw);
             }
 #endif
         }
-        Atel_RestoreActorModel(a, b3, b8);
+        Atel_RestoreActorModel(a, keepMotion, applyPartyMask);
 #ifdef FFX_TARGET_SEP28
-        if (a->eventLinkFlags & 0x80) {
+        if (a->eventLinkFlags & LINK_KEEP_MOTION) {
             printf(g_AtelTraceDropMotion, a->id);
         }
 #endif
-        a->eventLinkFlags &= 0x7F;
+        a->eventLinkFlags &= ~LINK_KEEP_MOTION;
         Ch_SetPos3_thunk(a->character, pos->x, pos->y - 0.1f, pos->z);
         Ch_ClothReset(a->character);
         Ch_SetDirF(a->character, pos->moveYaw);
@@ -1014,10 +1037,10 @@ void Atel_ReturnActorFromBattle(Actor *a, s32 arg1) {
         Ch_SoundSetId(a->character, a->config.bytes.soundId);
         SndEventSetPcToActorFoot(a->config.bytes.soundId, a->id);
         AtelRecoverFPFromBattle(a);
-        if (a->bindingId == 3 && g_AtelNotAuronPatchFlag == 0) {
+        if (a->bindingId == MODEL_AURON && g_AtelNotAuronPatchFlag == 0) {
             TkChPatchM160(a->character, 1);
         }
-        if (a->bindingId == 7 && a->character != 0) {
+        if (a->bindingId == MODEL_RIKKU && a->character != 0) {
             if (a->attachmentMask & 1) {
                 ATEL_TRACE(g_AtelTraceHideRikku);
                 Ch_ModelSetHide(a->character, 1, 1);
@@ -1026,17 +1049,17 @@ void Atel_ReturnActorFromBattle(Actor *a, s32 arg1) {
                 Ch_ModelSetHide(a->character, 1, 0);
             }
         }
-        if (a->bindingId == 0x5001) {
+        if (a->bindingId == MODEL_SAVE_SPHERE) {
             for (i = 0; i < ATEL_PARTICLE_SLOTS; i++) {
-                int v = a->particles[i].idAndFlags & ~ATEL_PARTICLE_HAS_POSITION;
-                if (v) {
-                    ATEL_TRACE(g_AtelTraceSaveSphereRecover, a->id, v);
-                    pppFpIDdispOn(v);
+                int particleId = a->particles[i].idAndFlags & ~ATEL_PARTICLE_HAS_POSITION;
+                if (particleId) {
+                    ATEL_TRACE(g_AtelTraceSaveSphereRecover, a->id, particleId);
+                    pppFpIDdispOn(particleId);
                 }
             }
         }
-        a->recoveryFlags |= 1;
-        a->flags38.raw |= 1;
+        a->recoveryFlags |= ACTOR_RESTORED;
+        a->flags38.raw |= ATEL_FORCE_POSITION;
     }
 }
 
@@ -1055,7 +1078,7 @@ static inline int Atel_ChrRegStep(s32 *st, int step, int ret)
     case 0:
         g_AtelChrRegIndex = 0;
         g_AtelChrRegTotal = AtelGetCtrlworkActorTotal(AtelGetCurCtrlWork());
-        if (AtelGetCtrlWorkStatus(0) == 0) {
+        if (AtelGetCtrlWorkStatus(ATEL_EVENT_CTRL) == 0) {
             ret = 1;
         }
         *st = 1;
@@ -1084,9 +1107,9 @@ static inline int Atel_ChrRegStep(s32 *st, int step, int ret)
         return Atel_ChrRegStep(st, 4, ret);
     case 4: {
         Actor *a = AtelGetBasicWork(g_AtelChrRegIndex);
-        if (a->flags38.raw & 0x200) {
+        if (a->flags38.raw & ATEL_BATTLE_END_ELEM_0_OFF) {
             AtelBindElemOff(a, 0);
-            a->flags38.raw &= ~0x200;
+            a->flags38.raw &= ~ATEL_BATTLE_END_ELEM_0_OFF;
         }
         if (a->attachments.bindings.parts.characters[0] != 0 || !(a->attachmentMask & 1)) {
             return Atel_ChrRegStep(st, 6, ret);
@@ -1103,9 +1126,9 @@ static inline int Atel_ChrRegStep(s32 *st, int step, int ret)
         return Atel_ChrRegStep(st, 6, ret);
     case 6: {
         Actor *a = AtelGetBasicWork(g_AtelChrRegIndex);
-        if (a->flags38.raw & 0x400) {
+        if (a->flags38.raw & ATEL_BATTLE_END_ELEM_1_OFF) {
             AtelBindElemOff(a, 1);
-            a->flags38.raw &= ~0x400;
+            a->flags38.raw &= ~ATEL_BATTLE_END_ELEM_1_OFF;
         }
         if (a->attachments.bindings.parts.characters[1] == 0 && (a->attachmentMask & 2)) {
             ATEL_TRACE(g_AtelTraceReadElem, a->attachments.modelIds[1]);
@@ -1128,12 +1151,12 @@ static inline int Atel_ChrRegStep(s32 *st, int step, int ret)
             return Atel_ChrRegStep(st, 10, ret);
         }
         ATEL_TRACE(g_AtelTraceReadField, a->bindingId);
-        ChN_ReadSystemMGRPstart(a->bindingId, 0);
+        ChN_ReadSystemMGRPstart(a->bindingId, MOTION_FIELD);
         *st = 9;
         return Atel_ChrRegStep(st, 9, ret);
     }
     case 9:
-        if (ChN_ReadSystemMGRPsync(AtelGetBasicWork(g_AtelChrRegIndex)->bindingId, 0) == 1) {
+        if (ChN_ReadSystemMGRPsync(AtelGetBasicWork(g_AtelChrRegIndex)->bindingId, MOTION_FIELD) == 1) {
             break;
         }
         return Atel_ChrRegStep(st, 10, ret);
@@ -1143,12 +1166,12 @@ static inline int Atel_ChrRegStep(s32 *st, int step, int ret)
             return Atel_ChrRegStep(st, 12, ret);
         }
         ATEL_TRACE(g_AtelTraceReadSwim, a->bindingId);
-        ChN_ReadSystemMGRPstart(a->bindingId, 2);
+        ChN_ReadSystemMGRPstart(a->bindingId, MOTION_SWIM);
         *st = 11;
         return Atel_ChrRegStep(st, 11, ret);
     }
     case 11:
-        if (ChN_ReadSystemMGRPsync(AtelGetBasicWork(g_AtelChrRegIndex)->bindingId, 2) == 1) {
+        if (ChN_ReadSystemMGRPsync(AtelGetBasicWork(g_AtelChrRegIndex)->bindingId, MOTION_SWIM) == 1) {
             break;
         }
         *st = 12;
@@ -1160,19 +1183,19 @@ static inline int Atel_ChrRegStep(s32 *st, int step, int ret)
             a->character = TkCh_Allocate2(a->bindingId, a->id);
             ATEL_TRACE(g_AtelTraceRestartChr, a->bindingId, a->character);
             TkChSetBattleChrNum(a);
-            if (a->flags38.raw & 0x10) {
+            if (a->flags38.raw & ATEL_BIND_EFFECT) {
                 op_et_bindeff(a->character);
                 ATEL_TRACE(g_AtelTraceRestartBindEffect, a->id, a->character);
                 op_et_bindeff_draw_on(a->character);
                 ATEL_TRACE(g_AtelTraceRestartBindEffectOn, a->id, a->character);
             }
-            if (a->flags38.raw & 0x20) {
+            if (a->flags38.raw & ATEL_BIND_EFFECT2_0) {
                 AtelBindEff2On(a, 0);
             }
-            if (a->flags38.raw & 0x40) {
+            if (a->flags38.raw & ATEL_BIND_EFFECT2_1) {
                 AtelBindEff2On(a, 1);
             }
-            if (a->flags38.raw & 0x80) {
+            if (a->flags38.raw & ATEL_BIND_EFFECT2_2) {
                 AtelBindEff2On(a, 2);
             }
         }
@@ -1182,7 +1205,7 @@ static inline int Atel_ChrRegStep(s32 *st, int step, int ret)
                 a->attachments.modelIds[i] = AtelGetElemId(a->boundPcId, i);
                 if (a->attachments.modelIds[i] != 0) {
                     a->attachments.bindings.parts.characters[i] = TkCh_Allocate(a->attachments.modelIds[i]);
-                    Ch_SoundSetId(a->attachments.bindings.parts.characters[i], 0xF);
+                    Ch_SoundSetId(a->attachments.bindings.parts.characters[i], ATEL_FOOT_DEFAULT);
                     ATEL_TRACE(g_AtelTraceRestartElem, a->attachments.modelIds[i], a->attachments.bindings.parts.characters[i]);
                     TkCh_BindToElem(a->bindingId, a->attachments.bindings.parts.characters[i], a->character, a->attachments.bindings.parts.elementIds[i], i);
                 }
@@ -1192,7 +1215,7 @@ static inline int Atel_ChrRegStep(s32 *st, int step, int ret)
                 Ch_Vu1SetClipmode(a->attachments.bindings.parts.characters[i], a->attachments.clipFlags[i].mode);
             }
         }
-        if (!(a->flags34.w & 0x400000) && a->character != 0 && !(a->recoveryFlags & 1)) {
+        if (!(a->flags34.w & ATEL_ACTOR_RUN_IN_BATTLE) && a->character != 0 && !(a->recoveryFlags & ACTOR_RESTORED)) {
             Atel_ReturnActorFromBattle(a, 1);
         }
         *st = 13;
@@ -1211,7 +1234,7 @@ static inline int Atel_ChrRegStep(s32 *st, int step, int ret)
     case 15: {
         int i;
         for (i = 0; i < g_AtelChrRegTotal; i++) {
-            AtelGetBasicWork(i)->flags34.w |= 4;
+            AtelGetBasicWork(i)->flags34.w |= ATEL_ACTOR_BATTLE_RESUMED;
         }
         ATEL_TRACE(g_AtelTraceRecoverUc);
         g_AtelCurCtrlWork->ucRecoveryFrames = 3;
@@ -1226,7 +1249,7 @@ static inline int Atel_ChrRegStep(s32 *st, int step, int ret)
 int Atel_ChrRegCallback(s32 *st)
 {
     int ret;
-    EvGameState *saved = AtelChangeCurrentCtrl(0);
+    EvGameState *saved = AtelChangeCurrentCtrl(ATEL_EVENT_CTRL);
 
     ret = Atel_ChrRegStep(st, *st, 0);
     AtelSetCurrentCtrl(saved);
@@ -1241,15 +1264,15 @@ void AtelRegistBattleEndChrReg(void)
 void Atel_BattleEndTranslateBGSeps(void)
 {
     ATEL_TRACE(g_AtelTraceRestartFadeBG);
-    Atel_TranslateBGSeps(0x78, 0x7F, 1);
+    Atel_TranslateBGSeps(MUSIC_FADE_FRAMES, 0x7F, 1);
 }
 
 int Atel_BattleEndDoneStep(int *state)
 {
-    EvGameState *saved = AtelChangeCurrentCtrl(0);
+    EvGameState *saved = AtelChangeCurrentCtrl(ATEL_EVENT_CTRL);
 
     ATEL_TRACE(g_AtelTraceRecoverDone);
-    g_AtelCurCtrlWork->flags.w &= ~0x03000000;
+    g_AtelCurCtrlWork->flags.w &= ~ATEL_CTRL_BATTLE_MASK;
     Atel_BattleEndTranslateBGSeps();
     g_AtelCurCtrlWork->motion.previous[0] = g_AtelCurCtrlWork->motion.current[0];
     g_AtelCurCtrlWork->motion.previous[1] = g_AtelCurCtrlWork->motion.current[1];
@@ -1269,27 +1292,26 @@ int Atel_BattleEndDone2Step(int *state)
     return 1;
 }
 
-void AtelRegistBattleEndDone(int a)
+void AtelRegistBattleEndDone(int openRewards)
 {
     AtelRegistCallbackQue2(0, Atel_BattleEndDoneStep, g_AtelStrBattleEndDone);
-    if (a == 0) {
+    if (!openRewards) {
         AtelRegistCallbackQue2(0, Atel_BattleEndDone2Step, g_AtelStrBattleEndDone2);
     }
 }
 
-void AtelEventRequestBattleEndEntries(int a, int battleKey)
+void AtelEventRequestBattleEndEntries(int startedByScript, int battleKey)
 {
-    EvGameState *v1;
+    EvGameState *saved;
 
-    v1 = AtelChangeCurrentCtrl(0);
+    saved = AtelChangeCurrentCtrl(ATEL_EVENT_CTRL);
     ATEL_TRACE(g_AtelTraceForceTag);
     Atel_RequestBattleEndEntries(battleKey);
     ATEL_TRACE(g_AtelTraceForceTagDone);
-    AtelSetCurrentCtrl(v1);
+    AtelSetCurrentCtrl(saved);
 }
 
-/* One step of the movie after a battle: wait for the disc and the sound, start the movie, wait for its end. ret is a parameter as in
- * Atel_ChrRegCallback, where it can change on the way; here only the last step sets it. */
+/* Start the movie once the disc and sound are idle. Only the last step reports completion. */
 static inline int Atel_BattleEndMovieNext(s32 *state, int step, int ret)
 {
     switch (step) {
@@ -1303,15 +1325,16 @@ static inline int Atel_BattleEndMovieNext(s32 *state, int step, int ret)
         break;
     case 2:
         MovieStartById(g_AtelBattleEndMovieId, g_AtelBattleEndMovieArg);
-        EE_PROTO(int (*)(void), MovieReleaseStartHold)(); /* an int result is reserved here, the definition can only be void */
+        /* The following store uses v1 because this caller reserves v0. */
+        EE_PROTO(int (*)(void), MovieReleaseStartHold)();
         *state = 3;
         break;
     case 3:
         {
-            int v = MovieCheckEndAndRelease();
-            int t = MovieGetFrameNoScaled();
-            if (g_AtelBattleEndMovieFadeoutTime > 0 && t >= g_AtelBattleEndMovieFadeoutTime) {
-                ATEL_TRACE(g_AtelTraceFadeMovie, t, g_AtelBattleEndMovieFadeoutTime, g_AtelBattleEndMovieFadeoutFrames, g_AtelBattleEndMovieFadeoutWait);
+            int status = MovieCheckEndAndRelease();
+            int frame = MovieGetFrameNoScaled();
+            if (g_AtelBattleEndMovieFadeoutTime > 0 && frame >= g_AtelBattleEndMovieFadeoutTime) {
+                ATEL_TRACE(g_AtelTraceFadeMovie, frame, g_AtelBattleEndMovieFadeoutTime, g_AtelBattleEndMovieFadeoutFrames, g_AtelBattleEndMovieFadeoutWait);
                 if (g_AtelBattleEndMovieFadeoutWait != 0) {
                     ATEL_TRACE(g_AtelTraceFadeMovieWhite);
                     Sg_FadeOutW(g_AtelBattleEndMovieFadeoutFrames);
@@ -1321,7 +1344,7 @@ static inline int Atel_BattleEndMovieNext(s32 *state, int step, int ret)
                 }
                 g_AtelBattleEndMovieFadeoutTime = -1;
             }
-            if (v & 1) {
+            if (status & 1) {
                 MovieStopAndRelease();
                 ATEL_TRACE(g_AtelTraceMovieDone);
                 ret = 1;
@@ -1339,10 +1362,10 @@ int Atel_BattleEndMovieStep(s32 *state)
     return Atel_BattleEndMovieNext(state, *state, 0);
 }
 
-void AtelRegistBattleEndMovie(s32 a, s32 b)
+void AtelRegistBattleEndMovie(s32 movieId, s32 movieArg)
 {
-    g_AtelBattleEndMovieId = a;
-    g_AtelBattleEndMovieArg = b;
+    g_AtelBattleEndMovieId = movieId;
+    g_AtelBattleEndMovieArg = movieArg;
     AtelRegistCallbackQue2(0, Atel_BattleEndMovieStep, g_AtelStrBattleEndMovie);
 }
 
@@ -1371,11 +1394,11 @@ int Atel_EffectCallback(int *state)
     return r;
 }
 
-void AtelRegistBattleEndEffect(s32 a, s32 b)
+void AtelRegistBattleEndEffect(s32 effectId, s32 target)
 {
-    g_AtelEffectReadArg = a;
-    g_AtelEffectStartArg = b;
-    ATEL_TRACE(g_AtelTraceEffectId, a, b);
+    g_AtelEffectReadArg = effectId;
+    g_AtelEffectStartArg = target;
+    ATEL_TRACE(g_AtelTraceEffectId, effectId, target);
     AtelRegistCallbackQue2(0, Atel_EffectCallback, g_AtelStrEffect);
     AtelSetEffectState(1);
 }
@@ -1421,16 +1444,16 @@ void AtelRegistBattleEndCamera(void)
     AtelRegistCallbackQue2(0, Atel_CameraCallback, g_AtelStrBattleEndCamera);
 }
 
-void AtelSetEncountBattleEndStatus(AtelBattleEndStatus status, s32 b, s32 c)
+void AtelSetEncountBattleEndStatus(AtelBattleEndStatus status, s32 resource, s32 target)
 {
     g_AtelBattleEndStatus = status;
-    g_AtelBattleEndStatusArg1 = b;
-    g_AtelBattleEndStatusArg2 = c;
+    g_AtelBattleEndStatusArg1 = resource;
+    g_AtelBattleEndStatusArg2 = target;
 }
 
 int AtelGetStatusWinForm(void)
 {
-    if (g_AtelBattleEndStatus & 0x8000) {
+    if (g_AtelBattleEndStatus & ATEL_END_NO_WIN_FORM) {
         ATEL_TRACE(g_AtelTraceNoWinForm);
         return 0;
     }
@@ -1476,38 +1499,38 @@ int AtelGetKeepPlayStatusFanfare(void)
 
 int AtelGetKeepPlayStatusNoStopFanfare(void)
 {
-    if (g_AtelBattleEndKeepStatus & 0x20000) {
+    if (g_AtelBattleEndKeepStatus & ATEL_END_KEEP_FANFARE) {
         return 1;
     }
     return 0;
 }
 
-int AtelSetBattleEndKeepRecoverType(s32 v)
+int AtelSetBattleEndKeepRecoverType(s32 status)
 {
-    ATEL_TRACE(g_AtelTraceKeepRecover, v & ~ATEL_END_MODE_MASK);
-    g_AtelBattleEndKeepStatus = v & ~ATEL_END_MODE_MASK;
+    ATEL_TRACE(g_AtelTraceKeepRecover, status & ~ATEL_END_MODE_MASK);
+    g_AtelBattleEndKeepStatus = status & ~ATEL_END_MODE_MASK;
     NO_RESULT;
 }
 
 int AtelGetKeepPlayStatusRecover(void)
 {
-    if (g_AtelBattleEndKeepStatus & 0x800) {
+    if (g_AtelBattleEndKeepStatus & ATEL_END_NO_MUSIC_RECOVERY) {
         return 0;
     }
     return 1;
 }
 
 int AtelGetKeepPlayStatusOtakara(void) {
-    return (g_AtelBattleEndKeepStatus & ATEL_END_MODE_MASK) == 0;
+    return (g_AtelBattleEndKeepStatus & ATEL_END_MODE_MASK) == ATEL_END_REWARDS;
 }
 
 int AtelGetPlayStatusOtakara(void) {
-    return (g_AtelBattleEndStatus & ATEL_END_MODE_MASK) == 0;
+    return (g_AtelBattleEndStatus & ATEL_END_MODE_MASK) == ATEL_END_REWARDS;
 }
 
 int AtelGetKeepPlayStatusFadeIn(void)
 {
-    if (g_AtelBattleEndKeepStatus & 0x1000) {
+    if (g_AtelBattleEndKeepStatus & ATEL_END_NO_FADE_IN) {
         return 0;
     }
     return 1;
@@ -1515,7 +1538,7 @@ int AtelGetKeepPlayStatusFadeIn(void)
 
 int AtelGetKeepPlayStatusWhiteInOut(void)
 {
-    if (g_AtelBattleEndKeepStatus & 0x2000) {
+    if (g_AtelBattleEndKeepStatus & ATEL_END_WHITE_FADE) {
         return 1;
     }
     return 0;
@@ -1523,6 +1546,7 @@ int AtelGetKeepPlayStatusWhiteInOut(void)
 
 int TkCheckSoftWareReset(void)
 {
+    enum { RESET_BUTTONS = OP_PAD_SELECT | OP_PAD_START | OP_PAD_L1 | OP_PAD_R1 | OP_PAD_L2 | OP_PAD_R2 };
     int ret = 1;
     int i;
 
@@ -1532,7 +1556,7 @@ int TkCheckSoftWareReset(void)
     }
 #endif
     for (i = 0; i < 6; i++) {
-        if (TkGetControlerHist(0, 0, -(i + 1)) != 0x90F) {
+        if (TkGetControlerHist(0, 0, -(i + 1)) != RESET_BUTTONS) {
             ret = 0;
         }
     }
@@ -1607,11 +1631,11 @@ void AtelResetForSoftReset(void)
 #ifdef FFX_TARGET_SEP28
         printf("TK:GAMEOVER FADEOUT\n");
 #endif
-        SndMusicVolumeFadeOut(SndGetNowPlayMusic(), 0x78);
+        SndMusicVolumeFadeOut(SndGetNowPlayMusic(), MUSIC_FADE_FRAMES);
     }
-    SndMusicStop(0x8A);
-    SndMusicClear(0x8A);
-    AtelRegistMusicNumber(-1);
+    SndMusicStop(ATEL_MUSIC_FANFARE);
+    SndMusicClear(ATEL_MUSIC_FANFARE);
+    AtelRegistMusicNumber(ATEL_MUSIC_NONE);
     AtelForceMusicAllStop();
     AtelMovieReleaseBuffers(1);
     if (MovieIsActive() != 0) {
@@ -1637,9 +1661,9 @@ void AtelResetForSoftReset(void)
     TkCdReadSync(0);
     TkSyncV(0);
     Sg_CacheClear();
-    prev = AtelChangeCurrentCtrl(0);
-    g_AtelCurCtrlWork->flags.w |= 0x80;
-    g_AtelCurCtrlWork->f210.w |= 2;
+    prev = AtelChangeCurrentCtrl(ATEL_EVENT_CTRL);
+    g_AtelCurCtrlWork->flags.w |= ATEL_CTRL_EVENT_JUMP;
+    g_AtelCurCtrlWork->f210.w |= ATEL_JUMP_PENDING;
     AtelResetScreenFilters();
 #if !defined(FFX_MSG_EARLY)
     Atel_ResetTextLanguage();
@@ -1653,7 +1677,7 @@ void AtelResetForSoftReset(void)
 }
 
 void AtelResetForGameOver(void) {
-    EvGameState *temp_16;
+    EvGameState *prev;
 
     TOReset1();
     MsBtlGetInit();
@@ -1673,20 +1697,20 @@ void AtelResetForGameOver(void) {
 #ifdef FFX_TARGET_SEP28
         printf("TK:GAMEOVER FADEOUT\n");
 #endif
-        SndMusicVolumeFadeOut(SndGetNowPlayMusic(), 0x78);
+        SndMusicVolumeFadeOut(SndGetNowPlayMusic(), MUSIC_FADE_FRAMES);
     }
-    SndMusicStop(0x8AU);
-    SndMusicClear(0x8AU);
-    AtelRegistMusicNumber(-1);
+    SndMusicStop(ATEL_MUSIC_FANFARE);
+    SndMusicClear(ATEL_MUSIC_FANFARE);
+    AtelRegistMusicNumber(ATEL_MUSIC_NONE);
     SndSepClearAll();
     AtelStopSoundAll();
     func_002D7C28(-2);
     AtelClearSepLoadCount();
     AtelClearSepGroupMask();
     AtelSetMovieState(ATEL_MOVIE_RELEASE);
-    temp_16 = AtelChangeCurrentCtrl(0);
-    g_AtelCurCtrlWork->flags.w |= 0x80;
-    g_AtelCurCtrlWork->f210.w |= 2;
+    prev = AtelChangeCurrentCtrl(ATEL_EVENT_CTRL);
+    g_AtelCurCtrlWork->flags.w |= ATEL_CTRL_EVENT_JUMP;
+    g_AtelCurCtrlWork->f210.w |= ATEL_JUMP_PENDING;
     AtelResetScreenFilters();
 #ifndef FFX_MSG_LEGACY
     Atel_ResetTextLanguage();
@@ -1694,101 +1718,105 @@ void AtelResetForGameOver(void) {
     TkInitMessageSpeed();
 #endif
     AtelSetEventJumpNoFade(0x17, 0);
-    AtelSetCurrentCtrl(temp_16);
+    AtelSetCurrentCtrl(prev);
 }
 
 void Atel_SetPartyMask(void)
 {
-    int ids[3];
+    int ids[ATEL_PARTY_SIZE];
     int i;
 
     g_AtelPartyMask = 0;
     MsGetSavePartyMember(&ids[0], &ids[1], &ids[2]);
-    for (i = 0; i < 3; i++) {
-        if (ids[i] != 0xFF) {
+    for (i = 0; i < ATEL_PARTY_SIZE; i++) {
+        if (ids[i] != BTL_NO_ACTOR) {
             g_AtelPartyMask |= 1 << ids[i];
         }
     }
 }
 
-int AtelBattleEndCallback(int a, int battleKey, int c, int d)
+/* Scripted battles may replace the rewards menu with a movie or an effect.
+ * The callback queue restores the field in sound, map, then actor order. */
+int AtelBattleEndCallback(int startedByScript, int battleKey, int battleMapNo, int result)
 {
-    SaveData *r;
+    SaveData *save;
     EvGameState *saved;
-    int ok;
+    int openRewards;
 
     Atel_SetPartyMask();
-    r = TkGetSaveEventAddress();
+    save = TkGetSaveEventAddress();
     ATEL_TRACE(g_AtelTraceEndCallback);
     AtelSetEffectState(0);
     Atel_RestoreLights();
     SndSepLock(0);
     SndStopStream();
     TkSndSetStandbyVoice(0);
-    ATEL_TRACE(g_AtelTraceExitType, d);
+    ATEL_TRACE(g_AtelTraceExitType, result);
     ATEL_TRACE(g_AtelTraceRecoverType, g_AtelBattleEndStatus);
-    ATEL_TRACE(g_AtelTraceBattleType, a);
+    ATEL_TRACE(g_AtelTraceBattleType, startedByScript);
     TkSetVibrateMaskBit(1, 1);
     TkSetVibrateMaskBit(2, 1);
     TkSetVibrateMaskBit(3, 1);
-    r->xD0 = d;
-    if (d == 6) {
+    save->xD0 = result;
+    if (result == BTL_RESULT_SOFT_RESET) {
         AtelResetForSoftReset();
     } else {
-        saved = AtelChangeCurrentCtrl(0);
+        saved = AtelChangeCurrentCtrl(ATEL_EVENT_CTRL);
         g_AtelBattleEndKeepStatus = g_AtelBattleEndStatus;
-        if (d == 1 && AtelGetPlayStatusGameOver()) {
+        if (result == BTL_RESULT_DEFEAT && AtelGetPlayStatusGameOver()) {
             AtelResetForGameOver();
         } else {
             AtelSetMenuOtakaraFlag();
-            AtelEventRequestBattleEndEntries(a, battleKey);
+            AtelEventRequestBattleEndEntries(startedByScript, battleKey);
             Atel_SetRunInBattle();
-            ok = 0;
+            openRewards = 0;
             if (g_AtelCurCtrlWork->script != 0) {
                 AtelEventRegistFootInfo(g_AtelCurCtrlWork->script);
                 SndPopFootStatus();
             }
-            if (a == 1) {
-                g_AtelCurCtrlWork->flags.u = (g_AtelCurCtrlWork->flags.u & 0xFCFFFFFF) | 0x2000000;
-                if (!(g_AtelBattleEndStatus & 0x4000)) {
+            if (startedByScript == 1) {
+                g_AtelCurCtrlWork->flags.u = (g_AtelCurCtrlWork->flags.u & ~ATEL_CTRL_BATTLE_MASK) |
+                                            (ATEL_BATTLE_END << ATEL_CTRL_BATTLE_SHIFT);
+                if (!(g_AtelBattleEndStatus & ATEL_END_KEEP_CAMERA)) {
                     AtelRegistBattleEndCamera();
                 }
                 switch (g_AtelBattleEndStatus & ATEL_END_MODE_MASK) {
-                case 2:
-                    AtelRegistMusicNumber(-1);
+                case ATEL_END_MOVIE:
+                    AtelRegistMusicNumber(ATEL_MUSIC_NONE);
                     AtelRegistBattleEndMovie(g_AtelBattleEndStatusArg1, g_AtelBattleEndStatusArg2);
                     break;
-                case 3:
-                case 4:
+                case ATEL_END_EFFECT_WAIT:
+                case ATEL_END_EFFECT:
                     AtelRegistBattleEndEffect(g_AtelBattleEndStatusArg1, g_AtelBattleEndStatusArg2);
                     ATEL_TRACE(g_AtelTraceRecoverEffect);
                     break;
-                case 1:
+                case ATEL_END_DEFAULT_MODE:
                     break;
-                case 0:
+                case ATEL_END_REWARDS:
                 default:
                     ATEL_TRACE(g_AtelTraceRecoverOtakara);
-                    ok = 1;
+                    openRewards = 1;
                     break;
                 }
             } else {
-                g_AtelCurCtrlWork->flags.u = (g_AtelCurCtrlWork->flags.u & 0xFCFFFFFF) | 0x1000000;
-                ok = 1;
+                g_AtelCurCtrlWork->flags.u = (g_AtelCurCtrlWork->flags.u & ~ATEL_CTRL_BATTLE_MASK) |
+                                            (ATEL_BATTLE_ACTIVE << ATEL_CTRL_BATTLE_SHIFT);
+                openRewards = 1;
                 g_AtelBattleEndKeepStatus = 0;
                 AtelRegistBattleEndCamera();
             }
             AtelRegistBattleEndMusicStep();
             AtelRegistBattleEndSepStep();
-            Atel_BattleEndMapStart(c);
+            Atel_BattleEndMapStart(battleMapNo);
             AtelRegistBattleEndChrReg();
-            if (a == 1 && (g_AtelBattleEndStatus & ATEL_END_MODE_MASK) == 3) {
+            if (startedByScript == 1 && (g_AtelBattleEndStatus & ATEL_END_MODE_MASK) == ATEL_END_EFFECT_WAIT) {
                 ATEL_TRACE(g_AtelTraceRegistEffectDone);
                 AtelRegistBattleEndEffectDone();
             }
-            AtelRegistBattleEndDone(ok);
-            if (ok) {
-                ATEL_TRACE(g_AtelTraceOpenOtakara, 0x10000);
-                Sg_MenuSetReserve(0x40010002);
+            AtelRegistBattleEndDone(openRewards);
+            if (openRewards) {
+                ATEL_TRACE(g_AtelTraceOpenOtakara, TK_MENU_MODE_BTL_END);
+                Sg_MenuSetReserve(REWARDS_MENU);
                 g_AtelBattleEndKeepStatus &= ~ATEL_END_MODE_MASK;
             }
         }
