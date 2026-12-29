@@ -13,11 +13,11 @@
 #include "ffx/battle_ids.h"
 #include "ffx/op_pad.h"
 #include "ffx/menu_screens.h"
+#include "ffx/yi_map.h"
 
 enum { MOTION_FIELD = 0, MOTION_SWIM = 2 };
 enum { LINK_KEEP_MOTION = 0x80, ACTOR_RESTORED = 1 };
 enum { MUSIC_BATTLE = 0x10, MUSIC_FADE_FRAMES = 120 };
-enum { FIELD_OBJECTS_BUSY = 0x20, FIELD_TEXTURES_BUSY = 0x40 };
 enum { REWARDS_MENU = ATEL_RESERVED_MENU | TK_MENU_MODE_BTL_END | 2 };
 
 #ifdef FFX_TARGET_SEP28
@@ -928,7 +928,7 @@ int Atel_BattleEndMapStep(s32 *state)
         *state = 1;
         break;
     case 1:
-        if (yiGetRenderStatus() & FIELD_TEXTURES_BUSY) {
+        if (yiGetRenderStatus() & YI_RENDER_TEXTURES_BUSY) {
             break;
         }
         ATEL_TRACE(g_AtelTraceReadTexDone);
@@ -944,7 +944,7 @@ int Atel_BattleEndMapStep(s32 *state)
         break;
     }
     case 3:
-        if (yiGetRenderStatus() & FIELD_OBJECTS_BUSY) {
+        if (yiGetRenderStatus() & YI_RENDER_OBJECTS_BUSY) {
             break;
         }
         *state = 4;

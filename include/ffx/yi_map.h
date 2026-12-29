@@ -271,9 +271,26 @@ typedef struct YiMatrixPacket {
     u8 pad_50[0x10];
 } YiMatrixPacket;
 
-/* yiRender_draw sends DObjs of type 1 in an initial pass before sorting
- * the other objects. Native 8001 enables and disables just that pass. */
-enum { YI_RENDER_DOBJ_FIRST_PASS = 0x10 };
+/* Shared by yiGetRenderStatus, yiRenderEnable and yiRenderDisable. */
+enum YiRenderFlags {
+    YI_RENDER_ENABLED          = 0x1,
+    YI_RENDER_COLOR_TRANSFORM  = 0x4,
+    YI_RENDER_IGNORE_FOG_BIAS  = 0x8,
+    YI_RENDER_DOBJ_FIRST_PASS  = 0x10, /* native 8001 toggles the type 1 pass before sorting */
+    YI_RENDER_OBJECTS_BUSY     = 0x20,
+    YI_RENDER_TEXTURES_BUSY    = 0x40,
+    YI_RENDER_READ_PENDING     = 0x80,
+    YI_RENDER_UPDATE_PALETTE   = 0x100,
+    YI_RENDER_REUSE_PALETTE    = 0x200,
+    YI_RENDER_SKIP_LAST_PASS   = 0x400, /* the separate list of packet nodes with flag 0x10 */
+    YI_RENDER_LOCK_MATRICES    = 0x800,
+    YI_RENDER_BATTLE_MAP       = 0x1000,
+    YI_RENDER_FIELD_MAP        = 0x2000,
+    YI_RENDER_PRE_BG           = 0x4000,
+    YI_RENDER_DOBJ_COLORS      = 0x40000,
+    YI_RENDER_SCREEN_EFFECT    = 0x1000000,
+    YI_RENDER_KEEP_ZBUF        = 0x2000000
+};
 
 /* The work of the yiRender functions, only one: g_YiRenderWork. Not all members are known. */
 typedef struct YiRenderWork {

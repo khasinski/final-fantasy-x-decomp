@@ -39,7 +39,7 @@ void yiSetPaletteHsvInt(int a, int b, int c, int d)
 
 void yiSetRenderParam(int v)
 {
-    yiRenderEnable(0x100);
+    yiRenderEnable(YI_RENDER_UPDATE_PALETTE);
     g_YiRenderWork.paletteMode = v;
 }
 
@@ -60,7 +60,7 @@ void yiSetPaletteMulAdd(float a, float b, float c, float d, float e, float f) {
 }
 
 void YiRenderStatus_clearBit8(void) {
-    yiRenderDisable(256);
+    yiRenderDisable(YI_RENDER_UPDATE_PALETTE);
 }
 
 #ifndef FFX_MSG_LEGACY
@@ -193,7 +193,7 @@ void yiRender_setfogparam(YiRenderWork *s)
     s->f68384 = 255.0f - s->f68374;
     s->f68388 = -near_f;
     *(void **)&s->w6838C = 0;
-    if (s->renderFlags & 8) {
+    if (s->renderFlags & YI_RENDER_IGNORE_FOG_BIAS) {
         s->f68384 = 255.0f;
     }
 }
@@ -768,7 +768,7 @@ void yiRender_draw(void *p, int v)
     if (s->w687B8 == 0) {
         return;
     }
-    if (!(s->renderFlags & 1)) {
+    if (!(s->renderFlags & YI_RENDER_ENABLED)) {
         return;
     }
     s->chainCount = 0;
@@ -790,11 +790,11 @@ void yiRender_draw(void *p, int v)
     r778_pkt(s, g_YiVifFlushPacket);
     s->wC0E18 = 0x400;
     r778_ref(s, s->textureHead, 0x4008);
-    if (s->renderFlags & 0x100) {
+    if (s->renderFlags & YI_RENDER_UPDATE_PALETTE) {
         yiPalette_Update(s);
         r778_ref(s, s->outputHead, s->clutPacketQwc);
 #ifdef FFX_TARGET_INTL
-    } else if (s->renderFlags & 0x200) {
+    } else if (s->renderFlags & YI_RENDER_REUSE_PALETTE) {
         /* Reuse the processed palette without recalculating it. */
         r778_ref(s, s->outputHead, s->clutPacketQwc);
 #endif
@@ -828,7 +828,7 @@ void yiRender_draw(void *p, int v)
     r778_ref(s, &s->pkt67EC0, 5);
     r778_pkt(s, g_YiVifBaseOffsetPacket);
     prm[0] = 0xFFFF;
-    if (s->renderFlags & 4) {
+    if (s->renderFlags & YI_RENDER_COLOR_TRANSFORM) {
         prm[1] = 1;
     } else {
         prm[1] = 0;
@@ -838,7 +838,7 @@ void yiRender_draw(void *p, int v)
     yiRender_addUnpackBlock(s, 5, prm, 1);
     last = -1;
     yiRender_addUnpackBlock(s, 0x2C, g_YiEmptyGifTag, 1);
-    if (s->renderFlags & 0x10) {
+    if (s->renderFlags & YI_RENDER_DOBJ_FIRST_PASS) {
         for (i = 0; i < s->w687B8; i++) {
             if (s->ent[i].h82 != 1) {
                 continue;
@@ -865,7 +865,7 @@ void yiRender_draw(void *p, int v)
                     yiRender_addUnpackBlock(s, 5, prm, 1);
                     last = node->dobj;
                     r778_ref(s, &s->ent[last], 5);
-                    if (s->renderFlags & 0x40000) {
+                    if (s->renderFlags & YI_RENDER_DOBJ_COLORS) {
                         fv[0] = (float)s->ent[last].rgbaA0[0] - 128.0f;
                         fv[1] = (float)s->ent[last].rgbaA0[1] - 128.0f;
                         fv[2] = (float)s->ent[last].rgbaA0[2] - 128.0f;
@@ -997,7 +997,7 @@ void yiRender_draw(void *p, int v)
             if (last != node->dobj) {
                 last = node->dobj;
                 r778_ref(s, &s->ent[last], 5);
-                if (s->renderFlags & 0x40000) {
+                if (s->renderFlags & YI_RENDER_DOBJ_COLORS) {
                     fv[0] = (float)s->ent[last].rgbaA0[0] - 128.0f;
                     fv[1] = (float)s->ent[last].rgbaA0[1] - 128.0f;
                     fv[2] = (float)s->ent[last].rgbaA0[2] - 128.0f;
@@ -1016,7 +1016,7 @@ void yiRender_draw(void *p, int v)
         }
     }
     last = -1;
-    if (!(s->renderFlags & 0x400)) {
+    if (!(s->renderFlags & YI_RENDER_SKIP_LAST_PASS)) {
         if (spec != 0) {
         node = spec;
         do {
@@ -1151,7 +1151,7 @@ void yiRender_setupparamGS(YiRenderWork *s)
     yi_set_gs_reg(p++, 0x44, 0x43);
     yi_set_gs_reg(p++, 0, 0x4B);
     yi_set_gs_reg(p++, 0x2000000000000000ULL, GS_REG_FOG);
-    if (s->renderFlags & 4) {
+    if (s->renderFlags & YI_RENDER_COLOR_TRANSFORM) {
         col[0] = (float)s->fogColor.c[0];
         col[1] = (float)s->fogColor.c[1];
         col[2] = (float)s->fogColor.c[2];
@@ -1171,7 +1171,7 @@ void yiRender_setupparamGS(YiRenderWork *s)
     }
     yi_set_gs_reg(p++, 0x0000008000000080ULL, 0x3B);
     yi_set_gs_reg(p++, 0, 0x49);
-    if (s->renderFlags & 0x2000000) {
+    if (s->renderFlags & YI_RENDER_KEEP_ZBUF) {
         p->w[0] = 0;
         p->w[1] = 0;
         p->w[2] = 0;
@@ -1202,7 +1202,7 @@ void yiRender_setupparamGS(YiRenderWork *s)
     yi_set_gs_reg(p++, 0x44, 0x43);
     yi_set_gs_reg(p++, 0, 0x4B);
     yi_set_gs_reg(p++, 0x2000000000000000ULL, GS_REG_FOG);
-    if (s->renderFlags & 4) {
+    if (s->renderFlags & YI_RENDER_COLOR_TRANSFORM) {
         col[0] = (float)s->fogColor.c[0];
         col[1] = (float)s->fogColor.c[1];
         col[2] = (float)s->fogColor.c[2];
@@ -1222,7 +1222,7 @@ void yiRender_setupparamGS(YiRenderWork *s)
     }
     yi_set_gs_reg(p++, 0x0000008000000080ULL, 0x3B);
     yi_set_gs_reg(p++, 0, 0x49);
-    if (s->renderFlags & 0x2000000) {
+    if (s->renderFlags & YI_RENDER_KEEP_ZBUF) {
         p->w[0] = 0;
         p->w[1] = 0;
         p->w[2] = 0;
