@@ -9,6 +9,6 @@ extern void *effect_target_get_weapon_handle(int, int);
 
 #define SHARED_FN energy_rain_track_sword_tip
 #define SHARED_S1 effect_target_get_weapon_handle
-#include "shared/energy_rain_sword_tip.inc.c"
+#include "group11/09436_energy_rain/energy_rain_sword_tip.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1

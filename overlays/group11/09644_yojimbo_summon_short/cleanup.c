@@ -2,7 +2,7 @@
 
 #include "shared/battle/resident_api.h"
 #include "shared/motion/motion_sequence.h"
-#include "shared/yojimbo_scene.h"
+#include "group11/09474_yojimbo_summon/yojimbo_scene.h"
 #include "packet_state.h"
 extern P8Motion g_caster_motion_seq;
 
@@ -14,4 +14,4 @@ extern int particle_mgr_free_all(void *);
 extern void effect_camera_free(void);
 
 #define SCENE_CLEANUP yojimbo_summon_short_scene_cleanup
-#include "shared/yojimbo_scene_cleanup.inc.c"
+#include "group11/09474_yojimbo_summon/yojimbo_scene_cleanup.inc.c"

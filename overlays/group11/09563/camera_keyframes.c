@@ -1,4 +1,4 @@
-#include "scene_work.h"
+#include "event_particles.h"
 
 extern void scene_camera_set_eye_table_until(CameraPoint *, int, int);
 extern void scene_camera_set_ref_table_until(CameraPoint *, int, int);

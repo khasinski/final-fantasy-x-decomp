@@ -390,7 +390,7 @@
     ]
   },
   {
-    "src": "restore_normals.c",
+    "src": "normals_restore.c",
     "containers": [
       9395
     ],
@@ -409,7 +409,7 @@
     ]
   },
   {
-    "src": "reset_normals.c",
+    "src": "normals_reset.c",
     "containers": [
       9395
     ],
@@ -484,7 +484,7 @@
     ]
   },
   {
-    "src": "glow_model.c",
+    "src": "glow_model_draw.c",
     "containers": [
       9395
     ],
@@ -529,7 +529,7 @@
     ]
   },
   {
-    "src": "particle_step.c",
+    "src": "particle_animation_step.c",
     "containers": [
       9395
     ],
@@ -620,7 +620,7 @@
     ]
   },
   {
-    "src": "scene.c",
+    "src": "scene_update.c",
     "containers": [
       9395
     ],
@@ -858,7 +858,7 @@
     ]
   },
   {
-    "src": "scene_init.c",
+    "src": "effect_init.c",
     "containers": [
       9395
     ],

@@ -168,7 +168,7 @@
     }
   },
   {
-    "src": "init.c",
+    "src": "effect_init.c",
     "containers": [
       9474
     ],
@@ -206,7 +206,7 @@
     }
   },
   {
-    "src": "cleanup.c",
+    "src": "scene_cleanup.c",
     "containers": [
       9474
     ],
@@ -260,7 +260,7 @@
     }
   },
   {
-    "src": "script.c",
+    "src": "script_task.c",
     "containers": [
       9474
     ],
@@ -316,7 +316,7 @@
     }
   },
   {
-    "src": "scene_start.c",
+    "src": "scene_init.c",
     "containers": [
       9474
     ],
@@ -355,7 +355,7 @@
     }
   },
   {
-    "src": "state_init.c",
+    "src": "actor_pose_init.c",
     "containers": [
       9474
     ],
@@ -394,7 +394,7 @@
     }
   },
   {
-    "src": "../../shared/warp_uvs.c",
+    "src": "warp_uvs.c",
     "containers": [
       9474,
       9632
@@ -453,7 +453,7 @@
     }
   },
   {
-    "src": "../../shared/flash_blur.c",
+    "src": "flash_blur.c",
     "containers": [
       9474,
       9644

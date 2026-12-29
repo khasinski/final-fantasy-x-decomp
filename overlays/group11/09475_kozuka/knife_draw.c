@@ -1,5 +1,5 @@
 #include "ffx/model_work.h"
-#include "triangle_scene.h"
+#include "knife_attachment.h"
 #include "shared/draw/mdc_draw.h"
 #include "shared/battle/resident_api.h"
 

@@ -1,5 +1,5 @@
 #include "shared/math/vector_ops.h"
-#include "shared/yojimbo_scene.h"
+#include "yojimbo_scene.h"
 
 extern void yojimbo_summon_emit_point_light(struct ScriptWork *, void *);
 

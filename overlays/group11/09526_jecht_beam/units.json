@@ -427,7 +427,7 @@
     }
   },
   {
-    "src": "motion.c",
+    "src": "caster_motion.c",
     "containers": [
       9526
     ],
@@ -479,7 +479,7 @@
     ]
   },
   {
-    "src": "scene.c",
+    "src": "scene_task.c",
     "containers": [
       9526
     ],

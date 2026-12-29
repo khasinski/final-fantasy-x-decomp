@@ -1,4 +1,4 @@
-#include "shared/yojimbo_scene.h"
+#include "group11/09474_yojimbo_summon/yojimbo_scene.h"
 
 extern void yojimbo_summon_petals_loop_task(P8Task *);
 

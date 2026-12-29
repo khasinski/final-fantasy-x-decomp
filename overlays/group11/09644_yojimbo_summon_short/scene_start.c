@@ -5,7 +5,7 @@
 #include "shared/script/effect_script.h"
 #include "shared/target/effect_target_table.h"
 #include "ffx/oef2.h"
-#include "shared/yojimbo_scene.h"
+#include "group11/09474_yojimbo_summon/yojimbo_scene.h"
 
 extern u8 g_work_mem[];
 extern u8 g_particle_prop_ops[];

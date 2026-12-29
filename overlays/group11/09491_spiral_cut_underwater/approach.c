@@ -2,8 +2,8 @@
 #include "shared/math/vector_ops.h"
 
 #include "shared/battle/resident_api.h"
-#include "effect_runtime.h"
-#include "shared/spiral_cut_scene.h"
+#include "target_pose.h"
+#include "group11/09434_spiral_cut/spiral_cut_scene.h"
 
 extern u8 g_impact_success_sound_cmds[];
 extern u8 g_impact_miss_sound_cmds[];

@@ -1,5 +1,5 @@
 #include "common.h"
-#include "effect_runtime.h"
+#include "shell_resources.h"
 
 void metamorphosis2_hand_flares_start(void)
 {

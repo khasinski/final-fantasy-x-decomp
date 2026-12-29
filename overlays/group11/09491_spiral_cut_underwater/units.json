@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/spiral_cut_scene_init.c",
+    "src": "../09434_spiral_cut/spiral_cut_scene_init.c",
     "containers": [
       9491,
       9434

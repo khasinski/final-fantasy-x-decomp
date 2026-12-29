@@ -4,7 +4,7 @@
 #include "ffx/oef2.h"
 #include "shared/ego/objects.h"
 #include "shared/ego/character/tgts.h"
-#include "position_trail.h"
+#include "orb_trail.h"
 #include "ffx/shape_animation.h"
 
 /* Objects of Total Annihilation. */

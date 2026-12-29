@@ -11,4 +11,4 @@
 #define QUEUE_UPDATE effect_task_enqueue
 #define CREATE_UPDATE effect_task_alloc
 #define INIT_TRACK effect_screen_fade_gray_start
-#include "shared/init_splines.inc.c"
+#include "splines_init.inc.c"

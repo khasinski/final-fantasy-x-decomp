@@ -1,5 +1,5 @@
 #include "shared/particle/looping_particle.h"
-#include "effect_runtime.h"
+#include "particle_frame.h"
 
 extern int g_s3_tt_scene;
 extern char g_msg_s3_absorb_init[];

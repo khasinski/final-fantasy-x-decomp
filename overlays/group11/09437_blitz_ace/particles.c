@@ -1,7 +1,7 @@
 #include "common.h"
 
 #include "shared/battle/resident_api.h"
-#include "shared/blitz_ace_scene.h"
+#include "blitz_ace_scene.h"
 
 extern void op_et_sword_attribute_origin_on(void);
 extern s32 particle_mgr_update(void *, void *);

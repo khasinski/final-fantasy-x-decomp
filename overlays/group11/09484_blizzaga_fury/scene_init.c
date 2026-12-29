@@ -9,7 +9,7 @@
 #include "shared/math/vector_ops.h"
 
 #include "shared/battle/resident_api.h"
-#include "effect_runtime.h"
+#include "triangle_packets.h"
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];
 extern u8 g_particle_prop_ops[];

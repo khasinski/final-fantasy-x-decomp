@@ -1,7 +1,7 @@
 #include "scene.h"
 
 #include "shared/battle/resident_api.h"
-#include "effect_runtime.h"
+#include "target_api.h"
 #include "shared/math/effect_interpolation.h"
 
 void tornado_targets_drop_task(P8Task *task) {

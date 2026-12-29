@@ -1,6 +1,6 @@
 #include "attack_objects.h"
 #include "shared/battle/resident_api.h"
-#include "scene_state.h"
+#include "scene_resources.h"
 
 extern void MsEffectEndMotion(s32 a0, s32 a1);
 

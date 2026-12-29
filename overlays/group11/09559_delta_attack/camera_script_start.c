@@ -1,4 +1,4 @@
-#include "shared/camera_script.h"
+#include "camera_script.h"
 
 void scene_camera_frame_reset(void);
 

@@ -280,7 +280,7 @@
     "text_start": "0x01B02DB8"
   },
   {
-    "src": "scene.c",
+    "src": "scene_update.c",
     "containers": [
       9525
     ],

@@ -1,8 +1,8 @@
-#include "triangle_scene.h"
+#include "knife_attachment.h"
 #include "vu0.h"
 
 #include "shared/battle/resident_api.h"
-#include "effect_runtime.h"
+#include "knife_particles.h"
 #include "shared/draw/vu0_overlay.h"
 extern u8 g_hit_sound_cmds[];
 

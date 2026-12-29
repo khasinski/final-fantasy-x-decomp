@@ -3,7 +3,7 @@
 #include "shared/math/random_unit.h"
 #include "shared/particle/animated/animated_particle.h"
 
-#include "effect_runtime.h"
+#include "scene_frame.h"
 #include "ffx/oef2.h"
 extern struct Chr *g_monster1_chr;
 extern struct Oef2Hdr *g_effect_oef2;

@@ -6,7 +6,7 @@
 #include "shared/particle/trail/model_trail.h"
 #include "shared/sound/sound_and_fade.h"
 
-/* Work memory of the Dark Yojimbo summon scene. shared/emitter_init.inc.c declares its own view of the part from 0xB10 on. */
+/* Work memory of the Dark Yojimbo summon scene. group11/09474_yojimbo_summon/emitter_init.inc.c declares its own view of the part from 0xB10 on. */
 typedef struct {
     FadeActor parts[9];         /* 0x000; the index is also the number of the particle: 0 and 1 petals, 8 portal */
     u8 padAB0[0x20];

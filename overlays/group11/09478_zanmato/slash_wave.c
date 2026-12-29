@@ -1,7 +1,7 @@
 #include "vu0.h"
 #include "common.h"
 #include "shared/battle/attack/paired_scene.h"
-#include "shared/zanmato_effect_runtime.h"
+#include "particle_manager_api.h"
 
 extern Scene9478 *g_scene;
 extern void particle_mgr_free(void *, void *);

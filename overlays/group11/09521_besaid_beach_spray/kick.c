@@ -3,7 +3,7 @@
 
 #include "shared/battle/resident_api.h"
 #include "shared/battle/resident_globals.h"
-#include "effect_runtime.h"
+#include "splash_resources.h"
 typedef struct SceneVector {
     float x, y, z, w;
 } __attribute__((aligned(8))) SceneVector;

@@ -1,7 +1,7 @@
 #include "shared/particle/model_particle_scene.h"
 
 #include "shared/battle/resident_api.h"
-#include "scene_state.h"
+#include "scene_resources.h"
 #include "vu0.h"
 extern ParticleScene9351 *g_scene_work;
 extern ParticleModel g_slab_burst_model;

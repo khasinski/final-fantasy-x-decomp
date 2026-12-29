@@ -1,7 +1,7 @@
 #include "shared/draw/mdc_draw.h"
 
 #include "shared/battle/resident_api.h"
-#include "shared/yojimbo_scene.h"
+#include "yojimbo_scene.h"
 extern MdcHdr *g_yuna_mdc;
 
 extern void effect_target_set_texture_base(s32, s32, s32);

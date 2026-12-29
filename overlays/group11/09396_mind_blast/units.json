@@ -276,7 +276,7 @@
     }
   },
   {
-    "src": "capture_fade.c",
+    "src": "fade_capture.c",
     "containers": [
       9396
     ],

@@ -1,5 +1,5 @@
 #include "common.h"
-#include "effect_runtime.h"
+#include "scene_resources.h"
 #include "scene.h"
 
 extern u8 g_charge_orb_sound_cmds[];

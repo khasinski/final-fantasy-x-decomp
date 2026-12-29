@@ -1,4 +1,4 @@
-#include "motion.h"
+#include "target_motion.h"
 
 extern void effect_target_set_visible(int, int);
 

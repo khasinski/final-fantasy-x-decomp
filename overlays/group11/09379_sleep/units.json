@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/sleep_scene.c",
+    "src": "sleep_scene.c",
     "containers": [
       9379,
       9406

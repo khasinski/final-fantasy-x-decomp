@@ -13,5 +13,5 @@
 #define SCALE_MATRIX mtx_scale_xyz
 #define END_TASK effect_task_free
 #define EMIT_SLOTS func_01B04738
-#include "shared/emit_timed_slots.inc.c"
-#include "shared/emit_joint_slots.inc.c"
+#include "timed_slots_emit.inc.c"
+#include "joint_slots_emit.inc.c"

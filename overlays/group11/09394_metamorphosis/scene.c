@@ -8,7 +8,7 @@
 #include "shared/battle/effect_types.h"
 #include "shared/battle/effect_api.h"
 #include "shared/battle/resident_api.h"
-#include "effect_runtime.h"
+#include "shell_resources.h"
 
 extern u8 g_work_mem[];
 extern u8 g_particle_prop_ops[];

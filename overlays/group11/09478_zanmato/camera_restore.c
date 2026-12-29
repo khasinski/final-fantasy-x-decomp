@@ -4,4 +4,4 @@
 typedef Scene9478 ZanmatoScene;
 extern ZanmatoScene *g_scene;
 
-#include "shared/zanmato_finish_camera_restore.inc.c"
+#include "zanmato_finish_camera_restore.inc.c"

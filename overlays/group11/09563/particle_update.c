@@ -2,7 +2,7 @@
 #include "shared/particle/particle_resource_bindings.h"
 
 #include "shared/battle/resident_api.h"
-#include "scene_work.h"
+#include "event_particles.h"
 
 extern HeapMgr g_particle_heap_mgr;
 extern float g_pppWorldMatrix[4][4];

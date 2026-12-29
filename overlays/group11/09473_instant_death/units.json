@@ -2455,7 +2455,7 @@
     ]
   },
   {
-    "src": "scene.c",
+    "src": "scene_update.c",
     "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
     "cflags": [
       "-O2",
@@ -2567,7 +2567,7 @@
     ]
   },
   {
-    "src": "scene_init.c",
+    "src": "effect_init.c",
     "containers": [
       9473
     ],

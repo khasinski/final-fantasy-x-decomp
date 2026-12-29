@@ -1,4 +1,4 @@
-#include "motion.h"
+#include "target_motion.h"
 
 extern float g_scene_dash_waypoints[][4];
 extern float g_target_dash_waypoints[][4];

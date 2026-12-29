@@ -1,4 +1,4 @@
-#include "motion.h"
+#include "target_motion.h"
 
 extern const P8MotCmd g_return_turn_pos_motion_cmds[];
 extern const P8MotCmd g_return_turn_neg_motion_cmds[];

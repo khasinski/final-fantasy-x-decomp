@@ -1,6 +1,6 @@
 #include "common.h"
 
-#include "shared/yojimbo_scene.h"
+#include "yojimbo_scene.h"
 
 extern int g_effect_id;
 extern void *g_ppp_packet_buf;

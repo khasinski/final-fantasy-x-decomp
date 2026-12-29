@@ -1,4 +1,4 @@
-#include "shared/magus_summon_scene_work.h"
+#include "magus_summon_scene_work.h"
 
 extern ShapeAnimation **particle_mgr_get_shape_anim(void *, s32);
 extern void magus_summon_get_staff_tip_pos(float *);

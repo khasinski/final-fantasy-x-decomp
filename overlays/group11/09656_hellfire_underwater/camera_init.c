@@ -1,4 +1,4 @@
-#include "shared/particle_draw_setup.h"
+#include "group11/09351_hellfire/particle_setup_draw.h"
 
 #include "shared/battle/resident_api.h"
 extern ParticleScene9607 *g_scene_work;

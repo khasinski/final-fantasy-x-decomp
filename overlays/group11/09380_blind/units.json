@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/blind_scene.c",
+    "src": "blind_scene.c",
     "containers": [
       9380,
       9407

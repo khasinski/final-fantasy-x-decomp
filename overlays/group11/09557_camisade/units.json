@@ -82,7 +82,7 @@
     }
   },
   {
-    "src": "scene_start.c",
+    "src": "effect_lifecycle.c",
     "containers": [
       9557
     ],
@@ -286,7 +286,7 @@
     }
   },
   {
-    "src": "scene.c",
+    "src": "scene_task.c",
     "containers": [
       9557
     ],

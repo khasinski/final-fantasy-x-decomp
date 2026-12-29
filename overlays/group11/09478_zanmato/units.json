@@ -1,6 +1,6 @@
 [
   {
-    "src": "script.c",
+    "src": "script_task.c",
     "containers": [
       9478
     ],
@@ -25,7 +25,7 @@
     }
   },
   {
-    "src": "cleanup.c",
+    "src": "scene_cleanup.c",
     "containers": [
       9478
     ],
@@ -203,7 +203,7 @@
     "syms": {}
   },
   {
-    "src": "../../shared/script_flow.c",
+    "src": "script_flow.c",
     "containers": [
       9478,
       9654
@@ -235,7 +235,7 @@
     ]
   },
   {
-    "src": "../../shared/transform_math.c",
+    "src": "transform_math.c",
     "containers": [
       9478,
       9654
@@ -267,7 +267,7 @@
     ]
   },
   {
-    "src": "../../shared/zanmato_target_rotation.c",
+    "src": "zanmato_target_rotation.c",
     "containers": [
       9478,
       9654
@@ -302,7 +302,7 @@
     ]
   },
   {
-    "src": "../../shared/zanmato_particle_resources.c",
+    "src": "zanmato_particle_resources.c",
     "containers": [
       9478,
       9654
@@ -358,7 +358,7 @@
     ]
   },
   {
-    "src": "../../shared/task_group.c",
+    "src": "task_group.c",
     "containers": [
       9478,
       9654
@@ -434,7 +434,7 @@
     }
   },
   {
-    "src": "../../shared/zanmato_gs_restore.c",
+    "src": "zanmato_gs_restore.c",
     "containers": [
       9478,
       9654
@@ -514,7 +514,7 @@
     }
   },
   {
-    "src": "../../shared/slash_blur.c",
+    "src": "slash_blur.c",
     "containers": [
       9478,
       9654
@@ -561,7 +561,7 @@
     ]
   },
   {
-    "src": "state_init.c",
+    "src": "caster_pose_init.c",
     "containers": [
       9478
     ],
@@ -581,7 +581,7 @@
     }
   },
   {
-    "src": "draw_flash.c",
+    "src": "flash_draw.c",
     "containers": [
       9478
     ],
@@ -617,7 +617,7 @@
     }
   },
   {
-    "src": "scene_start.c",
+    "src": "scene_init.c",
     "containers": [
       9478
     ],
@@ -675,7 +675,7 @@
     ]
   },
   {
-    "src": "../../shared/sliced_targets.c",
+    "src": "sliced_targets.c",
     "containers": [],
     "text_start": "0x01B07CD8",
     "text_end": "0x01B0810C",
@@ -737,7 +737,7 @@
     ]
   },
   {
-    "src": "../../shared/depth_restore.c",
+    "src": "depth_restore.c",
     "functions": 1,
     "discovered_code_bytes": 144,
     "container_layouts": [
@@ -756,7 +756,7 @@
     ]
   },
   {
-    "src": "../../shared/depth_anchors.c",
+    "src": "depth_anchors.c",
     "containers": [
       9478,
       9654
@@ -800,7 +800,7 @@
     ]
   },
   {
-    "src": "../../shared/point_transform.c",
+    "src": "point_transform.c",
     "containers": [
       9478,
       9654

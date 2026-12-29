@@ -3,8 +3,8 @@
 #include "shared/math/effect_interpolation.h"
 
 #include "shared/battle/resident_api.h"
-#include "scene_state.h"
-#include "shared/magus_summon_scene_work.h"
+#include "scene_resources.h"
+#include "magus_summon_scene_work.h"
 
 extern void *effect_target_get_handle(s32);
 extern void *effect_target_get_weapon_handle(s32, s32);
@@ -31,7 +31,7 @@ void magus_summon_follow_staff_tip_cb(MagusParticle *particle);
 void magus_summon_staff_trail_task(P8Task *task);
 
 #define MAGUS_SISTERS 1
-#include "shared/magus_sister_models.inc.c"
+#include "magus_sister_models.inc.c"
 
 void magus_summon_brighten_screen(void)
 {
@@ -109,9 +109,9 @@ void magus_summon_flash_white_long(void)
     effect_color_flash_start(flash, 0x3C);
 }
 
-#include "shared/magus_white_flash.inc.c"
+#include "magus_white_flash.inc.c"
 
-#include "shared/magus_backdrop.inc.c"
+#include "magus_backdrop.inc.c"
 
 void magus_summon_get_staff_tip_pos(float *pos)
 {

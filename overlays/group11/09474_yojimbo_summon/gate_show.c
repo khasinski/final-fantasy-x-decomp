@@ -1,5 +1,5 @@
 #include "common.h"
-#include "shared/yojimbo_scene.h"
+#include "yojimbo_scene.h"
 #include "shared/math/vector_ops.h"
 
 extern void effect_target_set_org_mtx(s32, void *);

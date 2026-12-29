@@ -13,4 +13,4 @@
 #define INIT_COLOR effect_color_flash_start
 #define SET_OBJECT effect_target_set_damage_motion
 #define INIT_BURST effect_zoom_blur_start
-#include "shared/emit_model_particles.inc.c"
+#include "group11/09351_hellfire/model_particles_emit.inc.c"

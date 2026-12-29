@@ -9,4 +9,4 @@
 #define END_TASK effect_task_free
 #define EMIT_SLOTS hellfire_slab_pieces_emit_task
 #define ANIMATION_ID 9
-#include "shared/emit_timed_slots.inc.c"
+#include "group11/09351_hellfire/timed_slots_emit.inc.c"

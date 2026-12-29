@@ -5,7 +5,7 @@
 
 #include "shared/math/vector_ops.h"
 #include "shared/battle/resident_api.h"
-#include "shared/yojimbo_scene.h"
+#include "yojimbo_scene.h"
 #include "shared/battle/attack/paired_scene.h"
 
 /* Work area of the petal particles behind the script header. The names are guessed. */

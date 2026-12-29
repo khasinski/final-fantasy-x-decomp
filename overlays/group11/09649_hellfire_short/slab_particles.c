@@ -7,7 +7,7 @@
 #define MESH_SCALE mtx_scale_xyz
 #define MESH_DRAW hellfire_draw_mesh_mtx
 #define MESH_FIRST_MODEL 13
-#include "shared/draw_model_particles.h"
+#include "group11/09351_hellfire/model_particles_draw.h"
 #include "shared/draw/vu0_overlay.h"
 
 void hellfire_draw_slab_particles(void)
@@ -21,5 +21,5 @@ void hellfire_draw_slab_particles(void)
     float *displacement;
 
     MESH_PREPARE();
-#include "shared/draw_model_particles.inc"
+#include "group11/09351_hellfire/model_particles_draw.inc"
 }

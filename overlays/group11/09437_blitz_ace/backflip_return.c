@@ -2,7 +2,7 @@
 #include "common.h"
 
 #include "shared/math/effect_interpolation.h"
-#include "shared/blitz_ace_scene.h"
+#include "blitz_ace_scene.h"
 extern const P8MotCmd g_landing_motion_cmds[];
 extern P8Motion g_caster_motion_seq;
 

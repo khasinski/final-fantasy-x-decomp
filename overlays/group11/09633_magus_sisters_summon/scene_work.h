@@ -1,7 +1,7 @@
 #ifndef FFX_09633_SCENE_H
 #define FFX_09633_SCENE_H
 
-#include "shared/magus_scene.h"
+#include "group11/09555_magus_sisters_summon/magus_scene.h"
 
 typedef struct {
     MagusParticle particles[20];

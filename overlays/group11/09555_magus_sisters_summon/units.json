@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/magus_summon_scene.c",
+    "src": "magus_summon_scene.c",
     "containers": [
       9555,
       9646
@@ -167,7 +167,7 @@
     ]
   },
   {
-    "src": "init.c",
+    "src": "effect_init.c",
     "containers": [
       9555
     ],

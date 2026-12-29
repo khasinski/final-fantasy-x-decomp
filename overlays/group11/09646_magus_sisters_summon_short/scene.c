@@ -5,7 +5,7 @@
 #include "shared/motion/motion_sequence.h"
 #include "shared/script/effect_script.h"
 #include "shared/camera/effect_camera.h"
-#include "shared/magus_summon_work.h"
+#include "group11/09555_magus_sisters_summon/magus_summon_work.h"
 #include "shared/particle/particle_config.h"
 #include "vu0.h"
 
@@ -353,4 +353,4 @@ void magus_summon_short_dim_focus(void)
 
 #define MAGUS_SISTERS 1
 #define MAGUS_GLIDE_FRAMES g_sister_glide_frames
-#include "shared/magus_sisters.inc.c"
+#include "group11/09555_magus_sisters_summon/magus_sisters.inc.c"

@@ -1,6 +1,6 @@
 [
   {
-    "src": "scene_start.c",
+    "src": "scene_init.c",
     "containers": [
       9493
     ],
@@ -30,7 +30,7 @@
     }
   },
   {
-    "src": "script.c",
+    "src": "script_task.c",
     "containers": [
       9493
     ],
@@ -70,7 +70,7 @@
     }
   },
   {
-    "src": "state_init.c",
+    "src": "caster_pose_init.c",
     "containers": [
       9493
     ],
@@ -88,7 +88,7 @@
     }
   },
   {
-    "src": "cleanup.c",
+    "src": "cleanup_stub.c",
     "containers": [
       9493
     ],

@@ -1,5 +1,5 @@
 #include "common.h"
-#include "shared/blitz_ace_scene.h"
+#include "blitz_ace_scene.h"
 
 extern void effect_se_play(void *, int, int, int);
 

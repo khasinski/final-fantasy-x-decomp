@@ -1,4 +1,4 @@
-#include "shared/particle_draw_setup.h"
+#include "particle_setup_draw.h"
 
 #include "shared/battle/resident_api.h"
 #include "vu0.h"
@@ -29,7 +29,7 @@ extern u8 *g_ppp_packet_ptr;
 #define SHARED_S1 effect_copy_screen_camera_mtx
 #define SHARED_S2 g_scene_work
 #define SHARED_S3 g_ppp_packet_ptr
-#include "shared/hellfire_draw_mesh_packet.inc.c"
+#include "hellfire_mesh_packet_draw.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
 #undef SHARED_S2

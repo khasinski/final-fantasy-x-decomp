@@ -1,7 +1,7 @@
 #include "scene.h"
 
 #include "shared/battle/resident_api.h"
-#include "effect_runtime.h"
+#include "target_api.h"
 #include "vu0.h"
 extern u8 g_target_impact_sound_cmds[];
 extern s32 g_limit_mode;

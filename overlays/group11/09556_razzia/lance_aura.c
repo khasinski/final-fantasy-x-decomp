@@ -1,5 +1,5 @@
 #include "attack_objects.h"
-#include "scene_state.h"
+#include "scene_resources.h"
 
 void razzia_lance_aura_task(EgoTaskCall *call)
 {

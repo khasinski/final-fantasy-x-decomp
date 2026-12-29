@@ -185,7 +185,7 @@
     }
   },
   {
-    "src": "scene_start.c",
+    "src": "scene_init.c",
     "containers": [
       9475
     ],
@@ -235,7 +235,7 @@
     }
   },
   {
-    "src": "state_init.c",
+    "src": "caster_pose_init.c",
     "containers": [
       9475
     ],

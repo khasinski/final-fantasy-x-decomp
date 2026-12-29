@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/hellbiter_scene_init.c",
+    "src": "hellbiter_scene_init.c",
     "containers": [
       9393,
       9635
@@ -68,7 +68,7 @@
     ]
   },
   {
-    "src": "../../shared/hellbiter_particles.c",
+    "src": "hellbiter_particles.c",
     "containers": [
       9393,
       9635
@@ -126,7 +126,7 @@
     ]
   },
   {
-    "src": "../../shared/head_attachment.c",
+    "src": "head_attachment.c",
     "containers": [
       9393,
       9635
@@ -160,7 +160,7 @@
     ]
   },
   {
-    "src": "../../shared/bite_spawn.c",
+    "src": "bite_spawn.c",
     "containers": [
       9393,
       9635
@@ -214,7 +214,7 @@
     }
   },
   {
-    "src": "../../shared/hellbiter_script.c",
+    "src": "hellbiter_script.c",
     "containers": [
       9393,
       9635
@@ -277,7 +277,7 @@
     }
   },
   {
-    "src": "../../shared/bite_strike.c",
+    "src": "bite_strike.c",
     "containers": [
       9393,
       9635

@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/silence_scene.c",
+    "src": "silence_scene.c",
     "containers": [
       9383,
       9410

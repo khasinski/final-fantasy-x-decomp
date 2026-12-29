@@ -533,7 +533,7 @@
     }
   },
   {
-    "src": "scene_init.c",
+    "src": "effect_init.c",
     "containers": [
       9419
     ],
@@ -572,7 +572,7 @@
     }
   },
   {
-    "src": "scene.c",
+    "src": "timed_scene_update.c",
     "containers": [
       9419
     ],

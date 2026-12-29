@@ -2,7 +2,7 @@
 #include "shared/motion/motion_sequence.h"
 #include "shared/script/effect_script.h"
 #include "common.h"
-#include "shared/yojimbo_scene.h"
+#include "group11/09474_yojimbo_summon/yojimbo_scene.h"
 #include "packet_state.h"
 #include "shared/script/scene_scripts.h"
 
@@ -15,4 +15,4 @@ extern void effect_camera_update_all(void);
 
 #define SCRIPT_TASK yojimbo_summon_short_script_task
 #define SCENE_CLEANUP yojimbo_summon_short_scene_cleanup
-#include "shared/yojimbo_script_task.inc.c"
+#include "group11/09474_yojimbo_summon/yojimbo_script_task.inc.c"

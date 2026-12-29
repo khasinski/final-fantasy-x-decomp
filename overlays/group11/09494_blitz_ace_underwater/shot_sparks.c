@@ -8,4 +8,4 @@ extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 extern P8PObj *particle_obj_pool_alloc(void);
 
-#include "shared/blitz_ace_ball_shot_sparks.inc.c"
+#include "group11/09437_blitz_ace/blitz_ace_ball_shot_sparks.inc.c"

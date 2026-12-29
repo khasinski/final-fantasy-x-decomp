@@ -1,7 +1,7 @@
 #include "common.h"
 
 #include "shared/battle/resident_api.h"
-#include "shared/blitz_ace_scene.h"
+#include "blitz_ace_scene.h"
 
 extern void effect_copy_screen_camera_mtx(void *, void *);
 extern float effect_camera_get_depth_scale(void);

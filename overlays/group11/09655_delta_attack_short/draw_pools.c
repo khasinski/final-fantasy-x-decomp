@@ -1,4 +1,4 @@
-#include "shared/scene_objects.h"
+#include "group11/09559_delta_attack/scene_objects.h"
 
 extern void *g_saved_ppp_packet_ptr;
 extern Slot80 g_after_ot3d_part;

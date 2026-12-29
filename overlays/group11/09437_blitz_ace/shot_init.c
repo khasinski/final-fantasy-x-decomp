@@ -1,6 +1,6 @@
 #include "common.h"
 #include "shared/math/vector_ops.h"
-#include "shared/blitz_ace_scene.h"
+#include "blitz_ace_scene.h"
 
 extern void blitz_ace_ball_trail_track(P8PObj *);
 extern void vec3_dir_to_pitch_yaw(float *, void *, void *);

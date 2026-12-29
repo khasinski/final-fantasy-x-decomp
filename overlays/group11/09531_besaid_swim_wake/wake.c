@@ -12,7 +12,7 @@
 
 #include "shared/battle/resident_api.h"
 #include "shared/battle/resident_globals.h"
-#include "effect_runtime.h"
+#include "wake_frame.h"
 extern T6_PrOps g_particle_prop_ops[];
 extern TtEnt g_s0_effect_timeline[];
 extern TtEnt g_s1_effect_timeline[];

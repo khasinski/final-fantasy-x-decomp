@@ -6,8 +6,8 @@
 #include "shared/script/effect_script.h"
 #include "common.h"
 #include "shared/battle/resident_api.h"
-#include "effect_runtime.h"
-#include "shared/spiral_cut_scene.h"
+#include "target_pose.h"
+#include "group11/09434_spiral_cut/spiral_cut_scene.h"
 
 extern EffectScript g_scene_script;
 extern P8Motion g_caster_motion_seq;

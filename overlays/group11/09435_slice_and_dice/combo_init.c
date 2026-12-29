@@ -1,4 +1,4 @@
-#include "motion.h"
+#include "target_motion.h"
 #include "shared/particle/animated/animated_particle_slot.h"
 #include "shared/battle/resident_api.h"
 

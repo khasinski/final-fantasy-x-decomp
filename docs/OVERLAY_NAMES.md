@@ -141,7 +141,7 @@ command labels already. For the pilot, actor 27 selected these effects.
   in [MsEffectForceFree](../src/game/battle/ms_effect_common.c) and a forced
   604-tick run do not establish that 09715 is a Game Over screen.
 * At the second battle's command prompt, force actor 0 to target actor 20.
-  Compare `g_scene_state` in the [formation update](../overlays/shared/update_formation_scene.inc.c).
+  Compare `g_scene_state` in the [formation update](../overlays/group11/09559_delta_attack/formation_scene_update.inc.c).
   Twice, 09559 and 09711 followed states 0, 1, 3, 6, 8, 9, 13, 16, 21, 23,
   24 and 100. Both 09655 and 09712 went straight from 0 to 21, then
   through the same ending. These are full and short Delta Attack variants.

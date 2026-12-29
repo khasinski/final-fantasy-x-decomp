@@ -4,7 +4,7 @@
 #include "shared/math/random_unit.h"
 #include "shared/battle/resident_api.h"
 #include "shared/battle/environment/splash_part.h"
-#include "effect_runtime.h"
+#include "splash_resources.h"
 
 typedef struct SceneVector {
     float x, y, z, w;

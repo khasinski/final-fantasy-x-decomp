@@ -1,4 +1,4 @@
-#include "scene_work.h"
+#include "event_particles.h"
 
 extern int scene_camera_frame_inc(void);
 

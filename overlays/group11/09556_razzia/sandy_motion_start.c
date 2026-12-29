@@ -1,5 +1,5 @@
 #include "attack_objects.h"
-#include "scene_state.h"
+#include "scene_resources.h"
 
 extern void razzia_sandy_anim_task(EgoTaskCall *);
 

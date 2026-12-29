@@ -1,7 +1,7 @@
 /* 09411 effect setup helper (144 B, 09411 @ 0x01B00E80). */
 
 #include "shared/battle/effect_types.h"
-#include "particle_runtime.h"
+#include "particle_manager.h"
 
 extern P8PObj g_ripples_part;
 

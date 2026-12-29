@@ -1,0 +1,132 @@
+[
+  {
+    "src": "ring_pop.c",
+    "containers": [
+      9433
+    ],
+    "text_start": "0x01B03F58",
+    "text_end": "0x01B03FD8",
+    "functions": 1,
+    "discovered_code_bytes": 128,
+    "syms": {}
+  },
+  {
+    "src": "ring_pop.c",
+    "containers": [
+      9433
+    ],
+    "text_start": "0x01B042F8",
+    "text_end": "0x01B04378",
+    "functions": 1,
+    "discovered_code_bytes": 128,
+    "syms": {}
+  },
+  {
+    "src": "ring_reserve.c",
+    "containers": [
+      9433
+    ],
+    "text_start": "0x01B03E28",
+    "text_end": "0x01B03F58",
+    "functions": 1,
+    "discovered_code_bytes": 304,
+    "syms": {}
+  },
+  {
+    "src": "ring_reserve.c",
+    "containers": [
+      9433
+    ],
+    "text_start": "0x01B041C8",
+    "text_end": "0x01B042F8",
+    "functions": 1,
+    "discovered_code_bytes": 304,
+    "syms": {}
+  },
+  {
+    "src": "attachment_init.c",
+    "containers": [
+      9433
+    ],
+    "text_start": "0x01B04110",
+    "text_end": "0x01B041C4",
+    "functions": 1,
+    "discovered_code_bytes": 180,
+    "syms": {
+      "g_ego_anc_bld_class": "0x01B02E20"
+    }
+  },
+  {
+    "src": "scene_task.c",
+    "containers": [
+      9433
+    ],
+    "text_start": "0x01B03458",
+    "text_end": "0x01B03874",
+    "functions": 1,
+    "discovered_code_bytes": 1052,
+    "syms": {
+      "g_effect_oef2": "0x01B00500",
+      "g_root_rot": "0x01B00690",
+      "g_root_mat": "0x01B006C0",
+      "g_scene_root": "0x01B008E8",
+      "g_effect_root": "0x01B00908",
+      "g_anchored_billboards": "0x01B00930",
+      "g_spherimorph_ego_chr": "0x01B029A0",
+      "g_spawn_part_pos_scale": "0x01B02A40",
+      "g_spawn_part_mat": "0x01B02AA0",
+      "g_spawn_part": "0x01B02BF0",
+      "g_bg_light": "0x01B02CF0",
+      "g_particle_heap_mgr": "0x01B0E8D0",
+      "g_particle_cfg": "0x01B0E8FC",
+      "EgoBgVal_init": "0x01B08D60",
+      "EgoChr_init": "0x01B05FC0",
+      "EgoBgVal_start_fade": "0x01B08E90",
+      "EgoChr_play_motion": "0x01B05B60",
+      "EgoVec_init": "0x01B09A18",
+      "EgoChr_get_ground_pos_thunk": "0x01B05E38",
+      "EgoStdMat_init": "0x01B0ABA0",
+      "EgoNdPart_init": "0x01B0C538",
+      "EgoAncBld_init_source": "0x01B04110",
+      "EgoBgVal_start_fade_with_threshold": "0x01B08F70",
+      "EgoChr_check_motion": "0x01B05A80",
+      "EgoChr_restore_thunk": "0x01B06060",
+      "EgoListItm_unlink": "0x01B0D590"
+    }
+  },
+  {
+    "src": "attachment_visit.c",
+    "containers": [
+      9433
+    ],
+    "text_start": "0x01B04380",
+    "text_end": "0x01B04B04",
+    "functions": 1,
+    "discovered_code_bytes": 1924,
+    "syms": {
+      "g_ego_packet_ptr": "0x01B00048",
+      "g_ego_camera_mtx": "0x01B00810",
+      "g_ego_screen_mtx": "0x01B00850",
+      "EgoRing_reserve": "0x01B041C8",
+      "EgoNode_detach": "0x01B04B40",
+      "ego_mtx_mul": "0x01B04BA8",
+      "EgoChr_get_bone_pos_thunk": "0x01B05AB8"
+    },
+    "container_layouts": [
+      {
+        "cid": 9433,
+        "text_start": "0x01B04380",
+        "text_end": "0x01B04B04",
+        "syms": {
+          "g_ego_packet_ptr": "0x01B00048",
+          "g_ego_camera_mtx": "0x01B00810",
+          "g_ego_screen_mtx": "0x01B00850",
+          "EgoRing_reserve": "0x01B041C8",
+          "EgoNode_detach": "0x01B04B40",
+          "ego_mtx_mul": "0x01B04BA8",
+          "EgoChr_get_bone_pos_thunk": "0x01B05AB8"
+        }
+      }
+    ]
+  }
+]

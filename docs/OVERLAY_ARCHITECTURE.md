@@ -72,7 +72,7 @@ initial vectors misses the steady-state schedule.
 same handler offsets relative to the first handler. The indexer finds the
 ascending, zero-terminated function-pointer run before code. The table
 starts at `0x01B00FB0` in 09206 and `0x01B01110` in 09478.
-[The first seven operations in 09478](../overlays/shared/script_flow.c)
+[The first seven operations in 09478](../overlays/group11/09478_zanmato/script_flow.c)
 share a C unit with camera shake. [In 09206](../overlays/shared/script/script_control.c)
 they sit with the other control operations. Opcode 0 waits, 5 calls, 6 returns,
 8 waits for a callback, 12 stops and [24 sets screen depth](../overlays/shared/script/effect_script_camera.c).
@@ -169,7 +169,7 @@ own +0x1C. Preserve this exception. No named base is established there.
   [sprite emitter](../overlays/group11/09115_aerospark/sprite_emitter_update.c).
   Its chain runs through `EgoRing` and `EgoTbl` to `EgoCtrl`. Each of the five
   images containing this class has a different visit target. In 09433
-  [the emitter](../overlays/group11/09433/attachment_visit.c)
+  [the emitter](../overlays/group11/09433_ring_appearance/attachment_visit.c)
   follows a joint on an attached character.
 * In 09317 the [scene initializer](../overlays/group11/09317_double_reaper/slash_start.c)
   sets the same object as the task and callback context, then enqueues

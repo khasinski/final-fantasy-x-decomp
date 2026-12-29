@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/gate_load.c",
+    "src": "../09474_yojimbo_summon/repeat_gate_load.c",
     "containers": [
       9632,
       9644

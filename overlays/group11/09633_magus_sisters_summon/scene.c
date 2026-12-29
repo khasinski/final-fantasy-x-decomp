@@ -213,7 +213,7 @@ void magus_summon_camera_init(void)
 }
 
 #define MAGUS_SISTERS 0
-#include "shared/magus_sister_models.inc.c"
+#include "group11/09555_magus_sisters_summon/magus_sister_models.inc.c"
 
 void dark_magus_summon_brighten_flash(void)
 {
@@ -236,4 +236,4 @@ void dark_magus_summon_brighten_flash(void)
     effect_color_flash_start(flash, 0x4B);
 }
 
-#include "shared/magus_white_flash.inc.c"
+#include "group11/09555_magus_sisters_summon/magus_white_flash.inc.c"

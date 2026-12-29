@@ -82,7 +82,7 @@
     "text_start": "0x01B015A0"
   },
   {
-    "src": "../../shared/animated_uv_mesh.c",
+    "src": "animated_uv_mesh.c",
     "containers": [
       9392,
       9394

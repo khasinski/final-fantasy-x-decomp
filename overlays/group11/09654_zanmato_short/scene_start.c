@@ -7,4 +7,4 @@
 typedef Scene9654 ZanmatoScene;
 
 #define ZANMATO_SCENE_START zanmato_short_scene_start
-#include "shared/zanmato_scene_start.inc.c"
+#include "group11/09478_zanmato/zanmato_scene_start.inc.c"

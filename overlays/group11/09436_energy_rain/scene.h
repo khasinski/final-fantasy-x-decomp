@@ -5,7 +5,7 @@
 #include "shared/sound/sound_and_fade.h"
 #include "shared/battle/effect_types.h"
 #include "shared/particle/particle_shake.h"
-#include "effect_runtime.h"
+#include "scene_resources.h"
 
 /* One beam: a trail along a cubic curve, with a hit particle at its end. */
 typedef struct {

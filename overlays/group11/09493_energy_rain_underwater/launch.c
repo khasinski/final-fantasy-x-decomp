@@ -1,6 +1,6 @@
 #include "common.h"
 #include "shared/math/vector_ops.h"
-#include "effect_runtime.h"
+#include "scene_resources.h"
 #include "scene.h"
 
 extern u8 g_launch_sound_cmds[];

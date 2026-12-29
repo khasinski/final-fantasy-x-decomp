@@ -1,4 +1,4 @@
-#include "shared/yojimbo_scene.h"
+#include "group11/09474_yojimbo_summon/yojimbo_scene.h"
 #include "shared/battle/resident_api.h"
 
 extern void effect_color_flash_start(void *, int);

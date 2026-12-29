@@ -1,5 +1,5 @@
 #include "ffx/model_work.h"
-#include "triangle_scene.h"
+#include "knife_attachment.h"
 
 #include "shared/battle/resident_api.h"
 extern void *effect_target_get_handle(s32);

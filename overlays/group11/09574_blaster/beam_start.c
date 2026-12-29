@@ -1,5 +1,5 @@
 #include "shared/particle/particle_resource_bindings.h"
-#include "shared/beam_state.h"
+#include "beam_state.h"
 
 extern HeapCfg *g_particle_cfg;
 extern HeapMgr g_particle_heap_mgr;

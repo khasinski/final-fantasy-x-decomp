@@ -4,7 +4,7 @@
 #include "shared/motion/motion_sequence.h"
 #include "shared/script/effect_script.h"
 #include "vu0.h"
-#include "effect_runtime.h"
+#include "dash_angles.h"
 
 typedef struct {
     P8PObj parts[6];

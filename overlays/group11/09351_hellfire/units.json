@@ -404,7 +404,7 @@
     ]
   },
   {
-    "src": "init.c",
+    "src": "effect_init.c",
     "containers": [
       9351
     ],
@@ -540,7 +540,7 @@
     }
   },
   {
-    "src": "scene_start.c",
+    "src": "scene_init.c",
     "containers": [
       9351
     ],
@@ -911,7 +911,7 @@
     }
   },
   {
-    "src": "model_draw.c",
+    "src": "model_particles_draw.c",
     "containers": [
       9351
     ],

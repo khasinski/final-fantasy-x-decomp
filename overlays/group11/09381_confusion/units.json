@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/confusion_scene.c",
+    "src": "confusion_scene.c",
     "containers": [
       9381,
       9408

@@ -1,6 +1,6 @@
 #include "common.h"
 #include "shared/battle/resident_api.h"
-#include "effect_runtime.h"
+#include "particle_resources.h"
 #include "ffx/oef2.h"
 
 extern void *g_effect_oef2;

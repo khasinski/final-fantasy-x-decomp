@@ -4,7 +4,7 @@
 #include "vu0.h"
 
 #include "shared/battle/resident_api.h"
-#include "scene_state.h"
+#include "scene_resources.h"
 typedef unsigned int u128 __attribute__((mode(TI)));
 
 typedef union QWord_09351 {

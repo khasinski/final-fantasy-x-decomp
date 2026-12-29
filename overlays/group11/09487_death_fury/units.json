@@ -123,7 +123,7 @@
     ]
   },
   {
-    "src": "reset_normals.c",
+    "src": "normals_reset.c",
     "containers": [
       9487
     ],
@@ -462,7 +462,7 @@
     ]
   },
   {
-    "src": "scene.c",
+    "src": "scene_update.c",
     "containers": [
       9487
     ],
@@ -712,7 +712,7 @@
     ]
   },
   {
-    "src": "scene_init.c",
+    "src": "effect_init.c",
     "containers": [
       9487
     ],

@@ -1,6 +1,6 @@
 #include "shared/motion/motion_sequence.h"
 #include "shared/script/effect_script.h"
-#include "triangle_scene.h"
+#include "knife_attachment.h"
 
 extern void *g_shape_packet_ptr;
 extern int g_effect_id;

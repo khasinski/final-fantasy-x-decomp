@@ -4,4 +4,4 @@
 #define MESH_WORK g_scene_work
 #define MESH_SCENE ParticleScene9351
 #define MESH_FIRST_MODEL 0x1A
-#include "shared/mesh_centroids.inc"
+#include "mesh_centroids.inc"

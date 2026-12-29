@@ -2,7 +2,7 @@
 #include "vu0.h"
 
 #include "shared/battle/resident_api.h"
-#include "effect_runtime.h"
+#include "shell_resources.h"
 
 extern s32 g_mote_bone_ids[5];
 

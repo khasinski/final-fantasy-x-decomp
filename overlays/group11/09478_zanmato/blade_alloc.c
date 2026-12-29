@@ -3,7 +3,7 @@
 #include "shared/battle/resident_api.h"
 #include "shared/target/effect_target_table.h"
 #include "shared/battle/attack/paired_scene.h"
-#include "shared/zanmato_effect_runtime.h"
+#include "particle_manager_api.h"
 
 extern Scene9478 *g_scene;
 

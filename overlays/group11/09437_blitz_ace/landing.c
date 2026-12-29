@@ -1,7 +1,7 @@
 #include "common.h"
 
 #include "shared/math/effect_interpolation.h"
-#include "shared/blitz_ace_scene.h"
+#include "blitz_ace_scene.h"
 
 void blitz_ace_landing_start(void) {
     BlitzAceWork *w = g_scene_work;

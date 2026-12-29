@@ -1,4 +1,4 @@
-#include "triangle_scene.h"
+#include "knife_attachment.h"
 
 #include "shared/battle/resident_api.h"
 extern void effect_target_get_root_mtx(s32, float (*)[4]);

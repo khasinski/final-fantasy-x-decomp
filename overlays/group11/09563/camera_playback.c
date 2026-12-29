@@ -1,4 +1,4 @@
-#include "scene_work.h"
+#include "event_particles.h"
 
 void scene_camera_frame_reset(void);
 

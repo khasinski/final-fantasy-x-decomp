@@ -11,4 +11,4 @@
 #define PLAY_SHAPE shape_player_init
 #define EMIT_JOINT hellfire_slab_emitter_hold_step
 #define ANIMATION_ID 9
-#include "shared/emit_joint_slots.inc.c"
+#include "group11/09351_hellfire/joint_slots_emit.inc.c"

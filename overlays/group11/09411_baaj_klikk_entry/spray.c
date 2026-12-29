@@ -1,7 +1,7 @@
 /* 09411 dual slot setup (248 B, 09411 @ 0x01B00D20). */
 
 #include "shared/battle/effect_types.h"
-#include "particle_runtime.h"
+#include "particle_manager.h"
 
 extern P8PObj g_spray_parts[2];
 

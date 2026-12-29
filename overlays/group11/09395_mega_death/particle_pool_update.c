@@ -12,7 +12,7 @@ void anim_particle_set_alpha(AnimatedParticle *p, float alpha)
 
 #define SHARED_FN anim_particle_pool_init
 #define SHARED_S1 anim_particle_reset
-#include "shared/animated_particle_pool_init.inc.c"
+#include "animated_particle_pool_init.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
 
@@ -34,12 +34,12 @@ void anim_particle_pool_update(AnimatedParticlePool *p)
 
 #define SHARED_FN anim_particle_pool_alloc
 #define SHARED_S1 anim_particle_spawn
-#include "shared/animated_particle_pool_alloc.inc.c"
+#include "animated_particle_pool_alloc.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
 
 #define SHARED_FN anim_particle_pool_draw
 #define SHARED_S1 particle_anim_draw_zbias
-#include "shared/animated_particle_pool_draw.inc.c"
+#include "animated_particle_pool_draw.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1

@@ -1,7 +1,7 @@
 /* 09411 slot setup helper (104 B, 09411 @ 0x01B00E18). */
 
 #include "shared/battle/effect_types.h"
-#include "particle_runtime.h"
+#include "particle_manager.h"
 
 extern P8PObj g_splash_part;
 

@@ -21,7 +21,7 @@
     ],
     "discovered_code_bytes": 392,
     "functions": 2,
-    "src": "scene_start.c",
+    "src": "effect_init.c",
     "syms": {
       "g_packet_buf_start": "0x01B0004C",
       "g_particle_prop_ops": "0x01B00060",
@@ -100,7 +100,7 @@
     }
   },
   {
-    "src": "update.c",
+    "src": "scene_update.c",
     "containers": [
       9418
     ],
@@ -167,7 +167,7 @@
     }
   },
   {
-    "src": "scene.c",
+    "src": "scene_task.c",
     "containers": [
       9418
     ],

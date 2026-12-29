@@ -1,4 +1,4 @@
-#include "triangle_scene.h"
+#include "knife_attachment.h"
 #include "vu0.h"
 
 #include "shared/battle/resident_api.h"

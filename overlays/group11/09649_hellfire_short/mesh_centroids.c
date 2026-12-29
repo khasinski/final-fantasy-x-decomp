@@ -4,4 +4,4 @@
 #define MESH_WORK g_scene_work
 #define MESH_SCENE ParticleScene9649
 #define MESH_FIRST_MODEL 0xD
-#include "shared/mesh_centroids.inc"
+#include "group11/09351_hellfire/mesh_centroids.inc"

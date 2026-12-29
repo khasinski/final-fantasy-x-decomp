@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/blade_tip.c",
+    "src": "../09478_zanmato/blade_tip.c",
     "containers": [
       9478,
       9654
@@ -32,7 +32,7 @@
     ]
   },
   {
-    "src": "../../shared/blade_ribbon.c",
+    "src": "../09478_zanmato/blade_ribbon.c",
     "containers": [
       9478,
       9654
@@ -106,7 +106,7 @@
     ]
   },
   {
-    "src": "../../shared/slash_camera.c",
+    "src": "../09478_zanmato/slash_camera.c",
     "containers": [
       9478,
       9654
@@ -141,7 +141,7 @@
     ]
   },
   {
-    "src": "../../shared/diagonal_camera.c",
+    "src": "../09478_zanmato/diagonal_camera.c",
     "containers": [
       9478,
       9654
@@ -176,7 +176,7 @@
     ]
   },
   {
-    "src": "../../shared/zanmato_overlay_fade.c",
+    "src": "../09478_zanmato/zanmato_overlay_fade.c",
     "containers": [
       9478,
       9654
@@ -226,7 +226,7 @@
     ]
   },
   {
-    "src": "../../shared/camera_targets.c",
+    "src": "../09478_zanmato/camera_targets.c",
     "containers": [
       9478,
       9654
@@ -264,7 +264,7 @@
     ]
   },
   {
-    "src": "../../shared/zanmato_camera_init.c",
+    "src": "../09478_zanmato/zanmato_camera_init.c",
     "containers": [
       9478,
       9654
@@ -302,7 +302,7 @@
     ]
   },
   {
-    "src": "../../shared/overlay_camera.c",
+    "src": "../09478_zanmato/overlay_camera.c",
     "containers": [
       9478,
       9654
@@ -334,7 +334,7 @@
     ]
   },
   {
-    "src": "../../shared/slash_flash.c",
+    "src": "../09478_zanmato/slash_flash.c",
     "containers": [
       9478,
       9654
@@ -381,7 +381,7 @@
     ]
   },
   {
-    "src": "../../shared/can_slice.c",
+    "src": "../09478_zanmato/can_slice.c",
     "containers": [
       9478,
       9654
@@ -413,7 +413,7 @@
     ]
   },
   {
-    "src": "../../shared/finish_camera.c",
+    "src": "../09478_zanmato/finish_camera.c",
     "containers": [
       9654
     ],
@@ -434,7 +434,7 @@
     }
   },
   {
-    "src": "../../shared/zanmato_particles.c",
+    "src": "../09478_zanmato/zanmato_particles.c",
     "containers": [
       9654
     ],
@@ -481,7 +481,7 @@
     }
   },
   {
-    "src": "../../shared/slice_sparks.c",
+    "src": "../09478_zanmato/slice_sparks.c",
     "containers": [
       9478,
       9654
@@ -577,7 +577,7 @@
     ]
   },
   {
-    "src": "../../shared/slice_targets_short.c",
+    "src": "../09478_zanmato/slice_targets_short.c",
     "containers": [
       9654
     ],
@@ -606,7 +606,7 @@
     }
   },
   {
-    "src": "../../shared/zanmato_script.c",
+    "src": "../09478_zanmato/zanmato_script.c",
     "containers": [
       9654
     ],
@@ -631,7 +631,7 @@
     }
   },
   {
-    "src": "../../shared/zanmato_cleanup.c",
+    "src": "../09478_zanmato/zanmato_cleanup.c",
     "containers": [
       9654
     ],
@@ -654,7 +654,7 @@
     }
   },
   {
-    "src": "../../shared/prop_load.c",
+    "src": "../09478_zanmato/short_prop_load.c",
     "containers": [
       9654
     ],
@@ -709,7 +709,7 @@
     }
   },
   {
-    "src": "../../shared/prop_poll.c",
+    "src": "../09478_zanmato/short_prop_poll.c",
     "containers": [
       9654
     ],
@@ -722,7 +722,7 @@
     }
   },
   {
-    "src": "../../shared/state_init.c",
+    "src": "../09478_zanmato/caster_motion_init.c",
     "containers": [
       9654
     ],
@@ -742,7 +742,7 @@
     }
   },
   {
-    "src": "../../shared/slice_geometry.c",
+    "src": "../09478_zanmato/slice_geometry.c",
     "containers": [
       9478,
       9654

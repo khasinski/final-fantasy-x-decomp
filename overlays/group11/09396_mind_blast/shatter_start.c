@@ -1,5 +1,5 @@
 #include "scene.h"
-#include "effect_runtime.h"
+#include "camera_particles.h"
 #include "shared/draw/packet/gs_primitive.h"
 /* EE Battle-Effect Overlay: group 0x11, file 09396 (0x01B01378..0x01B01798)
  * Load base: 0x01B00000, .text: 0x01B01378..0x01B01798 (1 function)

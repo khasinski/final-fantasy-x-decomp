@@ -1,4 +1,4 @@
-#include "shared/yojimbo_scene.h"
+#include "yojimbo_scene.h"
 
 extern void yojimbo_summon_draw_yuna_mdc_task(P8Task *);
 extern P8Task *effect_task_alloc(P8TaskFn);

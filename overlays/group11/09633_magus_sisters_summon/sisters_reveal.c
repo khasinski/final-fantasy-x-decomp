@@ -19,7 +19,7 @@ void effect_screen_fade_gray_start(P8Fade *, int, int, float, float);
 void effect_zoom_blur_start(ScreenProjection *, int);
 
 #define MAGUS_SISTERS 0
-#include "shared/magus_backdrop.inc.c"
+#include "group11/09555_magus_sisters_summon/magus_backdrop.inc.c"
 
 #define MAGUS_GLIDE_FRAMES g_glide_in_frames
-#include "shared/magus_sisters.inc.c"
+#include "group11/09555_magus_sisters_summon/magus_sisters.inc.c"

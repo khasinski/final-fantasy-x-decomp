@@ -7,7 +7,7 @@
 
 #include "shared/battle/resident_api.h"
 #include "shared/battle/effect_api.h"
-#include "effect_runtime.h"
+#include "camera_particles.h"
 typedef unsigned long u64;
 
 extern u8 *g_ppp_packet_buf;

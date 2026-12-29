@@ -7,6 +7,6 @@
 #define SCENE_FINALE_SOUND g_finale_sound
 #define SCENE_TARGET_CIRCLE scene_formation_place_circle
 #define SCENE_BURST_SOUND g_burst_sound
-#include "shared/update_formation_scene.inc.c"
+#include "group11/09559_delta_attack/formation_scene_update.inc.c"
 #define DELTA_ATTACK_DRAW delta_attack_formation_draw
-#include "shared/delta_attack_draw.inc.c"
+#include "group11/09559_delta_attack/delta_attack_draw.inc.c"

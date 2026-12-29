@@ -1032,7 +1032,7 @@
     ]
   },
   {
-    "src": "update.c",
+    "src": "scene_update.c",
     "containers": [
       9386
     ],
@@ -1353,7 +1353,7 @@
     ]
   },
   {
-    "src": "scene.c",
+    "src": "scene_task.c",
     "containers": [
       9386
     ],

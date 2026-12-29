@@ -44,7 +44,7 @@ and mesh effects share a linked list of draw nodes. The renderer walks backwards
 and calls each node’s draw callback.
 
 Scenes `09351`, `09607`, `09649` and `09656` embed that same request at different offsets in their
-[scene structures](../overlays/shared/particle/model_particle_scene.h). Their [shared setup](../overlays/shared/particle_draw_setup.h)
+[scene structures](../overlays/shared/particle/model_particle_scene.h). Their [shared setup](../overlays/group11/09351_hellfire/particle_setup_draw.h)
 initializes the draw flags and packet pointer. In [scene 09351](../overlays/group11/09351_hellfire/target_fall.c),
 each of eight targets has its own motion and shake parameters.
 

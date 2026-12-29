@@ -1,5 +1,5 @@
 #include "shared/battle/resident_api.h"
-#include "shared/yojimbo_scene.h"
+#include "yojimbo_scene.h"
 
 extern void *effect_target_get_handle(int);
 extern void vec3_add_rotated_offset(void *, void *, void *);
@@ -14,4 +14,4 @@ void yojimbo_summon_load_gate_tex(void)
     Ch_TextureLoadClut(gate, -1);
 }
 
-#include "shared/yojimbo_caster_offset.inc.c"
+#include "yojimbo_caster_offset.inc.c"

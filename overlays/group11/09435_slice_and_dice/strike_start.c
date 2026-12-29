@@ -1,4 +1,4 @@
-#include "motion.h"
+#include "target_motion.h"
 #include "shared/battle/resident_api.h"
 
 extern u8 g_strike_sound_cmds[];

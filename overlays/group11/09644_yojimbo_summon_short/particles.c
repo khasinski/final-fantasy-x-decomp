@@ -1,6 +1,6 @@
 #include "common.h"
 
-#include "shared/yojimbo_scene.h"
+#include "group11/09474_yojimbo_summon/yojimbo_scene.h"
 #include "packet_state.h"
 
 extern void MsEffectTerminate(int);

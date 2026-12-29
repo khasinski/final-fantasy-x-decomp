@@ -1,6 +1,6 @@
 #include "attack_objects.h"
 #include "shared/battle/resident_api.h"
-#include "scene_state.h"
+#include "scene_resources.h"
 
 extern int g_caster_id;
 extern u8 g_target_ids;

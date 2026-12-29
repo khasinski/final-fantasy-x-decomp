@@ -3,7 +3,7 @@
 #include "shared/math/random_unit.h"
 #include "shared/particle/animated/animated_particle.h"
 
-#include "effect_runtime.h"
+#include "bubble_resources.h"
 #include "ffx/oef2.h"
 extern float g_bubble_alpha_curve[];     /* by age, BUBBLE_LIFE frames */
 extern Slot80 g_splash_parts[];

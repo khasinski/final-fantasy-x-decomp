@@ -2,7 +2,7 @@
 
 #include "shared/battle/resident_api.h"
 #include "shared/target/effect_target_table.h"
-#include "shared/slice_api.h"
+#include "group11/09478_zanmato/slice_api.h"
 
 extern PairedScene *g_scene;
 extern EffectTargetTable g_targets;

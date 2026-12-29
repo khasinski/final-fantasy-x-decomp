@@ -1,6 +1,6 @@
 #include "attack_objects.h"
 #include "shared/ego/node/attach.h"
-#include "scene_state.h"
+#include "scene_resources.h"
 #include "shared/battle/resident_api.h"
 
 extern EgoFloat4 g_ego_unit_scale_vec;

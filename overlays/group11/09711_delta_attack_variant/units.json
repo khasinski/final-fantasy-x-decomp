@@ -488,7 +488,7 @@
     }
   },
   {
-    "src": "../../shared/formation_variant_particle_fade.c",
+    "src": "../09559_delta_attack/formation_variant_particle_fade.c",
     "containers": [
       9711,
       9712
@@ -523,7 +523,7 @@
     ]
   },
   {
-    "src": "../../shared/formation_variant_actor_init.c",
+    "src": "../09559_delta_attack/formation_variant_actor_init.c",
     "containers": [
       9711,
       9712
@@ -558,7 +558,7 @@
     ]
   },
   {
-    "src": "../../shared/formation_variant_circle_formation.c",
+    "src": "../09559_delta_attack/formation_variant_circle_formation.c",
     "containers": [
       9711,
       9712
@@ -572,7 +572,7 @@
     }
   },
   {
-    "src": "../../shared/formation_variant_trail_insert.c",
+    "src": "../09559_delta_attack/formation_variant_trail_insert.c",
     "containers": [
       9711,
       9712
@@ -610,7 +610,7 @@
     ]
   },
   {
-    "src": "../../shared/formation_variant_bone_sprites.c",
+    "src": "../09559_delta_attack/formation_variant_bone_sprites.c",
     "containers": [
       9711,
       9712
@@ -625,7 +625,7 @@
     }
   },
   {
-    "src": "../../shared/formation_variant_camera_roll.c",
+    "src": "../09559_delta_attack/formation_variant_camera_roll.c",
     "containers": [
       9711,
       9712
@@ -640,7 +640,7 @@
     }
   },
   {
-    "src": "../../shared/formation_variant_camera_sequence.c",
+    "src": "../09559_delta_attack/formation_variant_camera_sequence.c",
     "containers": [
       9711,
       9712
@@ -684,7 +684,7 @@
     ]
   },
   {
-    "src": "../../shared/formation_variant_camera_editor.c",
+    "src": "../09559_delta_attack/formation_variant_camera_editor.c",
     "containers": [
       9711,
       9712
@@ -818,7 +818,7 @@
     ]
   },
   {
-    "src": "../../shared/formation_init.c",
+    "src": "../09559_delta_attack/formation_init.c",
     "containers": [
       9711,
       9712
@@ -1111,7 +1111,7 @@
     ]
   },
   {
-    "src": "../../shared/delta_attack_camera_update.c",
+    "src": "../09559_delta_attack/delta_attack_camera_update.c",
     "containers": [
       9711,
       9712,
@@ -1226,7 +1226,7 @@
     ]
   },
   {
-    "src": "../../shared/camera_switch.c",
+    "src": "../09559_delta_attack/camera_switch.c",
     "containers": [
       9711,
       9712,
@@ -1296,7 +1296,7 @@
     ]
   },
   {
-    "src": "../../shared/curve_init.c",
+    "src": "../09559_delta_attack/curve_init.c",
     "containers": [
       9711,
       9712,

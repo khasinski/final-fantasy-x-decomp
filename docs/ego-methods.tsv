@@ -12,7 +12,7 @@ EgoAddIVec	EgoIVec	1	visit	func_01B03670	overlays/shared/task/node_visit_thunk.c
 EgoAddVec	EgoVec	0	class-specific	func_01B019B0	overlays/shared/task/callback/free_stub.c	09086	0x01B10070	09086,09196,09431,09557,09577,09645
 EgoAddVec	EgoVec	1	visit	func_01B03670	overlays/shared/task/node_visit_thunk.c	09086	0x01B10098	09086,09196,09431,09557,09577,09645
 EgoAncBld	EgoRing	0	class-specific	func_01B033D0	overlays/shared/target/target_free_stub.c	09114	0x01B10190	09114,09115,09197,09433,09614
-EgoAncBld	EgoRing	1	visit	func_01B04380	overlays/group11/09433/attachment_visit.c	09433	0x01B04380	09433
+EgoAncBld	EgoRing	1	visit	func_01B04380	overlays/group11/09433_ring_appearance/attachment_visit.c	09433	0x01B04380	09433
 EgoAncBld	EgoRing	1	visit	func_01B072D0	overlays/group11/09115_aerospark/sprite_emitter_update.c	09115	0x01B072D0	09115
 EgoAncBld	EgoRing	1	visit	func_01B0AAE0	overlays/group11/09197_pain/anchor_emitter_update.c	09197	0x01B0AAE0	09197
 EgoAncBld	EgoRing	1	visit	func_01B0F9C0	overlays/group11/09614_ixion_summon/particle_spawn.c	09614	0x01B0F9C0	09614
@@ -82,7 +82,7 @@ EgoCtrl	EgoNode	0	class-specific	func_01B019B0	overlays/shared/task/callback/fre
 EgoCtrl	EgoNode	1	visit	func_01B01E20	overlays/shared/task/control_visit.c	09047	0x01B03AB8	09047,09048,09049,09050,09051,09052,09086,09114,09115,09120,09121,09122,09123,09124,09125,09126,09127,09130,09131,09132,09133,09134,09135,09138,09139,09140,09141,09150,09188,09190,09194,09196,09197,09199,09203,09208,09217,09222,09223,09230,09245,09246,09247,09251,09301,09306,09307,09316,09317,09339,09341,09354,09361,09374,09376,09377,09386,09387,09418,09423,09431,09432,09433,09442,09443,09444,09445,09446,09448,09449,09455,09456,09458,09464,09468,09469,09470,09471,09472,09483,09485,09489,09503,09522,09526,09537,09539,09544,09556,09557,09558,09577,09614,09617,09621,09622,09629,09641,09645,09647,09653,09657,09662,09664,09665,09689,09693,09718,09720,09721,09722,09723,09726,09727,09728,09729
 EgoDttTail	EgoCtrl	0	class-specific	func_01B033D0	overlays/shared/target/target_free_stub.c	09086	0x01B09A90	09086,09196,09577
 EgoDttTail	EgoCtrl	1	visit	func_01B09A98	overlays/group11/09086/trail_fan_draw.c	09086	0x01B09A98	09086
-EgoDttTail	EgoCtrl	1	visit	func_01B0B020	overlays/group11/09577_anima_summon/point_fan.c	09577	0x01B0B020	09577
+EgoDttTail	EgoCtrl	1	visit	func_01B0B020	overlays/group11/09577_enemy_anima_summon/point_fan.c	09577	0x01B0B020	09577
 EgoDttTail	EgoCtrl	1	visit	func_01B0B750	overlays/group11/09196_anima_summon/trail_fan_draw.c	09196	0x01B0B750	09196
 EgoFixMat	EgoMat	0	class-specific	func_01B033D0	overlays/shared/target/target_free_stub.c	09230	0x01B03C20	09230,09251
 EgoFixMat	EgoMat	1	visit	func_01B033D8	overlays/shared/task/children_visit.c	09230	0x01B03C28	09230,09251
@@ -157,8 +157,8 @@ EgoOfsVec	EgoVec	1	visit	func_01B03670	overlays/shared/task/node_visit_thunk.c	0
 EgoOmd	EgoCtrl	0	class-specific	func_01B033D0	overlays/shared/target/target_free_stub.c	09431	0x01B209E8	09431,09558
 EgoOmd	EgoCtrl	0	class-specific	func_01B03670	overlays/shared/task/node_visit_thunk.c	09086	0x01B14068	09086,09196,09222,09464,09577
 EgoOmd	EgoCtrl	1	visit	func_01B03670	overlays/shared/task/node_visit_thunk.c	09086	0x01B140A0	09086,09196,09222,09464,09577
-EgoOmd	EgoCtrl	1	visit	func_01B05A20	overlays/group11/09558_passado/model_draw.c	09558	0x01B05A20	09558
-EgoOmd	EgoCtrl	1	visit	ovl_09431_01b209f0	overlays/group11/09431_total_annihilation/model_visit.c	09431	0x01B209F0	09431
+EgoOmd	EgoCtrl	1	visit	func_01B05A20	overlays/group11/09558_passado/omd_node_visit.c	09558	0x01B05A20	09558
+EgoOmd	EgoCtrl	1	visit	ovl_09431_01b209f0	overlays/group11/09431_total_annihilation/omd_node_visit.c	09431	0x01B209F0	09431
 EgoOptpos	EgoVec	0	class-specific	func_01B019B0	overlays/shared/task/callback/free_stub.c	09114	0x01B17F60	09114,09197,09306,09339,09617,09693
 EgoOptpos	EgoVec	1	visit	func_01B03670	overlays/shared/task/node_visit_thunk.c	09114	0x01B17F88	09114,09197,09306,09339,09617,09693
 EgoOvrMat	EgoMat	0	class-specific	func_01B042B8	overlays/group11/09230_blast_punch/override_restore.c	09230	0x01B042B8	09230

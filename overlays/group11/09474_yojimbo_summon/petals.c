@@ -1,12 +1,12 @@
 #include "shared/math/vector_ops.h"
-#include "shared/yojimbo_scene.h"
+#include "yojimbo_scene.h"
 
 extern P8PObj *particle_obj_pool_alloc(void);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_free(void *);
 extern void effect_task_enqueue(P8Task *);
 
-#include "shared/yojimbo_petals_loop_task.inc.c"
+#include "yojimbo_petals_loop_task.inc.c"
 
 void yojimbo_summon_petals_loop_start(void)
 {

@@ -1,7 +1,7 @@
 #include "common.h"
 
 #include "shared/battle/resident_api.h"
-#include "effect_runtime.h"
+#include "particle_resources.h"
 
 extern float g_bubble_alpha_curve[];
 

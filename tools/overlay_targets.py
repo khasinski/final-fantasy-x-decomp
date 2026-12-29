@@ -51,12 +51,12 @@ FORMATION_SCENES = {
 }
 
 EARLY_FORMATION = FORMATION_SCENES | {
-    "shared__delta_attack_actor_init", "shared__delta_attack_scene_init", "shared__formation_init",
+    "09559_delta_attack__delta_attack_actor_init", "09559_delta_attack__delta_attack_scene_init", "09559_delta_attack__formation_init",
 }
 
 JP_RUNTIMES = {
     "09192_valefor_summon__opus_runtime", "09198_oblivion__opus_runtime",
-    "09214_mega_flare__opus_runtime", "09327_nova__opus_runtime", "09466_nova__runtime",
+    "09214_mega_flare__opus_runtime", "09327_nova__opus_runtime", "09466_ronso_rage_nova__opus_runtime",
     "09613_valefor_summon__effect_runtime", "09651_mega_flare_short__effect_runtime",
     "09652_oblivion_short__effect_runtime", "09750_judgment_day__effect_runtime",
     "09754__effect_runtime",
@@ -72,15 +72,15 @@ EARLY_UNITS = {
 JP_EFFECT_UNITS = {
     "09086__trail_fan_draw", "09196_anima_summon__camera_task", "09196_anima_summon__trail_fan_draw",
     "09209_diamond_dust__shards_update", "09228_worm_regurgitate__effect_init", "09243_gnaw__scene",
-    "09392_metamorphosis__scene", "09394_metamorphosis__uv_shell", "09469_firaga_fury__scene",
-    "09478_zanmato__blade_draw", "09483_thundaga_fury__scene", "09485_waterga_fury__scene",
-    "09489_ultima_fury__scene", "09558_passado__volley", "09577_anima_summon__point_fan",
+    "09392_metamorphosis__scene", "09394_metamorphosis__uv_shell", "09469_firaga_fury__scene_task",
+    "09478_zanmato__blade_draw", "09483_thundaga_fury__scene_task", "09485_waterga_fury__scene_task",
+    "09489_ultima_fury__scene_task", "09558_passado__volley", "09577_enemy_anima_summon__point_fan",
     "09645_anima_summon_short__camera_task", "09650_diamond_dust_short__shard_update",
 }
 
 JP_TARGET_UNITS = {
     "09230_blast_punch__fixed_matrix_rotations", "09230_blast_punch__override_matrix_rotations",
-    "09251_electrocute__fixed_matrix_rotations", "09433__attachment_visit",
+    "09251_electrocute__fixed_matrix_rotations", "09433_ring_appearance__attachment_visit",
     "09621_ultimate_jecht_shot__camera_update", "shared__ego__camera__camera_update",
 }
 
@@ -93,18 +93,18 @@ JP_GCC29_UNITS = {
     "09142_death_spell__impact_init", "09142_death_spell__reaper_init",
     "09142_death_spell__effect_init", "09142_death_spell__scythe_slash_init",
     "09142_death_spell__target_offsets", "09142_death_spell__fade_update", "09232_doom__portal_init",
-    "09395_mega_death__fade", "09395_mega_death__flash_init", "09395_mega_death__glow_model",
-    "09395_mega_death__path_jitter", "09395_mega_death__portal_init", "09395_mega_death__scene_init",
+    "09395_mega_death__fade", "09395_mega_death__flash_init", "09395_mega_death__glow_model_draw",
+    "09395_mega_death__path_jitter", "09395_mega_death__portal_init", "09395_mega_death__effect_init",
     "09395_mega_death__screen_tint", "09395_mega_death__soul_update",
     "09395_mega_death__wisp_pool_init", "09395_mega_death__wisp_pool_update",
-    "09473_instant_death__particle_start", "09473_instant_death__scene",
-    "09473_instant_death__scene_init", "09487_death_fury__debug_line", "09487_death_fury__end_motion",
+    "09473_instant_death__particle_start", "09473_instant_death__scene_update",
+    "09473_instant_death__effect_init", "09487_death_fury__debug_line", "09487_death_fury__end_motion",
     "09487_death_fury__fade_update", "09487_death_fury__orbit_init", "09487_death_fury__portal_init",
-    "09487_death_fury__scene_init", "09487_death_fury__targets_update", "09574_blaster__beam_start",
-    "09574_blaster__init", "09575_blaster__hit_start", "09575_blaster__init", "09706__init",
+    "09487_death_fury__effect_init", "09487_death_fury__targets_update", "09574_blaster__beam_start",
+    "09574_blaster__effect_init", "09575_hyper_blaster__hit_start", "09575_hyper_blaster__effect_init", "09706__init",
     "09706__logo_start", "09706__scene", "09730_farplane_wind__fade",
     "09730_farplane_wind__orbit_init", "09730_farplane_wind__portal_init",
-    "09730_farplane_wind__scene_init", "09730_farplane_wind__targets", "shared__blaster_scene",
+    "09730_farplane_wind__scene_init", "09730_farplane_wind__targets", "09574_blaster__blaster_scene",
     "families__death_magic__darken", "families__death_magic__death_glow_model",
 }
 

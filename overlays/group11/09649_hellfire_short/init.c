@@ -16,5 +16,5 @@ extern void effect_sound_cue_range(void *, s32, s32);
 
 s32 hellfire_effect_init(s32 a0)
 {
-#include "shared/hellfire_effect_init.inc.c"
+#include "group11/09351_hellfire/hellfire_effect_init.inc.c"
 }

@@ -16,7 +16,7 @@ void blitz_ace_ball_clear_mtx(void)
     effect_target_set_org_mtx(1, 0);
 }
 
-#include "shared/blitz_ace_place_partner.inc.c"
+#include "group11/09437_blitz_ace/blitz_ace_place_partner.inc.c"
 
 void blitz_ace_speedlines_update(P8PObj *o)
 {

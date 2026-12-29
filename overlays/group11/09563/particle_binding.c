@@ -1,4 +1,4 @@
-#include "scene_work.h"
+#include "event_particles.h"
 
 extern float Ch_GetRot(struct Chr *chr);
 extern struct Chr *op_get_chrhd_by_chrno(int key);

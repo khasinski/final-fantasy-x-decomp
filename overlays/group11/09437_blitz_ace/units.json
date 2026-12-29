@@ -607,7 +607,7 @@
     }
   },
   {
-    "src": "../../shared/partner_camera.c",
+    "src": "partner_camera.c",
     "containers": [
       9437,
       9494
@@ -633,7 +633,7 @@
     ]
   },
   {
-    "src": "../../shared/ball_trail.c",
+    "src": "ball_trail.c",
     "containers": [
       9437,
       9494
@@ -814,7 +814,7 @@
     }
   },
   {
-    "src": "scene_start.c",
+    "src": "scene_init.c",
     "containers": [
       9437
     ],
@@ -847,7 +847,7 @@
     }
   },
   {
-    "src": "script.c",
+    "src": "script_task.c",
     "containers": [
       9437
     ],
@@ -888,7 +888,7 @@
     }
   },
   {
-    "src": "state_init.c",
+    "src": "partner_init.c",
     "containers": [
       9437
     ],

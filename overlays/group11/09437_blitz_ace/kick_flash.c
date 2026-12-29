@@ -1,6 +1,6 @@
 #include "common.h"
 
-#include "shared/blitz_ace_scene.h"
+#include "blitz_ace_scene.h"
 
 extern void blitz_ace_track_ball_opt6_once(P8PObj *);
 

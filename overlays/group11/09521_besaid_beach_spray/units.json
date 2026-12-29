@@ -87,7 +87,7 @@
     ],
     "discovered_code_bytes": 180,
     "functions": 3,
-    "src": "release_callbacks.c",
+    "src": "ready_poll.c",
     "syms": {
       "g_cue_done": "0x01B004E8",
       "g_ready_sent": "0x01B004EC",
@@ -178,7 +178,7 @@
     ],
     "discovered_code_bytes": 752,
     "functions": 2,
-    "src": "scene_init.c",
+    "src": "effect_init.c",
     "syms": {
       "g_particle_prop_ops": "0x01B00040",
       "g_s1_effect_timeline": "0x01B00428",
@@ -225,7 +225,7 @@
     ],
     "discovered_code_bytes": 616,
     "functions": 2,
-    "src": "scene.c",
+    "src": "timed_scene_update.c",
     "syms": {
       "g_motion_ready": "0x01B004F0",
       "g_ppp_packet_buf": "0x01B004F8",

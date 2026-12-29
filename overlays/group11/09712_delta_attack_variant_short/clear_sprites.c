@@ -1,1 +1,1 @@
-#include "shared/clear_scene_sprites.inc.c"
+#include "group11/09559_delta_attack/scene_sprites_clear.inc.c"

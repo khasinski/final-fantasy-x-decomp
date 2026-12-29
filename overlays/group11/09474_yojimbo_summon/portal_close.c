@@ -1,5 +1,5 @@
 #include "common.h"
-#include "shared/yojimbo_scene.h"
+#include "yojimbo_scene.h"
 
 extern void yiSetBackColor(void *);
 extern void effect_get_saved_back_color(void *);

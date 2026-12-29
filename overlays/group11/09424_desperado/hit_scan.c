@@ -2,7 +2,7 @@
 
 #include "shared/math/vector_types.h"
 #include "shared/battle/resident_api.h"
-#include "effect_runtime.h"
+#include "muzzle_api.h"
 extern P8Targets g_targets;
 extern DesperadoTarget g_target_hit_states[];
 

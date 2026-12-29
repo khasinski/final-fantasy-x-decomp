@@ -1,5 +1,5 @@
 #include "vu0.h"
-#include "effect_runtime.h"
+#include "shell_resources.h"
 
 extern void metamorphosis2_uv_shell_task(P8Task *);
 

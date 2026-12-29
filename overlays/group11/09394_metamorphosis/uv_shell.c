@@ -1,6 +1,6 @@
 #include "shared/battle/oef_texture.h"
 #include "shared/battle/resident_api.h"
-#include "effect_runtime.h"
+#include "shell_resources.h"
 
 typedef unsigned long u64;
 

@@ -5,7 +5,7 @@
  * 300 frames. */
 #include "shared/battle/resident_api.h"
 #include "shared/battle/resident_globals.h"
-#include "scene_state.h"
+#include "event_timing.h"
 #include "shared/particle/particle_resource_bindings.h"
 
 extern void *g_pppPacketPtr;

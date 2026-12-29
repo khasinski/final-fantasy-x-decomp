@@ -272,7 +272,7 @@
     ],
     "discovered_code_bytes": 164,
     "functions": 1,
-    "src": "ready.c",
+    "src": "ready_poll.c",
     "syms": {
       "g_cue_done": "0x01B00850",
       "g_ready_sent": "0x01B00854",
@@ -487,7 +487,7 @@
     }
   },
   {
-    "src": "scene_init.c",
+    "src": "effect_init.c",
     "containers": [
       9420
     ],
@@ -528,7 +528,7 @@
     }
   },
   {
-    "src": "scene.c",
+    "src": "timed_scene_update.c",
     "containers": [
       9420
     ],

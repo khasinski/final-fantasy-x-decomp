@@ -1,7 +1,7 @@
 #include "common.h"
 
 #include "shared/math/vector_ops.h"
-#include "shared/blitz_ace_scene.h"
+#include "blitz_ace_scene.h"
 #include "vu0.h"
 #include "shared/draw/vu0_overlay.h"
 

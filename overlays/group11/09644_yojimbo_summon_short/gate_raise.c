@@ -1,5 +1,5 @@
 #include "shared/math/vector_ops.h"
-#include "shared/yojimbo_scene.h"
+#include "group11/09474_yojimbo_summon/yojimbo_scene.h"
 
 extern void effect_target_set_hide_effect(int, int);
 extern void effect_target_set_org_mtx(int, void *);

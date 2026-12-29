@@ -5,7 +5,7 @@
 
 #include "shared/math/vector_ops.h"
 #include "shared/battle/resident_api.h"
-#include "shared/yojimbo_scene.h"
+#include "yojimbo_scene.h"
 extern int g_warp_grid_hook_id;
 struct Oef2Hdr;
 extern struct Oef2Hdr g_effect_oef2_data;

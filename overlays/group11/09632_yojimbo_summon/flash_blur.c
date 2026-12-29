@@ -6,4 +6,4 @@
 #define SET_EMITTER effect_color_flash_start
 #define SET_TIMER effect_screen_blur_start
 #define INIT_EMITTER yojimbo_summon_flash_blur_start
-#include "shared/emitter_init.inc.c"
+#include "group11/09474_yojimbo_summon/emitter_init.inc.c"

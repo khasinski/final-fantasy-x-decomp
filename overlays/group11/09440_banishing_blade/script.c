@@ -12,7 +12,7 @@
 #include "shared/math/effect_interpolation.h"
 
 #include "shared/battle/resident_api.h"
-#include "effect_runtime.h"
+#include "limit_resources.h"
 #include "vu0.h"
 extern void *g_shape_packet_ptr;
 extern void *g_shape_packet_buf;

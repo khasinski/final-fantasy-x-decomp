@@ -1,6 +1,6 @@
 #include "common.h"
 
-#include "shared/facing_vector.h"
+#include "facing_vector.h"
 #include "shared/battle/effect_api.h"
 
 extern int MsSetChrTargetDir(int id, int on, float f);
@@ -10,7 +10,7 @@ extern int MsSetChrTargetDir(int id, int on, float f);
 #define SHARED_S2 effect_get_map_center
 #define SHARED_S3 vec3_dir_to_pitch_yaw
 #define SHARED_S4 effect_target_get_chr_id
-#include "shared/hellfire_face_map_center.inc.c"
+#include "hellfire_face_map_center.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
 #undef SHARED_S2

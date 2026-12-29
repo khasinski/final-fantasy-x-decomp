@@ -1,5 +1,5 @@
 #include "shared/math/vector_ops.h"
-#include "shared/yojimbo_scene.h"
+#include "group11/09474_yojimbo_summon/yojimbo_scene.h"
 
 extern s32 g_caster_motion_seq_done;
 extern s32 g_gate_motion_seq_done;

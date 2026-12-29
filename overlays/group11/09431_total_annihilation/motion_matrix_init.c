@@ -1,7 +1,7 @@
 #include "shared/ego/ego.h"
 
 #include "shared/battle/resident_api.h"
-#include "effect_runtime.h"
+#include "ego_nodes.h"
 typedef struct EgoMovMat {
     EgoClass *klass;              /* 0x000 */
     struct EgoMovMat *prev;   /* 0x004 */

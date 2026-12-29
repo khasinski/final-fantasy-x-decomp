@@ -7,8 +7,8 @@
 #define MESH_SCALE mtx_scale_xyz
 #define MESH_DRAW dark_hellfire_draw_mesh_mtx
 #define MESH_FIRST_MODEL 17
-#include "draw_model_particles.h"
+#include "group11/09351_hellfire/model_particles_draw.h"
 
 #define SHARED_FN hellfire_draw_slab_particles
-#include "hellfire_draw_slab_particles.inc.c"
+#include "group11/09351_hellfire/hellfire_slab_particles_draw.inc.c"
 #undef SHARED_FN

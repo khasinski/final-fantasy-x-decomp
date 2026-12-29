@@ -1,5 +1,5 @@
 #include "common.h"
-#include "shared/blitz_ace_scene.h"
+#include "blitz_ace_scene.h"
 
 void blitz_ace_track_caster_opt8_once(P8PObj *o)
 {

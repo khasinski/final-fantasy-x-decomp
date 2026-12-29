@@ -55,7 +55,7 @@
     ],
     "discovered_code_bytes": 60,
     "functions": 3,
-    "src": "track_controls.c",
+    "src": "camera_track_controls.c",
     "syms": {
       "D_01B07000": "0x01B07000",
       "D_01B07008": "0x01B07008",
@@ -393,7 +393,7 @@
     }
   },
   {
-    "src": "init.c",
+    "src": "effect_init.c",
     "containers": [
       9563
     ],

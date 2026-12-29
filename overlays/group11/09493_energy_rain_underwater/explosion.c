@@ -2,7 +2,7 @@
 #include "shared/math/vector_ops.h"
 
 #include "shared/battle/resident_api.h"
-#include "effect_runtime.h"
+#include "scene_resources.h"
 #include "scene.h"
 #include "shared/draw/vu0_overlay.h"
 extern u8 g_explosion_success_sound_cmds[];

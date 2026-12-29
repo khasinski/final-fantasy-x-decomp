@@ -1,5 +1,5 @@
 #include "shared/math/vector_ops.h"
-#include "shared/yojimbo_scene.h"
+#include "yojimbo_scene.h"
 
 void vec3_add_rotated_offset(void *rotation, void *position, void *offset);
 void yojimbo_summon_get_staff_tip_pos(void *out_pos);

@@ -59,7 +59,7 @@
     }
   },
   {
-    "src": "scene.c",
+    "src": "timed_scene_update.c",
     "containers": [
       9531
     ],

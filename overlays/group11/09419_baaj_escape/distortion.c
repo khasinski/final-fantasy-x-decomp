@@ -18,5 +18,5 @@ void geosgano_escape_distortion_init(Slot80 *p)
 
 int geosgano_escape_distortion_update(Slot80 *p)
 {
-#include "shared/atel_particle_step.inc.c"
+#include "atel_particle_step.inc.c"
 }

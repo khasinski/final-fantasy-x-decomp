@@ -111,7 +111,7 @@ void rcef_seq_task_finish(W3Task *task)
 #define NEEDLES_HIT_TASK needles_hit_anime_task_large
 #define NEEDLES_PROJECTILE_HITS(r) ((r) != (r) / 2 * 2)
 #define NEEDLES_HIT_SIZE 0.08f
-#include "shared/needles_projectile.inc.c"
+#include "group11/09400_needles/needles_projectile.inc.c"
 
 void needles_dmg_delay_15f(W3Task *task)
 {

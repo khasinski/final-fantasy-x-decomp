@@ -174,7 +174,7 @@
     }
   },
   {
-    "src": "model_visit.c",
+    "src": "omd_node_visit.c",
     "containers": [
       9431
     ],
@@ -244,7 +244,7 @@
     }
   },
   {
-    "src": "model_init.c",
+    "src": "omd_node_init.c",
     "containers": [
       9431
     ],
@@ -635,7 +635,7 @@
     }
   },
   {
-    "src": "scene.c",
+    "src": "scene_task.c",
     "containers": [
       9431
     ],

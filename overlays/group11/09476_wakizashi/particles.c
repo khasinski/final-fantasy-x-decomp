@@ -1,7 +1,7 @@
 #include "common.h"
 
 #include "scene.h"
-#include "effect_runtime.h"
+#include "particle_resources.h"
 
 extern int g_effect_id;
 

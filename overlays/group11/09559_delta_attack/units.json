@@ -252,7 +252,7 @@
     }
   },
   {
-    "src": "../../shared/active_camera.c",
+    "src": "active_camera.c",
     "containers": [
       9559,
       9655,
@@ -380,7 +380,7 @@
     }
   },
   {
-    "src": "../../shared/track_reset.c",
+    "src": "track_reset.c",
     "containers": [
       9559,
       9655,
@@ -468,7 +468,7 @@
     ]
   },
   {
-    "src": "../../shared/shake_start.c",
+    "src": "shake_start.c",
     "containers": [
       9559,
       9655,
@@ -556,7 +556,7 @@
     ]
   },
   {
-    "src": "../../shared/shake_stop.c",
+    "src": "shake_stop.c",
     "containers": [
       9559,
       9655,
@@ -644,7 +644,7 @@
     ]
   },
   {
-    "src": "../../shared/inverse_ratio.c",
+    "src": "inverse_ratio.c",
     "containers": [
       9559,
       9655,
@@ -732,7 +732,7 @@
     ]
   },
   {
-    "src": "../../shared/ratio.c",
+    "src": "ratio.c",
     "containers": [
       9559,
       9655,
@@ -820,7 +820,7 @@
     ]
   },
   {
-    "src": "../../shared/set_visible.c",
+    "src": "visible_set.c",
     "containers": [
       9559,
       9655,
@@ -908,7 +908,7 @@
     ]
   },
   {
-    "src": "../../shared/set_motion.c",
+    "src": "set_motion.c",
     "containers": [
       9559,
       9655,
@@ -996,7 +996,7 @@
     ]
   },
   {
-    "src": "../../shared/set_position.c",
+    "src": "position_set.c",
     "containers": [
       9559,
       9655,
@@ -1084,7 +1084,7 @@
     ]
   },
   {
-    "src": "../../shared/set_draw_mode.c",
+    "src": "draw_mode_set.c",
     "containers": [
       9559,
       9655,
@@ -1172,7 +1172,7 @@
     ]
   },
   {
-    "src": "../../shared/actor_lookup.c",
+    "src": "actor_lookup.c",
     "containers": [
       9559,
       9655,
@@ -1260,7 +1260,7 @@
     ]
   },
   {
-    "src": "clear_trails.c",
+    "src": "trails_clear.c",
     "containers": [
       9559
     ],
@@ -1295,7 +1295,7 @@
     }
   },
   {
-    "src": "clear_sprites.c",
+    "src": "sprites_clear.c",
     "containers": [
       9559
     ],
@@ -1330,7 +1330,7 @@
     }
   },
   {
-    "src": "allocate_sprite.c",
+    "src": "sprite_allocate.c",
     "containers": [
       9559
     ],
@@ -1504,7 +1504,7 @@
     }
   },
   {
-    "src": "../../shared/camera_script_stop.c",
+    "src": "camera_script_stop.c",
     "containers": [
       9559,
       9655,
@@ -1604,7 +1604,7 @@
     ]
   },
   {
-    "src": "draw_pools.c",
+    "src": "pools_draw.c",
     "containers": [
       9559
     ],
@@ -1639,7 +1639,7 @@
     }
   },
   {
-    "src": "../../shared/callback_stub.c",
+    "src": "callback_stub.c",
     "containers": [
       9559,
       9559,
@@ -2032,7 +2032,7 @@
     ]
   },
   {
-    "src": "../../shared/actor_draw_flags.c",
+    "src": "actor_flags_draw.c",
     "containers": [
       9559,
       9655,
@@ -2365,7 +2365,7 @@
     ]
   },
   {
-    "src": "../../shared/actor_matrices.c",
+    "src": "actor_matrices.c",
     "containers": [
       9559,
       9655,
@@ -2415,7 +2415,7 @@
     ]
   },
   {
-    "src": "../../shared/delta_attack_circle_formation.c",
+    "src": "delta_attack_circle_formation.c",
     "containers": [
       9559,
       9655,
@@ -2538,7 +2538,7 @@
     ]
   },
   {
-    "src": "../../shared/camera_keyframes.c",
+    "src": "camera_keyframes.c",
     "containers": [
       9559,
       9655,
@@ -2618,7 +2618,7 @@
     ]
   },
   {
-    "src": "../../shared/restore_positions.c",
+    "src": "positions_restore.c",
     "containers": [
       9559,
       9655,
@@ -2717,7 +2717,7 @@
     ]
   },
   {
-    "src": "../../shared/target_draw_flags.c",
+    "src": "target_flags_draw.c",
     "containers": [
       9559,
       9655,
@@ -2777,7 +2777,7 @@
     ]
   },
   {
-    "src": "../../shared/actor_visibility.c",
+    "src": "actor_visibility.c",
     "containers": [
       9559,
       9655,
@@ -2817,7 +2817,7 @@
     ]
   },
   {
-    "src": "../../shared/textures.c",
+    "src": "textures.c",
     "containers": [
       9559,
       9655,
@@ -2872,7 +2872,7 @@
     ]
   },
   {
-    "src": "../../shared/matrix_scale.c",
+    "src": "matrix_scale.c",
     "containers": [
       9559,
       9655,
@@ -3025,7 +3025,7 @@
     ]
   },
   {
-    "src": "../../shared/curve_pool.c",
+    "src": "curve_pool.c",
     "containers": [
       9559,
       9655,
@@ -3080,7 +3080,7 @@
     ]
   },
   {
-    "src": "../../shared/sprite_motion.c",
+    "src": "sprite_motion.c",
     "containers": [
       9559,
       9655,
@@ -3135,7 +3135,7 @@
     ]
   },
   {
-    "src": "../../shared/delta_attack_particles.c",
+    "src": "delta_attack_particles.c",
     "containers": [
       9559,
       9655
@@ -3203,7 +3203,7 @@
     ]
   },
   {
-    "src": "../../shared/polar_vector.c",
+    "src": "polar_vector.c",
     "containers": [
       9559,
       9655,
@@ -3243,7 +3243,7 @@
     ]
   },
   {
-    "src": "../../shared/delta_attack_actor_init.c",
+    "src": "delta_attack_actor_init.c",
     "containers": [
       9559,
       9655
@@ -3287,7 +3287,7 @@
     "rodata_start": "0x01B0B720"
   },
   {
-    "src": "../../shared/target_placement.c",
+    "src": "target_placement.c",
     "containers": [
       9559,
       9655
@@ -3322,7 +3322,7 @@
     ]
   },
   {
-    "src": "../../shared/delta_attack_trail_insert.c",
+    "src": "delta_attack_trail_insert.c",
     "containers": [
       9559,
       9655
@@ -3360,7 +3360,7 @@
     ]
   },
   {
-    "src": "../../shared/delta_attack_bone_sprites.c",
+    "src": "delta_attack_bone_sprites.c",
     "containers": [
       9559,
       9655
@@ -3395,7 +3395,7 @@
     ]
   },
   {
-    "src": "../../shared/delta_attack_camera_roll.c",
+    "src": "delta_attack_camera_roll.c",
     "containers": [
       9559,
       9655
@@ -3430,7 +3430,7 @@
     ]
   },
   {
-    "src": "../../shared/delta_attack_camera_sequence.c",
+    "src": "delta_attack_camera_sequence.c",
     "containers": [
       9559,
       9655
@@ -3474,7 +3474,7 @@
     ]
   },
   {
-    "src": "../../shared/delta_attack_scene_init.c",
+    "src": "delta_attack_scene_init.c",
     "containers": [
       9559,
       9655
@@ -3785,7 +3785,7 @@
     ]
   },
   {
-    "src": "../../shared/delta_attack_camera_editor.c",
+    "src": "delta_attack_camera_editor.c",
     "containers": [
       9559,
       9655
@@ -3919,7 +3919,7 @@
     ]
   },
   {
-    "src": "../../shared/screen_fade.c",
+    "src": "screen_fade.c",
     "containers": [
       9559,
       9655
@@ -3931,7 +3931,7 @@
     "syms": {}
   },
   {
-    "src": "../../shared/ground_model.c",
+    "src": "ground_model.c",
     "containers": [
       9559,
       9655,
@@ -3981,7 +3981,7 @@
     ]
   },
   {
-    "src": "../../shared/sprites.c",
+    "src": "sprites.c",
     "containers": [
       9559,
       9655,
@@ -4036,7 +4036,7 @@
     ]
   },
   {
-    "src": "../../shared/trails.c",
+    "src": "trails.c",
     "containers": [
       9559,
       9655,
@@ -4169,7 +4169,7 @@
     ]
   },
   {
-    "src": "../../shared/curves.c",
+    "src": "curves.c",
     "containers": [
       9559,
       9655,

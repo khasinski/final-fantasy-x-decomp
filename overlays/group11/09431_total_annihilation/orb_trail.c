@@ -1,6 +1,6 @@
 /* Draws a trail along four recorded positions, interpolating sprites at decreasing intervals. */
 #include "vu0.h"
-#include "position_trail.h"
+#include "orb_trail.h"
 #include "ffx/shape_animation.h"
 #include "shared/ego/node/node_visit.h"
 #include "shared/ego/task_and_control_init.h"

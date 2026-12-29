@@ -1,6 +1,6 @@
 #include "scene.h"
 #include "shared/battle/resident_api.h"
-#include "effect_runtime.h"
+#include "target_api.h"
 
 
 extern float effect_target_get_ground_y(s32);

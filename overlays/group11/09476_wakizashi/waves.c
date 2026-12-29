@@ -1,6 +1,6 @@
 #include "scene.h"
 #include "shared/battle/resident_api.h"
-#include "effect_runtime.h"
+#include "particle_resources.h"
 #include "shared/math/vector_ops.h"
 #include "shared/math/effect_interpolation.h"
 

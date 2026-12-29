@@ -2,7 +2,7 @@
  * Load base: 0x01B00000, .text: 0x01B00FC0..0x01B01030 (1 function)
  */
 #include "scene.h"
-#include "effect_runtime.h"
+#include "camera_particles.h"
 
 extern MindBlastWork *g_scene_work;
 

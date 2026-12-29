@@ -105,7 +105,7 @@
     }
   },
   {
-    "src": "script.c",
+    "src": "script_task.c",
     "containers": [
       9441
     ],
@@ -294,7 +294,7 @@
     }
   },
   {
-    "src": "state_init.c",
+    "src": "vortex_aim_init.c",
     "containers": [
       9441
     ],

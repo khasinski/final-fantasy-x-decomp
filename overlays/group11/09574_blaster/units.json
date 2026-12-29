@@ -81,7 +81,7 @@
     ]
   },
   {
-    "src": "transforms.c",
+    "src": "vector_math.c",
     "containers": [
       9574
     ],
@@ -183,12 +183,12 @@
     ],
     "discovered_code_bytes": 188,
     "functions": 1,
-    "src": "../../shared/particle_audio.c",
+    "src": "particle_audio.c",
     "text_end": "0x01B0103C",
     "text_start": "0x01B00F80"
   },
   {
-    "src": "init.c",
+    "src": "effect_init.c",
     "containers": [
       9574
     ],
@@ -227,7 +227,7 @@
     ]
   },
   {
-    "src": "../../shared/blaster_debug_transform.c",
+    "src": "blaster_debug_transform.c",
     "containers": [
       9574,
       9575

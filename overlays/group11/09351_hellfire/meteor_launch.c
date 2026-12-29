@@ -2,7 +2,7 @@
 #include "shared/particle/animated/animated_particle_slot.h"
 #include "shared/math/vector_ops.h"
 #include "shared/battle/resident_api.h"
-#include "scene_state.h"
+#include "scene_resources.h"
 
 extern ParticleScene9351 *g_scene_work;
 extern ParticleModel g_blast_wave_models[];

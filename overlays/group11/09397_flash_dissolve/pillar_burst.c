@@ -1,0 +1,167 @@
+#include "vu0.h"
+#include "shared/task/task_vector.h"
+
+#include "shared/battle/resident_api.h"
+#include "shell_resources.h"
+
+extern void particle_fade_out_60f_tick(P8PObj *);
+
+void dissolve_death_arm_fade60_cb(P8PObj *a0)
+{
+    a0->param.countdown = 60;
+    a0->on_tick = particle_fade_out_60f_tick;
+}
+
+void dissolve_death_pillar_burst_start(void)
+{
+    DissolveDeathWork *s0 = g_scene_work;
+    float *transY;
+    ColorTrack *v0;
+
+    particle_mgr_start(&g_particle_mgr, &s0->parts[0], 0, 0.3f, 0, 500, dissolve_death_arm_fade60_cb);
+    P8CopyTaskVector(&s0->parts[0].trans.q, &s0->casterPos.q);
+    transY = &s0->parts[0].trans.v.y;
+    *transY -= 20.0f;
+    s0->parts[0].rot.v.y = s0->casterYaw;
+    v0 = &s0->flashes[0];
+    v0->delay = 0;
+    v0->start[2] = 0xFF;
+    v0->start[1] = 0xFF;
+    v0->start[0] = 0xFF;
+    v0->start[3] = 0x80;
+    v0->end[3] = 0;
+    v0->end[2] = 0;
+    v0->end[1] = 0;
+    v0->end[0] = 0;
+    v0->blend = 0x48;
+    v0->fix = 0;
+    effect_color_flash_start(v0, 60);
+}
+
+void dissolve_death_quake_start(void)
+{
+    ParticleShake *s0 = &g_scene_work->shake;
+
+    effect_screen_shake_start(s0, 85);
+    s0->flags |= 3;
+    s0->curve[0][0] = 0.2f;
+    s0->curve[0][1] = 0.1f;
+    s0->curve[1][0] = 5.0f;
+    s0->curve[1][1] = 3.0f;
+    s0->curve[1][2] = 0.0f;
+    s0->curve[0][2] = 0.0f;
+}
+
+int dissolve_death_dissolve_sphere_step(void)
+{
+    DissolveDeathWork *v1 = g_scene_work;
+    DissolveSphere *s0 = v1->spheres;
+    int a0 = 1;
+    int i;
+
+    for (i = 0; i < 1; i++, s0++) {
+        if (s0->phase == 0) {
+            s0->timer--;
+            if (s0->timer == 0) {
+                int r;
+                s0->maxRadius = op_random_p(20.0f) + 20.0f;
+                r = (rand() % 21) + 20;
+                s0->phase = 1;
+                s0->duration = r;
+                s0->timer = r;
+            }
+            s0->radius = bezier_eval_quad(0.0f, s0->maxRadius, 0.0f, (float)s0->timer / (float)s0->duration);
+            a0 = 0;
+        } else {
+            s0->radius += 0.35f;
+            if (s0->radius > 190.0f) {
+                s0->radius = 190.0f;
+            } else {
+                a0 = 0;
+            }
+        }
+    }
+    return a0;
+}
+
+void dissolve_death_dissolve_draw_task(P8Task *a0)
+{
+    float m0[4][4];
+    float m1[4][4];
+    float m2[4][4];
+    DissolveDeathWork *s4 = g_scene_work;
+    int s3;
+    struct Chr *s0;
+
+    s3 = dissolve_death_dissolve_sphere_step();
+    effect_target_get_root_mtx(-1, m0);
+    effect_target_get_root_light_mtx(-1, m1);
+    effect_get_light_color_mtx(m2);
+    s0 = effect_target_get_handle(-1);
+    Ch_TextureSetImageBase(s0, -1, 0x3C00);
+    Ch_TextureSetClutBase(s0, -1, 0x2EE0);
+    mesh_draw_influence_spheres(s0, g_caster_mdc, m0, m1, m2, s4->spheres, 1);
+    Ch_TextureSetImageBase(s0, -1, -1);
+    Ch_TextureSetClutBase(s0, -1, -1);
+    if (s3 == 1) {
+        effect_task_free(a0);
+        s4->dissolveTask = 0;
+    }
+}
+
+void dissolve_death_dissolve_start(void)
+{
+    float v[4];
+    DissolveDeathWork *s0;
+    DissolveSphere *p;
+    const u_long128 *vp;
+    int one;
+    int i;
+
+    vp = (const u_long128 *)v;
+    v[0] = 0.0f;
+    v[1] = 0.0f;
+    v[2] = -90000.0f;
+    one = 1;
+    s0 = g_scene_work;
+    p = s0->spheres;
+    i = 0;
+    v[3] = 1.0f;
+    do {
+        MMI_COPY_VEC_A3(&p->pos.q, vp);
+        p->timer = one;
+        p->radius = 0.0f;
+        p->phase = 0;
+        p++;
+        i--;
+    } while (i >= 0);
+    s0->dissolveTask = effect_task_alloc(dissolve_death_dissolve_draw_task);
+    effect_task_enqueue(s0->dissolveTask);
+}
+
+void dissolve_death_restore_lights_start(void)
+{
+    DissolveDeathWork *s1 = g_scene_work;
+    LightMgr *s0 = &s1->lightMgr;
+
+    effect_light_mgr_set_dir(s0, 0, s0->orig_angles[0], 30);
+    effect_light_mgr_set_dir(s0, 1, s0->orig_angles[1], 30);
+    effect_light_mgr_set_dir(s0, 2, s0->orig_angles[2], 30);
+    effect_light_mgr_set_color(s0, 0, s0->orig_col[0], 30);
+    effect_light_mgr_set_color(s0, 1, s0->orig_col[1], 30);
+    effect_light_mgr_set_color(s0, 2, s0->orig_col[2], 30);
+    effect_light_mgr_set_color(s0, 3, s0->orig_col[3], 30);
+    effect_screen_fade_gray_start(&s1->fades[1], 0.5f, 1.0f, 30, 0);
+    s1->fades[1].start[0] = 0.65f;
+}
+
+void dissolve_death_stop_dissolve(void)
+{
+    DissolveDeathWork *s0 = g_scene_work;
+
+    particle_mgr_free(&g_particle_mgr, &s0->parts[0]);
+    if (s0->dissolveTask != 0) {
+        effect_task_free(s0->dissolveTask);
+        s0->dissolveTask = 0;
+    }
+}

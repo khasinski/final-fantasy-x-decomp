@@ -1,7 +1,7 @@
 #include "shared/particle/looping_particle.h"
 #include "shared/particle/animated/animated_particle.h"
 
-#include "effect_runtime.h"
+#include "particle_frame.h"
 #include "shared/math/random_unit.h"
 #include "ffx/oef2.h"
 

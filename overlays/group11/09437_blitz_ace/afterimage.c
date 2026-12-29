@@ -2,7 +2,7 @@
 
 #include "shared/math/vector_ops.h"
 #include "shared/battle/resident_api.h"
-#include "shared/blitz_ace_scene.h"
+#include "blitz_ace_scene.h"
 
 void blitz_ace_afterimage_start(void)
 {
