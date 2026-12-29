@@ -279,7 +279,7 @@ void op_vram_clear(s32 block, s32 blockCount)
     packet->count.tag = tag;
     __asm__(""); /* DEBT(ORDER): store the REF tag before computing its scratchpad address. */
     packet->count.address = (u32)(uptr)setup + DMA_SPR_BIT;
-    __asm__(""); /* DEBT(ORDER) */
+    __asm__(""); /* DEBT(ORDER): the CPU address mask otherwise moves ahead of the DMA address store. */
     cpuPixels = (u8 *)DMA_SCRATCHPAD_CPU(pixels);
     for (k = 0; k < FILL_PIXEL_BYTES; k += 0x10) {
         *(u_long128 *)(cpuPixels + k) = 0;
@@ -295,15 +295,15 @@ void op_vram_clear(s32 block, s32 blockCount)
             packet->gif.tag = SCE_GIF_SET_TAG(1, 0, 0, 0, 0, 2);
             packet->gif.registers = GIF_REGS_AD(4);
             packet->direction = setup->trxdir.ul128;
-            __asm__(""); /* DEBT(ORDER) */
+            __asm__(""); /* DEBT(ORDER): finish the TRXDIR copy before patching BITBLTBUF. */
             packet->buffer.bitblt.destination = destination;
             packet->imageTag = setup->imageTag.ul128;
             MMI_SQ_ZERO(0x50, packet);
             tag = DMA_TAG_REF(FILL_PIXEL_BYTES / 16);
             packet->reference.tag = tag;
-            __asm__(""); /* DEBT(ORDER) */
+            __asm__(""); /* DEBT(ORDER): keep the tag store ahead of the reference address. */
             packet->reference.address = (u32)(uptr)pixels;
-            __asm__(""); /* DEBT(ORDER) */
+            __asm__(""); /* DEBT(ORDER): otherwise the next block increment moves up. */
             destination += 4;
             packet++;
         }
@@ -357,7 +357,7 @@ void op_vram_fill_rgb(s32 block, s32 blockCount, s32 color, s32 format)
         __asm__(""); /* DEBT(ORDER): the tag is stored before the address is computed */
     }
     packet->count.address = (u32)(uptr)setup + DMA_SPR_BIT;
-    __asm__(""); /* DEBT(ORDER) */
+    __asm__(""); /* DEBT(ORDER): keep the CPU pointer and RGB extraction after the DMA setup. */
     pixel = (u8 *)DMA_SCRATCHPAD_CPU(pixels);
     red = color;
     green = color >> 8;
