@@ -4,6 +4,7 @@
  * the normal effects of a character are over. The first four do other work: two read the result of Wakka's overdrive
  * reels, one forces the camera at the end of an action, one returns the number of Doublecast actions. */
 #include "common.h"
+#include "ffx/effect_overlay.h"
 #include "ffx/battle_excel.h"
 #include "ffx/battle_tables.h"
 #include "ffx/battle_party_stats.h"
@@ -15,15 +16,16 @@
 #include "ffx/menu_caption.h"
 #include "ffx/menu_panel.h"
 
+/* Both queries report the first reel with a result, skipping empty rows. */
 int Native_710e_btlGetWakkaLimitSkill(void)
 {
     int i;
-    u8 *p;
+    BattleReelEntry *p;
 
     for (i = 0; i < 4; i++) {
         p = MsGetReelEntry(i);
-        if (*p) {
-            return *p;
+        if (p->result) {
+            return p->result;
         }
     }
     return 0;
@@ -32,12 +34,12 @@ int Native_710e_btlGetWakkaLimitSkill(void)
 int Native_710f_btlGetWakkaLimitNum(void)
 {
     int i;
-    u8 *p;
+    BattleReelEntry *p;
 
     for (i = 0; i < 4; i++) {
         p = MsGetReelEntry(i);
-        if (p[0] != 0) {
-            return p[1];
+        if (p->result != 0) {
+            return p->hitCount;
         }
     }
     return 0;
@@ -61,7 +63,7 @@ int Native_7017_btlSetNormalEffect(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     int table = AtelPopStackInteger(a, ctx);
     int id = *AtelGetBattleIdAdrs2(a);
 
-    if (MsSetChrEffect(id, table, 7, entry, 1) != 0) {
+    if (MsSetChrEffect(id, table, EFFECT_KIND_NORMAL, entry, 1) != 0) {
         MsGetChr(id)->normalEffectCount++;
     }
     return 0;
@@ -72,7 +74,7 @@ int Native_7082_btlSetFreeEffect(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     int entry = AtelPopStackInteger(a, ctx);
     int table = AtelPopStackInteger(a, ctx);
 
-    return MsSetChrEffect(*AtelGetBattleIdAdrs2(a), table, 1, entry, 1);
+    return MsSetChrEffect(*AtelGetBattleIdAdrs2(a), table, EFFECT_KIND_CHARACTER, entry, 1);
 }
 
 int Native_7083_btlSetAfterImage(Actor *a, AtelOpState *op, ScriptCtx *ctx)
@@ -121,7 +123,7 @@ int Native_70d3_btlSetNomEff(Actor *a, AtelOpState *unused, ScriptCtx *ctx)
     int target = AtelPopStackInteger(a, ctx);
 
     target = Battle_FirstSelectedActor(*AtelGetBattleIdAdrs2(a), target, 0, 1);
-    if (MsSetChrEffect(target, table, 7, entry, 1) != 0) {
+    if (MsSetChrEffect(target, table, EFFECT_KIND_NORMAL, entry, 1) != 0) {
         MsGetChr(target)->normalEffectCount++;
     }
     return 0;
@@ -177,7 +179,7 @@ int Native_7020_btlCheckStartEffect(Actor *a)
 {
     int id = *AtelGetBattleIdAdrs2(a);
 
-    return id == 255 ? 0 : MsCheckStartEffect(id, MsGetChr(id)->targets);
+    return id == BTL_NO_ACTOR ? 0 : MsCheckStartEffect(id, MsGetChr(id)->targets);
 }
 
 int Native_7040_btlMagicStart(Actor *a, AtelOpState *op, ScriptCtx *ctx)
@@ -185,7 +187,7 @@ int Native_7040_btlMagicStart(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     int summon = AtelPopStackInteger(a, ctx);
     int id = *AtelGetBattleIdAdrs2(a);
 
-    return id == 255 ? 0 : MsMagicEffectStart(id, summon);
+    return id == BTL_NO_ACTOR ? 0 : MsMagicEffectStart(id, summon);
 }
 
 int Native_7041_btlMagicEnd(Actor *a)
