@@ -1084,12 +1084,12 @@ void AbmapDrawNodeHalos(void)
 }
 
 
-T6_AbmDrawWork *abmap_alloc_draw_work(int primitive, int depth)
+AbmDrawWork *abmap_alloc_draw_work(int primitive, int depth)
 {
-    T6_AbmDrawWork *w = (T6_AbmDrawWork *)op_spr_alloc(sizeof(T6_AbmDrawWork));
+    AbmDrawWork *w = (AbmDrawWork *)op_spr_alloc(sizeof(AbmDrawWork));
 
     abmap_alloc_gif_buffers();
-    w->lit.abe = primitive;
+    w->lit.primitive = primitive;
     w->lit.z = depth;
     w->lit.input[0][2] = w->lit.input[1][2] = w->lit.input[2][2] = 0.0f;
     w->lit.input[0][3] = w->lit.input[1][3] = w->lit.input[2][3] = 1.0f;
@@ -1098,7 +1098,7 @@ T6_AbmDrawWork *abmap_alloc_draw_work(int primitive, int depth)
 
 void abmap_free_draw_work(void) {
     abmap_free_gif_buffers();
-    op_spr_free(sizeof(T6_AbmDrawWork));
+    op_spr_free(sizeof(AbmDrawWork));
 }
 
 /* Unvisited link strip, five color/position pairs per cross-section. */
@@ -1175,7 +1175,7 @@ void AbmapDrawLink(AbmPlainStrip *w, AbmLinkSample *src, int n)
         g_AbmapPacketBufIndex ^= 1;
         p = (AbmStrip5Pkt *)g_AbmapGifPackets[g_AbmapPacketBufIndex];
         k--;
-        p->tag[0] = ((s64)w->abe << 47) | 0x3000400000008005;
+        p->tag[0] = ((s64)w->primitive << 47) | 0x3000400000008005;
         p->tag[1] = 0x55E;
         p->v[0].col = w->colors[0];
         p->v[1].col = w->colors[1];
@@ -1366,7 +1366,7 @@ void AbmapDrawLinkStrip(AbmLitStrip *w, AbmLinkSample *src, int n)
         g_AbmapPacketBufIndex ^= 1;
         p = (AbmStripPkt *)g_AbmapGifPackets[g_AbmapPacketBufIndex];
         i--;
-        p->tag[0] = ((s64)w->abe << 47) | 0x3000400000008007;
+        p->tag[0] = ((s64)w->primitive << 47) | 0x3000400000008007;
         p->tag[1] = 0x55E;
         p->v[0].col = w->colors[0];
         p->v[1].col = w->colors[1];
@@ -1514,7 +1514,7 @@ void abmap_send_gs_reg(s64 value, s64 reg);
 void AbmapDrawLinks(void) __attribute__((register_precision(s3, 128)));
 void AbmapDrawLinks(void)
 {
-    T6_AbmDrawWork *w = abmap_alloc_draw_work(1, 0x1000);
+    AbmDrawWork *w = abmap_alloc_draw_work(1, 0x1000);
     AbmWork *base = lpamng;
     AbmWork *b2;
     u8 *flag;
@@ -1561,7 +1561,7 @@ void AbmapDrawLinks(void)
         if (flag[ent->cellA] | flag[ent->cellB]) {
             if (ent->traversedMask & mask) {
                 if (ent == lpamng->animatingLink) {
-                    w->lit.abe = 0x41;
+                    w->lit.primitive = 0x41;
                     {
                         int x = w->lit.unvisited[0].w[0];
                         int y = w->lit.traversed[0].w[0];
@@ -1591,7 +1591,7 @@ void AbmapDrawLinks(void)
                         w->lit.colors[6] = x;
                     }
                     AbmapDrawLinkStrip(&w->lit, ent->samples, ent->sampleCount);
-                    w->lit.abe = 1;
+                    w->lit.primitive = 1;
                 } else {
                     w->packed.colors[0].q = w->lit.traversed[0].q;
                     w->packed.colors[1].q = w->lit.traversed[1].q;
@@ -1843,7 +1843,7 @@ void AbmapDrawBoard(void)
     float placementMatrix[16] __attribute__((aligned(16)));
     OpMdDrawReq param;
     float *view;
-    uptr flags;
+    uptr modelWork;
 #if !defined(FFX_ABM_FOUR_LINKS) || defined(FFX_TARGET_JP)
     AbmWork **manager = &lpamng;
 #endif
@@ -1867,14 +1867,14 @@ void AbmapDrawBoard(void)
     }
 #endif
     param.drawId = 0x44;
-    flags = 0x01F00000;
+    modelWork = 0x01F00000;
     view = viewMatrix;
 #else
-    flags = 0x01F00000;
+    modelWork = 0x01F00000;
     view = viewMatrix;
     param.color.packed = 0x40808080;
 #endif
-    param.workBuffer = (void *)flags;
+    param.workBuffer = (void *)modelWork;
     param.secondMatrix = placementMatrix;
     param.specular = 0;
     param.x0A = 0;

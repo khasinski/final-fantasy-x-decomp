@@ -722,7 +722,7 @@ typedef struct AbmPlainStrip {
     AbmStripPoint current[7];
     int colors[8];
     u8 pad160[0x80];
-    int abe, z, outerZ;
+    int primitive, z, outerZ;
 } AbmPlainStrip;
 
 typedef struct AbmLitStrip {
@@ -736,19 +736,19 @@ typedef struct AbmLitStrip {
     AbmColorQuad pulse;
     u8 pad1B0[0x10];
     AbmColorQuad alternate[2];
-    int abe;
+    int primitive;
     int z;
     int outerZ;
     int w1EC;
 } AbmLitStrip;
 
-typedef union T6_AbmDrawWork {
+typedef union AbmDrawWork {
     AbmPlainStrip plain;
     AbmLitStrip lit;
     struct {
         u8 pad[0x140];
         AbmColorQuad colors[2];
     } packed;
-} T6_AbmDrawWork;
+} AbmDrawWork;
 
 #endif
