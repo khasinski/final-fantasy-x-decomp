@@ -12,6 +12,16 @@
 #include "ffx/particle_tables.h"
 #include "ffx/tk_sprite.h"
 #include "ffx/op_pad.h"
+#include "ffx/menu_screens.h"
+#include "ffx/battle_ids.h"
+
+enum { EQUIP_ROWS = 5, EQUIP_LIST_HEIGHT = EQUIP_ROWS * TK_ROW_HEIGHT };
+
+/* Prompt and choices in the arms message bank. */
+enum {
+    ARMS_TEXT_LOSE_HP = 14, ARMS_TEXT_LOSE_MP, ARMS_TEXT_LOSE_BOTH,
+    ARMS_TEXT_YES, ARMS_TEXT_NO
+};
 
 extern s32 g_TkMenuEquipKeptHP[];
 extern s32 g_TkMenuEquipKeptMP[];
@@ -28,7 +38,7 @@ void TkMenuEquipLoadLayout(void)
 
 void MenuWeapon_BuildKindList(int player, int isArmor)
 {
-    TkMn2BuildItemList_thunk(0x14, isArmor);
+    TkMn2BuildItemList_thunk(TK_LIST_EQUIP, isArmor);
     g_TkMenuWeaponKindCount = TkMn2GetListMax();
 }
 
@@ -40,21 +50,21 @@ void MenuEquip_DrawWeaponAbilities(void)
     int x;
     int y;
 
-    if (g_TkMenuEquipAbilityGear != 0xFF) {
+    if (g_TkMenuEquipAbilityGear != BTL_EMPTY_SLOT) {
         i = 0;
         weapon = MsGetSaveWeapon(g_TkMenuEquipAbilityGear, &buf);
         x = g_TkMenuEquipAbilityPos[0];
         y = g_TkMenuEquipAbilityPos[1];
-        for (; i < weapon->slots; i++, y += 0x20) {
-            TkMn2DrawShapeByKind(x, y, 0x10);
-            TkMn2DrawShapeXY(x + g_TkMenuWeaponAbilityIconOfs[0] + 0x58, y + g_TkMenuWeaponAbilityIconOfs[1], 0xD7);
+        for (; i < weapon->slots; i++, y += TK_ROW_HEIGHT) {
+            TkMn2DrawShapeByKind(x, y, TK_PLATE_ABILITY);
+            TkMn2DrawShapeXY(x + g_TkMenuWeaponAbilityIconOfs[0] + 0x58, y + g_TkMenuWeaponAbilityIconOfs[1], TK_SHAPE_ROW_ICON);
         }
         x = g_TkMenuEquipAbilityPos[0];
         y = g_TkMenuEquipAbilityPos[1];
-        for (i = 0; i < 4; i++, y += 0x20) {
+        for (i = 0; i < 4; i++, y += TK_ROW_HEIGHT) {
             int id = weapon->abilities[i];
 
-            if (id != 0 && id != 0xFF) {
+            if (id != 0 && id != BTL_EMPTY_SLOT) {
                 TkMenuDrawMenuAbility(id, x, y, 0);
             }
         }
@@ -65,7 +75,7 @@ int TkMenuEquip_DrawCursor(void)
 {
     s16 pos[2];
 
-    if (g_TkMenuEquipFade >= 0x1000) {
+    if (g_TkMenuEquipFade >= TK_FADE_FULL) {
         TkMn2GetStatusWeaponMesPos(pos, g_TkMenuEquipIsArmor);
         TkMn2DrawHandCursor(pos[0], pos[1], g_TkMenuEquipListOpen);
     }
@@ -76,15 +86,15 @@ void MenuWeapon_DrawRow(Task *t, int x, int y, int index, int mode)
 {
     u8 *buf;
 
-    if (mode == 0) {
-        y -= t->transition / 128;
+    if (mode == TK_WIPE_STATIC) {
+        y -= t->transition / (TK_WIPE_FULL / TK_ROW_HEIGHT);
     }
     if (index >= 0 && index < (u16)t->itemCount) {
         MenuListRow *e = SYS_TBL;
 
         e += index;
-        TkMn2DrawShapeByKind(x, y, 0);
-        TkMn2DrawShapeXY(x + g_TkMenuWeaponAbilityIconOfs[0] + 0x58, y + g_TkMenuWeaponAbilityIconOfs[1], 0xD7);
+        TkMn2DrawShapeByKind(x, y, TK_PLATE_GEAR);
+        TkMn2DrawShapeXY(x + g_TkMenuWeaponAbilityIconOfs[0] + 0x58, y + g_TkMenuWeaponAbilityIconOfs[1], TK_SHAPE_ROW_ICON);
         if (e->id != 0) {
             MsGetSaveWeapon(e->id, &buf);
             TkMn2DrawMenuWeapon(e->id, x, y, 0);
@@ -92,7 +102,10 @@ void MenuWeapon_DrawRow(Task *t, int x, int y, int index, int mode)
     }
 }
 
-void MenuWeapon_DrawListCursor(Task *window, int x, int y) { TkMn2DrawHandCursor(x, y + ((window->selection - window->firstRow) << 5), 0); }
+void MenuWeapon_DrawListCursor(Task *window, int x, int y)
+{
+    TkMn2DrawHandCursor(x, y + (window->selection - window->firstRow) * TK_ROW_HEIGHT, 0);
+}
 
 void MenuWeapon_DrawRows(Task *t, int mode, int firstRow, int x, int y)
 {
@@ -100,10 +113,11 @@ void MenuWeapon_DrawRows(Task *t, int mode, int firstRow, int x, int y)
 
     x += g_TkMenuEquipListPos[0];
     y += g_TkMenuEquipListPos[1];
-    for (i = -1; i < 6; i++) {
+    /* Include a row on either side while the list scrolls. */
+    for (i = -1; i <= EQUIP_ROWS; i++) {
         MenuWeapon_DrawRow(t, x, y, i + firstRow, mode);
         TkMn2DrawKickSyncPacket2();
-        y += 0x20;
+        y += TK_ROW_HEIGHT;
     }
 }
 
@@ -112,13 +126,13 @@ void MenuWeapon_DrawList(Task *t)
     TkVU1SyncPath_thunk();
     TkMn2DrawInitPacket();
     if (t->firstRow == t->targetRow) {
-        TkMn2DrawScissorWipeY(g_TkMenuEquipListPos[1], 0xA0, 0, t->transition);
-        MenuWeapon_DrawRows(t, 0, t->firstRow, 0, -0x20);
+        TkMn2DrawScissorWipeY(g_TkMenuEquipListPos[1], EQUIP_LIST_HEIGHT, TK_WIPE_STATIC, t->transition);
+        MenuWeapon_DrawRows(t, TK_WIPE_STATIC, t->firstRow, 0, -TK_ROW_HEIGHT);
     } else {
-        TkMn2DrawScissorWipeY(g_TkMenuEquipListPos[1], 0xA0, 1, t->transition);
-        MenuWeapon_DrawRows(t, 1, t->firstRow, 0, -0x20);
-        TkMn2DrawScissorWipeY(g_TkMenuEquipListPos[1], 0xA0, 2, t->transition);
-        MenuWeapon_DrawRows(t, 2, t->targetRow, 0, (-(t->transition * 0xA0)) / 4096 - 0x20);
+        TkMn2DrawScissorWipeY(g_TkMenuEquipListPos[1], EQUIP_LIST_HEIGHT, TK_WIPE_OUT, t->transition);
+        MenuWeapon_DrawRows(t, TK_WIPE_OUT, t->firstRow, 0, -TK_ROW_HEIGHT);
+        TkMn2DrawScissorWipeY(g_TkMenuEquipListPos[1], EQUIP_LIST_HEIGHT, TK_WIPE_IN, t->transition);
+        MenuWeapon_DrawRows(t, TK_WIPE_IN, t->targetRow, 0, -(t->transition * EQUIP_LIST_HEIGHT) / TK_WIPE_FULL - TK_ROW_HEIGHT);
     }
     TkMn2DrawScissorClear();
     MenuWeapon_DrawListCursor(t, g_TkMenuEquipListPos[0] + 0xC, g_TkMenuEquipListPos[1] + 1);
@@ -149,8 +163,8 @@ void MenuEquip_OpenWeaponWindow(int player, int isArmor)
     t->selection = 0;
     t->firstRow = 0;
     t->targetRow = 0;
-    t->group = 3;
-    t->extent = 5;
+    t->group = TK_GROUP_SUBMENU;
+    t->extent = EQUIP_ROWS;
     t->x = 0x1D;
     t->y = 0x32;
     t->playSound = 0;
@@ -187,22 +201,30 @@ void MenuEquip_PickItem(void)
     if (e->id != 0) {
         g_TkMenuEquipAbilityGear = e->id;
     } else {
-        g_TkMenuEquipAbilityGear = 0xFF;
+        g_TkMenuEquipAbilityGear = BTL_EMPTY_SLOT;
     }
 }
 
 
-/* One step of loading the weapon models. A step that goes on at once calls the function again; the compiler makes a jump of it. */
+enum {
+    ARMS_INIT, ARMS_START_SCAN, ARMS_BEGIN_ACTOR,
+    ARMS_READ_WEAPON, ARMS_WAIT_WEAPON, ARMS_BIND_WEAPON,
+    ARMS_READ_ARMOR, ARMS_WAIT_ARMOR, ARMS_BIND_ARMOR,
+    ARMS_NEXT_ACTOR, ARMS_DONE
+};
+
+/* Scan bound field actors, replacing weapon (attachment 0) and armor (1) only if changed.
+ * The task saves its step when waiting for a model. Immediate steps compile to tail jumps. */
 static inline int MenuEquip_RefreshModelsStep(int *state, int step, EvGameState *prevCtrl, int total, int ret)
 {
     switch (step) {
-    case 0:
+    case ARMS_INIT:
         g_TkMn2ArmsRefreshIndex = -1;
         /* fallthrough */
-    case 1:
-        *state = 9;
+    case ARMS_START_SCAN:
+        *state = ARMS_NEXT_ACTOR;
         /* fallthrough */
-    case 9:
+    case ARMS_NEXT_ACTOR:
         g_TkMn2ArmsRefreshIndex++;
         if (g_TkMn2ArmsRefreshIndex < total) {
             Actor *w = AtelGetBasicWork(g_TkMn2ArmsRefreshIndex);
@@ -211,26 +233,26 @@ static inline int MenuEquip_RefreshModelsStep(int *state, int step, EvGameState 
 
             if (w->bindingType == ATEL_BIND_CHARACTER && w->character != 0) {
                 ok = 1;
-                if ((u32)id >= 7) {
+                if ((u32)id >= BTL_MAIN_PARTY) {
                     ok = 0;
                 }
             }
             if (ok) {
-                *state = 2;
-                return MenuEquip_RefreshModelsStep(state, 2, prevCtrl, total, ret);
+                *state = ARMS_BEGIN_ACTOR;
+                return MenuEquip_RefreshModelsStep(state, ARMS_BEGIN_ACTOR, prevCtrl, total, ret);
             } else {
-                return MenuEquip_RefreshModelsStep(state, 9, prevCtrl, total, ret);
+                return MenuEquip_RefreshModelsStep(state, ARMS_NEXT_ACTOR, prevCtrl, total, ret);
             }
         } else {
-            return MenuEquip_RefreshModelsStep(state, 10, prevCtrl, total, ret);
+            return MenuEquip_RefreshModelsStep(state, ARMS_DONE, prevCtrl, total, ret);
         }
-    case 2:
-        return MenuEquip_RefreshModelsStep(state, 3, prevCtrl, total, ret);
-    case 3: {
+    case ARMS_BEGIN_ACTOR:
+        return MenuEquip_RefreshModelsStep(state, ARMS_READ_WEAPON, prevCtrl, total, ret);
+    case ARMS_READ_WEAPON: {
         Actor *w = AtelGetBasicWork(g_TkMn2ArmsRefreshIndex);
         int id = AtelGetBoundPcId(w);
         if (!(w->attachmentMask & 1) || g_TkMenuEquipCharWeaponIds[id] == TkMenuGetWeapon(id)) {
-            return MenuEquip_RefreshModelsStep(state, 6, prevCtrl, total, ret);
+            return MenuEquip_RefreshModelsStep(state, ARMS_READ_ARMOR, prevCtrl, total, ret);
         }
         if (w->attachments.bindings.parts.characters[0] != 0) {
             TkCh_Dispose(w->attachments.bindings.parts.characters[0]);
@@ -239,16 +261,17 @@ static inline int MenuEquip_RefreshModelsStep(int *state, int step, EvGameState 
         w->attachments.bindings.parts.characters[0] = 0;
         w->attachments.modelIds[0] = MsGetSaveChrWeaponModel(id);
         Ch_DataRead(w->attachments.modelIds[0]);
-        *state = 4;
+        *state = ARMS_WAIT_WEAPON;
     }
-    case 4: {
+    /* fallthrough */
+    case ARMS_WAIT_WEAPON: {
         Actor *w = AtelGetBasicWork(g_TkMn2ArmsRefreshIndex);
         if (Ch_DataReadSync(w->attachments.modelIds[0]) == 1) {
             break;
         }
-        return MenuEquip_RefreshModelsStep(state, 5, prevCtrl, total, ret);
+        return MenuEquip_RefreshModelsStep(state, ARMS_BIND_WEAPON, prevCtrl, total, ret);
     }
-    case 5: {
+    case ARMS_BIND_WEAPON: {
         Actor *w = AtelGetBasicWork(g_TkMn2ArmsRefreshIndex);
         Chr *ch = TkCh_Allocate(w->attachments.modelIds[0]);
         w->attachments.bindings.parts.characters[0] = ch;
@@ -256,9 +279,9 @@ static inline int MenuEquip_RefreshModelsStep(int *state, int step, EvGameState 
         TkCh_BindToElem(w->bindingId, w->attachments.bindings.parts.characters[0], w->character, w->attachments.bindings.parts.elementIds[0], 0);
         Ch_EnClip(w->attachments.bindings.parts.characters[0], w->attachments.clipFlags[0].enabled);
         Ch_Vu1SetClipmode(w->attachments.bindings.parts.characters[0], w->attachments.clipFlags[0].mode);
-        return MenuEquip_RefreshModelsStep(state, 6, prevCtrl, total, ret);
+        return MenuEquip_RefreshModelsStep(state, ARMS_READ_ARMOR, prevCtrl, total, ret);
     }
-    case 6: {
+    case ARMS_READ_ARMOR: {
         Actor *w = AtelGetBasicWork(g_TkMn2ArmsRefreshIndex);
         int id = AtelGetBoundPcId(w);
         if (w->attachmentMask & 2) {
@@ -273,21 +296,21 @@ static inline int MenuEquip_RefreshModelsStep(int *state, int step, EvGameState 
                 w->attachments.modelIds[1] = MsGetSaveChrArmorModel(id);
                 if (w->attachments.modelIds[1] != 0) {
                     Ch_DataRead(w->attachments.modelIds[1]);
-                    *state = 7;
+                    *state = ARMS_WAIT_ARMOR;
                     break;
                 }
             }
         }
-        return MenuEquip_RefreshModelsStep(state, 9, prevCtrl, total, ret);
+        return MenuEquip_RefreshModelsStep(state, ARMS_NEXT_ACTOR, prevCtrl, total, ret);
     }
-    case 7: {
+    case ARMS_WAIT_ARMOR: {
         Actor *w = AtelGetBasicWork(g_TkMn2ArmsRefreshIndex);
         if (Ch_DataReadSync(w->attachments.modelIds[1]) == 1) {
             break;
         }
-        return MenuEquip_RefreshModelsStep(state, 8, prevCtrl, total, ret);
+        return MenuEquip_RefreshModelsStep(state, ARMS_BIND_ARMOR, prevCtrl, total, ret);
     }
-    case 8: {
+    case ARMS_BIND_ARMOR: {
         Actor *w = AtelGetBasicWork(g_TkMn2ArmsRefreshIndex);
         Chr *ch = TkCh_Allocate(w->attachments.modelIds[1]);
         w->attachments.bindings.parts.characters[1] = ch;
@@ -295,9 +318,9 @@ static inline int MenuEquip_RefreshModelsStep(int *state, int step, EvGameState 
         TkCh_BindToElem(w->bindingId, w->attachments.bindings.parts.characters[1], w->character, w->attachments.bindings.parts.elementIds[1], 1);
         Ch_EnClip(w->attachments.bindings.parts.characters[1], w->attachments.clipFlags[1].enabled);
         Ch_Vu1SetClipmode(w->attachments.bindings.parts.characters[1], w->attachments.clipFlags[1].mode);
-        return MenuEquip_RefreshModelsStep(state, 9, prevCtrl, total, ret);
+        return MenuEquip_RefreshModelsStep(state, ARMS_NEXT_ACTOR, prevCtrl, total, ret);
     }
-    case 10:
+    case ARMS_DONE:
         ret = 1;
         break;
     }
@@ -320,21 +343,33 @@ extern char g_TkMenuEquipMaskFmt[];
 extern char g_TkMenuEquipNoWindowMsg[];
 extern char g_TkMenuEquipModelQueueName[];
 
+enum {
+    EQUIP_INIT, EQUIP_FADE_IN, EQUIP_WAIT_MODELS,
+    EQUIP_ENTER, EQUIP_RESUME, EQUIP_PREPARE, EQUIP_SHOW, EQUIP_RESTORE_HELP,
+    EQUIP_READY, EQUIP_ENABLE, EQUIP_CHOOSE_SLOT,
+    EQUIP_ACCEPT_SLOT, EQUIP_PREPARE_LIST, EQUIP_CANCEL_SLOT, EQUIP_LEAVE,
+    EQUIP_OPEN_LIST, EQUIP_RETRY_LIST, EQUIP_LIST_READY, EQUIP_LIST_ENABLE,
+    EQUIP_CHOOSE_GEAR, EQUIP_PREVIEW, EQUIP_PROMPT, EQUIP_CONFIRM,
+    EQUIP_APPLY, EQUIP_CLOSE_LIST, EQUIP_RETURN, EQUIP_CANCEL_LIST, EQUIP_BACK,
+    EQUIP_EXIT, EQUIP_FINISH, EQUIP_REFRESH_MODELS
+};
+
+/* A local step resumes immediately. A write through stp schedules a step for the next update. */
 void TkMenuCtrlEquip(Task *t)
 {
-    int pad0;
+    int padHeld;
     int padTrg;
     int padRep;
     int *stp;
     int st;
 
-    pad0 = TOMenuGetControlPad();
+    padHeld = TOMenuGetControlPad();
     padRep = TOMenuGetControlPadRep();
     padTrg = TOMenuGetControlPadTrg();
     Menu_CursorEase(0, &g_TkMenuFaceSlideRatio, &g_TkMenuFaceSlideFromPos, &g_TkMenuFaceSlideToPos, &g_TkMenuFacePlayerPos);
     g_TkMenuEquipFade += g_TkMenuEquipFadeStep;
-    if (g_TkMenuEquipFade > 0x1000) {
-        g_TkMenuEquipFade = 0x1000;
+    if (g_TkMenuEquipFade > TK_FADE_FULL) {
+        g_TkMenuEquipFade = TK_FADE_FULL;
     }
     if (g_TkMenuEquipFade < 0) {
         g_TkMenuEquipFade = 0;
@@ -343,68 +378,68 @@ void TkMenuCtrlEquip(Task *t)
     stp = &t->control.step;
 again:
     switch (st) {
-    case 0:
+    case EQUIP_INIT:
         if (g_TkMenuEquipIsArmor != 0) {
             g_TkMenuEquipAbilityGear = TkMenuGetArmor(TkMenuGetCurrentPlayer());
         } else {
             g_TkMenuEquipAbilityGear = TkMenuGetWeapon(TkMenuGetCurrentPlayer());
         }
-        st = 1;
+        st = EQUIP_FADE_IN;
         goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
-    case 1:
-        if (g_TkMenuEquipFade < 0x1000) {
+    case EQUIP_FADE_IN:
+        if (g_TkMenuEquipFade < TK_FADE_FULL) {
             break;
         }
-        *stp = 2;
+        *stp = EQUIP_WAIT_MODELS;
         break;
-    case 2:
+    case EQUIP_WAIT_MODELS:
         if (AtelCheckCallbackQue(0) != 0) {
             break;
         }
-        *stp = 3;
-        st = 3;
+        *stp = EQUIP_ENTER;
+        st = EQUIP_ENTER;
         goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
-    case 4:
+    case EQUIP_RESUME:
         TkMenuRestartSubCmdWindow2();
-        *stp = 5;
+        *stp = EQUIP_PREPARE;
         break;
-    case 3:
-        *stp = 5;
+    case EQUIP_ENTER:
+        *stp = EQUIP_PREPARE;
         break;
-    case 5:
-        *stp = 6;
+    case EQUIP_PREPARE:
+        *stp = EQUIP_SHOW;
         break;
-    case 7:
-        TkMenuSetHelpMessage(TkMenuMainHelp(2));
-        *stp = 8;
+    case EQUIP_RESTORE_HELP:
+        TkMenuSetHelpMessage(TkMenuMainHelp(TK_OPTION_EQUIP));
+        *stp = EQUIP_READY;
         break;
-    case 6:
-        *stp = 8;
+    case EQUIP_SHOW:
+        *stp = EQUIP_READY;
         break;
-    case 8:
-        *stp = 9;
+    case EQUIP_READY:
+        *stp = EQUIP_ENABLE;
         break;
-    case 9:
-        *stp = 10;
+    case EQUIP_ENABLE:
+        *stp = EQUIP_CHOOSE_SLOT;
         break;
-    case 10:
+    case EQUIP_CHOOSE_SLOT:
         if (g_TkMenuEquipIsArmor != 0) {
             g_TkMenuEquipAbilityGear = TkMenuGetArmor(TkMenuGetCurrentPlayer());
         } else {
             g_TkMenuEquipAbilityGear = TkMenuGetWeapon(TkMenuGetCurrentPlayer());
         }
         if (padTrg & OP_PAD_CROSS) {
-            PLAY_SE(0x80000004);
-            *stp = 13;
+            PLAY_SE(MENU_SE_CANCEL);
+            *stp = EQUIP_CANCEL_SLOT;
             break;
         }
         if (padTrg & OP_PAD_CIRCLE) {
-            PLAY_SE(0x80000001);
-            *stp = 11;
+            PLAY_SE(MENU_SE_CURSOR);
+            *stp = EQUIP_ACCEPT_SLOT;
             break;
         }
         if (padRep & (OP_PAD_UP | OP_PAD_DOWN)) {
-            PLAY_SE(0x80000001);
+            PLAY_SE(MENU_SE_CURSOR);
             g_TkMenuEquipIsArmor = (g_TkMenuEquipIsArmor == 0);
             break;
         }
@@ -414,61 +449,61 @@ again:
         if (TkMenuGetPlayerSwitchEnabled() == 0) {
             break;
         }
-        if ((padRep & OP_PAD_L1) && pad0 == OP_PAD_L1) {
-            SndSepPlaySimple(0x80000004);
+        if ((padRep & OP_PAD_L1) && padHeld == OP_PAD_L1) {
+            SndSepPlaySimple(MENU_SE_CANCEL);
             TkMenuSetPrevPlayer();
             break;
         }
-        if ((padRep & OP_PAD_R1) && pad0 == OP_PAD_R1) {
-            SndSepPlaySimple(0x80000004);
+        if ((padRep & OP_PAD_R1) && padHeld == OP_PAD_R1) {
+            SndSepPlaySimple(MENU_SE_CANCEL);
             TkMenuSetNextPlayer();
             break;
         }
         break;
-    case 11:
-        *stp = 12;
+    case EQUIP_ACCEPT_SLOT:
+        *stp = EQUIP_PREPARE_LIST;
         /* fallthrough */
-    case 12:
-        *stp = 15;
+    case EQUIP_PREPARE_LIST:
+        *stp = EQUIP_OPEN_LIST;
         break;
-    case 13:
-        *stp = 14;
+    case EQUIP_CANCEL_SLOT:
+        *stp = EQUIP_LEAVE;
         break;
-    case 14:
-        *stp = 28;
+    case EQUIP_LEAVE:
+        *stp = EQUIP_EXIT;
         break;
-    case 15: {
+    case EQUIP_OPEN_LIST: {
         int type = MenuEquip_IsArmorMode();
         MenuEquip_OpenWeaponWindow(TkMenuGetCurrentPlayer(), type);
         g_TkMenuEquipListOpen = 1;
-        *stp = 17;
+        *stp = EQUIP_LIST_READY;
         break;
     }
-    case 16:
+    case EQUIP_RETRY_LIST:
         TkMenuEquipClearWindow();
-        *stp = 17;
+        *stp = EQUIP_LIST_READY;
         break;
-    case 17:
-        *stp = 18;
+    case EQUIP_LIST_READY:
+        *stp = EQUIP_LIST_ENABLE;
         break;
-    case 18:
-        *stp = 19;
+    case EQUIP_LIST_ENABLE:
+        *stp = EQUIP_CHOOSE_GEAR;
         break;
-    case 19:
+    case EQUIP_CHOOSE_GEAR:
         MenuEquip_PickItem();
         if (g_TkMenuEquipWeaponWindow->selectionStep > 0) {
-            *stp = 20;
+            *stp = EQUIP_PREVIEW;
             break;
         }
         if (g_TkMenuEquipWeaponWindow->selectionStep < 0) {
-            *stp = 26;
+            *stp = EQUIP_CANCEL_LIST;
         }
         break;
-    case 20: {
+    case EQUIP_PREVIEW: {
         int chr = TkMenuGetCurrentPlayer();
         int type;
         int item;
-        int flag;
+        int loss;
         u8 *s_yes;
         u8 *s_no;
         u8 *s_msg;
@@ -485,33 +520,34 @@ again:
         type = MenuEquip_IsArmorMode();
         e = SYS_TBL;
         e += g_TkMenuEquipWeaponWindow->results[0];
-        item = (e->id != 0) ? e->id : 0xFF;
+        item = (e->id != 0) ? e->id : BTL_EMPTY_SLOT;
+        /* Recalculate with the new gear, then restore both gauges before asking about a loss. */
         MsEquipSaveWeapon(chr, type, item);
         TkMsSetSaveParam(chr);
         printf(g_TkMenuEquipKeepHpFmt, g_TkMenuEquipKeptHP[chr]);
         printf(g_TkMenuEquipNowHpFmt, TkMenuGetHP(chr));
-        flag = 0;
+        loss = 0;
         if (g_TkMenuEquipKeptHP[chr] > TkMenuGetHP(chr)) {
-            flag |= 1;
+            loss |= EQUIP_LOSES_HP;
         }
         if (g_TkMenuEquipKeptMP[chr] > TkMenuGetMP(chr)) {
-            flag |= 2;
+            loss |= EQUIP_LOSES_MP;
         }
-        printf(g_TkMenuEquipMaskFmt, flag);
-        s_yes = TkMn2ArmsMes(0x11);
-        s_no = TkMn2ArmsMes(0x12);
-        switch (flag) {
-        case 1:
-            s_msg = TkMn2ArmsMes(0xE);
+        printf(g_TkMenuEquipMaskFmt, loss);
+        s_yes = TkMn2ArmsMes(ARMS_TEXT_YES);
+        s_no = TkMn2ArmsMes(ARMS_TEXT_NO);
+        switch (loss) {
+        case EQUIP_LOSES_HP:
+            s_msg = TkMn2ArmsMes(ARMS_TEXT_LOSE_HP);
             break;
-        case 2:
-            s_msg = TkMn2ArmsMes(0xF);
+        case EQUIP_LOSES_MP:
+            s_msg = TkMn2ArmsMes(ARMS_TEXT_LOSE_MP);
             break;
-        case 3:
-            s_msg = TkMn2ArmsMes(0x10);
+        case EQUIP_LOSES_HP | EQUIP_LOSES_MP:
+            s_msg = TkMn2ArmsMes(ARMS_TEXT_LOSE_BOTH);
             break;
         default:
-            st = 23;
+            st = EQUIP_APPLY;
             goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         MsEquipSaveWeapon(chr, type, g_TkMenuEquipOldGear);
@@ -519,18 +555,18 @@ again:
         TkMenuSetHP(chr, g_TkMenuEquipKeptHP[chr]);
         TkMenuSetMP(chr, g_TkMenuEquipKeptMP[chr]);
         TkMenuOpenSubCmdWindow(s_msg, s_yes, s_no);
-        st = 21;
+        st = EQUIP_PROMPT;
         goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     }
-    case 21:
-        *stp = 22;
+    case EQUIP_PROMPT:
+        *stp = EQUIP_CONFIRM;
         /* fallthrough */
-    case 22: {
+    case EQUIP_CONFIRM: {
         Task *w = TOMenuGetYesNoWindow();
         if (w != 0) {
             if (w->selectionStep < 0) {
                 TOMenuCloseYesNoWindow();
-                st = 16;
+                st = EQUIP_RETRY_LIST;
                 goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
             if (w->selectionStep != 0) {
@@ -538,10 +574,10 @@ again:
                 TOMenuCloseYesNoWindow();
                 switch (sel) {
                 case 0:
-                    st = 23;
+                    st = EQUIP_APPLY;
                     goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
                 case 1:
-                    st = 16;
+                    st = EQUIP_RETRY_LIST;
                     goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
                 }
             }
@@ -550,48 +586,48 @@ again:
         printf(g_TkMenuEquipNoWindowMsg);
         break;
     }
-    case 23: {
+    case EQUIP_APPLY: {
         int chr = TkMenuGetCurrentPlayer();
         int type = MenuEquip_IsArmorMode();
         MenuListRow *e = SYS_TBL;
         int item;
         e += g_TkMenuEquipWeaponWindow->results[0];
-        item = (e->id != 0) ? e->id : 0xFF;
+        item = (e->id != 0) ? e->id : BTL_EMPTY_SLOT;
         MsEquipSaveWeapon(chr, type, item);
         TkMsSetSaveParam(chr);
         g_TkMenuEquipKeptHP[chr] = TkMenuGetHP(chr);
         g_TkMenuEquipKeptMP[chr] = TkMenuGetMP(chr);
-        st = 24;
+        st = EQUIP_CLOSE_LIST;
         goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     }
-    case 24:
-        SndSepPlaySimple(0x80000038);
+    case EQUIP_CLOSE_LIST:
+        SndSepPlaySimple(MENU_SE_EQUIP);
         TkMenuEquipCloseWindow();
-        *stp = 25;
+        *stp = EQUIP_RETURN;
         break;
-    case 26:
+    case EQUIP_CANCEL_LIST:
         TkMenuEquipCloseWindow();
-        *stp = 27;
+        *stp = EQUIP_BACK;
         break;
-    case 25:
+    case EQUIP_RETURN:
         g_TkMenuEquipListOpen = 0;
-        *stp = 7;
+        *stp = EQUIP_RESTORE_HELP;
         break;
-    case 27:
+    case EQUIP_BACK:
         g_TkMenuEquipListOpen = 0;
-        *stp = 7;
+        *stp = EQUIP_RESTORE_HELP;
         break;
-    case 28:
-        *stp = 29;
+    case EQUIP_EXIT:
+        *stp = EQUIP_FINISH;
         break;
-    case 29:
-        *stp = 30;
+    case EQUIP_FINISH:
+        *stp = EQUIP_REFRESH_MODELS;
         break;
-    case 30:
+    case EQUIP_REFRESH_MODELS:
         TkMsSetSaveParamAll();
         AtelRegistCallbackQue2(0, TkMn2ArmsRefreshArms, g_TkMenuEquipModelQueueName);
-        TkMenuMainSleepMenu(4);
-        TkMenuMainActiveMenu(1, 0);
+        TkMenuMainSleepMenu(TK_MENU_EQUIP);
+        TkMenuMainActiveMenu(TK_MENU_MAIN, 0);
         break;
     }
 }
@@ -617,14 +653,14 @@ void MenuEquip_Open(Task *t)
     int i;
     int player;
 
-    t->control.step = 0;
+    t->control.step = EQUIP_INIT;
     g_TkMenuEquipListOpen = 0;
-    g_TkMenuEquipAbilityGear = 0xFF;
+    g_TkMenuEquipAbilityGear = BTL_EMPTY_SLOT;
     g_TkMenuFaceSlideRatio = 0;
     g_TkMenuFaceSlideFromPos = TkMenuGetCurrentPlayerPos();
     g_TkMenuFaceSlideToPos = TkMenuGetCurrentPlayerPos();
     g_TkMenuFacePlayerPos = TkMenuGetCurrentPlayerPos();
-    for (i = 0; i < 7; i++) {
+    for (i = 0; i < BTL_MAIN_PARTY; i++) {
         g_TkMenuEquipCharArmorIds[i] = TkMenuGetArmor(i);
         g_TkMenuEquipCharWeaponIds[i] = TkMenuGetWeapon(i);
         g_TkMenuEquipKeptHP[i] = TkMenuGetHP(i);
@@ -633,7 +669,7 @@ void MenuEquip_Open(Task *t)
     g_TkMenuEquipIsArmor = 0;
     player = TkMenuGetCurrentPlayer();
     MenuWeapon_BuildKindList(player, MenuEquip_IsArmorMode());
-    g_TkMenuEquipFadeStep = 0x155;
+    g_TkMenuEquipFadeStep = TK_FADE_FULL / 12;
     g_TkMenuEquipFade = 0;
     TkMn2SeqStartScene(g_TkMenuEquipSeqScene0);
     TkMn2SeqStartScene(g_TkMenuEquipSeqScene11);
