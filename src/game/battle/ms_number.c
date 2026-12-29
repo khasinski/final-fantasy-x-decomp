@@ -59,13 +59,13 @@ void MsNumberFreeMem(void) {
     }
 }
 
-void MsGsPosToScreenPos(int a, int b, int *outa, int *outb)
+void MsGsPosToScreenPos(int gsX, int gsY, int *screenX, int *screenY)
 {
-    if (outa != 0) {
-        *outa = a / 16 - MENU_ORIGIN_X;
+    if (screenX != 0) {
+        *screenX = gsX / 16 - MENU_ORIGIN_X;
     }
-    if (outb != 0) {
-        *outb = b / 16 - MENU_ORIGIN_Y;
+    if (screenY != 0) {
+        *screenY = gsY / 16 - MENU_ORIGIN_Y;
     }
 }
 
@@ -79,9 +79,9 @@ struct Chr;
 void MsCalcCursorPos(void)
 {
     float mat[16];
-    float pos40[4];
-    float pos50[4];
-    s32 out60[4];
+    float numberAnchor[4];
+    float worldPos[4];
+    s32 projected[4];
     int x;
     int y;
     int limit;
@@ -95,22 +95,22 @@ void MsCalcCursorPos(void)
     for (i = 0; i < BTL_CHR_MAX; i++) {
         BtlChr *c = MsGetChr(i);
         Chr *chr;
-        float w;
+        float inverseW;
 
         if (c->inUse == 0) {
             continue;
         }
         chr = c->chr;
         if (chr != 0) {
-            Ch_OptposGet(chr, c->cursorElement, pos50);
+            Ch_OptposGet(chr, c->cursorElement, worldPos);
         } else {
-            MsGetChrCenterPos(i, pos50);
+            MsGetChrCenterPos(i, worldPos);
         }
-        w = MsRotTransPers(out60, mat, pos50, 1);
-        c->projectedCursor.x = out60[0];
-        c->projectedCursor.y = out60[1];
-        MsGsPosToScreenPos(out60[0], out60[1], &x, &y);
-        if (w <= 0.0f) {
+        inverseW = MsRotTransPers(projected, mat, worldPos, 1);
+        c->projectedCursor.x = projected[0];
+        c->projectedCursor.y = projected[1];
+        MsGsPosToScreenPos(projected[0], projected[1], &x, &y);
+        if (inverseW <= 0.0f) {
             x = -MENU_SCREEN_W;
         }
         c->cursor.x = x;
@@ -118,19 +118,19 @@ void MsCalcCursorPos(void)
         {
             u8 opt = c->numberPrintElement;
             if (opt == 0xFF || chr == 0) {
-                MsGetChrOrgCenterPos(i, pos40);
+                MsGetChrOrgCenterPos(i, numberAnchor);
             } else {
-                Ch_OptposGet(chr, opt, pos40);
+                Ch_OptposGet(chr, opt, numberAnchor);
             }
         }
         {
-            float h = c->damageNumberPos;
-            MMI_COPY_VEC_T0(pos50, pos40);
-            pos50[1] -= h;
+            float height = c->damageNumberPos;
+            MMI_COPY_VEC_T0(worldPos, numberAnchor);
+            worldPos[1] -= height;
         }
-        w = MsRotTransPers(out60, mat, pos50, 1);
-        MsGsPosToScreenPos(out60[0], out60[1], &x, &y);
-        if (w <= 0.0f) {
+        inverseW = MsRotTransPers(projected, mat, worldPos, 1);
+        MsGsPosToScreenPos(projected[0], projected[1], &x, &y);
+        if (inverseW <= 0.0f) {
             x = -MENU_SCREEN_W;
         }
         c->numberPos.x = x;
@@ -172,34 +172,34 @@ int MsNumberDigits(int v, u8 **out) {
 }
 
 void MsNumberCalcProcess(void) {
-    int c1;
+    int waitingForDamage;
     BattleNumberEvent *e;
     int total;
     BattleNumberEvent **prev;
-    int c2;
+    int waitingForEnd;
 
     prev = &g_BtlNumberList;
-    c1 = 0;
+    waitingForDamage = 0;
     e = g_BtlNumberList;
-    c2 = 0;
+    waitingForEnd = 0;
     total = 0;
     while (e != 0) {
-        s8 v6;
+        s8 age;
         if (e->delay > 0) {
             e->delay--;
         }
-        v6 = ++e->age;
-        if (e->lifetime < v6) {
+        age = ++e->age;
+        if (e->lifetime < age) {
             e->flags = 0;
             *prev = e->next;
         } else {
             prev = &e->next;
             switch (e->flags & BTL_NUMBER_WAIT_MASK) {
             case BTL_NUMBER_WAIT_DAMAGE:
-                c1++;
+                waitingForDamage++;
                 /* fallthrough */
             case BTL_NUMBER_WAIT_END:
-                c2++;
+                waitingForEnd++;
                 break;
             }
             total++;
@@ -207,8 +207,8 @@ void MsNumberCalcProcess(void) {
         e = e->next;
     }
     g_BtlNumberTail = prev;
-    btl.f2103 = c1;
-    btl.f2104 = c2;
+    btl.f2103 = waitingForDamage;
+    btl.f2104 = waitingForEnd;
     btl.numberCount = total;
 }
 
@@ -227,17 +227,17 @@ void MsNumberDrawProcess(void)
             c = MsGetChr(i);
             if (c->inUse != 0 && c->participation.bytes.active != 0 && ((c->params.statusFlags2 >> BTL_ST2_DOOM) & 1) != 0 && c->shown != 0 && c->opacity != 0.0) {
                 u8 *digits;
-                u8 cnt = c->params.doomCount;
-                u8 spd = c->params.doomDuration;
-                float s;
+                u8 remaining = c->params.doomCount;
+                u8 duration = c->params.doomDuration;
+                float pulse;
                 int n, j, xoff;
 
-                c->countdownPhase += (float)spd / (float)(cnt + 1) * 0.125f;
-                s = sinf(c->countdownPhase) + 1.0f;
-                r = (u8)(s * 12.0f + 140.0f);
-                g = (u8)(s * 12.0f + 50.0f);
-                b = (u8)(s * 6.0f + 60.0f);
-                n = MsNumberDigits(cnt, &digits);
+                c->countdownPhase += (float)duration / (float)(remaining + 1) * 0.125f;
+                pulse = sinf(c->countdownPhase) + 1.0f;
+                r = (u8)(pulse * 12.0f + 140.0f);
+                g = (u8)(pulse * 12.0f + 50.0f);
+                b = (u8)(pulse * 6.0f + 60.0f);
+                n = MsNumberDigits(remaining, &digits);
                 xoff = n * (NUMBER_DIGIT_WIDTH / 2);
                 for (j = 0; j < n; j++) {
                     xoff -= NUMBER_DIGIT_WIDTH;
@@ -312,7 +312,9 @@ void MsNumberDrawProcess(void)
     }
 }
 
-int MsNumberRegist(int chr, int kind, int val, int flag, int unused, int a5, int a6)
+/* A zero change takes its color from the paired value. Position the MP label
+ * below the HP digits when a hit affects both. */
+int MsNumberRegist(int chr, int kind, int value, int pairedValue, int unused, int effectFlags, int displayFlags)
 {
     u8 *digits;
     int color = NUMBER_DAMAGE;
@@ -325,12 +327,12 @@ int MsNumberRegist(int chr, int kind, int val, int flag, int unused, int a5, int
     int i;
     s8 *str;
 
-    if (val < 0) {
+    if (value < 0) {
         color = NUMBER_RECOVERY;
-        val = -val;
+        value = -value;
     }
-    if (val == 0) {
-        if (flag < 0) {
+    if (value == 0) {
+        if (pairedValue < 0) {
             color = NUMBER_RECOVERY;
         }
     }
@@ -342,7 +344,7 @@ int MsNumberRegist(int chr, int kind, int val, int flag, int unused, int a5, int
     switch (kind) {
     case BTL_NUMBER_MP:
         str = g_BtlNumberLabelKind1;
-        yoff = (a5 & BTL_DAMAGE_HP) ? 0xE : 0;
+        yoff = (effectFlags & BTL_DAMAGE_HP) ? 0xE : 0;
         w = 0x2D;
         h = 0xA;
         dy = 4;
@@ -350,25 +352,25 @@ int MsNumberRegist(int chr, int kind, int val, int flag, int unused, int a5, int
     case BTL_NUMBER_MISS:
         str = g_BtlNumberLabelKind3;
         w = 0x61;
-        val = -1;
+        value = -1;
         h = 0xE;
         break;
     case BTL_NUMBER_BLOCK:
         str = g_BtlNumberLabelKind4;
-        yoff = a5 ? -0x1A : 0;
+        yoff = effectFlags ? -0x1A : 0;
         w = 0x43;
         h = 0x16;
-        val = -1;
+        value = -1;
         break;
     case BTL_NUMBER_OVERKILL:
         str = g_BtlNumberLabelKind5;
         color = NUMBER_OVERKILL;
         w = 0xA4;
         h = 0x11;
-        val = -1;
+        value = -1;
         break;
     }
-    switch (a6 & BTL_NUMBER_WAIT_MASK) {
+    switch (displayFlags & BTL_NUMBER_WAIT_MASK) {
     case BTL_NUMBER_WAIT_DAMAGE:
         btl.f2103 = 1;
         /* fallthrough */
@@ -377,18 +379,18 @@ int MsNumberRegist(int chr, int kind, int val, int flag, int unused, int a5, int
         break;
     }
     btl.numberCount = 1;
-    n = MsNumberDigits(val, &digits);
+    n = MsNumberDigits(value, &digits);
     x = (n * NUMBER_DIGIT_WIDTH + w) / 2;
     for (i = 0; i < n; i++) {
         x -= NUMBER_DIGIT_WIDTH;
-        if (MsNumberPut(chr, i, digits[i], x, yoff, NUMBER_DIGIT_WIDTH, NUMBER_DIGIT_HEIGHT, NUMBER_LIFETIME, color, a6) == 0) {
+        if (MsNumberPut(chr, i, digits[i], x, yoff, NUMBER_DIGIT_WIDTH, NUMBER_DIGIT_HEIGHT, NUMBER_LIFETIME, color, displayFlags) == 0) {
             return -1;
         }
     }
     if (str != 0) {
         x -= w;
         while (*str != 0) {
-            if (MsNumberPut(chr, n, *str, x, yoff + dy, w, h, NUMBER_LIFETIME, color, a6) == 0) {
+            if (MsNumberPut(chr, n, *str, x, yoff + dy, w, h, NUMBER_LIFETIME, color, displayFlags) == 0) {
                 return -1;
             }
             str++;
