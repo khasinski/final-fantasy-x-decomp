@@ -1849,6 +1849,8 @@ void Atel_WorkerPlaceChr(Actor *a, ActorBind *op)
         ActorState *pos = AtelGetPosWorkAdrs(a);
 
         Ch_SetPos3_thunk(a->character, pos->x, pos->y - 0.1f, pos->z);
+        /* This caller reserves v0 after the call. A void call swaps v0/v1
+         * when clearing ATEL_FORCE_POSITION outside the September preview. */
         EE_PROTO(s32 (*)(void *), Ch_ClothReset)(a->character);
 #ifdef FFX_TARGET_SEP28
         printf(g_AtelForcePosFmt, a->id);
@@ -1921,133 +1923,171 @@ int AtelAllowSignalDefault(void) {
     return 1;
 }
 
+/* The opcode byte uses bit 7 for the presence of a 16-bit operand. */
+enum ScriptOpcode {
+    OP_NOP = 0x00, OP_LOGICAL_OR = 0x01, OP_LOGICAL_AND = 0x02,
+    OP_OR = 0x03, OP_XOR = 0x04, OP_AND = 0x05, OP_EQ = 0x06, OP_NE = 0x07,
+    OP_GT_UNSIGNED = 0x08, OP_LT_UNSIGNED = 0x09, OP_GT = 0x0a, OP_LT = 0x0b,
+    OP_GE_UNSIGNED = 0x0c, OP_LE_UNSIGNED = 0x0d, OP_GE = 0x0e, OP_LE = 0x0f,
+    OP_BIT_SET = 0x10, OP_BIT_CLEAR = 0x11, OP_SHIFT_LEFT = 0x12, OP_SHIFT_RIGHT = 0x13,
+    OP_ADD = 0x14, OP_SUB = 0x15, OP_MUL = 0x16, OP_DIV = 0x17, OP_MOD = 0x18,
+    OP_NOT = 0x19, OP_NEG_FLOAT = 0x1a, OP_COMPLEMENT = 0x1c,
+    OP_LOAD_VAR = 0x1f, OP_STORE_VAR = 0x20, OP_STORE_VAR_CLAMP = 0x21,
+    OP_LOAD_ELEM = 0x22, OP_STORE_ELEM = 0x23, OP_STORE_ELEM_CLAMP = 0x24,
+    OP_STORE_LOCAL_FLOAT = 0x25, OP_LOAD_LOCAL_FLOAT = 0x26, OP_VAR_REF = 0x27,
+    OP_LOAD_LOCAL_0 = 0x28, OP_LOAD_LOCAL_1 = 0x29, OP_STORE_LOCAL_0 = 0x2a,
+    OP_DUP_INT = 0x2b, OP_STORE_LOCAL_1 = 0x2c, OP_CONST_INT = 0x2d,
+    OP_IMMEDIATE = 0x2e, OP_CONST_FLOAT = 0x2f,
+    OP_JUMP = 0x30, OP_JUMP_TRUE = 0x31, OP_JUMP_FALSE = 0x32,
+    OP_CALL_ACTOR = 0x33, OP_RETURN_CALL = 0x34, OP_NATIVE = 0x35,
+    OP_REQ = 0x36, OP_REQ_START = 0x37, OP_REQ_END = 0x38,
+    OP_PARTY_REQ = 0x39, OP_PARTY_REQ_START = 0x3a, OP_PARTY_REQ_END = 0x3b,
+    OP_RETURN = 0x3c, OP_RETURN_LEVEL = 0x3d, OP_RESTART = 0x3e, OP_RESTART_LEVEL = 0x3f,
+    OP_BREAKPOINT = 0x40,
+    /* Each group distinguishes queueing from requiring a free entry or level.
+     * Checked requests also consult the controller's allowSignal callback. */
+    OP_QUEUE = 0x45, OP_REQ_ENTRY = 0x46, OP_CHECK_REQ = 0x47,
+    OP_CHECK_QUEUE = 0x48, OP_CHECK_REQ_ENTRY = 0x49,
+    OP_QUEUE_START = 0x4a, OP_REQ_ENTRY_START = 0x4b, OP_CHECK_REQ_START = 0x4c,
+    OP_CHECK_QUEUE_START = 0x4d, OP_CHECK_REQ_ENTRY_START = 0x4e,
+    OP_QUEUE_END = 0x4f, OP_REQ_ENTRY_END = 0x50, OP_CHECK_REQ_END = 0x51,
+    OP_CHECK_QUEUE_END = 0x52, OP_CHECK_REQ_ENTRY_END = 0x53,
+    OP_RETURN_BASE = 0x54, OP_POP_JUMP = 0x55, OP_POP_JUMP_TRUE = 0x56, OP_POP_JUMP_FALSE = 0x57,
+    OP_NATIVE_FLOAT = 0x58, OP_STORE_INT_REG = 0x59, OP_STORE_FLOAT_REG = 0x5d,
+    OP_LOAD_INT_REG = 0x67, OP_LOAD_FLOAT_REG = 0x6b, OP_REG_REF = 0x75,
+    OP_SYSTEM = 0x76, OP_WAIT_ENTRY = 0x77, OP_WAIT_PARTY_ENTRY = 0x78,
+    OP_SET_SYSTEM_ENTRY = 0x79, OP_SET_CROSSING_TARGET = 0x7a
+};
+
+/* All requests pop entry, receiver and level, then push whether they queued.
+ * The two waiting forms also remember the request to match its reply. */
 int Script_OpReqSw(u8 op, Actor *a, ActorBind *bind, ScriptCtx *ctx, int unusedRunning)
 {
-    int ok = 1;
-    int x, y, z;
-    int res;
+    int allowed = 1;
+    int entry, receiver, level;
+    int queued;
 
     switch (op) {
-    case 0x4C:
-    case 0x4D:
-    case 0x4E:
-        ok = g_AtelCurCtrlWork->allowSignal();
+    case OP_CHECK_REQ_START:
+    case OP_CHECK_QUEUE_START:
+    case OP_CHECK_REQ_ENTRY_START:
+        allowed = g_AtelCurCtrlWork->allowSignal();
         break;
     }
-    x = AtelPopStackInteger(a, ctx);
-    y = AtelPopStackInteger(a, ctx);
-    z = AtelPopStackInteger(a, ctx);
-    if (ok && x) {
+    entry = AtelPopStackInteger(a, ctx);
+    receiver = AtelPopStackInteger(a, ctx);
+    level = AtelPopStackInteger(a, ctx);
+    if (allowed && entry) {
         switch (op) {
-        case 0x4B:
-        case 0x4E:
-            res = AtelRegistSignalWithoutSameTag(a->id, y, 1, z, x);
+        case OP_REQ_ENTRY_START:
+        case OP_CHECK_REQ_ENTRY_START:
+            queued = AtelRegistSignalWithoutSameTag(a->id, receiver, ATEL_SIGNAL_WAIT_START, level, entry);
             break;
-        case 0x4A:
-        case 0x4D:
-            res = AtelRegistSignal(a->id, y, 1, z, x);
+        case OP_QUEUE_START:
+        case OP_CHECK_QUEUE_START:
+            queued = AtelRegistSignal(a->id, receiver, ATEL_SIGNAL_WAIT_START, level, entry);
             break;
-        case 0x37:
+        case OP_REQ_START:
         default:
-            res = AtelRegistSignalWithoutSameLevel(a->id, y, 1, z, x);
+            queued = AtelRegistSignalWithoutSameLevel(a->id, receiver, ATEL_SIGNAL_WAIT_START, level, entry);
             break;
         }
     } else {
-        res = 0;
+        queued = 0;
     }
-    AtelPushStackInteger(a, ctx, res);
-    if (res) {
+    AtelPushStackInteger(a, ctx, queued);
+    if (queued) {
         AtelOpState *slot = &bind->pending;
 
-        slot->signal.entry = x;
-        slot->signal.actor = y;
-        slot->signal.level = z;
-        bind->waitKind = 1;
+        slot->signal.entry = entry;
+        slot->signal.actor = receiver;
+        slot->signal.level = level;
+        bind->waitKind = ATEL_WAIT_REPLY;
     }
     return 0;
 }
 
 int Script_OpReqEw(u8 op, Actor *a, ActorBind *bind, ScriptCtx *ctx, int unusedRunning)
 {
-    int ok = 1;
-    int x, y, z;
-    int res;
+    int allowed = 1;
+    int entry, receiver, level;
+    int queued;
 
     switch (op) {
-    case 0x51:
-    case 0x52:
-    case 0x53:
-        ok = g_AtelCurCtrlWork->allowSignal();
+    case OP_CHECK_REQ_END:
+    case OP_CHECK_QUEUE_END:
+    case OP_CHECK_REQ_ENTRY_END:
+        allowed = g_AtelCurCtrlWork->allowSignal();
         break;
     }
-    x = AtelPopStackInteger(a, ctx);
-    y = AtelPopStackInteger(a, ctx);
-    z = AtelPopStackInteger(a, ctx);
-    if (ok && x) {
+    entry = AtelPopStackInteger(a, ctx);
+    receiver = AtelPopStackInteger(a, ctx);
+    level = AtelPopStackInteger(a, ctx);
+    if (allowed && entry) {
         switch (op) {
-        case 0x50:
-        case 0x53:
-            res = AtelRegistSignalWithoutSameTag(a->id, y, 2, z, x);
+        case OP_REQ_ENTRY_END:
+        case OP_CHECK_REQ_ENTRY_END:
+            queued = AtelRegistSignalWithoutSameTag(a->id, receiver, ATEL_SIGNAL_WAIT_END, level, entry);
             break;
-        case 0x4F:
-        case 0x52:
-            res = AtelRegistSignal(a->id, y, 2, z, x);
+        case OP_QUEUE_END:
+        case OP_CHECK_QUEUE_END:
+            queued = AtelRegistSignal(a->id, receiver, ATEL_SIGNAL_WAIT_END, level, entry);
             break;
-        case 0x38:
+        case OP_REQ_END:
         default:
-            res = AtelRegistSignalWithoutSameLevel(a->id, y, 2, z, x);
+            queued = AtelRegistSignalWithoutSameLevel(a->id, receiver, ATEL_SIGNAL_WAIT_END, level, entry);
             break;
         }
     } else {
-        res = 0;
+        queued = 0;
     }
-    AtelPushStackInteger(a, ctx, res);
-    if (res) {
+    AtelPushStackInteger(a, ctx, queued);
+    if (queued) {
         AtelOpState *slot = &bind->pending;
 
-        slot->signal.entry = x;
-        slot->signal.actor = y;
-        slot->signal.level = z;
-        bind->waitKind = 1;
+        slot->signal.entry = entry;
+        slot->signal.actor = receiver;
+        slot->signal.level = level;
+        bind->waitKind = ATEL_WAIT_REPLY;
     }
     return 0;
 }
 
 void Script_OpReq(u8 op, void *unused, Actor *a, ScriptCtx *ctx)
 {
-    int ok = 1;
-    int x, y, z;
-    int res;
+    int allowed = 1;
+    int entry, receiver, level;
+    int queued;
 
     switch (op) {
-    case 0x47:
-    case 0x48:
-    case 0x49:
-        ok = g_AtelCurCtrlWork->allowSignal();
+    case OP_CHECK_REQ:
+    case OP_CHECK_QUEUE:
+    case OP_CHECK_REQ_ENTRY:
+        allowed = g_AtelCurCtrlWork->allowSignal();
         break;
     }
-    x = AtelPopStackInteger(a, ctx);
-    y = AtelPopStackInteger(a, ctx);
-    z = AtelPopStackInteger(a, ctx);
-    if (ok && x) {
+    entry = AtelPopStackInteger(a, ctx);
+    receiver = AtelPopStackInteger(a, ctx);
+    level = AtelPopStackInteger(a, ctx);
+    if (allowed && entry) {
         switch (op) {
-        case 0x46:
-        case 0x49:
-            res = AtelRegistSignalWithoutSameTag(a->id, y, 0, z, x);
+        case OP_REQ_ENTRY:
+        case OP_CHECK_REQ_ENTRY:
+            queued = AtelRegistSignalWithoutSameTag(a->id, receiver, ATEL_SIGNAL_REQUEST, level, entry);
             break;
-        case 0x45:
-        case 0x48:
-            res = AtelRegistSignal(a->id, y, 0, z, x);
+        case OP_QUEUE:
+        case OP_CHECK_QUEUE:
+            queued = AtelRegistSignal(a->id, receiver, ATEL_SIGNAL_REQUEST, level, entry);
             break;
-        case 0x36:
+        case OP_REQ:
         default:
-            res = AtelRegistSignalWithoutSameLevel(a->id, y, 0, z, x);
+            queued = AtelRegistSignalWithoutSameLevel(a->id, receiver, ATEL_SIGNAL_REQUEST, level, entry);
             break;
         }
     } else {
-        res = 0;
+        queued = 0;
     }
-    AtelPushStackInteger(a, ctx, res);
+    AtelPushStackInteger(a, ctx, queued);
 }
 
 extern int g_ScriptOp75ConstTable[];
@@ -2056,46 +2096,49 @@ int AtelGetPartyWorker(int id);
 int Script_SetCrossingTarget(Actor *a, int id, int signalEntry);
 
 #ifdef FFX_TARGET_SEP28
-/* DEBT(TYPE): preserve the preview's distinct calls for array and table opcodes. */
+/* A void call lets the compiler merge both float element stores with
+ * the scalar stores. The preview has separate calls for array elements. */
 #define ATEL_STORE_FLOAT_ELEM EE_PROTO(int (*)(Actor *, int, int, int, float), AtelSetValueFloat)
-#define ATEL_PUSH_TABLE_INT EE_PROTO(int (*)(Actor *, ScriptCtx *, sptr), AtelPushStackInteger)
 /* The preview reads each constant pool offset into v1, leaving a3 for the scaled index. */
 #define ATEL_CONST_OFFSET(name) register int name EE_ONLY(__asm__("$3"))
 #else
 #define ATEL_STORE_FLOAT_ELEM AtelSetValueFloat
-#define ATEL_PUSH_TABLE_INT AtelPushStackInteger
 #define ATEL_CONST_OFFSET(name) int name
 #endif
 
-int Script_Run(Actor *a, int mode, int cbFlag)
+/* Each command may stop the actor, hold its PC for another poll, or do
+ * both. A nonempty stack normally keeps the expression running until it
+ * yields a result. Single-step mode stops even partway through it. */
+int Script_Run(Actor *a, int mode, int runHooks)
 {
+    enum { STEP_LIMIT = 65536, CALL_LIMIT = 3, OPERAND_MASK = 0xffffff };
     ActorBind *bind;
     ScriptCtx *ctx;
     int running;
     int advance;
     int savedOp;
-    int flag10;
+    int acceptsSignals;
     int ret;
     int steps;
     u32 op;
     u32 arg;
-    int res;
-    int b;
+    int result;
+    int rhs;
     AtelOpState *slot;
 
-    if (!(a->flags34.w & 2)) {
+    if (!(a->flags34.w & ATEL_ACTOR_ENABLED)) {
         return 0;
     }
-    if (!(a->flags34.w & 4)) {
-        if (!(a->flags34.w & 0x400000)) {
+    if (!(a->flags34.w & ATEL_ACTOR_BATTLE_RESUMED)) {
+        if (!(a->flags34.w & ATEL_ACTOR_RUN_IN_BATTLE)) {
             if (MsBattleCheck_thunk()) {
                 return 0;
             }
         }
     }
     {
-        u8 st = ((u8 *)g_AtelCurCtrlWork)[3] & 3;
-        if (st == 1 || (st == 2 && (s32)a->flags34.w >= 0)) {
+        u8 battle = g_AtelCurCtrlWork->flags.init.battleState;
+        if (battle == ATEL_BATTLE_ACTIVE || (battle == ATEL_BATTLE_END && !a->flags34.b.runInBattleEnd)) {
             return 0;
         }
     }
@@ -2117,57 +2160,58 @@ int Script_Run(Actor *a, int mode, int cbFlag)
             ret = 1;
         }
     }
-    flag10 = 1;
+    acceptsSignals = 1;
     savedOp = -1;
-    if (cbFlag) {
+    if (runHooks) {
         g_AtelCurCtrlWork->beforeExec(a, bind);
     }
 
 check_wait:
     switch (bind->waitKind) {
-    case 2:
+    case ATEL_WAIT_ENTRY:
         if (AtelIsSignalQueued(bind->pending.signal.actor, bind->pending.signal.entry) != 0) {
-            goto done; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto done;
         }
-        bind->waitKind = 0;
-        goto check_wait; /* DEBT(GOTO): preserve ee-gcc CFG */
-    case 1: {
+        bind->waitKind = ATEL_WAIT_NONE;
+        goto check_wait; /* The EE rereads waitKind after the entry leaves the queue. */
+    case ATEL_WAIT_REPLY: {
         void *node = AtelSearchReplySignal(a, bind);
         if (node == 0) {
-            goto done; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto done;
         }
         AtelDeleteSignal(a->id, node);
-        bind->waitKind = 0;
+        bind->waitKind = ATEL_WAIT_NONE;
         break;
     }
-    case 0:
+    case ATEL_WAIT_NONE:
         break;
     default:
-        goto done; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto done;
     }
 
-    a->flags34.w = (a->flags34.w & ~0x1C00) | 0x400;
+    a->flags34.b.execState = ATEL_EXEC_RUNNING;
 #ifdef FFX_TARGET_SEP28
+    /* A for-loop inserts alignment before the preview's step counter. */
     steps = 0;
 next_step:
 #else
     for (steps = 0;;)
 #endif
     {
-        if (++steps > 0x10000) {
+        if (++steps > STEP_LIMIT) {
             running = 0;
-            a->flags34.w = (a->flags34.w & ~0x1C00) | 0x1400;
+            a->flags34.b.execState = ATEL_EXEC_LIMIT;
 #ifdef FFX_TARGET_SEP28
             printf(g_AtelExecSpaceFmt, g_AtelCurCtrlWork->controllerId);
             printf(g_AtelExecCharFmt, a->id);
             printf(g_AtelExecPcFmt, AtelGetBindPCOffset(a, bind));
 #endif
-            AtelReportError(a, 6);
+            AtelReportError(a, ATEL_ERROR_EXECUTION_LIMIT);
         }
-        if (mode == 1) {
+        if (mode == ATEL_DEBUG_STEP) {
             if (!running) {
                 if (AtelGetStackCount(ctx)) {
-                    flag10 = 0;
+                    acceptsSignals = 0;
                 }
 #ifdef FFX_TARGET_SEP28
                 goto done;
@@ -2187,302 +2231,307 @@ next_step:
 
         arg = op = AtelFetchCommand(a, bind);
         advance = 1;
-        flag10 = 1;
-        arg &= 0xFFFFFF;
+        acceptsSignals = 1;
+        arg &= OPERAND_MASK;
         op >>= 24;
 
     dispatch:
     switch (op) {
-    case 0x40: {
+    case OP_BREAKPOINT: {
         AtelBreakpoint *e = g_AtelCurCtrlWork->breakpoints;
         int i;
-        a->flags34.w &= ~0x1C00;
+        a->flags34.w &= ~ATEL_ACTOR_EXEC_STATE;
         advance = 0;
         running = 0;
         for (i = 0; i < 4; i++, e++) {
             char *pc = AtelGetBindPC(a, bind);
             savedOp = e->savedOpcode;
             if (e->key >= 0 && e->address == pc) {
-                if (e->resume != 0 || mode == 1) {
+                if (e->resume != 0 || mode == ATEL_DEBUG_STEP) {
                     int raw;
-                    int flg;
+                    int hasOperand;
                     e->resume = 0;
                     advance = 1;
                     running = 1;
                     raw = savedOp;
-                    flg = AtelCommandHasOperand((u8)raw);
-                    arg = AtelFetchCommandMain(flg, (u8 *)AtelGetBindPC(a, bind)) & 0xFFFFFF;
-                    op = raw & 0xFFFFFF7Fu;
+                    hasOperand = AtelCommandHasOperand((u8)raw);
+                    arg = AtelFetchCommandMain(hasOperand, (u8 *)AtelGetBindPC(a, bind)) & OPERAND_MASK;
+                    op = raw & ~0x80u;
                     op = (u8)op;
-                    goto dispatch; /* DEBT(GOTO): preserve ee-gcc CFG */
+                    goto dispatch; /* Run the saved command without counting another step. */
                 } else {
                     e->resume = 1;
-                    ret |= 0x8000;
-                    mode = 1;
+                    ret |= ATEL_EXEC_BREAKPOINT;
+                    mode = ATEL_DEBUG_STEP;
                     break;
                 }
             }
         }
         break;
     }
-    case 0x01: {
-        int x;
-        b = AtelPopStackInteger(a, ctx);
-        x = AtelPopStackInteger(a, ctx);
-        res = x;
-        if (res != 0 || b != 0) {
-            res = 1;
+    /* A binary operation pops the right operand first. Mixed numeric
+     * expressions convert both operands to float. */
+    case OP_LOGICAL_OR: {
+        int lhs;
+        rhs = AtelPopStackInteger(a, ctx);
+        lhs = AtelPopStackInteger(a, ctx);
+        result = lhs;
+        if (result != 0 || rhs != 0) {
+            result = 1;
         }
-        AtelPushStackInteger(a, ctx, res);
+        AtelPushStackInteger(a, ctx, result);
         break;
     }
-    case 0x02:
-        b = AtelPopStackInteger(a, ctx);
-        if (AtelPopStackInteger(a, ctx) == 0 || b == 0) {
-            res = 0;
+    case OP_LOGICAL_AND: {
+        int lhs;
+        rhs = AtelPopStackInteger(a, ctx);
+        lhs = AtelPopStackInteger(a, ctx);
+        if (lhs == 0 || rhs == 0) {
+            result = 0;
         } else {
-            res = 1;
+            result = 1;
         }
-        AtelPushStackInteger(a, ctx, res);
-        break;
-    case 0x05: {
-        int x;
-        b = AtelPopStackInteger(a, ctx);
-        x = AtelPopStackInteger(a, ctx);
-        AtelPushStackInteger(a, ctx, x & b);
+        AtelPushStackInteger(a, ctx, result);
         break;
     }
-    case 0x03: {
-        int x;
-        b = AtelPopStackInteger(a, ctx);
-        x = AtelPopStackInteger(a, ctx);
-        AtelPushStackInteger(a, ctx, x | b);
+    case OP_AND: {
+        int lhs;
+        rhs = AtelPopStackInteger(a, ctx);
+        lhs = AtelPopStackInteger(a, ctx);
+        AtelPushStackInteger(a, ctx, lhs & rhs);
         break;
     }
-    case 0x04: {
-        int x;
-        b = AtelPopStackInteger(a, ctx);
-        x = AtelPopStackInteger(a, ctx);
-        AtelPushStackInteger(a, ctx, x ^ b);
+    case OP_OR: {
+        int lhs;
+        rhs = AtelPopStackInteger(a, ctx);
+        lhs = AtelPopStackInteger(a, ctx);
+        AtelPushStackInteger(a, ctx, lhs | rhs);
         break;
     }
-    case 0x06:
-    case 0x07: {
-        res = 0;
+    case OP_XOR: {
+        int lhs;
+        rhs = AtelPopStackInteger(a, ctx);
+        lhs = AtelPopStackInteger(a, ctx);
+        AtelPushStackInteger(a, ctx, lhs ^ rhs);
+        break;
+    }
+    case OP_EQ:
+    case OP_NE: {
+        result = 0;
         if (Script_TopTwoInts(a, ctx)) {
-            int x;
-            b = AtelPopStackInteger(a, ctx);
-            x = AtelPopStackInteger(a, ctx);
-            res = (x == b);
+            int lhs;
+            rhs = AtelPopStackInteger(a, ctx);
+            lhs = AtelPopStackInteger(a, ctx);
+            result = (lhs == rhs);
         } else {
-            float bf = AtelPopStackFloat(a, ctx);
-            float xf = AtelPopStackFloat(a, ctx);
-            if (bf == xf) {
-                res = 1;
+            float right = AtelPopStackFloat(a, ctx);
+            float left = AtelPopStackFloat(a, ctx);
+            if (right == left) {
+                result = 1;
             }
         }
-        if (op == 7) {
-            res = !res;
+        if (op == OP_NE) {
+            result = !result;
         }
-        AtelPushStackInteger(a, ctx, res);
+        AtelPushStackInteger(a, ctx, result);
         break;
     }
-    case 0x08:
-    case 0x0D: {
-        res = 0;
+    case OP_GT_UNSIGNED:
+    case OP_LE_UNSIGNED: {
+        result = 0;
         if (Script_TopTwoInts(a, ctx)) {
-            u32 y = AtelPopStackInteger(a, ctx);
-            u32 x = AtelPopStackInteger(a, ctx);
-            res = (y < x);
+            u32 right = AtelPopStackInteger(a, ctx);
+            u32 left = AtelPopStackInteger(a, ctx);
+            result = (right < left);
         } else {
-            float bf = AtelPopStackFloat(a, ctx);
-            float xf = AtelPopStackFloat(a, ctx);
-            if (bf < xf) {
-                res = 1;
+            float right = AtelPopStackFloat(a, ctx);
+            float left = AtelPopStackFloat(a, ctx);
+            if (right < left) {
+                result = 1;
             }
         }
-        if (op == 0x0D) {
-            res = !res;
+        if (op == OP_LE_UNSIGNED) {
+            result = !result;
         }
-        AtelPushStackInteger(a, ctx, res);
+        AtelPushStackInteger(a, ctx, result);
         break;
     }
-    case 0x09:
-    case 0x0C: {
-        res = 0;
+    case OP_LT_UNSIGNED:
+    case OP_GE_UNSIGNED: {
+        result = 0;
         if (Script_TopTwoInts(a, ctx)) {
-            u32 y = AtelPopStackInteger(a, ctx);
-            u32 x = AtelPopStackInteger(a, ctx);
-            res = (y <= x);
+            u32 right = AtelPopStackInteger(a, ctx);
+            u32 left = AtelPopStackInteger(a, ctx);
+            result = (right <= left);
         } else {
-            float bf = AtelPopStackFloat(a, ctx);
-            float xf = AtelPopStackFloat(a, ctx);
-            if (bf <= xf) {
-                res = 1;
+            float right = AtelPopStackFloat(a, ctx);
+            float left = AtelPopStackFloat(a, ctx);
+            if (right <= left) {
+                result = 1;
             }
         }
-        if (op == 0x09) {
-            res = !res;
+        if (op == OP_LT_UNSIGNED) {
+            result = !result;
         }
-        AtelPushStackInteger(a, ctx, res);
+        AtelPushStackInteger(a, ctx, result);
         break;
     }
-    case 0x0A:
-    case 0x0F: {
-        res = 0;
+    case OP_GT:
+    case OP_LE: {
+        result = 0;
         if (Script_TopTwoInts(a, ctx)) {
-            int x;
-            b = AtelPopStackInteger(a, ctx);
-            x = AtelPopStackInteger(a, ctx);
-            res = (b < x);
+            int lhs;
+            rhs = AtelPopStackInteger(a, ctx);
+            lhs = AtelPopStackInteger(a, ctx);
+            result = (rhs < lhs);
         } else {
-            float bf = AtelPopStackFloat(a, ctx);
-            float xf = AtelPopStackFloat(a, ctx);
-            if (bf < xf) {
-                res = 1;
+            float right = AtelPopStackFloat(a, ctx);
+            float left = AtelPopStackFloat(a, ctx);
+            if (right < left) {
+                result = 1;
             }
         }
-        if (op == 0x0F) {
-            res = !res;
+        if (op == OP_LE) {
+            result = !result;
         }
-        AtelPushStackInteger(a, ctx, res);
+        AtelPushStackInteger(a, ctx, result);
         break;
     }
-    case 0x0B:
-    case 0x0E: {
-        res = 0;
+    case OP_LT:
+    case OP_GE: {
+        result = 0;
         if (Script_TopTwoInts(a, ctx)) {
-            int x;
-            b = AtelPopStackInteger(a, ctx);
-            x = AtelPopStackInteger(a, ctx);
-            res = (b <= x);
+            int lhs;
+            rhs = AtelPopStackInteger(a, ctx);
+            lhs = AtelPopStackInteger(a, ctx);
+            result = (rhs <= lhs);
         } else {
-            float bf = AtelPopStackFloat(a, ctx);
-            float xf = AtelPopStackFloat(a, ctx);
-            if (bf <= xf) {
-                res = 1;
+            float right = AtelPopStackFloat(a, ctx);
+            float left = AtelPopStackFloat(a, ctx);
+            if (right <= left) {
+                result = 1;
             }
         }
-        if (op == 0x0B) {
-            res = !res;
+        if (op == OP_LT) {
+            result = !result;
         }
-        AtelPushStackInteger(a, ctx, res);
+        AtelPushStackInteger(a, ctx, result);
         break;
     }
-    case 0x10: {
-        int x;
-        b = AtelPopStackInteger(a, ctx);
-        x = AtelPopStackInteger(a, ctx);
-        AtelPushStackInteger(a, ctx, (x >> b) & 1);
+    case OP_BIT_SET: {
+        int value;
+        rhs = AtelPopStackInteger(a, ctx); /* bit index */
+        value = AtelPopStackInteger(a, ctx);
+        AtelPushStackInteger(a, ctx, (value >> rhs) & 1);
         break;
     }
-    case 0x11: {
-        int x;
-        b = AtelPopStackInteger(a, ctx);
-        x = AtelPopStackInteger(a, ctx);
-        AtelPushStackInteger(a, ctx, ((x >> b) & 1) ^ 1);
+    case OP_BIT_CLEAR: {
+        int value;
+        rhs = AtelPopStackInteger(a, ctx); /* bit index */
+        value = AtelPopStackInteger(a, ctx);
+        AtelPushStackInteger(a, ctx, ((value >> rhs) & 1) ^ 1);
         break;
     }
-    case 0x12: {
-        int x;
-        b = AtelPopStackInteger(a, ctx);
-        x = AtelPopStackInteger(a, ctx);
-        AtelPushStackInteger(a, ctx, x << b);
+    case OP_SHIFT_LEFT: {
+        int value;
+        rhs = AtelPopStackInteger(a, ctx); /* shift count */
+        value = AtelPopStackInteger(a, ctx);
+        AtelPushStackInteger(a, ctx, value << rhs);
         break;
     }
-    case 0x13: {
-        int x;
-        b = AtelPopStackInteger(a, ctx);
-        x = AtelPopStackInteger(a, ctx);
-        AtelPushStackInteger(a, ctx, x >> b);
+    case OP_SHIFT_RIGHT: {
+        int value;
+        rhs = AtelPopStackInteger(a, ctx); /* shift count */
+        value = AtelPopStackInteger(a, ctx);
+        AtelPushStackInteger(a, ctx, value >> rhs);
         break;
     }
-    case 0x14:
+    case OP_ADD:
         if (Script_TopTwoInts(a, ctx)) {
-            int x;
-            b = AtelPopStackInteger(a, ctx);
-            x = AtelPopStackInteger(a, ctx);
-            AtelPushStackInteger(a, ctx, x + b);
+            int lhs;
+            rhs = AtelPopStackInteger(a, ctx);
+            lhs = AtelPopStackInteger(a, ctx);
+            AtelPushStackInteger(a, ctx, lhs + rhs);
         } else {
-            float bf = AtelPopStackFloat(a, ctx);
-            float xf = AtelPopStackFloat(a, ctx);
-            AtelPushStackFloat(a, ctx, xf + bf);
+            float right = AtelPopStackFloat(a, ctx);
+            float left = AtelPopStackFloat(a, ctx);
+            AtelPushStackFloat(a, ctx, left + right);
         }
         break;
-    case 0x15:
+    case OP_SUB:
         if (Script_TopTwoInts(a, ctx)) {
-            int x;
-            b = AtelPopStackInteger(a, ctx);
-            x = AtelPopStackInteger(a, ctx);
-            AtelPushStackInteger(a, ctx, x - b);
+            int lhs;
+            rhs = AtelPopStackInteger(a, ctx);
+            lhs = AtelPopStackInteger(a, ctx);
+            AtelPushStackInteger(a, ctx, lhs - rhs);
         } else {
-            float bf = AtelPopStackFloat(a, ctx);
-            float xf = AtelPopStackFloat(a, ctx);
-            AtelPushStackFloat(a, ctx, xf - bf);
+            float right = AtelPopStackFloat(a, ctx);
+            float left = AtelPopStackFloat(a, ctx);
+            AtelPushStackFloat(a, ctx, left - right);
         }
         break;
-    case 0x16:
+    case OP_MUL:
         if (Script_TopTwoInts(a, ctx)) {
-            int x;
-            b = AtelPopStackInteger(a, ctx);
-            x = AtelPopStackInteger(a, ctx);
-            AtelPushStackInteger(a, ctx, x * b);
+            int lhs;
+            rhs = AtelPopStackInteger(a, ctx);
+            lhs = AtelPopStackInteger(a, ctx);
+            AtelPushStackInteger(a, ctx, lhs * rhs);
         } else {
-            float bf = AtelPopStackFloat(a, ctx);
-            float xf = AtelPopStackFloat(a, ctx);
-            AtelPushStackFloat(a, ctx, xf * bf);
+            float right = AtelPopStackFloat(a, ctx);
+            float left = AtelPopStackFloat(a, ctx);
+            AtelPushStackFloat(a, ctx, left * right);
         }
         break;
-    case 0x17:
+    case OP_DIV:
         if (Script_TopTwoInts(a, ctx)) {
-            int x;
-            b = AtelPopStackInteger(a, ctx);
-            x = AtelPopStackInteger(a, ctx);
-            AtelPushStackInteger(a, ctx, x / b);
+            int lhs;
+            rhs = AtelPopStackInteger(a, ctx);
+            lhs = AtelPopStackInteger(a, ctx);
+            AtelPushStackInteger(a, ctx, lhs / rhs);
         } else {
-            float bf = AtelPopStackFloat(a, ctx);
-            float xf = AtelPopStackFloat(a, ctx);
-            AtelPushStackFloat(a, ctx, xf / bf);
+            float right = AtelPopStackFloat(a, ctx);
+            float left = AtelPopStackFloat(a, ctx);
+            AtelPushStackFloat(a, ctx, left / right);
         }
         break;
-    case 0x18: {
-        int x;
-        b = AtelPopStackInteger(a, ctx);
-        x = AtelPopStackInteger(a, ctx);
-        AtelPushStackInteger(a, ctx, x % b);
+    case OP_MOD: {
+        int lhs;
+        rhs = AtelPopStackInteger(a, ctx);
+        lhs = AtelPopStackInteger(a, ctx);
+        AtelPushStackInteger(a, ctx, lhs % rhs);
         break;
     }
-    case 0x19:
-        res = AtelPopStackInteger(a, ctx);
-        if (res != 0) {
-            res = 0;
+    case OP_NOT:
+        result = AtelPopStackInteger(a, ctx);
+        if (result != 0) {
+            result = 0;
         } else {
-            res = 1;
+            result = 1;
         }
-        AtelPushStackInteger(a, ctx, res);
+        AtelPushStackInteger(a, ctx, result);
         break;
-    case 0x1C: {
-        int x = AtelPopStackInteger(a, ctx);
-        AtelPushStackInteger(a, ctx, ~x);
+    case OP_COMPLEMENT: {
+        int value = AtelPopStackInteger(a, ctx);
+        AtelPushStackInteger(a, ctx, ~value);
         break;
     }
-    case 0x1A: {
-        float xf = AtelPopStackFloat(a, ctx);
-        AtelPushStackFloat(a, ctx, -xf);
+    case OP_NEG_FLOAT: {
+        float value = AtelPopStackFloat(a, ctx);
+        AtelPushStackFloat(a, ctx, -value);
         break;
     }
 #ifdef FFX_TARGET_SEP28
-    case 0x76:
+    case OP_SYSTEM:
         printf(g_AtelSystemCommandFmt, arg);
         break;
 #endif
-    case 0x22:
+    case OP_LOAD_ELEM:
         Script_PushVarElem(a, ctx, arg);
         break;
-    case 0x27:
+    case OP_VAR_REF:
         Script_PushVarRef(a, ctx, arg);
         break;
-    case 0x23: {
+    case OP_STORE_ELEM: {
         u32 v = AtelGetVarInfoAdrs(a, arg);
         enum AtelVarKind kind = v >> ATEL_VAR_KIND_SHIFT;
         AtelGetVarDescCount(a, arg);
@@ -2492,13 +2541,13 @@ next_step:
             int idx = AtelPopStackInteger(a, ctx);
             AtelSetValueInteger(a, arg, idx, val, 0);
         } else {
-            float f = AtelPopStackFloat(a, ctx);
+            float value = AtelPopStackFloat(a, ctx);
             int idx = AtelPopStackInteger(a, ctx);
-            ATEL_STORE_FLOAT_ELEM(a, arg, idx, 0, f);
+            ATEL_STORE_FLOAT_ELEM(a, arg, idx, 0, value);
         }
         break;
     }
-    case 0x24: {
+    case OP_STORE_ELEM_CLAMP: {
         u32 v = AtelGetVarInfoAdrs(a, arg);
         enum AtelVarKind kind = v >> ATEL_VAR_KIND_SHIFT;
         AtelGetVarDescCount(a, arg);
@@ -2508,16 +2557,16 @@ next_step:
             int idx = AtelPopStackInteger(a, ctx);
             AtelSetValueInteger(a, arg, idx, val, 1);
         } else {
-            float f = AtelPopStackFloat(a, ctx);
+            float value = AtelPopStackFloat(a, ctx);
             int idx = AtelPopStackInteger(a, ctx);
-            ATEL_STORE_FLOAT_ELEM(a, arg, idx, 1, f);
+            ATEL_STORE_FLOAT_ELEM(a, arg, idx, 1, value);
         }
         break;
     }
-    case 0x1F:
+    case OP_LOAD_VAR:
         AtelPushVarFirstElem(a, ctx, arg);
         break;
-    case 0x20: {
+    case OP_STORE_VAR: {
         u32 v = AtelGetVarInfoAdrs(a, arg);
         enum AtelVarKind kind = v >> ATEL_VAR_KIND_SHIFT;
         AtelGetVarDescCount(a, arg);
@@ -2526,12 +2575,12 @@ next_step:
             int val = AtelPopStackInteger(a, ctx);
             AtelSetValueInteger(a, arg, 0, val, 0);
         } else {
-            float f = AtelPopStackFloat(a, ctx);
-            AtelSetValueFloat(a, arg, 0, 0, f);
+            float value = AtelPopStackFloat(a, ctx);
+            AtelSetValueFloat(a, arg, 0, 0, value);
         }
         break;
     }
-    case 0x21: {
+    case OP_STORE_VAR_CLAMP: {
         u32 v = AtelGetVarInfoAdrs(a, arg);
         enum AtelVarKind kind = v >> ATEL_VAR_KIND_SHIFT;
         AtelGetVarDescCount(a, arg);
@@ -2540,111 +2589,114 @@ next_step:
             int val = AtelPopStackInteger(a, ctx);
             AtelSetValueInteger(a, arg, 0, val, 1);
         } else {
-            float f = AtelPopStackFloat(a, ctx);
-            AtelSetValueFloat(a, arg, 0, 1, f);
+            float value = AtelPopStackFloat(a, ctx);
+            AtelSetValueFloat(a, arg, 0, 1, value);
         }
         break;
     }
-    case 0x26:
+    case OP_LOAD_LOCAL_FLOAT:
         AtelPushStackFloat(a, ctx, bind->floatReg);
         break;
-    case 0x67:
-    case 0x68:
-    case 0x69:
-    case 0x6A:
-        AtelPushStackInteger(a, ctx, a->intRegs[op - 0x67]);
+    case OP_LOAD_INT_REG:
+    case OP_LOAD_INT_REG + 1:
+    case OP_LOAD_INT_REG + 2:
+    case OP_LOAD_INT_REG + 3:
+        AtelPushStackInteger(a, ctx, a->intRegs[op - OP_LOAD_INT_REG]);
         break;
-    case 0x6B:
-    case 0x6C:
-    case 0x6D:
-    case 0x6E:
-    case 0x6F:
-    case 0x70:
-    case 0x71:
-    case 0x72:
-    case 0x73:
-    case 0x74:
-        AtelPushStackFloat(a, ctx, a->floatRegs[op - 0x6B]);
+    case OP_LOAD_FLOAT_REG:
+    case OP_LOAD_FLOAT_REG + 1:
+    case OP_LOAD_FLOAT_REG + 2:
+    case OP_LOAD_FLOAT_REG + 3:
+    case OP_LOAD_FLOAT_REG + 4:
+    case OP_LOAD_FLOAT_REG + 5:
+    case OP_LOAD_FLOAT_REG + 6:
+    case OP_LOAD_FLOAT_REG + 7:
+    case OP_LOAD_FLOAT_REG + 8:
+    case OP_LOAD_FLOAT_REG + 9:
+        AtelPushStackFloat(a, ctx, a->floatRegs[op - OP_LOAD_FLOAT_REG]);
         break;
-    case 0x59:
-    case 0x5A:
-    case 0x5B:
-    case 0x5C:
-        a->intRegs[op - 0x59] = AtelPopStackInteger(a, ctx);
+    case OP_STORE_INT_REG:
+    case OP_STORE_INT_REG + 1:
+    case OP_STORE_INT_REG + 2:
+    case OP_STORE_INT_REG + 3:
+        a->intRegs[op - OP_STORE_INT_REG] = AtelPopStackInteger(a, ctx);
         break;
-    case 0x5D:
-    case 0x5E:
-    case 0x5F:
-    case 0x60:
-    case 0x61:
-    case 0x62:
-    case 0x63:
-    case 0x64:
-    case 0x65:
-    case 0x66:
-        a->floatRegs[op - 0x5D] = AtelPopStackFloat(a, ctx);
+    case OP_STORE_FLOAT_REG:
+    case OP_STORE_FLOAT_REG + 1:
+    case OP_STORE_FLOAT_REG + 2:
+    case OP_STORE_FLOAT_REG + 3:
+    case OP_STORE_FLOAT_REG + 4:
+    case OP_STORE_FLOAT_REG + 5:
+    case OP_STORE_FLOAT_REG + 6:
+    case OP_STORE_FLOAT_REG + 7:
+    case OP_STORE_FLOAT_REG + 8:
+    case OP_STORE_FLOAT_REG + 9:
+        a->floatRegs[op - OP_STORE_FLOAT_REG] = AtelPopStackFloat(a, ctx);
         break;
-    case 0x75:
-        ATEL_PUSH_TABLE_INT(a, ctx, g_ScriptOp75ConstTable[arg]);
+    case OP_REG_REF:
+        AtelPushStackInteger(a, ctx, g_ScriptOp75ConstTable[arg]);
         break;
-    case 0x28:
+    case OP_LOAD_LOCAL_0:
         AtelPushStackInteger(a, ctx, bind->intRegs[0]);
         break;
-    case 0x29:
+    case OP_LOAD_LOCAL_1:
         AtelPushStackInteger(a, ctx, bind->intRegs[1]);
         break;
-    case 0x2A:
+    case OP_STORE_LOCAL_0:
         bind->intRegs[0] = AtelPopStackInteger(a, ctx);
         break;
-    case 0x2C:
+    case OP_STORE_LOCAL_1:
         bind->intRegs[1] = AtelPopStackInteger(a, ctx);
         break;
-    case 0x2B:
+    case OP_DUP_INT:
         AtelPushStackInteger(a, ctx, AtelFetchStackInteger(a, ctx));
         break;
-    case 0x2D:
+    case OP_CONST_INT:
         {
             ATEL_CONST_OFFSET(offset) = a->hdr->intConstantsOffset;
             AtelPushStackInteger(a, ctx, ((int *)((u8 *)a->blob + offset))[arg]);
         }
         break;
-    case 0x2E:
+    case OP_IMMEDIATE:
         AtelPushStackInteger(a, ctx, (s16)arg);
         break;
-    case 0x2F:
+    case OP_CONST_FLOAT:
         {
             ATEL_CONST_OFFSET(offset) = a->hdr->floatConstantsOffset;
             AtelPushStackFloat(a, ctx, ((float *)((u8 *)a->blob + offset))[arg]);
         }
         break;
-    case 0x55:
+    case OP_POP_JUMP:
         bind->intRegs[0] = AtelPopStackInteger(a, ctx);
-    case 0x30:
+        /* fallthrough */
+    case OP_JUMP:
         advance = 0;
         AtelJumpToTarget(a, bind, arg);
         break;
-    case 0x56:
+    case OP_POP_JUMP_TRUE:
         bind->intRegs[0] = AtelPopStackInteger(a, ctx);
-    case 0x31:
-        res = bind->intRegs[0];
-        if (res != 0) {
+        /* fallthrough */
+    case OP_JUMP_TRUE:
+        result = bind->intRegs[0];
+        if (result != 0) {
             advance = 0;
             AtelJumpToTarget(a, bind, arg);
         }
         break;
-    case 0x57:
+    case OP_POP_JUMP_FALSE:
         bind->intRegs[0] = AtelPopStackInteger(a, ctx);
-    case 0x32:
-        res = bind->intRegs[0];
-        if (res == 0) {
+        /* fallthrough */
+    case OP_JUMP_FALSE:
+        result = bind->intRegs[0];
+        if (result == 0) {
             advance = 0;
             AtelJumpToTarget(a, bind, arg);
         }
         break;
-    case 0x33: {
+    case OP_CALL_ACTOR: {
         int depth = bind->callDepth;
-        if (depth >= 3) {
-            AtelReportError(a, 4);
+        if (depth >= CALL_LIMIT) {
+            AtelReportError(a, ATEL_ERROR_CALL_OVERFLOW);
         } else {
             int off = AtelGetBindPCOffset(a, bind) + 3;
             advance = 0;
@@ -2656,10 +2708,10 @@ next_step:
         }
         break;
     }
-    case 0x34: {
+    case OP_RETURN_CALL: {
         int depth = bind->callDepth;
         if (depth <= 0) {
-            AtelReportError(a, 5);
+            AtelReportError(a, ATEL_ERROR_CALL_UNDERFLOW);
         } else {
             depth--;
             advance = 0;
@@ -2668,34 +2720,34 @@ next_step:
         }
         break;
     }
-    case 0x35:
-    case 0x58: {
-        int r = 1;
-        a->flags34.w = (a->flags34.w & ~0x1C00) | 0x400;
+    case OP_NATIVE:
+    case OP_NATIVE_FLOAT: {
+        int poll = 1;
+        a->flags34.b.execState = ATEL_EXEC_RUNNING;
         advance = 0;
         running = 0;
         switch (bind->externalState) {
         case 0:
             slot = &bind->pending;
-            bind->externalState = r;
+            bind->externalState = poll;
             AtelCallNative(arg, a, slot, ctx);
             /* fallthrough */
         case 1:
             slot = &bind->pending;
-            r = AtelPollNative(arg, a, slot);
-            if (r & ATEL_POLL_CLEAR_FLAG_3) {
-                flag10 = 0;
+            poll = AtelPollNative(arg, a, slot);
+            if (poll & ATEL_POLL_CLEAR_FLAG_3) {
+                acceptsSignals = 0;
             }
-            if (r & ATEL_POLL_CONTINUE) {
+            if (poll & ATEL_POLL_CONTINUE) {
                 running = 1;
             } else {
                 running = 0;
             }
-            if (r & ATEL_POLL_DONE) {
+            if (poll & ATEL_POLL_DONE) {
                 AtelCallNativeWithResult(arg, a, slot, ctx);
                 advance = 1;
                 bind->externalState = 0;
-                if (op == 0x58) {
+                if (op == OP_NATIVE_FLOAT) {
                     bind->floatReg = AtelPopStackFloat(a, ctx);
                 }
             }
@@ -2703,140 +2755,140 @@ next_step:
         }
         break;
     }
-    case 0x25:
+    case OP_STORE_LOCAL_FLOAT:
         bind->floatReg = AtelPopStackFloat(a, ctx);
         break;
-    case 0x39: {
-        int x = AtelPopStackInteger(a, ctx);
-        int y = AtelPopStackInteger(a, ctx);
-        int z = AtelPopStackInteger(a, ctx);
-        res = AtelGetPartyWorker(y);
-        if (x != 0 && res >= 0) {
-            res = AtelRegistSignalWithoutSameLevel(a->id, res, 0, z, x);
+    case OP_PARTY_REQ: {
+        int entry = AtelPopStackInteger(a, ctx);
+        int partyMember = AtelPopStackInteger(a, ctx);
+        int level = AtelPopStackInteger(a, ctx);
+        result = AtelGetPartyWorker(partyMember);
+        if (entry != 0 && result >= 0) {
+            result = AtelRegistSignalWithoutSameLevel(a->id, result, ATEL_SIGNAL_REQUEST, level, entry);
         } else {
-            res = 0;
+            result = 0;
         }
-        AtelPushStackInteger(a, ctx, res);
+        AtelPushStackInteger(a, ctx, result);
         break;
     }
-    case 0x36:
-    case 0x45:
-    case 0x46:
-    case 0x47:
-    case 0x48:
-    case 0x49:
+    case OP_REQ:
+    case OP_QUEUE:
+    case OP_REQ_ENTRY:
+    case OP_CHECK_REQ:
+    case OP_CHECK_QUEUE:
+    case OP_CHECK_REQ_ENTRY:
         Script_OpReq(op, bind, a, ctx);
         break;
-    case 0x3A: {
-        int x, z, id, r;
-        x = AtelPopStackInteger(a, ctx);
-        b = AtelPopStackInteger(a, ctx);
-        z = AtelPopStackInteger(a, ctx);
-        id = AtelGetPartyWorker(b);
-        if (x != 0 && id >= 0) {
-            r = AtelRegistSignalWithoutSameLevel(a->id, id, 1, z, x);
+    case OP_PARTY_REQ_START: {
+        int entry, level, receiver, queued;
+        entry = AtelPopStackInteger(a, ctx);
+        rhs = AtelPopStackInteger(a, ctx); /* party member, shared with binary ops to keep s1 */
+        level = AtelPopStackInteger(a, ctx);
+        receiver = AtelGetPartyWorker(rhs);
+        if (entry != 0 && receiver >= 0) {
+            queued = AtelRegistSignalWithoutSameLevel(a->id, receiver, ATEL_SIGNAL_WAIT_START, level, entry);
         } else {
-            r = 0;
+            queued = 0;
         }
-        AtelPushStackInteger(a, ctx, r);
-        if (r != 0) {
+        AtelPushStackInteger(a, ctx, queued);
+        if (queued != 0) {
             slot = &bind->pending;
-            slot->signal.entry = x;
-            slot->signal.actor = id;
-            slot->signal.level = z;
-            bind->waitKind = 1;
+            slot->signal.entry = entry;
+            slot->signal.actor = receiver;
+            slot->signal.level = level;
+            bind->waitKind = ATEL_WAIT_REPLY;
         }
         running = 0;
-        a->flags34.w = (a->flags34.w & ~0x1C00) | 0x800;
+        a->flags34.b.execState = ATEL_EXEC_WAIT_SIGNAL;
         break;
     }
-    case 0x37:
-    case 0x4A:
-    case 0x4B:
-    case 0x4C:
-    case 0x4D:
-    case 0x4E:
+    case OP_REQ_START:
+    case OP_QUEUE_START:
+    case OP_REQ_ENTRY_START:
+    case OP_CHECK_REQ_START:
+    case OP_CHECK_QUEUE_START:
+    case OP_CHECK_REQ_ENTRY_START:
         running = Script_OpReqSw(op, a, bind, ctx, running);
-        a->flags34.w = (a->flags34.w & ~0x1C00) | 0x800;
+        a->flags34.b.execState = ATEL_EXEC_WAIT_SIGNAL;
         break;
-    case 0x3B: {
-        int x, z, id, r;
-        x = AtelPopStackInteger(a, ctx);
-        b = AtelPopStackInteger(a, ctx);
-        z = AtelPopStackInteger(a, ctx);
-        id = AtelGetPartyWorker(b);
-        if (x != 0 && id >= 0) {
-            r = AtelRegistSignalWithoutSameLevel(a->id, id, 2, z, x);
+    case OP_PARTY_REQ_END: {
+        int entry, level, receiver, queued;
+        entry = AtelPopStackInteger(a, ctx);
+        rhs = AtelPopStackInteger(a, ctx); /* party member */
+        level = AtelPopStackInteger(a, ctx);
+        receiver = AtelGetPartyWorker(rhs);
+        if (entry != 0 && receiver >= 0) {
+            queued = AtelRegistSignalWithoutSameLevel(a->id, receiver, ATEL_SIGNAL_WAIT_END, level, entry);
         } else {
-            r = 0;
+            queued = 0;
         }
-        AtelPushStackInteger(a, ctx, r);
-        if (r != 0) {
+        AtelPushStackInteger(a, ctx, queued);
+        if (queued != 0) {
             slot = &bind->pending;
-            slot->signal.entry = x;
-            slot->signal.actor = id;
-            slot->signal.level = z;
-            bind->waitKind = 1;
+            slot->signal.entry = entry;
+            slot->signal.actor = receiver;
+            slot->signal.level = level;
+            bind->waitKind = ATEL_WAIT_REPLY;
         }
         running = 0;
-        a->flags34.w = (a->flags34.w & ~0x1C00) | 0x800;
+        a->flags34.b.execState = ATEL_EXEC_WAIT_SIGNAL;
         break;
     }
-    case 0x38:
-    case 0x4F:
-    case 0x50:
-    case 0x51:
-    case 0x52:
-    case 0x53:
+    case OP_REQ_END:
+    case OP_QUEUE_END:
+    case OP_REQ_ENTRY_END:
+    case OP_CHECK_REQ_END:
+    case OP_CHECK_QUEUE_END:
+    case OP_CHECK_REQ_ENTRY_END:
         running = Script_OpReqEw(op, a, bind, ctx, running);
-        a->flags34.w = (a->flags34.w & ~0x1C00) | 0x800;
+        a->flags34.b.execState = ATEL_EXEC_WAIT_SIGNAL;
         break;
-    case 0x78: {
-        int x = AtelPopStackInteger(a, ctx);
-        int y = AtelPopStackInteger(a, ctx);
-        int id = AtelGetPartyWorker(y);
-        if (AtelIsSignalQueued(id, x) != 0 && id >= 0) {
+    case OP_WAIT_PARTY_ENTRY: {
+        int entry = AtelPopStackInteger(a, ctx);
+        int partyMember = AtelPopStackInteger(a, ctx);
+        int id = AtelGetPartyWorker(partyMember);
+        if (AtelIsSignalQueued(id, entry) != 0 && id >= 0) {
             bind->pending.signal.actor = id;
-            bind->pending.signal.entry = x;
+            bind->pending.signal.entry = entry;
             running = 0;
-            a->flags34.w = (a->flags34.w & ~0x1C00) | 0x400;
-            bind->waitKind = 2;
+            a->flags34.b.execState = ATEL_EXEC_RUNNING;
+            bind->waitKind = ATEL_WAIT_ENTRY;
         }
         break;
     }
-    case 0x77: {
-        int x = AtelPopStackInteger(a, ctx);
+    case OP_WAIT_ENTRY: {
+        int entry = AtelPopStackInteger(a, ctx);
         int id = AtelPopStackInteger(a, ctx);
-        if (AtelIsSignalQueued(id, x) != 0) {
+        if (AtelIsSignalQueued(id, entry) != 0) {
             bind->pending.signal.actor = id;
-            bind->pending.signal.entry = x;
+            bind->pending.signal.entry = entry;
             running = 0;
-            a->flags34.w = (a->flags34.w & ~0x1C00) | 0x400;
-            bind->waitKind = 2;
+            a->flags34.b.execState = ATEL_EXEC_RUNNING;
+            bind->waitKind = ATEL_WAIT_ENTRY;
         }
         break;
     }
-    case 0x79: {
-        int z = AtelPopStackInteger(a, ctx);
-        int y = AtelPopStackInteger(a, ctx);
-        int x = AtelPopStackInteger(a, ctx);
-        AtelSetSystemEntry(a, x, y, z);
+    case OP_SET_SYSTEM_ENTRY: {
+        int entry = AtelPopStackInteger(a, ctx);
+        int event = AtelPopStackInteger(a, ctx);
+        int operand = AtelPopStackInteger(a, ctx);
+        AtelSetSystemEntry(a, operand, event, entry);
         break;
     }
-    case 0x7A: {
-        int y = AtelPopStackInteger(a, ctx);
-        int x = AtelPopStackInteger(a, ctx);
-        AtelPushStackInteger(a, ctx, Script_SetCrossingTarget(a, x, y));
+    case OP_SET_CROSSING_TARGET: {
+        int entry = AtelPopStackInteger(a, ctx);
+        int target = AtelPopStackInteger(a, ctx);
+        AtelPushStackInteger(a, ctx, Script_SetCrossingTarget(a, target, entry));
         break;
     }
-    case 0x54:
-        a->flags34.w = (a->flags34.w & ~0x1C00) | 0x1000;
+    case OP_RETURN_BASE:
+        a->flags34.b.execState = ATEL_EXEC_RETURN_BASE;
         running = 0;
         advance = 0;
         AtelExecReturn(a->id, 0, 0);
         break;
-    case 0x3C:
-        a->flags34.w = (a->flags34.w & ~0x1C00) | 0xC00;
+    case OP_RETURN:
+        a->flags34.b.execState = ATEL_EXEC_RETURN;
         advance = 0;
         running = 0;
         if (g_AtelCurCtrlWork->onOpcode != 0) {
@@ -2845,17 +2897,17 @@ next_step:
             AtelExecReturn(a->id, -1, 0);
         }
         break;
-    case 0x3D: {
-        int v;
-        a->flags34.w = (a->flags34.w & ~0x1C00) | 0xC00;
+    case OP_RETURN_LEVEL: {
+        int keepThroughLevel;
+        a->flags34.b.execState = ATEL_EXEC_RETURN;
         advance = 0;
         running = 0;
-        v = AtelPopStackInteger(a, ctx);
-        AtelExecReturn(a->id, v, 0);
+        keepThroughLevel = AtelPopStackInteger(a, ctx);
+        AtelExecReturn(a->id, keepThroughLevel, 0);
         break;
     }
-    case 0x3E:
-        a->flags34.w = (a->flags34.w & ~0x1C00) | 0xC00;
+    case OP_RESTART:
+        a->flags34.b.execState = ATEL_EXEC_RETURN;
         advance = 0;
         running = 0;
         if (g_AtelCurCtrlWork->onOpcode != 0) {
@@ -2864,27 +2916,27 @@ next_step:
             AtelExecReturn(a->id, -1, 1);
         }
         break;
-    case 0x3F: {
-        int v;
-        a->flags34.w = (a->flags34.w & ~0x1C00) | 0xC00;
+    case OP_RESTART_LEVEL: {
+        int keepThroughLevel;
+        a->flags34.b.execState = ATEL_EXEC_RETURN;
         advance = 0;
         running = 0;
-        v = AtelPopStackInteger(a, ctx);
-        AtelExecReturn(a->id, v, 1);
+        keepThroughLevel = AtelPopStackInteger(a, ctx);
+        AtelExecReturn(a->id, keepThroughLevel, 1);
         break;
     }
-    case 0x00:
+    case OP_NOP:
     case 0x1D:
     case 0x1E:
 #ifndef FFX_TARGET_SEP28
-    case 0x76:
+    case OP_SYSTEM:
 #endif
         break;
     default:
 #ifdef FFX_TARGET_SEP28
         printf(g_AtelBadOpcodeFmt, AtelGetBindPCOffset(a, bind), op);
 #endif
-        AtelReportError(a, 7);
+        AtelReportError(a, ATEL_ERROR_BAD_OPCODE);
         advance = 0;
         break;
     }
@@ -2893,33 +2945,41 @@ next_step:
             AtelSkipCommand(a, bind, savedOp);
         }
         savedOp = -1;
-        if (mode == 1) {
+        if (mode == ATEL_DEBUG_STEP) {
             if (running) {
-                ret |= 0x4000;
+                ret |= ATEL_EXEC_STEP;
             }
             running = 0;
-            ret &= 0xC000;
+            ret &= ATEL_EXEC_STEP | ATEL_EXEC_BREAKPOINT;
         }
 #ifdef FFX_TARGET_SEP28
-        goto next_step; /* DEBT(GOTO): keep the preview's execution limit check at the top. */
+        goto next_step;
 #endif
     }
 
 done:
+    /* Also run the end hook while blocked. A return can change the active slot. */
     bind = AtelGetSlotBind(a, a->slotIdx);
-    if (cbFlag) {
+    if (runHooks) {
         g_AtelCurCtrlWork->afterExec(a, bind);
     }
-    a->flags34.w = (a->flags34.w & ~8) | ((flag10 & 1) << 3);
+    a->flags34.w = (a->flags34.w & ~ATEL_ACTOR_ACCEPTS_SIGNALS) |
+                   ((acceptsSignals & 1) << ATEL_ACTOR_ACCEPTS_SIGNALS_SHIFT);
     return ret;
 }
 
 #ifndef FFX_PARTIAL_EE
-/* Opcode 0x75 pushes a tagged value indexed by its operand. */
+/* OP_REG_REF pushes a tagged byte offset relative to Actor.intRegs.
+ * The ten float registers immediately follow the four integers. */
+enum {
+    REG_BANK = ATEL_BANK_REGISTERS << ATEL_VAR_BANK_SHIFT,
+    INT_REG = REG_BANK | (ATEL_VAR_S32 << ATEL_VAR_KIND_SHIFT),
+    FLOAT_REG = REG_BANK | (ATEL_VAR_FLOAT << ATEL_VAR_KIND_SHIFT) | (ATEL_INT_REGS * 4)
+};
 int g_ScriptOp75ConstTable[] PAL_DATA("atel_op75") = {
-    0x5a000000, 0x5a000004, 0x5a000008, 0x5a00000c,
-    0x6a000010, 0x6a000014, 0x6a000018, 0x6a00001c,
-    0x6a000020, 0x6a000024, 0x6a000028, 0x6a00002c,
-    0x6a000030, 0x6a000034
+    INT_REG, INT_REG + 4, INT_REG + 8, INT_REG + 12,
+    FLOAT_REG, FLOAT_REG + 4, FLOAT_REG + 8, FLOAT_REG + 12,
+    FLOAT_REG + 16, FLOAT_REG + 20, FLOAT_REG + 24, FLOAT_REG + 28,
+    FLOAT_REG + 32, FLOAT_REG + 36
 };
 #endif
