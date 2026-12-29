@@ -3,6 +3,11 @@
 
 #include "ffx/types.h"
 
+/* Model packets set the count and address in a single doubleword store. */
+typedef struct {
+    u64 tag, upper;
+} DmaTagPair;
+
 /* GIFtag written as two doublewords. The low nibble of registers is REGS0. */
 typedef struct GifPacketTag {
     u64 tag, registers;

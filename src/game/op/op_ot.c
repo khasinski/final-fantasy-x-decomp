@@ -576,14 +576,14 @@ void op_packet_add_ot_after_ppp(OpChain10 *pkt, int qwc, int prio, int unused)
 void op_packet_add_ot_model(OpChain10 *pkt, int qwc, int prio, int unused)
 {
     int priority = init_ordered_packet(pkt, qwc, prio);
-    link_ordered_packet(pkt, priority, g_OpModelOrderingTable, 0x1000);
+    link_ordered_packet(pkt, priority, g_OpModelOrderingTable, OP_MODEL_BUCKETS);
     OP_CHAIN_COMMIT();
 }
 
 void op_packet_add_ot_main(OpChain10 *pkt, int qwc, int prio, int unused)
 {
     int priority = init_ordered_packet(pkt, qwc, prio);
-    link_ordered_packet(pkt, priority, g_OpOtBucketMain, 0x103C);
+    link_ordered_packet(pkt, priority, g_OpOtBucketMain, OP_MAIN_BUCKETS);
     OP_CHAIN_COMMIT();
 }
 

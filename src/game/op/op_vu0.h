@@ -27,7 +27,7 @@
 #else
 #define OP_GIF_DMA_KICK(buf) \
     (DMA_GIF_CHANNEL->qwc = 0, DMA_GIF_CHANNEL->tadr = DMA_SCRATCHPAD_ADDR((u8 *)(buf) + 0x100), \
-     DMA_GIF_CHANNEL->chcr.word = 0x105)
+     DMA_GIF_CHANNEL->chcr.word = DMA_CHCR_SEND_CHAIN)
 #endif
 
 /* One step of filling four parallel tables with the quadword q: stores it at all four pointers and advances

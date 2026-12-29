@@ -24,6 +24,12 @@ typedef struct {
 
 extern OpDrawStats g_OpDrawStats;
 
+enum {
+    OP_MAIN_BUCKETS = 0x103C,
+    OP_MODEL_BUCKETS = 0x1000,
+    MD_BUCKET_DEPTH = 0x3000 /* width of a model depth bucket in 28.4 */
+};
+
 /* Draw requests consume four rows. Light setup clears an absent row in one store. */
 typedef union ModelLightTable {
     Vec4 vectors[4];

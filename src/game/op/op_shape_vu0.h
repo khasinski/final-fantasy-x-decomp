@@ -1295,7 +1295,7 @@ static inline void OP_OT_LINK_PACKET(void *table, void *packet, s32 index, s32 q
 {
     u32 tag[4] = { 0, 0, 0, 0 };
 
-    tag[0] = 0x20000000 | (qwc - 1);
+    tag[0] = DMA_TAG_NEXT(qwc - 1);
     __builtin_memcpy(packet, tag, sizeof(tag));
     opMdLinkPacket((OpChain10 *)table + index, packet, packet);
 }

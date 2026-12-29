@@ -97,7 +97,7 @@ nextGroup:
         const u16 *texture = &req->textureOffsets.base.texture;
         const u16 *palette = &req->textureOffsets.base.palette;
 
-        MODEL_RENDER(spr)->primitiveTag.control =
+        MODEL_RENDER(spr)->primitiveTag.tag =
             SCE_GIF_SET_TAG(1, 1, 1, MODEL_OVERLAY_PRIM, 0, QUAD_VERTICES * REGISTERS_PER_VERTEX);
         MODEL_DRAW(spr)->tex0.words[0] = tex0[0] + *texture;
         MODEL_RENDER(spr)->primitiveTag.registers = MODEL_REGS_TEX_QUAD;
