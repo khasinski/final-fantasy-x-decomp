@@ -397,13 +397,13 @@ typedef struct MsCameraArea {
     float splineDistanceScale;
     float nearestT;
     u8 pad_28[8];
-    float v30[4];
-    float v40[4];
-    float v50[4];
+    float point[4];              /* point, or offset from the actors */
+    float polarPoint[4];         /* yaw, pitch, radius */
+    struct { float yawOffset, pitchDivisor, radiusDivisor, heightScale; } aim;
     float distanceFactor, savedYaw;
     float splineT, splineStep;
-    V2Vec4 v70;
-    float v80[4];
+    V2Vec4 smoothing;            /* divisors of the step per frame; the last one is for the roll */
+    float savedPoint[4];         /* last point, for MsCameraReset */
     R2Limit lim[5];
 } MsCameraArea;
 
@@ -411,7 +411,7 @@ typedef struct MsCameraArea {
 typedef struct R2Fade {
     s16 mode;
     u8 pad2[2];
-    s16 h4;
+    s16 startDivisor; /* start speed = distance / this */
     s16 t0, t1, t2;
     s16 total;
     s16 time;
@@ -426,14 +426,14 @@ typedef struct {
     float prev;
 #ifndef FFX_BTL_LEGACY
     /* Only mode 9 needs the extra simulation state. */
-    float fC;
+    float startVelocity;
     float pos;
     float vel;
     float acc;
-    float f1C;
+    float startAcceleration;
     u8 steps;
     u8 decay;
-    s16 h22;
+    s16 variation;
 #endif
 } MsShakeParam;
 
@@ -442,21 +442,21 @@ typedef struct MsCameraTrack { /* 0x5E0 per endpoint in early and US builds, 0x6
     s8 polarFade;
     s8 smoothing;
     s8 useDirection;
-    s8 b4, b5;
+    s8 yawIsAngle, pitchIsAngle; /* fade the short way round */
     u8 pad6[2];
-    float f8;
-    float fC;
-    float v10[4];
-    float v20[4];
-    float v30[3];
+    float maxSpeed;
+    float acceleration;
+    float viewPoint[4];          /* point with shake and scale, used for the matrix */
+    float point[4];
+    float otherPoint[3];         /* goal of the other end */
     u8 pad3C[4];
-    float v40[4];
-    float v50[4];
-    float v60[3];
-    float f6C;
-    float v70[4];
-    float v80[3];
-    float *origin;
+    float velocity[4];           /* only with useDirection */
+    float goal[4];
+    float goalPolar[3];          /* yaw, pitch, radius around the origin */
+    float otherHeightOffset;     /* added to the height of the other end */
+    float fadeStart[4];
+    float fadeStartPolar[3];
+    float *origin;               /* goal of the other end */
     float shakeOffset[3];
     u8 pad9C[4];
     float shakePhase[3];
@@ -574,34 +574,41 @@ typedef struct MsAtelRegistry {
 typedef struct MsCameraSlot {
     int id;
     s8 disabled;
-    s8 b5;
+    s8 suspended; /* only tested and cleared */
     s8 priorityOffset;
     u8 pad7;
 } MsCameraSlot;
 
 typedef struct MsCameraState {
     V2Vec4 up;
-    float v10[4];
-    float v20[4];
+    float scaleCenter[4];
+    float scale[4];
     MsCameraTrack rec[2]; /* look-at point and eye */
     MsCameraSlot slot[4];
     u8 padC90;
-    s8 bC91;
-    s8 fC92;
-    s8 bC93;
-    s8 bC94;
+    s8 pending;
+    s8 scaleEnabled;
+    s8 rollIsAngle;
+    s8 lastSlot;
     u8 padC95[3];
-    float fC98;
-    float fC9C;
-    float fCA0;
+    float roll;
+    float goalRoll;
+    float fadeStartRoll;
     float screenDepth;
-    float fCA8;
-    float fCAC;
-    int wCB0;
-    int wCB4;
-    int wCB8[2];
-    struct MsCameraSlotParams { float f0, f4, screenDepth; u8 padC[4]; int w10; int w14[2]; float f1C, f20; u8 pad24[0xC]; } slotParams[4];
-    R2Fade fadeD80[2];
+    float goalScreenDepth;
+    float fadeStartScreenDepth;
+    int focusSet;
+    int focusOn;
+    int focusRange[2]; /* near, far */
+    struct MsCameraSlotParams {
+        float roll, f4, screenDepth;
+        u8 padC[4];
+        int focusOn;
+        int focusRange[2];
+        float savedRoll, savedScreenDepth; /* for MsCameraReset */
+        u8 pad24[0xC];
+    } slotParams[4];
+    R2Fade viewFade[2]; /* roll, screen depth */
 } MsCameraState;
 
 
@@ -620,7 +627,7 @@ typedef struct MsScreen {
     float target[2][4];
     u8 active, camera;
     u8 moveMode[2];
-    s32 wC4;
+    s32 drawTarget;
     u8 padC8[8];
     s32 focusOn, focusNear, focusFar;
     R2Fade fade[2][4];

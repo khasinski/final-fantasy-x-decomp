@@ -258,7 +258,7 @@ void MsMoveChrOne(int id)
     }
     }
     if (chr->directionFramesLeft != 0) {
-        fade.h4 = 0;
+        fade.startDivisor = 0;
         fade.mode = 2;
         fade.t0 = chr->directionRampFrames;
         fade.t1 = chr->directionHoldFrames;

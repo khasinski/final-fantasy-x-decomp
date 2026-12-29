@@ -163,11 +163,11 @@ void MsSplineRegist(int h, int which) {
             int i;
             float *dst = g_BtlSplineBuf[which].slots[++g_BtlSplineCounts[which]];
             MsCameraState *u = &g_MsCameras[(u8)cur];
-            float *src = u->rec[which].v50;
+            float *src = u->rec[which].goal;
             for (i = 0; i < 3; i++) {
                 dst[i] = src[i];
             }
-            dst[3] = MsNearRag(0.0f, u->fC9C);
+            dst[3] = MsNearRag(0.0f, u->goalRoll);
         }
     }
 }
